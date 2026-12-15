@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "agents": [
+    "agents/odoo-business-analyst/agent.yaml",
+    "agents/odoo-functional-consultant/agent.yaml",
+    "agents/odoo-gap-analyst/agent.yaml",
+    "agents/odoo-source-researcher/agent.yaml",
+    "agents/odoo-architect/agent.yaml",
+    "agents/odoo-backend-developer/agent.yaml",
+    "agents/odoo-frontend-developer/agent.yaml",
+    "agents/odoo-report-developer/agent.yaml",
+    "agents/odoo-integration-engineer/agent.yaml",
+    "agents/odoo-performance-engineer/agent.yaml",
+    "agents/odoo-code-reviewer/agent.yaml",
+    "agents/odoo-security-reviewer/agent.yaml",
+    "agents/odoo-qa-engineer/agent.yaml",
+    "agents/odoo-debugger/agent.yaml",
+    "agents/odoo-migration-engineer/agent.yaml",
+    "agents/odoo-devops-engineer/agent.yaml",
+    "agents/odoo-documentation-writer/agent.yaml",
+    "agents/odoo-release-manager/agent.yaml"
+  ]
+}

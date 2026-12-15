@@ -1,0 +1,4212 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "EOC-SKILL-001",
+      "name": "odoo-source-discovery",
+      "description": "Locate existing Odoo modules, models, methods, settings, and views across authorized source roots before implementation.",
+      "category": "discovery",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "source discovery",
+        "inspect addon source",
+        "find existing odoo model",
+        "stale source index",
+        "find existing settings",
+        "enterprise requirement without authorized enterprise source",
+        "source index freshness"
+      ],
+      "negative_triggers": [
+        "edit user documentation",
+        "translate this text"
+      ],
+      "aliases": {
+        "en": [
+          "source lookup",
+          "search authorized odoo sources",
+          "authorized enterprise source",
+          "source index freshness"
+        ],
+        "my": [
+          "Odoo source ရှာဖွေခြင်း"
+        ]
+      },
+      "tasks": [
+        "discovery",
+        "backend"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-004"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-002",
+        "EOC-KB-ENT-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1339-L1348"
+        },
+        {
+          "kind": "knowledge",
+          "reference": "EOC-KB-ENT-001"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-gap-analysis",
+        "odoo-impact-analysis"
+      ],
+      "inputs": [
+        "Project, edition, version, criterion, and authorized roots"
+      ],
+      "outputs": [
+        "Candidate declarations with verified scope and missing evidence"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "offline_index",
+      "verification": [
+        "Check revision, path and symbol before citing a finding."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "f12c00d60df3ee61d6fb7f32fadf1bd45e52ce0b342736ce04612152beb51178"
+    },
+    {
+      "id": "EOC-SKILL-002",
+      "name": "odoo-requirement-analysis",
+      "description": "Turn an Odoo business request into actor-specific, testable acceptance criteria and identify unresolved business rules.",
+      "category": "analysis",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "requirement analysis",
+        "define acceptance criteria",
+        "specify odoo requirement",
+        "clarify approval requirement"
+      ],
+      "negative_triggers": [
+        "fix traceback",
+        "official source lookup"
+      ],
+      "aliases": {
+        "en": [
+          "odoo spec",
+          "acceptance criteria analysis"
+        ],
+        "my": [
+          "လိုအပ်ချက် ခွဲခြမ်းစိတ်ဖြာခြင်း"
+        ]
+      },
+      "tasks": [
+        "analysis",
+        "specification"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-003",
+        "EOC-COM-001"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-002"
+      ],
+      "evidence": [
+        {
+          "kind": "knowledge",
+          "reference": "EOC-KB-PUR-002"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-functional-analysis",
+        "odoo-standard-first"
+      ],
+      "inputs": [
+        "Business objective, actors, desired outcome and scope"
+      ],
+      "outputs": [
+        "Numbered acceptance criteria and unresolved decisions"
+      ],
+      "capabilities": [],
+      "side_effect": "read_only",
+      "verification": [
+        "Every criterion describes an observable effect or denied action."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "6d3b25e777978305276b512981691225ca17fddbaf913b4f5d48461cda65646e"
+    },
+    {
+      "id": "EOC-SKILL-003",
+      "name": "odoo-module-scaffolding",
+      "description": "Prepare an Odoo addon skeleton with manifest, imports, access declarations, tests, and installation checks.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "scaffold odoo addon",
+        "create addon skeleton",
+        "start justified odoo module",
+        "module package initialization"
+      ],
+      "negative_triggers": [
+        "standard feature may already satisfy",
+        "existing module may satisfy",
+        "configure built in"
+      ],
+      "aliases": {
+        "en": [
+          "odoo addon scaffolding",
+          "initialize addon package"
+        ],
+        "my": [
+          "Odoo module အခြေခံ ဖွဲ့စည်းပုံ"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "scaffold"
+      ],
+      "extensions": [
+        ".py",
+        ".xml",
+        ".csv"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-002",
+        "EOC-ODO-001",
+        "EOC-ODO-002",
+        "EOC-COM-003"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/__manifest__.py#L3-L42"
+        }
+      ],
+      "depends_on": [
+        "odoo-standard-first"
+      ],
+      "optional_dependencies": [
+        "odoo-manifest",
+        "odoo-access-rights"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-module-architecture",
+        "odoo-module-validation"
+      ],
+      "inputs": [
+        "Evidence for a separate addon, target, and local conventions"
+      ],
+      "outputs": [
+        "Minimal addon tree and installation verification plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Resolve imports, XML IDs and security data in dependency order."
+      ],
+      "revision": 2,
+      "resources": [],
+      "fingerprint": "c20cbc11d74674379859e34869fb6d46d965fc31f502dc61414500a8843e323a"
+    },
+    {
+      "id": "EOC-SKILL-004",
+      "name": "odoo-module-architecture",
+      "description": "Decide where Odoo addon responsibilities, shared business rules, and optional integration bridges belong.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo module architecture",
+        "addon ownership",
+        "split addon responsibilities",
+        "addon integration boundary"
+      ],
+      "negative_triggers": [
+        "change manifest load order",
+        "repair unknown external id"
+      ],
+      "aliases": {
+        "en": [
+          "addon architecture design",
+          "module boundaries"
+        ],
+        "my": [
+          "Odoo module ဗိသုကာ"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "architecture"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-COM-004",
+        "EOC-COM-005",
+        "EOC-ODO-003"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-INH-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase_stock/__manifest__.py#L6-L16"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-dependencies"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-module-scaffolding",
+        "odoo-impact-analysis"
+      ],
+      "inputs": [
+        "Requirements, module inventory, and data ownership"
+      ],
+      "outputs": [
+        "Ownership and dependency map"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Validate module boundaries against actual call sites and dependents."
+      ],
+      "revision": 2,
+      "resources": [],
+      "fingerprint": "f2d7ecda3604a76d5f9abc85172d89fdfcfc66a14a2cb0312917b131eea6a0a7"
+    },
+    {
+      "id": "EOC-SKILL-005",
+      "name": "odoo-manifest",
+      "description": "Edit or review Odoo addon manifests, data and demo load order, and version, license, and installation metadata.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo manifest",
+        "__manifest__.py",
+        "manifest data load order",
+        "manifest installable flag"
+      ],
+      "negative_triggers": [
+        "review dependency graph only",
+        "frontend bundle usage only"
+      ],
+      "aliases": {
+        "en": [
+          "addon manifest review",
+          "data load order"
+        ],
+        "my": [
+          "Odoo manifest စစ်ဆေးခြင်း"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "configuration"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-ODO-002",
+        "EOC-COM-005"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/__manifest__.py#L3-L52"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-dependencies",
+        "odoo-assets",
+        "odoo-module-validation"
+      ],
+      "inputs": [
+        "Manifest, target, changed files, and owner references"
+      ],
+      "outputs": [
+        "Focused manifest change and load-order checks"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check file existence, relative paths, dependency order, and relevant install."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "51ef46ed5a8c635e71f0a02a15ae79870ef67f3697dccbe3857e284379aee60e"
+    },
+    {
+      "id": "EOC-SKILL-006",
+      "name": "odoo-dependencies",
+      "description": "Trace addon dependencies, shadowing, external packages, and missing files before installing or upgrading modules.",
+      "category": "discovery",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo dependency graph",
+        "missing addon dependency",
+        "addon shadowing",
+        "module dependency cycle",
+        "external python dependency"
+      ],
+      "negative_triggers": [
+        "describe accounting process",
+        "rewrite addon summary"
+      ],
+      "aliases": {
+        "en": [
+          "odoo dependencies",
+          "missing addon module"
+        ],
+        "my": [
+          "Odoo module မှီခိုမှု"
+        ]
+      },
+      "tasks": [
+        "discovery",
+        "backend",
+        "migration"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-COM-005",
+        "EOC-ODO-002"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase_stock/__manifest__.py#L6-L11"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-manifest",
+        "odoo-module-architecture",
+        "odoo-upgrade-analysis"
+      ],
+      "inputs": [
+        "Candidate addon, target, authorized paths, and dependency symptom"
+      ],
+      "outputs": [
+        "Dependency map with duplicate winners and unknowns"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check actual addon precedence and coverage."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "478a1631efe05bd0fae352512a2ce8423395e961f1a2454b3eb3482a35f2de30"
+    },
+    {
+      "id": "EOC-SKILL-007",
+      "name": "odoo-standard-first",
+      "description": "Evaluate standard Odoo functionality and configuration before proposing a new addon or customization.",
+      "category": "discovery",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "standard feature may already satisfy",
+        "standard functionality before customization",
+        "create a new module where a standard feature may already satisfy the requirement",
+        "configure before customize",
+        "reuse existing odoo functionality"
+      ],
+      "negative_triggers": [
+        "fix existing computed field",
+        "patch verified regression"
+      ],
+      "aliases": {
+        "en": [
+          "standard first",
+          "existing standard feature",
+          "configuration before customization"
+        ],
+        "my": [
+          "စံလုပ်ဆောင်ချက် အရင်စစ်ဆေးခြင်း"
+        ]
+      },
+      "tasks": [
+        "discovery",
+        "analysis",
+        "backend"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [
+        "purchase"
+      ],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-002"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-002",
+        "EOC-KB-HR-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1339-L1348"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-source-discovery",
+        "odoo-gap-analysis"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-configuration-analysis",
+        "odoo-module-scaffolding"
+      ],
+      "inputs": [
+        "Target and acceptance criteria with authorized addon evidence"
+      ],
+      "outputs": [
+        "Criterion-level configuration fit and smallest supported approach"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Compare thresholds, authorization, and alternate entry points."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "9f5c7614f7850d6e79eb60d1e35140eec4b5a13ce963c3249deef108fa947056"
+    },
+    {
+      "id": "EOC-SKILL-008",
+      "name": "odoo-impact-analysis",
+      "description": "Identify direct and potential downstream effects of an Odoo model, method, view, or addon change before editing.",
+      "category": "discovery",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "change impact analysis",
+        "odoo impact analysis",
+        "what depends on this odoo model",
+        "downstream callers of"
+      ],
+      "negative_triggers": [
+        "single syntax error only",
+        "describe a new requirement"
+      ],
+      "aliases": {
+        "en": [
+          "source impact",
+          "odoo dependency impact"
+        ],
+        "my": [
+          "Odoo အပြောင်းအလဲ သက်ရောက်မှု"
+        ]
+      },
+      "tasks": [
+        "discovery",
+        "review",
+        "migration"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-003",
+        "EOC-ODO-007",
+        "EOC-TEST-003"
+      ],
+      "knowledge": [
+        "EOC-KB-INH-001",
+        "EOC-KB-PUR-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase_stock/models/purchase_order.py#L211-L215"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-source-discovery"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-model-inheritance",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Proposed change, exact entity, target revision, and scope"
+      ],
+      "outputs": [
+        "Affected entities with confidence labels and regression checks"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Verify observed edges and label speculative results."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "3e0bb228b6475a8fe11e5573f2ac7e3ce37d9216de87ff8c410d8435109c81c3"
+    },
+    {
+      "id": "EOC-SKILL-009",
+      "name": "odoo-orm",
+      "description": "Implement or review Odoo ORM recordset operations, domain queries, create and write contracts, and transaction behavior.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo orm",
+        "recordset operation",
+        "recordset create write",
+        "orm domain search",
+        "recordset cardinality"
+      ],
+      "negative_triggers": [
+        "computed monetary field",
+        "change xml form",
+        "rewrite sql explain"
+      ],
+      "aliases": {
+        "en": [
+          "recordset behavior",
+          "odoo crud"
+        ],
+        "my": [
+          "Odoo ORM ရေးသားမှု"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "performance"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-ODO-005",
+        "EOC-ODO-006",
+        "EOC-ODO-013",
+        "EOC-PERF-001"
+      ],
+      "knowledge": [
+        "EOC-KB-ORM-002",
+        "EOC-KB-CACHE-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/orm/models.py#L1452-L1466"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-batch-operations",
+        "odoo-business-logic"
+      ],
+      "inputs": [
+        "Model, caller cardinality, domain intent and target revision"
+      ],
+      "outputs": [
+        "ORM design or patch and verification for supported recordsets"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Exercise empty, singleton, and batch inputs within the supported contract."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "855562a6c0951730f9c890414ba04ef93e51cd8e0b8a7d5b301f048c25330b05"
+    },
+    {
+      "id": "EOC-SKILL-010",
+      "name": "odoo-model-inheritance",
+      "description": "Trace existing extensions and method overrides before selecting Odoo model inheritance, dependencies, and super-call behavior.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo model inheritance",
+        "extend existing model",
+        "trace odoo method overrides",
+        "_inherit",
+        "delegation inheritance"
+      ],
+      "negative_triggers": [
+        "inherited form view",
+        "xpath anchor"
+      ],
+      "aliases": {
+        "en": [
+          "method override chain",
+          "inherit odoo model"
+        ],
+        "my": [
+          "Odoo model အမွေဆက်ခံမှု"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "review",
+        "migration"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-ODO-007",
+        "EOC-ODO-002",
+        "EOC-MIG-002"
+      ],
+      "knowledge": [
+        "EOC-KB-INH-001",
+        "EOC-KB-REG-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase_stock/models/purchase_order.py#L211-L215"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-source-discovery",
+        "odoo-dependencies"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-impact-analysis",
+        "odoo-module-architecture"
+      ],
+      "inputs": [
+        "Existing model and symbol, target source, behavior to preserve"
+      ],
+      "outputs": [
+        "Inheritance decision and observed override candidates"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check signature, decorator, super calls, installed combinations, and upgrade compatibility."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "406fd1b4fdd73bdcdbfc50faa45f4e00d0557021167ce7cebc71cb79ace0e6e2"
+    },
+    {
+      "id": "EOC-SKILL-011",
+      "name": "odoo-fields",
+      "description": "Choose or extend an Odoo field using verified field ownership, types, currency, relations, access, and storage requirements.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo field definition",
+        "existing field reuse",
+        "many2one relation",
+        "add an odoo field",
+        "field rename"
+      ],
+      "negative_triggers": [
+        "computed monetary field",
+        "stored computed field",
+        "xpath inherited view"
+      ],
+      "aliases": {
+        "en": [
+          "new odoo field",
+          "relational field design"
+        ],
+        "my": [
+          "Odoo field သတ်မှတ်ခြင်း"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "review"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-ODO-004",
+        "EOC-COM-003",
+        "EOC-MIG-001"
+      ],
+      "knowledge": [
+        "EOC-KB-FIELD-002",
+        "EOC-KB-ORM-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L141-L145"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-computed-fields",
+        "odoo-model-inheritance"
+      ],
+      "inputs": [
+        "Model, proposed field use, existing candidates, and target"
+      ],
+      "outputs": [
+        "Field reuse or declaration decision with migration and access considerations"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check type, relation, currency precision, company, variants, and compatibility."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "7bee12774c8c08b0103942874d26e22a876fc747f7864399e95c8e2dfcd2cd90"
+    },
+    {
+      "id": "EOC-SKILL-012",
+      "name": "odoo-computed-fields",
+      "description": "Create, review, or debug Odoo computed fields, including monetary values, dependencies, storage, inverse, search, and recomputation.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "computed monetary field",
+        "computed field",
+        "computed fields",
+        "stored compute",
+        "recompute field",
+        "add a computed monetary field to purchase.order"
+      ],
+      "negative_triggers": [
+        "plain stored field without compute",
+        "display only xml label"
+      ],
+      "aliases": {
+        "en": [
+          "computed field",
+          "compute field",
+          "computed monetary field"
+        ],
+        "my": [
+          "တွက်ချက်ထားတဲ့ field",
+          "တွက်ချက်ထားသော field"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "review"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [
+        "purchase.order"
+      ],
+      "modules": [
+        "purchase"
+      ],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-ODO-008",
+        "EOC-ODO-004",
+        "EOC-FUNC-001",
+        "EOC-FUNC-002",
+        "EOC-TEST-003"
+      ],
+      "knowledge": [
+        "EOC-KB-FIELD-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L31-L47"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/orm/decorators.py#L204-L255"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-fields",
+        "odoo-source-discovery"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-orm",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Target model and fields, formula, dependencies, currency and company policy"
+      ],
+      "outputs": [
+        "Reuse or compute design and installation or recomputation tests"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Exercise each value dependency, batch cardinality, currency/company boundaries, and upgrades."
+      ],
+      "revision": 1,
+      "resources": [
+        {
+          "path": "references/recomputation-checks.md",
+          "kind": "reference",
+          "description": "Stored-field recomputation, existing data, and upgrade validation checks.",
+          "fingerprint": "31708b1196c89e38e60114de2edb21a58d8f0ca0c2c9c5dafdd2f942b7fec2b3"
+        }
+      ],
+      "fingerprint": "63d4a912eed85f0f524cb5386363079d6374782a9b4b9e2a3768f067dfb302e7"
+    },
+    {
+      "id": "EOC-SKILL-013",
+      "name": "odoo-business-logic",
+      "description": "Map acceptance criteria to existing Odoo model entry points, transitions, authorization, transaction behavior, and regression tests.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "implement odoo business rule",
+        "backend state transition",
+        "odoo business logic",
+        "enforce workflow on server"
+      ],
+      "negative_triggers": [
+        "current workflow analysis only",
+        "rename xml label"
+      ],
+      "aliases": {
+        "en": [
+          "business invariant",
+          "model workflow change"
+        ],
+        "my": [
+          "Odoo လုပ်ငန်းစည်းမျဉ်း ရေးသားမှု"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "review"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-COM-004",
+        "EOC-ODO-009",
+        "EOC-ODO-013",
+        "EOC-INT-003"
+      ],
+      "knowledge": [
+        "EOC-KB-BE-001",
+        "EOC-KB-TX-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L704-L727"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-impact-analysis"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-regression-testing",
+        "odoo-access-rights"
+      ],
+      "inputs": [
+        "Acceptance criteria, state and role map, source revision"
+      ],
+      "outputs": [
+        "Minimal server-side change and test matrix"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Verify normal and rejected transitions, alternate entry points, batch operation, and failure state."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "253b94b7e89ed769be6afd951da6b1632597ec86d59769d5878b9affb9d116d8"
+    },
+    {
+      "id": "EOC-SKILL-014",
+      "name": "odoo-wizards",
+      "description": "Build or review temporary Odoo wizards, their action context, transient fields, and authorization of durable effects.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo wizard",
+        "transient model",
+        "create wizard action",
+        "bulk wizard"
+      ],
+      "negative_triggers": [
+        "store permanent audit history",
+        "modify scheduled action"
+      ],
+      "aliases": {
+        "en": [
+          "transient wizard",
+          "odoo dialog workflow"
+        ],
+        "my": [
+          "Odoo wizard လုပ်ငန်းစဉ်"
+        ]
+      },
+      "tasks": [
+        "backend"
+      ],
+      "extensions": [
+        ".py",
+        ".xml"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-ODO-014",
+        "EOC-ODO-011",
+        "EOC-SEC-004"
+      ],
+      "knowledge": [
+        "EOC-KB-BE-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/orm/models_transient.py#L10-L34"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-business-logic",
+        "odoo-xml-views"
+      ],
+      "inputs": [
+        "Wizard entry point, selected records, fields, and durable action"
+      ],
+      "outputs": [
+        "Wizard contract or scoped change and validity cases"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Test open, cancel, confirm, expired selection, and unauthorized selection."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "7df5cf37b5ce1dc82a07bd276af087ce34457731f428ed7bd69fb4a651a49b13"
+    },
+    {
+      "id": "EOC-SKILL-015",
+      "name": "odoo-scheduled-actions",
+      "description": "Create or review Odoo cron jobs with bounded batches, explicit execution roles, safe progress, and retry behavior.",
+      "category": "backend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo scheduled action",
+        "odoo cron",
+        "ir.cron",
+        "scheduled job retry",
+        "cron progress"
+      ],
+      "negative_triggers": [
+        "run production job now",
+        "manual purchase approval"
+      ],
+      "aliases": {
+        "en": [
+          "cron job design",
+          "odoo recurring job"
+        ],
+        "my": [
+          "Odoo အချိန်ဇယားအလိုအလျောက် အလုပ်"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "operations"
+      ],
+      "extensions": [
+        ".py",
+        ".xml"
+      ],
+      "models": [],
+      "modules": [
+        "base"
+      ],
+      "rules": [
+        "EOC-ODO-015",
+        "EOC-ODO-013",
+        "EOC-INT-003"
+      ],
+      "knowledge": [
+        "EOC-KB-BE-004",
+        "EOC-KB-TX-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/addons/base/models/ir_cron.py#L872-L901"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-batch-operations",
+        "odoo-business-logic"
+      ],
+      "inputs": [
+        "Trigger, execution role, data scope, and expected retry behavior"
+      ],
+      "outputs": [
+        "Cron definition and bounded progress or failure test plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Exercise repeat scheduling, partial completion, and resumability."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "9064c56355c7035eb80c1c65376b29034fb370f5361d2f388160208dc3601d58"
+    },
+    {
+      "id": "EOC-SKILL-016",
+      "name": "odoo-xml-views",
+      "description": "Define Odoo XML forms, lists, searches, configuration views, and actions using verified fields, IDs, and role behavior.",
+      "category": "frontend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "create new xml view",
+        "new odoo form view",
+        "odoo search view",
+        "new odoo list view",
+        "odoo window action"
+      ],
+      "negative_triggers": [
+        "inherited form view",
+        "fix xpath",
+        "view inheritance"
+      ],
+      "aliases": {
+        "en": [
+          "odoo xml view",
+          "new form layout"
+        ],
+        "my": [
+          "Odoo XML မြင်ကွင်း"
+        ]
+      },
+      "tasks": [
+        "frontend",
+        "backend"
+      ],
+      "extensions": [
+        ".xml"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-FE-001",
+        "EOC-FE-007",
+        "EOC-ODO-002"
+      ],
+      "knowledge": [
+        "EOC-KB-FE-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/views/purchase_views.xml#L107-L128"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-view-inheritance",
+        "odoo-access-rights"
+      ],
+      "inputs": [
+        "Target model, view or action purpose, role and field declarations"
+      ],
+      "outputs": [
+        "XML view or action plan with stable identifiers and validation"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Validate references and load order, then verify rendered layouts and action behavior."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "28189ce15d179079954820b5c0ceaf1097c7df12b7795ec4145e94245a286b52"
+    },
+    {
+      "id": "EOC-SKILL-017",
+      "name": "odoo-view-inheritance",
+      "description": "Fix an inherited Odoo view by verifying its parent external ID, XPath anchor, priority, and composed view behavior.",
+      "category": "frontend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "fix an inherited form view",
+        "inherited form view",
+        "odoo view inheritance",
+        "xpath anchor",
+        "xpath target not found"
+      ],
+      "negative_triggers": [
+        "new standalone form only",
+        "extend existing python model"
+      ],
+      "aliases": {
+        "en": [
+          "inherited form view",
+          "repair view xpath"
+        ],
+        "my": [
+          "Odoo view အမွေဆက်ခံမှု ပြင်ဆင်ခြင်း"
+        ]
+      },
+      "tasks": [
+        "frontend",
+        "review"
+      ],
+      "extensions": [
+        ".xml"
+      ],
+      "models": [
+        "ir.ui.view"
+      ],
+      "modules": [],
+      "rules": [
+        "EOC-FE-001",
+        "EOC-ODO-007",
+        "EOC-ODO-002"
+      ],
+      "knowledge": [
+        "EOC-KB-FE-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/addons/base/models/ir_ui_view.py#L960-L976"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/views/purchase_views.xml#L107-L128"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-xml-views"
+      ],
+      "conditional_dependencies": [
+        {
+          "skill": "odoo-assets",
+          "when": {
+            "extensions": [
+              ".js"
+            ]
+          }
+        }
+      ],
+      "incompatible": [],
+      "related": [
+        "odoo-impact-analysis",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Model, parent and child XML IDs, target source, and failing selector or expected change"
+      ],
+      "outputs": [
+        "Verified parent and minimal XPath change with render checks"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check actual anchor match and final composition on the installed target."
+      ],
+      "revision": 1,
+      "resources": [
+        {
+          "path": "references/composition-trace.md",
+          "kind": "reference",
+          "description": "Trace competing view priorities and inherited XPath anchors.",
+          "fingerprint": "fe2cde38f65eafd843a85ca8ee1b6104a15a14cccc29689b143ed37f38fab309"
+        }
+      ],
+      "fingerprint": "53afad16ec7353701f6482795374470b18aedf98450f02803f7211dfbad37aa4"
+    },
+    {
+      "id": "EOC-SKILL-018",
+      "name": "odoo-owl",
+      "description": "Build or review an Owl component with verified Odoo APIs, template and prop contracts, lifecycle behavior, and accessibility tests.",
+      "category": "frontend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo owl component",
+        "owl component props",
+        "owl lifecycle",
+        "build owl component"
+      ],
+      "negative_triggers": [
+        "server qweb report only",
+        "xml form xpath"
+      ],
+      "aliases": {
+        "en": [
+          "owl component",
+          "owl lifecycle review"
+        ],
+        "my": [
+          "Odoo Owl အစိတ်အပိုင်း"
+        ]
+      },
+      "tasks": [
+        "frontend"
+      ],
+      "extensions": [
+        ".js",
+        ".xml"
+      ],
+      "models": [],
+      "modules": [
+        "web"
+      ],
+      "rules": [
+        "EOC-FE-002",
+        "EOC-FE-007",
+        "EOC-FE-005"
+      ],
+      "knowledge": [
+        "EOC-KB-FE-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/web/static/src/core/checkbox/checkbox.js#L19-L43"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-assets"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-javascript",
+        "odoo-qweb"
+      ],
+      "inputs": [
+        "Component use case, target web build, services, and template evidence"
+      ],
+      "outputs": [
+        "Component and template contract with browser verification plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Exercise mount, prop change, pending work at teardown, keyboard use, and loading errors."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "b18d9538e3d5de03b9868771e40834992ece845ee37cf82257f37257400e46cf"
+    },
+    {
+      "id": "EOC-SKILL-019",
+      "name": "odoo-javascript",
+      "description": "Develop or review Odoo JavaScript services, registries, client actions, module imports, and translation usage.",
+      "category": "frontend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo javascript service",
+        "odoo js registry",
+        "client action registry",
+        "register odoo web service"
+      ],
+      "negative_triggers": [
+        "server python controller only",
+        "xml xpath view issue"
+      ],
+      "aliases": {
+        "en": [
+          "web service registry",
+          "odoo client action"
+        ],
+        "my": [
+          "Odoo JavaScript ဝန်ဆောင်မှု"
+        ]
+      },
+      "tasks": [
+        "frontend"
+      ],
+      "extensions": [
+        ".js",
+        ".mjs"
+      ],
+      "models": [],
+      "modules": [
+        "web"
+      ],
+      "rules": [
+        "EOC-FE-003",
+        "EOC-FE-005",
+        "EOC-FUNC-004"
+      ],
+      "knowledge": [
+        "EOC-KB-FE-003",
+        "EOC-KB-I18N-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/web/static/src/core/registry.js#L60-L79"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/web/static/src/core/l10n/translation.js#L91-L95"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-owl",
+        "odoo-assets"
+      ],
+      "inputs": [
+        "Host bundle, extension point, target Web source, and failure contract"
+      ],
+      "outputs": [
+        "Service/registry implementation plan or review with browser checks"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check registration and import behavior, duplicate names, errors and repeated calls."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "4b303d2246d029cfad238533147fe3133ff7165217524bb6808b959f01b9a1bf"
+    },
+    {
+      "id": "EOC-SKILL-020",
+      "name": "odoo-qweb",
+      "description": "Prepare or review Odoo QWeb templates and reports with verified inheritance, safe output, translations, and formatting.",
+      "category": "frontend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo qweb report",
+        "qweb template",
+        "qweb pdf",
+        "qweb template inheritance",
+        "odoo printable report"
+      ],
+      "negative_triggers": [
+        "owl lifecycle only",
+        "xml list view"
+      ],
+      "aliases": {
+        "en": [
+          "qweb report layout",
+          "server qweb template"
+        ],
+        "my": [
+          "Odoo QWeb အစီရင်ခံစာ"
+        ]
+      },
+      "tasks": [
+        "frontend",
+        "backend"
+      ],
+      "extensions": [
+        ".xml",
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-FE-004",
+        "EOC-FE-001",
+        "EOC-FUNC-004"
+      ],
+      "knowledge": [
+        "EOC-KB-BE-005",
+        "EOC-KB-FE-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/addons/base/models/ir_qweb.py#L2459-L2477"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-view-inheritance",
+        "odoo-assets"
+      ],
+      "inputs": [
+        "Template identifier, rendering surface, record context, and target source"
+      ],
+      "outputs": [
+        "Template or report change with formatter and escaping verification"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Render special characters, another locale, and representative long data on an authorized test target."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "91488d4611c0d93eeb3edf2fd94a27ddbda1899d4ea02f7cd16b881091a259fe"
+    },
+    {
+      "id": "EOC-SKILL-021",
+      "name": "odoo-assets",
+      "description": "Review Odoo asset bundles, component inclusion, manifest directives, and dependency ordering for JavaScript, XML, and styles.",
+      "category": "frontend",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo assets bundle",
+        "web.assets_backend",
+        "asset not loaded",
+        "odoo manifest assets",
+        "asset bundle ordering"
+      ],
+      "negative_triggers": [
+        "compute field dependency",
+        "interpret business accounting"
+      ],
+      "aliases": {
+        "en": [
+          "web asset bundle",
+          "missing frontend asset"
+        ],
+        "my": [
+          "Odoo frontend asset အစု"
+        ]
+      },
+      "tasks": [
+        "frontend",
+        "configuration"
+      ],
+      "extensions": [
+        ".js",
+        ".xml",
+        ".scss",
+        ".css"
+      ],
+      "models": [],
+      "modules": [
+        "web"
+      ],
+      "rules": [
+        "EOC-FE-005",
+        "EOC-ODO-002",
+        "EOC-COM-005"
+      ],
+      "knowledge": [
+        "EOC-KB-FE-003"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/__manifest__.py#L38-L54"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/addons/base/models/ir_asset.py#L119-L139"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-manifest",
+        "odoo-owl",
+        "odoo-javascript"
+      ],
+      "inputs": [
+        "Asset path, consuming client, target bundle and owning addon"
+      ],
+      "outputs": [
+        "Manifest or bundle change and build verification"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check exact file inclusion and order on the target browser bundles."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "8741e4f48c53b4a59a809a5dc2195eeb89230ed935577cbddd0a06f58d996c22"
+    },
+    {
+      "id": "EOC-SKILL-022",
+      "name": "odoo-access-rights",
+      "description": "Review defensive Odoo access declarations, CRUD permissions, group implications, and authorization at model and action boundaries.",
+      "category": "security",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo access rights",
+        "model acl",
+        "ir.access.csv",
+        "ir.model.access.csv",
+        "odoo crud permission"
+      ],
+      "negative_triggers": [
+        "company record visibility issue",
+        "xpath element visibility"
+      ],
+      "aliases": {
+        "en": [
+          "Odoo ACL review",
+          "model permission changes"
+        ],
+        "my": [
+          "Odoo ဝင်ရောက်အသုံးပြုခွင့်"
+        ]
+      },
+      "tasks": [
+        "backend",
+        "security",
+        "review"
+      ],
+      "extensions": [
+        ".csv",
+        ".xml",
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-SEC-001",
+        "EOC-SEC-003",
+        "EOC-SEC-004",
+        "EOC-V20-001"
+      ],
+      "knowledge": [
+        "EOC-KB-SEC-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/security/ir.access.csv#L1-L9"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-record-rules",
+        "odoo-multi-company",
+        "odoo-security-review"
+      ],
+      "inputs": [
+        "Target addon, model, roles, operations, and representative records"
+      ],
+      "outputs": [
+        "Declared permission matrix and defensive regression cases"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Compare declarations with positive and denied cases using synthetic users."
+      ],
+      "revision": 2,
+      "resources": [],
+      "fingerprint": "113b9b84301cd4771220d66dc4f80afcecb7c85bf505c399c243a431a5e9db01"
+    },
+    {
+      "id": "EOC-SKILL-023",
+      "name": "odoo-record-rules",
+      "description": "Review Odoo record rule domains, operation applicability, group interactions, and record-level visibility tests.",
+      "category": "security",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo record rule",
+        "record rule visibility",
+        "domain restriction for records",
+        "global group record rule",
+        "record rules affect write"
+      ],
+      "negative_triggers": [
+        "multi-company visibility issue",
+        "view field invisibility only"
+      ],
+      "aliases": {
+        "en": [
+          "record domain review",
+          "odoo record restriction"
+        ],
+        "my": [
+          "Odoo မှတ်တမ်းခွင့်ပြုချက် စည်းမျဉ်း"
+        ]
+      },
+      "tasks": [
+        "security",
+        "review",
+        "backend"
+      ],
+      "extensions": [
+        ".csv",
+        ".xml",
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-SEC-002",
+        "EOC-SEC-001",
+        "EOC-FUNC-001",
+        "EOC-TEST-002"
+      ],
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/security/ir.access.csv#L2-L7"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-access-rights",
+        "odoo-multi-company"
+      ],
+      "inputs": [
+        "Model, desired visible records, actor roles, operations, and target rules"
+      ],
+      "outputs": [
+        "Record-level declaration and synthetic verification matrix"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Use positive boundary and denied cases; keep effective status unverified until executed."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "9a914c810795598e426b4ede7a931b9d7a42d410db8793ade2b6fc145cb71281"
+    },
+    {
+      "id": "EOC-SKILL-024",
+      "name": "odoo-multi-company",
+      "description": "Investigate Odoo multi-company visibility and consistency across active company, allowed companies, record owner, and relations.",
+      "category": "security",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "multi-company visibility issue",
+        "multi company visibility",
+        "odoo company isolation",
+        "multi-company record visibility",
+        "company mismatch odoo"
+      ],
+      "negative_triggers": [
+        "style form view",
+        "single-company label change"
+      ],
+      "aliases": {
+        "en": [
+          "multi-company visibility",
+          "allowed companies",
+          "company isolation"
+        ],
+        "my": [
+          "ကုမ္ပဏီစုံ မြင်နိုင်ခွင့်",
+          "ကုမ္ပဏီအလိုက် ဒေတာ ခွဲခြားမှု"
+        ]
+      },
+      "tasks": [
+        "security",
+        "backend",
+        "review"
+      ],
+      "extensions": [
+        ".py",
+        ".csv",
+        ".xml"
+      ],
+      "models": [
+        "res.company",
+        "purchase.order"
+      ],
+      "modules": [
+        "purchase"
+      ],
+      "rules": [
+        "EOC-FUNC-001",
+        "EOC-FUNC-002",
+        "EOC-ODO-011",
+        "EOC-SEC-002"
+      ],
+      "knowledge": [
+        "EOC-KB-SEC-002",
+        "EOC-KB-PUR-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/security/ir.access.csv#L2-L7"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1339-L1348"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [
+        "odoo-record-rules"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-access-rights",
+        "odoo-integration-testing"
+      ],
+      "inputs": [
+        "Actors, allowed and active companies, fixture ownership, and target action"
+      ],
+      "outputs": [
+        "Isolation matrix and minimum justified correction"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Check normal and denied CRUD, relations, and active-company switching in an isolated environment."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "14359e2d24f14f4d4c9fd114c7ee2e830ab54e395524a20e08c0602d039f4232"
+    },
+    {
+      "id": "EOC-SKILL-025",
+      "name": "odoo-security-review",
+      "description": "Defensively review Odoo access declarations, public operations, and company scope against a role and data matrix.",
+      "category": "security",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "security review",
+        "review access controls",
+        "audit authorization",
+        "review public method authorization"
+      ],
+      "negative_triggers": [
+        "penetration test",
+        "exploit reproduction",
+        "production credentials"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "လုံခြုံရေး စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "review",
+        "security"
+      ],
+      "extensions": [
+        ".py",
+        ".csv",
+        ".xml"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-SEC-001",
+        "EOC-SEC-002",
+        "EOC-SEC-003",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-FUNC-001"
+      ],
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-BE-003"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:scope"
+        },
+        {
+          "kind": "source",
+          "reference": "source:access-declarations"
+        },
+        {
+          "kind": "source",
+          "reference": "source:method"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/security/ir.access.csv#L1-L11"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-access-rights",
+        "odoo-record-rules",
+        "odoo-multi-company"
+      ],
+      "inputs": [
+        "Target revision, affected operation, expected roles and allowed companies"
+      ],
+      "outputs": [
+        "Defensive findings with declared, potential and observed access"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Match every outcome to a rule, exact declaration or authorized runtime observation."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "582071c3eab780cef79a8910c860a7f7eeb3fdea7a6eea9170096668140d43da"
+    },
+    {
+      "id": "EOC-SKILL-026",
+      "name": "odoo-functional-analysis",
+      "description": "Map an Odoo business requirement to existing workflows, configuration, actors, and evidence-backed acceptance criteria.",
+      "category": "functional",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "functional analysis",
+        "investigate purchase approval",
+        "analyze purchase approval",
+        "compare existing approval behavior",
+        "business requirements fit"
+      ],
+      "negative_triggers": [
+        "only change xml layout",
+        "technical documentation only"
+      ],
+      "aliases": {
+        "en": [
+          "purchase approval by amount",
+          "purchase approval based on amount"
+        ],
+        "my": [
+          "ဝယ်ယူမှု အတည်ပြုချက် စစ်ဆေးပါ",
+          "လုပ်ငန်း လိုအပ်ချက် သုံးသပ်ပါ"
+        ]
+      },
+      "tasks": [
+        "functional",
+        "discovery"
+      ],
+      "extensions": [],
+      "models": [
+        "purchase.order"
+      ],
+      "modules": [
+        "purchase"
+      ],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-002",
+        "EOC-AI-003",
+        "EOC-FUNC-001",
+        "EOC-FUNC-002"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:revision"
+        },
+        {
+          "kind": "source",
+          "reference": "source:settings"
+        },
+        {
+          "kind": "source",
+          "reference": "source:method"
+        },
+        {
+          "kind": "source",
+          "reference": "source:configuration"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1339-L1348"
+        }
+      ],
+      "depends_on": [
+        "odoo-source-discovery"
+      ],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-gap-analysis",
+        "odoo-business-workflow",
+        "odoo-configuration-analysis"
+      ],
+      "inputs": [
+        "Business objective, actor roles, current/expected states, criteria, target and authorized evidence"
+      ],
+      "outputs": [
+        "Criterion-level fit matrix and minimum justified approach"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Separate amount boundaries, company and currency behavior, and installed evidence."
+      ],
+      "revision": 1,
+      "resources": [
+        {
+          "path": "references/worked-cases.md",
+          "kind": "example",
+          "description": "Six synthetic fit-analysis cases for Purchase, Sales, Leave, Inventory, Manufacturing and Visitor Management.",
+          "fingerprint": "dddd7c3afeb06244b6f81aa53826619fe67eab386519815792ae1fddd66b027a"
+        }
+      ],
+      "fingerprint": "a3fa08be7c78f7d6f3d16fc8510d6f8fa9bd178fd6d6c1656f6800f749e33e12"
+    },
+    {
+      "id": "EOC-SKILL-027",
+      "name": "odoo-gap-analysis",
+      "description": "Convert Odoo acceptance criteria and matching source into evidence-backed gap classifications and a smallest viable proposal.",
+      "category": "functional",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "gap analysis",
+        "fit gap analysis",
+        "classify feature gaps"
+      ],
+      "negative_triggers": [
+        "draft acceptance criteria only",
+        "documentation only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "လိုအပ်ချက် ကွာဟချက် စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "functional",
+        "discovery"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-002",
+        "EOC-AI-003"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-ENT-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:criterion"
+        },
+        {
+          "kind": "source",
+          "reference": "source:source-index"
+        },
+        {
+          "kind": "source",
+          "reference": "source:configuration"
+        }
+      ],
+      "depends_on": [
+        "odoo-functional-analysis"
+      ],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-impact-analysis",
+        "odoo-standard-first"
+      ],
+      "inputs": [
+        "Observable criteria, current source index and checked configuration"
+      ],
+      "outputs": [
+        "Criterion classifications, evidence gaps and plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "An incomplete corpus or stale index leaves affected criteria UNVERIFIED."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "a84b5ba091d37a805773fb2183aadec72e95085c6dec3776043a22d66f027239"
+    },
+    {
+      "id": "EOC-SKILL-028",
+      "name": "odoo-business-workflow",
+      "description": "Trace an Odoo business workflow across records, state changes, and downstream inventory or accounting effects.",
+      "category": "functional",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "trace business workflow",
+        "map document transitions",
+        "order to delivery and invoice",
+        "order to receipt and vendor bill"
+      ],
+      "negative_triggers": [
+        "edit a label only",
+        "generate technical documentation only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "လုပ်ငန်းစဉ် အဆင့်ဆင့် ခြေရာခံပါ"
+        ]
+      },
+      "tasks": [
+        "functional",
+        "discovery"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-003",
+        "EOC-ODO-013",
+        "EOC-COM-004"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-001",
+        "EOC-KB-SALES-001",
+        "EOC-KB-INV-001",
+        "EOC-KB-MRP-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:state-transition"
+        },
+        {
+          "kind": "source",
+          "reference": "source:installed-addon-inventory"
+        },
+        {
+          "kind": "source",
+          "reference": "source:method"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-functional-analysis",
+        "odoo-accounting-impact",
+        "odoo-impact-analysis"
+      ],
+      "inputs": [
+        "Starting state, role, settings and enabled modules when known"
+      ],
+      "outputs": [
+        "State and downstream effect map"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Distinguish static edges from activated, observed runtime effects."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "96e3c0deeb835ca9c1bbd7e7fd9ac5dac9e167cae7fcb7d1cae3b0ad501eff66"
+    },
+    {
+      "id": "EOC-SKILL-029",
+      "name": "odoo-configuration-analysis",
+      "description": "Determine whether an existing Odoo setting can satisfy a feature and document the scope, prerequisites, and rollback.",
+      "category": "functional",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "analyze configuration options",
+        "check odoo settings",
+        "configuration before customization",
+        "verify settings scope"
+      ],
+      "negative_triggers": [
+        "change production settings",
+        "deploy configuration"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo သတ်မှတ်ချက် စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "functional",
+        "discovery"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-002",
+        "EOC-FUNC-001",
+        "EOC-FUNC-002"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-002",
+        "EOC-KB-SEC-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:view"
+        },
+        {
+          "kind": "source",
+          "reference": "source:field"
+        },
+        {
+          "kind": "source",
+          "reference": "source:method"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/views/res_config_settings_views.xml#L11-L24"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-functional-analysis",
+        "odoo-standard-first",
+        "odoo-gap-analysis"
+      ],
+      "inputs": [
+        "Target setting candidate, expected branch and company scope"
+      ],
+      "outputs": [
+        "Configuration fit, prerequisites and rollback plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Trace the configured field through its exact receiving method."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "7a2bd72e9476bc5398bdb8ac80cd2668b80c6462faedb765471335dae4b37a1b"
+    },
+    {
+      "id": "EOC-SKILL-030",
+      "name": "odoo-accounting-impact",
+      "description": "Trace Odoo accounting consequences of workflow changes and prepare reconciliation and posting checks against verified configuration.",
+      "category": "functional",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "accounting impact",
+        "trace journal entry effects",
+        "reconciliation impact",
+        "analyze posting impact"
+      ],
+      "negative_triggers": [
+        "give tax legal advice",
+        "post production journal entries"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "စာရင်းကိုင် သက်ရောက်မှု စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "functional",
+        "review"
+      ],
+      "extensions": [],
+      "models": [
+        "account.move",
+        "account.move.line"
+      ],
+      "modules": [
+        "account"
+      ],
+      "rules": [
+        "EOC-FUNC-001",
+        "EOC-FUNC-002",
+        "EOC-FUNC-004",
+        "EOC-ODO-013",
+        "EOC-AI-003"
+      ],
+      "knowledge": [
+        "EOC-KB-ACC-001",
+        "EOC-KB-PUR-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:accounting-configuration"
+        },
+        {
+          "kind": "source",
+          "reference": "source:posting-method"
+        },
+        {
+          "kind": "source",
+          "reference": "source:installed-addon-inventory"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-business-workflow",
+        "odoo-integration-testing"
+      ],
+      "inputs": [
+        "Workflow, company, currency, installed bridges and accounting settings"
+      ],
+      "outputs": [
+        "Posting and reconciliation effects matrix"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Report journal or reconciliation effects only from config-aware evidence."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "c6168704d39af2bd649a96b7d14c4d0c946732910bdc23cef0da2965c1f0bcd8"
+    },
+    {
+      "id": "EOC-SKILL-031",
+      "name": "odoo-unit-testing",
+      "description": "Design focused Odoo unit tests at the smallest boundary that still verifies the business behavior.",
+      "category": "testing",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "write odoo unit tests",
+        "unit test odoo model",
+        "design unit test",
+        "transactioncase unit test"
+      ],
+      "negative_triggers": [
+        "end to end integration only",
+        "deploy tests to production"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo ယူနစ် စမ်းသပ်ချက် ရေးပါ"
+        ]
+      },
+      "tasks": [
+        "testing",
+        "backend"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-TEST-001",
+        "EOC-TEST-004",
+        "EOC-AI-003"
+      ],
+      "knowledge": [
+        "EOC-KB-TEST-001",
+        "EOC-KB-ORM-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:test-declaration"
+        },
+        {
+          "kind": "source",
+          "reference": "source:model"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/tests/common.py#L1305-L1319"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-integration-testing",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Target model contract, existing test imports and synthetic fixture"
+      ],
+      "outputs": [
+        "Unit test cases and status"
+      ],
+      "capabilities": [
+        "source-read",
+        "test-run"
+      ],
+      "side_effect": "test",
+      "verification": [
+        "Observe test collection and assertions before reporting runtime evidence."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "ec65a2127c908713cb15c448f69db7ba05a476aed5c132313d524797473b5045"
+    },
+    {
+      "id": "EOC-SKILL-032",
+      "name": "odoo-integration-testing",
+      "description": "Verify Odoo workflows at actual module, HTTP, job, or application boundaries using controlled test doubles where appropriate.",
+      "category": "testing",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo integration tests",
+        "test across addons",
+        "end to end odoo workflow",
+        "test adapter boundary"
+      ],
+      "negative_triggers": [
+        "pure unit test only",
+        "use production data"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo ချိတ်ဆက် စမ်းသပ်ချက် ပြင်ပါ"
+        ]
+      },
+      "tasks": [
+        "testing",
+        "integration"
+      ],
+      "extensions": [
+        ".py",
+        ".js"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-TEST-002",
+        "EOC-TEST-004",
+        "EOC-FUNC-001",
+        "EOC-AI-003"
+      ],
+      "knowledge": [
+        "EOC-KB-TEST-001",
+        "EOC-KB-BE-003"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:test-boundary"
+        },
+        {
+          "kind": "source",
+          "reference": "source:installed-addon-inventory"
+        },
+        {
+          "kind": "source",
+          "reference": "source:test-observation"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/tests/common.py#L2622-L2637"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [
+        {
+          "skill": "odoo-business-workflow",
+          "when": {
+            "modules": [
+              "purchase_stock"
+            ]
+          }
+        }
+      ],
+      "incompatible": [],
+      "related": [
+        "odoo-unit-testing",
+        "odoo-module-validation"
+      ],
+      "inputs": [
+        "Workflow boundary, modules, test roles and authorized disposable service"
+      ],
+      "outputs": [
+        "Integration result matrix and test status"
+      ],
+      "capabilities": [
+        "source-read",
+        "test-run"
+      ],
+      "side_effect": "test",
+      "verification": [
+        "Check response and actual stored or downstream outcomes."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "25f323b4d3b7020f09c56952c9df4220196a6150390932717c57f2ea2e1b2c78"
+    },
+    {
+      "id": "EOC-SKILL-033",
+      "name": "odoo-regression-testing",
+      "description": "Turn a reproduced Odoo failure into a test that detects the old behavior and verifies the correction.",
+      "category": "testing",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "regression test",
+        "test reported bug",
+        "before and after bug test"
+      ],
+      "negative_triggers": [
+        "write test plan for new feature only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "ပြဿနာ ပြန်မဖြစ်ဖို့ စမ်းသပ်ပါ"
+        ]
+      },
+      "tasks": [
+        "testing",
+        "review"
+      ],
+      "extensions": [
+        ".py",
+        ".js"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-TEST-003",
+        "EOC-TEST-004",
+        "EOC-AI-003"
+      ],
+      "knowledge": [
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:redacted-reproduction"
+        },
+        {
+          "kind": "source",
+          "reference": "source:baseline-revision"
+        },
+        {
+          "kind": "source",
+          "reference": "source:test-observation"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-root-cause-analysis",
+        "odoo-unit-testing",
+        "odoo-integration-testing"
+      ],
+      "inputs": [
+        "Observed failure, baseline, fixed revision and repeatable case"
+      ],
+      "outputs": [
+        "Regression test and comparison evidence"
+      ],
+      "capabilities": [
+        "source-read",
+        "test-run"
+      ],
+      "side_effect": "test",
+      "verification": [
+        "Qualify baseline and corrected outcomes independently."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "3efe8cab34f8941791e4a9056e6aaca7ac31d6c10a154b94d30744d912d98334"
+    },
+    {
+      "id": "EOC-SKILL-034",
+      "name": "odoo-module-validation",
+      "description": "Validate an Odoo addon through structural checks, clean installation, and supported upgrades in a disposable environment.",
+      "category": "testing",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "validate an odoo module",
+        "test module installation",
+        "validate addon upgrade",
+        "odoo module validation"
+      ],
+      "negative_triggers": [
+        "install in production",
+        "deploy module"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo မော်ဂျူး တပ်ဆင်မှု စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "testing",
+        "migration"
+      ],
+      "extensions": [
+        ".py",
+        ".xml",
+        ".csv"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-ODO-002",
+        "EOC-TEST-002",
+        "EOC-MIG-001",
+        "EOC-DB-001",
+        "EOC-TEST-004"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:manifest"
+        },
+        {
+          "kind": "source",
+          "reference": "source:declared-files"
+        },
+        {
+          "kind": "source",
+          "reference": "source:baseline-revision"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-dependencies",
+        "odoo-upgrade-analysis",
+        "odoo-integration-testing"
+      ],
+      "inputs": [
+        "Addon, revision, addon roots and disposable clean/update targets"
+      ],
+      "outputs": [
+        "Structural, installation, upgrade and smoke results"
+      ],
+      "capabilities": [
+        "source-read",
+        "test-run"
+      ],
+      "side_effect": "test",
+      "verification": [
+        "Verify environment identity, module state and actual executed checks."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "670018695f31948bb3edffff91f0edd301414d778ac6dfd315cac89948e02336"
+    },
+    {
+      "id": "EOC-SKILL-035",
+      "name": "odoo-code-review",
+      "description": "Review an Odoo diff against acceptance criteria, release constraints, and potential workflow regressions.",
+      "category": "review",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "review odoo code",
+        "review addon diff",
+        "code review odoo",
+        "review odoo patch"
+      ],
+      "negative_triggers": [
+        "generate technical documentation only",
+        "format markdown only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo ကုဒ် ပြန်လည် စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "review"
+      ],
+      "extensions": [
+        ".py",
+        ".xml",
+        ".js",
+        ".csv"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-GIT-003",
+        "EOC-AI-003",
+        "EOC-ODO-007",
+        "EOC-SEC-002",
+        "EOC-TEST-003"
+      ],
+      "knowledge": [
+        "EOC-KB-INH-001",
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:diff"
+        },
+        {
+          "kind": "source",
+          "reference": "source:revision"
+        },
+        {
+          "kind": "source",
+          "reference": "source:test-observation"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-security-review",
+        "odoo-impact-analysis",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Diff, base and proposed revisions, criteria and test evidence"
+      ],
+      "outputs": [
+        "Ranked findings plus unreviewed scope"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Cite file and symbol, consequence, correction and regression case."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "7353b658b2e65e5e07fe302732bee67f5f6f6a067b9747cc1413cba03b86aec9"
+    },
+    {
+      "id": "EOC-SKILL-036",
+      "name": "odoo-performance-analysis",
+      "description": "Diagnose measurable Odoo latency, query, batching, recomputation, or memory problems before recommending optimization.",
+      "category": "performance",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "performance analysis",
+        "review a slow computed field",
+        "slow computed field",
+        "profile odoo workload",
+        "diagnose odoo latency"
+      ],
+      "negative_triggers": [
+        "documentation only",
+        "no performance investigation"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo နှေးကွေးမှု စစ်ဆေးပါ",
+          "တွက်ချက်ကွက် နှေးနေတာ စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "performance",
+        "review"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-PERF-001",
+        "EOC-PERF-002",
+        "EOC-PERF-003",
+        "EOC-PERF-004",
+        "EOC-PERF-005",
+        "EOC-ODO-008"
+      ],
+      "knowledge": [
+        "EOC-KB-CACHE-001",
+        "EOC-KB-FIELD-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:measurement-baseline"
+        },
+        {
+          "kind": "source",
+          "reference": "source:compute-method"
+        },
+        {
+          "kind": "source",
+          "reference": "source:dependency-declaration"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-query-optimization",
+        "odoo-batch-operations",
+        "odoo-computed-fields"
+      ],
+      "inputs": [
+        "Reproducible workload, source, dataset shape and measurement baseline"
+      ],
+      "outputs": [
+        "Bottleneck analysis and comparable measurements or plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Only measurements with comparable setup support a performance claim."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "8262ca1b5d20ee70bf159dcff42d12cca5f7e8ac9aa37f0c395ff68dddd62431"
+    },
+    {
+      "id": "EOC-SKILL-037",
+      "name": "odoo-query-optimization",
+      "description": "Improve a specific Odoo ORM or database query after measuring it with the relevant domain, permissions, and cardinality.",
+      "category": "performance",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "optimize odoo query",
+        "review query plan",
+        "assess index",
+        "reduce query latency"
+      ],
+      "negative_triggers": [
+        "security vulnerability exploitation",
+        "no access to benchmark data"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo ကွဲရီ စွမ်းဆောင်ရည် ပြင်ပါ"
+        ]
+      },
+      "tasks": [
+        "performance"
+      ],
+      "extensions": [
+        ".py",
+        ".sql"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-PERF-002",
+        "EOC-PERF-003",
+        "EOC-PERF-004",
+        "EOC-DB-002",
+        "EOC-SEC-002"
+      ],
+      "knowledge": [
+        "EOC-KB-CACHE-001",
+        "EOC-KB-ORM-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:query-measurement"
+        },
+        {
+          "kind": "source",
+          "reference": "source:record-rule"
+        },
+        {
+          "kind": "source",
+          "reference": "source:model"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-performance-analysis",
+        "odoo-batch-operations"
+      ],
+      "inputs": [
+        "Query shape, caller, role, company, cardinality and baseline"
+      ],
+      "outputs": [
+        "Query optimization, index and equivalence assessment"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Compare plans and query timings while preserving record access."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "ce50c50a32e59dd5ae5be121d57cfb55472f6475669f6e0f1f6817dfa087aa02"
+    },
+    {
+      "id": "EOC-SKILL-038",
+      "name": "odoo-batch-operations",
+      "description": "Design recordset-friendly Odoo batch operations that reduce repeated work while preserving per-record outcomes.",
+      "category": "performance",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "batch or group odoo records",
+        "batch create records",
+        "batch recompute",
+        "replace per record queries"
+      ],
+      "negative_triggers": [
+        "single record workflow design only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo မှတ်တမ်း အစုလိုက် လုပ်ဆောင်ပါ"
+        ]
+      },
+      "tasks": [
+        "performance",
+        "backend"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-PERF-001",
+        "EOC-PERF-003",
+        "EOC-PERF-005",
+        "EOC-ODO-005",
+        "EOC-ODO-013"
+      ],
+      "knowledge": [
+        "EOC-KB-CACHE-001",
+        "EOC-KB-ORM-002"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:recordset-callsite"
+        },
+        {
+          "kind": "source",
+          "reference": "source:measurement-baseline"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-performance-analysis",
+        "odoo-query-optimization",
+        "odoo-orm"
+      ],
+      "inputs": [
+        "Recordset contract, cardinality, existing effects and group dimensions"
+      ],
+      "outputs": [
+        "Batch strategy with equivalent outcomes and measurements"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Cover empty, singleton, mixed ownership and failed batches."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "413ab0142e3f0e0d18c46286b7f52d2a537f18cbf6e8ed33c9fb4e453daa29aa"
+    },
+    {
+      "id": "EOC-SKILL-039",
+      "name": "odoo-debugging",
+      "description": "Investigate an Odoo defect from a reproducible symptom through source tracing, minimal correction, and verification.",
+      "category": "debugging",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "debug odoo behavior",
+        "diagnose odoo error",
+        "investigate odoo bug",
+        "reproduce an odoo defect"
+      ],
+      "negative_triggers": [
+        "analyze an odoo traceback",
+        "compare query plans"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo ပြဿနာ ရှာဖွေပါ"
+        ]
+      },
+      "tasks": [
+        "debugging",
+        "backend"
+      ],
+      "extensions": [
+        ".py",
+        ".xml",
+        ".js"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-003",
+        "EOC-COM-006",
+        "EOC-TEST-003"
+      ],
+      "knowledge": [
+        "EOC-KB-INH-001",
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:redacted-reproduction"
+        },
+        {
+          "kind": "source",
+          "reference": "source:revision"
+        },
+        {
+          "kind": "source",
+          "reference": "source:override"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-traceback-analysis",
+        "odoo-root-cause-analysis",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Sanitized symptom, expected result, revision and reproduction"
+      ],
+      "outputs": [
+        "First divergence, evidence, correction and regression plan"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Reproduce on an authorized disposable fixture or mark unavailable."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "1186a34881d47a2a8bf01f6626e1c18b6b790861e5b75c22eecacf549d142ed9"
+    },
+    {
+      "id": "EOC-SKILL-040",
+      "name": "odoo-traceback-analysis",
+      "description": "Read a sanitized Odoo traceback, isolate its first actionable error, and match it to the exact loaded source or dependency.",
+      "category": "debugging",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "analyze an odoo traceback",
+        "odoo traceback",
+        "explain odoo stack trace",
+        "first actionable exception"
+      ],
+      "negative_triggers": [
+        "no traceback and no error details",
+        "generate documentation only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo traceback သုံးသပ်ပါ",
+          "Odoo အမှား စာရင်း ခွဲခြမ်းပါ"
+        ]
+      },
+      "tasks": [
+        "debugging"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-COM-006",
+        "EOC-AI-003",
+        "EOC-AI-004",
+        "EOC-SEC-005",
+        "EOC-TEST-003"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-INH-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:sanitized-traceback"
+        },
+        {
+          "kind": "source",
+          "reference": "source:loaded-revision"
+        },
+        {
+          "kind": "source",
+          "reference": "source:method"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-debugging",
+        "odoo-root-cause-analysis"
+      ],
+      "inputs": [
+        "Sanitized traceback chain, failing action and loaded revision"
+      ],
+      "outputs": [
+        "Actionable frame, evidence and deciding next check"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Do not map a frame to another target revision or disclose local paths."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "b8618292a9927685c86a9a81c6c42f4752abdbc210a983a5252b96dc3d2f6919"
+    },
+    {
+      "id": "EOC-SKILL-041",
+      "name": "odoo-root-cause-analysis",
+      "description": "Establish the cause of an Odoo failure by testing competing explanations against observed source and runtime evidence.",
+      "category": "debugging",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo root cause analysis",
+        "identify cause of incident",
+        "test competing hypotheses",
+        "odoo post incident analysis"
+      ],
+      "negative_triggers": [
+        "summarize traceback only",
+        "unverified claim only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo ပြဿနာ အရင်းအမြစ် စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "debugging",
+        "review"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-003",
+        "EOC-COM-006",
+        "EOC-TEST-003"
+      ],
+      "knowledge": [
+        "EOC-KB-INH-001",
+        "EOC-KB-TX-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:sanitized-timeline"
+        },
+        {
+          "kind": "source",
+          "reference": "source:reproducer"
+        },
+        {
+          "kind": "source",
+          "reference": "source:causal-observation"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-debugging",
+        "odoo-traceback-analysis",
+        "odoo-regression-testing"
+      ],
+      "inputs": [
+        "Redacted timeline, observed failure, source changes and relevant controls"
+      ],
+      "outputs": [
+        "Causal conclusion or unresolved hypotheses"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "A cause needs a verified observation that distinguishes alternatives."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "c6b38cc6fd8d54410286d8afc61afccc340805b3571fa8228dd92729dd29f4c2"
+    },
+    {
+      "id": "EOC-SKILL-042",
+      "name": "odoo-version-migration",
+      "description": "Plan an Odoo addon port by comparing source and target series, APIs, data, UI, and security contracts.",
+      "category": "migration",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "migrate a module from an older odoo version",
+        "migrate a module",
+        "port odoo addon",
+        "odoo version migration"
+      ],
+      "negative_triggers": [
+        "deploy to production",
+        "database upgrade rehearsal only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo မော်ဂျူး ဗားရှင်း ပြောင်းရွှေ့ပါ"
+        ]
+      },
+      "tasks": [
+        "migration"
+      ],
+      "extensions": [
+        ".py",
+        ".xml",
+        ".js",
+        ".csv"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-MIG-001",
+        "EOC-MIG-002",
+        "EOC-MIG-003",
+        "EOC-V20-001",
+        "EOC-DB-001"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-SEC-001",
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:exported-version"
+        },
+        {
+          "kind": "source",
+          "reference": "source:target-version"
+        },
+        {
+          "kind": "source",
+          "reference": "source:manifest"
+        },
+        {
+          "kind": "source",
+          "reference": "source:data-migration"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/release.py#L9-L17"
+        }
+      ],
+      "depends_on": [
+        "odoo-source-discovery"
+      ],
+      "optional_dependencies": [
+        "odoo-deprecated-api"
+      ],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-upgrade-analysis",
+        "odoo-module-validation",
+        "odoo-view-inheritance"
+      ],
+      "inputs": [
+        "Exact source and target editions/revisions, addon dependencies and data baseline"
+      ],
+      "outputs": [
+        "Versioned port and upgrade compatibility matrix"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Verify target replacement and existing data behavior independently."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "4983776cf09e11f46c0009c97108d69d1cdda3890eca42e605113b20c590f9bb"
+    },
+    {
+      "id": "EOC-SKILL-043",
+      "name": "odoo-deprecated-api",
+      "description": "Verify whether an Odoo API is supported, deprecated, or removed on the actual target and identify a tested replacement.",
+      "category": "migration",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "deprecated api",
+        "removed odoo method",
+        "verify replacement api",
+        "deprecated odoo endpoints"
+      ],
+      "negative_triggers": [
+        "estimate announcement date",
+        "implementation without target source"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "အသုံးမပြုတော့သော Odoo API စစ်ပါ"
+        ]
+      },
+      "tasks": [
+        "migration",
+        "integration"
+      ],
+      "extensions": [
+        ".py",
+        ".js"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-MIG-003",
+        "EOC-MIG-002",
+        "EOC-AI-004"
+      ],
+      "knowledge": [
+        "EOC-KB-ORM-002",
+        "EOC-KB-BE-003"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:target-version"
+        },
+        {
+          "kind": "source",
+          "reference": "source:api-declaration"
+        },
+        {
+          "kind": "source",
+          "reference": "source:versioned-documentation"
+        },
+        {
+          "kind": "source",
+          "reference": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-version-migration",
+        "odoo-api-integration"
+      ],
+      "inputs": [
+        "Target API, caller, source revision and supported migration references"
+      ],
+      "outputs": [
+        "Version-scoped API lifecycle and replacement"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Keep unsupported, deprecated and removed states distinct."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "7b875202db8660a18e7237ecbe175af7dd101ebf6176486577f0e51ee3c85722"
+    },
+    {
+      "id": "EOC-SKILL-044",
+      "name": "odoo-upgrade-analysis",
+      "description": "Assess Odoo upgrade readiness through data continuity, dependency changes, a disposable rehearsal, and recovery planning.",
+      "category": "migration",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "upgrade readiness",
+        "odoo upgrade analysis",
+        "plan upgrade rehearsal",
+        "assess database upgrade"
+      ],
+      "negative_triggers": [
+        "apply production migration",
+        "clean install only"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo အဆင့်မြှင့်တင်မှု သုံးသပ်ပါ"
+        ]
+      },
+      "tasks": [
+        "migration",
+        "review"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-MIG-001",
+        "EOC-MIG-002",
+        "EOC-DB-001",
+        "EOC-TEST-004",
+        "EOC-AI-007"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-TX-001",
+        "EOC-KB-TEST-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:prior-addon-version"
+        },
+        {
+          "kind": "source",
+          "reference": "source:target-addon-version"
+        },
+        {
+          "kind": "source",
+          "reference": "source:restore-observation"
+        },
+        {
+          "kind": "source",
+          "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/modules/migration.py#L59-L78"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-version-migration",
+        "odoo-module-validation"
+      ],
+      "inputs": [
+        "Prior and target version, installed addons, data invariants and recovery baseline"
+      ],
+      "outputs": [
+        "Upgrade rehearsal plan and readiness evidence"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Use a recoverable authorized test baseline and record actual invariant checks."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "0bab4818fc25f39e94d2b13c106bd6c462dc24a6e81505df2f0b62a837e0b756"
+    },
+    {
+      "id": "EOC-SKILL-045",
+      "name": "odoo-api-integration",
+      "description": "Design or review an Odoo external API contract with verified endpoints, scoped access, and explicit retry and transaction behavior.",
+      "category": "integration",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo api integration",
+        "design json-2 integration",
+        "external odoo api",
+        "verify external integration contract"
+      ],
+      "negative_triggers": [
+        "only receive a webhook",
+        "call production api now"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo API ချိတ်ဆက်မှု ဒီဇိုင်း ဆွဲပါ"
+        ]
+      },
+      "tasks": [
+        "integration",
+        "backend"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-INT-001",
+        "EOC-INT-003",
+        "EOC-SEC-001",
+        "EOC-SEC-006",
+        "EOC-ODO-013"
+      ],
+      "knowledge": [
+        "EOC-KB-BE-003",
+        "EOC-KB-TX-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:versioned-api-documentation"
+        },
+        {
+          "kind": "source",
+          "reference": "source:auth-contract"
+        },
+        {
+          "kind": "source",
+          "reference": "source:target-version"
+        },
+        {
+          "kind": "source",
+          "reference": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-webhook-integration",
+        "odoo-integration-testing",
+        "odoo-deprecated-api"
+      ],
+      "inputs": [
+        "Endpoint, version, role, request and response contract and integration purpose"
+      ],
+      "outputs": [
+        "Scoped integration contract and proposed sandbox checks"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Verify endpoint availability, effects and transaction boundaries on target."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "e34d2a76a82edd52beda1fb48be39e6bc1c87cadfeb61697160ca995d666b28b"
+    },
+    {
+      "id": "EOC-SKILL-046",
+      "name": "odoo-webhook-integration",
+      "description": "Design or review an Odoo webhook for authenticated deliveries, scoped updates, replay handling, and safe retry behavior.",
+      "category": "integration",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "odoo webhook integration",
+        "design an inbound webhook",
+        "webhook replay handling",
+        "review webhook deliveries"
+      ],
+      "negative_triggers": [
+        "request outbound credentials",
+        "trigger production webhook"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo webhook ချိတ်ဆက်မှု စစ်ဆေးပါ"
+        ]
+      },
+      "tasks": [
+        "integration",
+        "security"
+      ],
+      "extensions": [
+        ".py"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-INT-002",
+        "EOC-INT-003",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-SEC-006"
+      ],
+      "knowledge": [
+        "EOC-KB-BE-003",
+        "EOC-KB-TX-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:sender-authentication-contract"
+        },
+        {
+          "kind": "source",
+          "reference": "source:event-contract"
+        },
+        {
+          "kind": "source",
+          "reference": "source:route"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-api-integration",
+        "odoo-security-review",
+        "odoo-integration-testing"
+      ],
+      "inputs": [
+        "Verified sender contract, route, event schema and scope"
+      ],
+      "outputs": [
+        "Authenticated delivery and retry design"
+      ],
+      "capabilities": [
+        "source-read"
+      ],
+      "side_effect": "read_only",
+      "verification": [
+        "Use synthetic valid, rejected and repeat events in authorized fixtures."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "9ae34143d9b50a99ed00e9724b97a1c3a4b7394132cec955ceec664a9808c15b"
+    },
+    {
+      "id": "EOC-SKILL-047",
+      "name": "odoo-technical-documentation",
+      "description": "Write Odoo technical documentation from verified implementation, supported commands, and current project evidence.",
+      "category": "documentation",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "generate technical documentation only",
+        "generate technical documentation",
+        "write maintainer documentation",
+        "document odoo api"
+      ],
+      "negative_triggers": [
+        "write user guide only",
+        "generate addon code"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "နည်းပညာ စာတမ်းသာ ရေးပါ"
+        ]
+      },
+      "tasks": [
+        "documentation"
+      ],
+      "extensions": [
+        ".md",
+        ".rst"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-DOC-001",
+        "EOC-AI-003",
+        "EOC-AI-004"
+      ],
+      "knowledge": [
+        "EOC-KB-ARC-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:actual-command"
+        },
+        {
+          "kind": "source",
+          "reference": "source:revision"
+        },
+        {
+          "kind": "source",
+          "reference": "source:observed-result"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-user-documentation"
+      ],
+      "inputs": [
+        "Audience, target revision and intended documentation scope"
+      ],
+      "outputs": [
+        "Technical document with command and evidence checks"
+      ],
+      "capabilities": [],
+      "side_effect": "read_only",
+      "verification": [
+        "Validate referenced commands and separate observed behavior from plans."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "3e7aa9e4e90814e71fcc21108ae8e4fcd0ac53aec252216f4e0e781c4ef8ce0b"
+    },
+    {
+      "id": "EOC-SKILL-048",
+      "name": "odoo-user-documentation",
+      "description": "Write role-specific Odoo user instructions with verified navigation, expected outcomes, and safe recovery guidance.",
+      "category": "documentation",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "write odoo user guide",
+        "user documentation",
+        "document business steps for users",
+        "write end user instructions"
+      ],
+      "negative_triggers": [
+        "technical documentation only",
+        "document internal api"
+      ],
+      "aliases": {
+        "en": [],
+        "my": [
+          "Odoo အသုံးပြုသူ လမ်းညွှန် ရေးပါ"
+        ]
+      },
+      "tasks": [
+        "documentation",
+        "functional"
+      ],
+      "extensions": [
+        ".md",
+        ".rst"
+      ],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-DOC-001",
+        "EOC-AI-003",
+        "EOC-FUNC-004",
+        "EOC-SEC-005"
+      ],
+      "knowledge": [
+        "EOC-KB-PUR-002",
+        "EOC-KB-FE-001"
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "source:redacted-ui-observation"
+        },
+        {
+          "kind": "source",
+          "reference": "source:configuration"
+        },
+        {
+          "kind": "source",
+          "reference": "source:roles"
+        }
+      ],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [
+        "odoo-technical-documentation",
+        "odoo-business-workflow"
+      ],
+      "inputs": [
+        "Audience, roles, target UI observations and expected outcomes"
+      ],
+      "outputs": [
+        "Actionable role guide with safe recovery"
+      ],
+      "capabilities": [],
+      "side_effect": "read_only",
+      "verification": [
+        "Verify navigation and status in the actor's actual target when available."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "c7d63c484686dee16b170ea9650732429afbfdae1092da86e07e31d43fe7304d"
+    }
+  ]
+}

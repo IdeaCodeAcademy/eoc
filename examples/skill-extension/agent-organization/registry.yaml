@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "agents": [
+    "agent-organization/sample-approval-analyst/agent.yaml"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "type": "performance_finding",
+  "title": "Context overflow during design and review",
+  "summary": "Required design and review material exceeded the workflow budget. Preserve normative rules and warnings, compact repeated source prefixes and measure the smallest usable rendered packet.",
+  "problem": "The computed-field design and review stages exceeded 8,000 units. The later Purchase design also needed 8,338 units after the first compaction.",
+  "root_cause": "Repeated rule explanations and source prefixes consumed capacity needed by mandatory stage instructions and evidence.",
+  "resolution": "Bounded compaction preserved normative sections and links. The repeated Purchase design rendered at 7,984 units and blocked at 7,983. All six representative computed-field stages fit the original budget.",
+  "limitations": "The measured minimum applies to the recorded workloads. Units estimate UTF-8 size and do not predict provider billing.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "modules": ["purchase"],
+  "rules": ["EOC-AI-006", "EOC-AI-005"],
+  "knowledge": ["EOC-KB-PUR-002"],
+  "skills": ["odoo-code-review", "odoo-module-architecture"],
+  "agents": ["odoo-architect", "odoo-code-reviewer"],
+  "workflows": ["feature-development"],
+  "evidence": [
+    {"origin": "catalog", "path": "docs/phase-6-1-context.md"},
+    {"origin": "catalog", "path": "docs/phase-6-1-security-root-cause.md"},
+    {"origin": "catalog", "path": "evaluations/phase-6-1-remediation-context.json"}
+  ]
+}

@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "archive": "everything-odoo-code-phase-6.1.zip",
+  "archive_sha256": "e4b1702c148af1c46e70e4e061e2496814a562a350659c8e119ce89878490ed8",
+  "archive_files": 448,
+  "scope": "Exact token occurrences in the accepted pre-remediation repository ZIP. Generated remediation reports and new test fixtures are outside this historical snapshot.",
+  "search_tokens": [
+    "ir.model.access.csv",
+    "ir.model.access",
+    "ir.access.csv",
+    "ir.access",
+    "perm_read",
+    "perm_write",
+    "perm_create",
+    "perm_unlink"
+  ],
+  "classification_counts": {
+    "valid legacy version reference": 4,
+    "valid migration example": 0,
+    "current verified convention": 45,
+    "incorrect current-version instruction": 2,
+    "test fixture": 9,
+    "historical evidence": 16,
+    "unverified assumption": 0
+  },
+  "occurrences": [
+    {
+      "path": "docs/phase-4-community.md",
+      "line": 37,
+      "column": 432,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-5-community.md",
+      "line": 11,
+      "column": 546,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-independent-review.md",
+      "line": 12,
+      "column": 612,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-module.md",
+      "line": 17,
+      "column": 33,
+      "token": "ir.access",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-module.md",
+      "line": 17,
+      "column": 655,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-module.md",
+      "line": 25,
+      "column": 51,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-pending-design.md",
+      "line": 12,
+      "column": 32,
+      "token": "ir.model.access.csv",
+      "classification": "historical evidence",
+      "basis": "Original design defect or its operator annotation."
+    },
+    {
+      "path": "docs/phase-6-1-pending-design.md",
+      "line": 12,
+      "column": 131,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-pending-design.md",
+      "line": 12,
+      "column": 427,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "docs/phase-6-1-pending-design.md",
+      "line": 21,
+      "column": 104,
+      "token": "ir.model.access.csv",
+      "classification": "historical evidence",
+      "basis": "Original design defect or its operator annotation."
+    },
+    {
+      "path": "docs/source-engine.md",
+      "line": 60,
+      "column": 27,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "docs/source-engine.md",
+      "line": 60,
+      "column": 51,
+      "token": "ir.model.access.csv",
+      "classification": "valid legacy version reference",
+      "basis": "Legacy parser discriminator, documented earlier series format, or lookup cue; no new 20.0 authoring instruction."
+    },
+    {
+      "path": "eoc/source_parsers.py",
+      "line": 24,
+      "column": 18,
+      "token": "ir.model.access.csv",
+      "classification": "valid legacy version reference",
+      "basis": "Legacy parser discriminator, documented earlier series format, or lookup cue; no new 20.0 authoring instruction."
+    },
+    {
+      "path": "eoc/source_parsers.py",
+      "line": 24,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "eoc/source_xml.py",
+      "line": 270,
+      "column": 37,
+      "token": "ir.model.access",
+      "classification": "valid legacy version reference",
+      "basis": "Legacy parser discriminator, documented earlier series format, or lookup cue; no new 20.0 authoring instruction."
+    },
+    {
+      "path": "eoc/source_xml.py",
+      "line": 270,
+      "column": 56,
+      "token": "ir.access",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "evaluations/phase-6-1-native.json",
+      "line": 356,
+      "column": 111,
+      "token": "ir.model.access.csv",
+      "classification": "incorrect current-version instruction",
+      "basis": "Preserved model-generated proposal applies legacy filename to the pinned 20.0 target."
+    },
+    {
+      "path": "evaluations/phase-6-1-native.json",
+      "line": 393,
+      "column": 51,
+      "token": "ir.model.access.csv",
+      "classification": "incorrect current-version instruction",
+      "basis": "Preserved model-generated proposal applies legacy filename to the pinned 20.0 target."
+    },
+    {
+      "path": "examples/phase-5-purchase-investigation/README.md",
+      "line": 32,
+      "column": 615,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "examples/phase-5-purchase-investigation/evidence.json",
+      "line": 346,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "examples/phase-5-purchase-investigation/evidence.json",
+      "line": 351,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "examples/phase-6-1-asset-register/eoc_demo_asset_register/__manifest__.py",
+      "line": 12,
+      "column": 19,
+      "token": "ir.access.csv",
+      "classification": "test fixture",
+      "basis": "Independent 20.0 fixture verified during the original evaluation."
+    },
+    {
+      "path": "examples/phase-6-1-asset-register/runtime-evidence.json",
+      "line": 54,
+      "column": 15,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "examples/phase-6-1-asset-register/runtime-evidence.json",
+      "line": 124,
+      "column": 128,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "examples/phase-6-1-asset-register/runtime-evidence.json",
+      "line": 170,
+      "column": 128,
+      "token": "ir.access.csv",
+      "classification": "historical evidence",
+      "basis": "Archived source, fixture, review or design evidence."
+    },
+    {
+      "path": "knowledge/functional/accounting/payment-reconciliation.md",
+      "line": 231,
+      "column": 40,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/accounting/payment-reconciliation.md",
+      "line": 237,
+      "column": 114,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/accounting/payment-reconciliation.md",
+      "line": 365,
+      "column": 169,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/human-resources/leave-approval.md",
+      "line": 143,
+      "column": 44,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/human-resources/leave-approval.md",
+      "line": 149,
+      "column": 118,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/human-resources/leave-approval.md",
+      "line": 295,
+      "column": 146,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/inventory/internal-transfer.md",
+      "line": 143,
+      "column": 38,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/inventory/internal-transfer.md",
+      "line": 149,
+      "column": 112,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/inventory/internal-transfer.md",
+      "line": 275,
+      "column": 142,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/purchase/amount-approval.md",
+      "line": 211,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/purchase/amount-approval.md",
+      "line": 217,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/purchase/amount-approval.md",
+      "line": 362,
+      "column": 145,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/timesheet/task-to-timesheet.md",
+      "line": 233,
+      "column": 45,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/timesheet/task-to-timesheet.md",
+      "line": 239,
+      "column": 119,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/functional/timesheet/task-to-timesheet.md",
+      "line": 380,
+      "column": 179,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/access-rights/access-domains.md",
+      "line": 20,
+      "column": 6,
+      "token": "ir.access",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/access-rights/access-domains.md",
+      "line": 60,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/access-rights/access-domains.md",
+      "line": 66,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/access-rights/access-domains.md",
+      "line": 94,
+      "column": 6,
+      "token": "ir.access",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/access-rights/access-domains.md",
+      "line": 149,
+      "column": 135,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/multi-company/company-visibility.md",
+      "line": 43,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/multi-company/company-visibility.md",
+      "line": 49,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "knowledge/security/multi-company/company-visibility.md",
+      "line": 161,
+      "column": 135,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/security/access-rights.md",
+      "line": 27,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/security/access-rights.md",
+      "line": 30,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/security/access-rights.md",
+      "line": 89,
+      "column": 302,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/security/record-rules.md",
+      "line": 34,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/security/record-rules.md",
+      "line": 37,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/security/record-rules.md",
+      "line": 95,
+      "column": 462,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/versions/20.0/access-declarations.md",
+      "line": 23,
+      "column": 115,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/versions/20.0/access-declarations.md",
+      "line": 26,
+      "column": 41,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/versions/20.0/access-declarations.md",
+      "line": 57,
+      "column": 201,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "rules/versions/20.0/access-declarations.md",
+      "line": 85,
+      "column": 142,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/odoo-access-rights/SKILL.md",
+      "line": 14,
+      "column": 156,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/odoo-access-rights/SKILL.md",
+      "line": 33,
+      "column": 134,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/odoo-multi-company/SKILL.md",
+      "line": 34,
+      "column": 140,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/odoo-record-rules/SKILL.md",
+      "line": 34,
+      "column": 130,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/registry.yaml",
+      "line": 1798,
+      "column": 10,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/registry.yaml",
+      "line": 1799,
+      "column": 10,
+      "token": "ir.model.access.csv",
+      "classification": "valid legacy version reference",
+      "basis": "Legacy parser discriminator, documented earlier series format, or lookup cue; no new 20.0 authoring instruction."
+    },
+    {
+      "path": "skills/registry.yaml",
+      "line": 1839,
+      "column": 125,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/registry.yaml",
+      "line": 1925,
+      "column": 125,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/registry.yaml",
+      "line": 2017,
+      "column": 125,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "skills/registry.yaml",
+      "line": 2119,
+      "column": 125,
+      "token": "ir.access.csv",
+      "classification": "current verified convention",
+      "basis": "Pinned 20.0 declaration or lookup/extraction reference."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 273,
+      "column": 30,
+      "token": "perm_read",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 300,
+      "column": 49,
+      "token": "ir.model.access.csv",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 301,
+      "column": 45,
+      "token": "perm_read",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 301,
+      "column": 55,
+      "token": "perm_write",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 301,
+      "column": 66,
+      "token": "perm_create",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 301,
+      "column": 78,
+      "token": "perm_unlink",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 309,
+      "column": 49,
+      "token": "ir.access.csv",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    },
+    {
+      "path": "tests/test_source_parsers.py",
+      "line": 327,
+      "column": 47,
+      "token": "ir.access.csv",
+      "classification": "test fixture",
+      "basis": "Synthetic parser regression, not a target recommendation."
+    }
+  ]
+}

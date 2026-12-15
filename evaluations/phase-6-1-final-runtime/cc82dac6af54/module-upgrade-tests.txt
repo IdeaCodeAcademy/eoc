@@ -1,0 +1,77 @@
+ Container eoc_p61f_native_hvvhdi-odoo-run-8cd824340d31 Creating 
+ Container eoc_p61f_native_hvvhdi-odoo-run-8cd824340d31 Created 
+2026-12-15 03:59:55,977 1 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped
+2026-12-15 03:59:55,977 1 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped
+2026-12-15 03:59:55,977 1 INFO ? odoo: Odoo version 20.0
+2026-12-15 03:59:55,977 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf
+2026-12-15 03:59:55,977 1 INFO ? odoo: addons paths: _NamespacePath(['/opt/community/odoo/addons', '/var/lib/odoo/addons/20.0', '/opt/community/addons', '/mnt/native-addons'])
+2026-12-15 03:59:55,977 1 INFO ? odoo: database: eoc_qa@db:5432
+2026-12-15 03:59:55,977 1 INFO ? odoo: replica database: eoc_qa@default:default
+2026-12-15 03:59:56,253 1 INFO ? odoo.service.server: HTTP service running on 127.0.0.1:8069
+2026-12-15 03:59:56,268 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.common: Importing test framework
+2026-12-15 03:59:56,280 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading 1 modules...
+2026-12-15 03:59:56,282 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra)
+2026-12-15 03:59:56,291 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: updating modules list
+2026-12-15 03:59:56,292 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a
+2026-12-15 03:59:56,425 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.module: Missing `author` key in manifest for 'eoc_demo_asset_register', defaulting to ''
+2026-12-15 03:59:56,425 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.module: Missing `author` key in manifest for 'eoc_demo_asset_register', defaulting to ''
+2026-12-15 03:59:56,639 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['EOC Demo Asset Register'] to user __system__ #1 via n/a
+2026-12-15 03:59:56,639 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['EOC Demo Asset Register'] to user __system__ #1 via n/a
+2026-12-15 03:59:56,728 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.module: Missing `author` key in manifest for 'eoc_demo_asset_register', defaulting to ''
+2026-12-15 03:59:56,841 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a
+2026-12-15 03:59:56,852 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading 17 modules...
+2026-12-15 03:59:56,855 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module eoc_demo_asset_register (3/17)
+2026-12-15 03:59:56,859 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module eoc_demo_asset_register: creating or updating database tables
+eoc_demo_asset_register:27: (ERROR/3) Unexpected indentation.
+eoc_demo_asset_register:25: (WARNING/2) Inline literal start-string without end-string.
+eoc_demo_asset_register:25: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.
+eoc_demo_asset_register:28: (WARNING/2) Block quote ends without a blank line; unexpected unindent.
+eoc_demo_asset_register:28: (WARNING/2) Inline literal start-string without end-string.
+eoc_demo_asset_register:28: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.
+2026-12-15 03:59:56,877 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading eoc_demo_asset_register/security/asset_register_groups.xml
+2026-12-15 03:59:56,886 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading eoc_demo_asset_register/security/ir.access.csv
+2026-12-15 03:59:56,892 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading eoc_demo_asset_register/views/asset_views.xml
+2026-12-15 03:59:56,908 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:56,913 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module eoc_demo_asset_register loaded in 0.06s, 156 queries (+156 other)
+2026-12-15 03:59:57,120 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2026-12-15 03:59:57,136 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: 17 modules loaded in 0.28s, 156 queries (+156 extra)
+2026-12-15 03:59:57,180 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:57,180 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: verifying fields for every extended model
+2026-12-15 03:59:57,241 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Modules loaded.
+2026-12-15 03:59:57,243 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:57,243 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry loaded in 0.987s
+2026-12-15 03:59:57,243 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server: Starting post tests
+2026-12-15 03:59:57,270 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 16 who belonged to [1, 15] with changes [(<Command.LINK: 4>, 6, 0)]
+2026-12-15 03:59:57,331 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_action_and_views ...
+2026-12-15 03:59:57,338 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_company_creation_and_immutability ...
+2026-12-15 03:59:57,353 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_company_relations ...
+2026-12-15 03:59:57,363 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_currency_precision_and_negative_amount ...
+2026-12-15 03:59:57,370 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_fields_and_draft_defaults ...
+2026-12-15 03:59:57,376 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_lifecycle_direct_and_buttons ...
+2026-12-15 03:59:57,384 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_mixed_lifecycle_batch_is_rejected ...
+2026-12-15 03:59:57,388 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_ordinary_users_and_selected_companies ...
+2026-12-15 03:59:57,400 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [27], uid: 14, model: eoc.demo.asset
+2026-12-15 03:59:57,402 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [27], uid: 14, model: eoc.demo.asset
+2026-12-15 03:59:57,404 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [26], uid: 15, model: eoc.demo.asset
+2026-12-15 03:59:57,406 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [26], uid: 15, model: eoc.demo.asset
+2026-12-15 03:59:57,410 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [27], uid: 16, model: eoc.demo.asset
+2026-12-15 03:59:57,412 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [27], uid: 16, model: eoc.demo.asset
+2026-12-15 03:59:57,415 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [26], uid: 16, model: eoc.demo.asset
+2026-12-15 03:59:57,417 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [26], uid: 16, model: eoc.demo.asset
+2026-12-15 03:59:57,420 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [10], uid: 14, model: eoc.demo.asset.category
+2026-12-15 03:59:57,422 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [10], uid: 14, model: eoc.demo.asset.category
+2026-12-15 03:59:57,424 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [9], uid: 15, model: eoc.demo.asset.category
+2026-12-15 03:59:57,426 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [9], uid: 15, model: eoc.demo.asset.category
+2026-12-15 03:59:57,429 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [10], uid: 16, model: eoc.demo.asset.category
+2026-12-15 03:59:57,431 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [10], uid: 16, model: eoc.demo.asset.category
+2026-12-15 03:59:57,434 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [9], uid: 16, model: eoc.demo.asset.category
+2026-12-15 03:59:57,436 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [9], uid: 16, model: eoc.demo.asset.category
+2026-12-15 03:59:57,437 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_reference_unique_per_company ...
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_attachment: filestore gc 13 checked, 6 removed
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server: 9 post-tests in 0.20s, 807 queries
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.stats: eoc_demo_asset_register: 11 tests 0.20s 807 queries
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.result: 0 failed, 0 error(s) of 9 tests when loading database 'eoc_p61f_asset_hvvhdi_cc82dac6af54'
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server.ThreadedServer: Initiating shutdown
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server.ThreadedServer: Hit CTRL-C again or send a second signal to force the shutdown.
+2026-12-15 03:59:57,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.bus.websocket: Disconnecting 0 websockets
+2026-12-15 03:59:57,547 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections 

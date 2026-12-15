@@ -1,0 +1,1405 @@
+{
+  "after_upgrade": {
+    "all_module_assets": 11,
+    "all_module_categories": 4,
+    "asset_count": 6,
+    "category_count": 2,
+    "company_count": 2,
+    "installed_module": {
+      "latest_version": "20.0.1.0.0",
+      "name": "eoc_demo_asset_register",
+      "state": "installed"
+    },
+    "snapshot": {
+      "all_module_rows": {
+        "assets": [
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 12,
+            "name": "Race asset simultaneous_activation",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_activation",
+            "responsible_user_id": 11,
+            "state": "active"
+          },
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 13,
+            "name": "Race asset simultaneous_reference_create",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_reference_create",
+            "responsible_user_id": 11,
+            "state": "draft"
+          },
+          {
+            "category_id": 6,
+            "company_id": 7,
+            "currency_id": 126,
+            "id": 15,
+            "name": "Race asset simultaneous_reference_create",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_reference_create",
+            "responsible_user_id": 11,
+            "state": "draft"
+          },
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 16,
+            "name": "Race asset activation_then_retirement",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+            "responsible_user_id": 11,
+            "state": "retired"
+          },
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 17,
+            "name": "Concurrent updated name",
+            "purchase_amount": "876.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-concurrent_disjoint_update",
+            "responsible_user_id": 11,
+            "state": "draft"
+          },
+          {
+            "category_id": 7,
+            "company_id": 8,
+            "currency_id": 1,
+            "id": 18,
+            "name": "EOC-P61F-PERSIST-0 asset",
+            "purchase_amount": "100.25",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-0",
+            "responsible_user_id": 12,
+            "state": "draft"
+          },
+          {
+            "category_id": 7,
+            "company_id": 8,
+            "currency_id": 1,
+            "id": 19,
+            "name": "EOC-P61F-PERSIST-1 asset",
+            "purchase_amount": "100.50",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-1",
+            "responsible_user_id": 12,
+            "state": "active"
+          },
+          {
+            "category_id": 7,
+            "company_id": 8,
+            "currency_id": 1,
+            "id": 20,
+            "name": "EOC-P61F-PERSIST-2 asset",
+            "purchase_amount": "100.75",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-2",
+            "responsible_user_id": 12,
+            "state": "retired"
+          },
+          {
+            "category_id": 8,
+            "company_id": 9,
+            "currency_id": 126,
+            "id": 21,
+            "name": "EOC-P61F-PERSIST-0 asset",
+            "purchase_amount": "200.25",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-0",
+            "responsible_user_id": 12,
+            "state": "draft"
+          },
+          {
+            "category_id": 8,
+            "company_id": 9,
+            "currency_id": 126,
+            "id": 22,
+            "name": "EOC-P61F-PERSIST-1 asset",
+            "purchase_amount": "200.50",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-1",
+            "responsible_user_id": 12,
+            "state": "active"
+          },
+          {
+            "category_id": 8,
+            "company_id": 9,
+            "currency_id": 126,
+            "id": 23,
+            "name": "EOC-P61F-PERSIST-2 asset",
+            "purchase_amount": "200.75",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-2",
+            "responsible_user_id": 12,
+            "state": "retired"
+          }
+        ],
+        "categories": [
+          {
+            "company_id": 6,
+            "id": 5,
+            "name": "Race 207ae9b96203 (A)"
+          },
+          {
+            "company_id": 7,
+            "id": 6,
+            "name": "Race 207ae9b96203 (B)"
+          },
+          {
+            "company_id": 8,
+            "id": 7,
+            "name": "EOC-P61F-PERSIST Category A"
+          },
+          {
+            "company_id": 9,
+            "id": 8,
+            "name": "EOC-P61F-PERSIST Category B"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 18,
+          "name": "EOC-P61F-PERSIST-0 asset",
+          "purchase_amount": "100.25",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-0",
+          "responsible_user_id": 12,
+          "state": "draft"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 19,
+          "name": "EOC-P61F-PERSIST-1 asset",
+          "purchase_amount": "100.50",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-1",
+          "responsible_user_id": 12,
+          "state": "active"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 20,
+          "name": "EOC-P61F-PERSIST-2 asset",
+          "purchase_amount": "100.75",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-2",
+          "responsible_user_id": 12,
+          "state": "retired"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 21,
+          "name": "EOC-P61F-PERSIST-0 asset",
+          "purchase_amount": "200.25",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-0",
+          "responsible_user_id": 12,
+          "state": "draft"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 22,
+          "name": "EOC-P61F-PERSIST-1 asset",
+          "purchase_amount": "200.50",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-1",
+          "responsible_user_id": 12,
+          "state": "active"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 23,
+          "name": "EOC-P61F-PERSIST-2 asset",
+          "purchase_amount": "200.75",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-2",
+          "responsible_user_id": 12,
+          "state": "retired"
+        }
+      ],
+      "categories": [
+        {
+          "company_id": 8,
+          "id": 7,
+          "name": "EOC-P61F-PERSIST Category A"
+        },
+        {
+          "company_id": 9,
+          "id": 8,
+          "name": "EOC-P61F-PERSIST Category B"
+        }
+      ],
+      "companies": [
+        {
+          "currency_id": 1,
+          "id": 8,
+          "name": "EOC-P61F-PERSIST Company A"
+        },
+        {
+          "currency_id": 126,
+          "id": 9,
+          "name": "EOC-P61F-PERSIST Company B"
+        }
+      ],
+      "permissions": {
+        "company_a_visible_ids": [
+          18,
+          19,
+          20
+        ],
+        "company_b_visible_ids": [
+          21,
+          22,
+          23
+        ],
+        "denials": [
+          {
+            "assertion": "persisted_unauthorized_read",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_unassigned_create",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_other_company_read",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_unauthorized_delete",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_duplicate_in_company",
+            "exception": "UniqueViolation"
+          }
+        ],
+        "group_id": 15,
+        "operator_create": true,
+        "operator_create_probe_rolled_back": true,
+        "operator_read": true,
+        "operator_write": true
+      },
+      "users": [
+        {
+          "company_ids": [
+            8,
+            9
+          ],
+          "id": 12,
+          "in_asset_group": true,
+          "login": "EOC-P61F-PERSIST-operator"
+        },
+        {
+          "company_ids": [
+            8
+          ],
+          "id": 13,
+          "in_asset_group": false,
+          "login": "EOC-P61F-PERSIST-unassigned"
+        }
+      ],
+      "xml_ids": [
+        {
+          "database_id": 145,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_category_company"
+        },
+        {
+          "database_id": 144,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_category_user"
+        },
+        {
+          "database_id": 143,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_company"
+        },
+        {
+          "database_id": 142,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_user"
+        },
+        {
+          "database_id": 79,
+          "model": "ir.actions.act_window",
+          "xml_id": "eoc_demo_asset_register.action_asset_register"
+        },
+        {
+          "database_id": 67,
+          "model": "ir.ui.menu",
+          "xml_id": "eoc_demo_asset_register.menu_asset_register"
+        },
+        {
+          "database_id": 187,
+          "model": "ir.ui.view",
+          "xml_id": "eoc_demo_asset_register.view_asset_form"
+        },
+        {
+          "database_id": 186,
+          "model": "ir.ui.view",
+          "xml_id": "eoc_demo_asset_register.view_asset_list"
+        },
+        {
+          "database_id": 188,
+          "model": "ir.ui.view",
+          "xml_id": "eoc_demo_asset_register.view_asset_search"
+        },
+        {
+          "database_id": 15,
+          "model": "res.groups",
+          "xml_id": "eoc_demo_asset_register.group_asset_register_user"
+        }
+      ]
+    },
+    "status": "PASS",
+    "user_count": 2
+  },
+  "attempt_id": "cc82dac6af54",
+  "before_upgrade": {
+    "all_module_assets": 11,
+    "all_module_categories": 4,
+    "asset_count": 6,
+    "category_count": 2,
+    "company_count": 2,
+    "installed_module": {
+      "latest_version": "20.0.1.0.0",
+      "name": "eoc_demo_asset_register",
+      "state": "installed"
+    },
+    "snapshot": {
+      "all_module_rows": {
+        "assets": [
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 12,
+            "name": "Race asset simultaneous_activation",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_activation",
+            "responsible_user_id": 11,
+            "state": "active"
+          },
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 13,
+            "name": "Race asset simultaneous_reference_create",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_reference_create",
+            "responsible_user_id": 11,
+            "state": "draft"
+          },
+          {
+            "category_id": 6,
+            "company_id": 7,
+            "currency_id": 126,
+            "id": 15,
+            "name": "Race asset simultaneous_reference_create",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_reference_create",
+            "responsible_user_id": 11,
+            "state": "draft"
+          },
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 16,
+            "name": "Race asset activation_then_retirement",
+            "purchase_amount": "125.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+            "responsible_user_id": 11,
+            "state": "retired"
+          },
+          {
+            "category_id": 5,
+            "company_id": 6,
+            "currency_id": 1,
+            "id": 17,
+            "name": "Concurrent updated name",
+            "purchase_amount": "876.50",
+            "purchase_date": "2026-12-15",
+            "reference": "EOC-RACE-207ae9b96203-concurrent_disjoint_update",
+            "responsible_user_id": 11,
+            "state": "draft"
+          },
+          {
+            "category_id": 7,
+            "company_id": 8,
+            "currency_id": 1,
+            "id": 18,
+            "name": "EOC-P61F-PERSIST-0 asset",
+            "purchase_amount": "100.25",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-0",
+            "responsible_user_id": 12,
+            "state": "draft"
+          },
+          {
+            "category_id": 7,
+            "company_id": 8,
+            "currency_id": 1,
+            "id": 19,
+            "name": "EOC-P61F-PERSIST-1 asset",
+            "purchase_amount": "100.50",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-1",
+            "responsible_user_id": 12,
+            "state": "active"
+          },
+          {
+            "category_id": 7,
+            "company_id": 8,
+            "currency_id": 1,
+            "id": 20,
+            "name": "EOC-P61F-PERSIST-2 asset",
+            "purchase_amount": "100.75",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-2",
+            "responsible_user_id": 12,
+            "state": "retired"
+          },
+          {
+            "category_id": 8,
+            "company_id": 9,
+            "currency_id": 126,
+            "id": 21,
+            "name": "EOC-P61F-PERSIST-0 asset",
+            "purchase_amount": "200.25",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-0",
+            "responsible_user_id": 12,
+            "state": "draft"
+          },
+          {
+            "category_id": 8,
+            "company_id": 9,
+            "currency_id": 126,
+            "id": 22,
+            "name": "EOC-P61F-PERSIST-1 asset",
+            "purchase_amount": "200.50",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-1",
+            "responsible_user_id": 12,
+            "state": "active"
+          },
+          {
+            "category_id": 8,
+            "company_id": 9,
+            "currency_id": 126,
+            "id": 23,
+            "name": "EOC-P61F-PERSIST-2 asset",
+            "purchase_amount": "200.75",
+            "purchase_date": "2026-12-01",
+            "reference": "EOC-P61F-PERSIST-2",
+            "responsible_user_id": 12,
+            "state": "retired"
+          }
+        ],
+        "categories": [
+          {
+            "company_id": 6,
+            "id": 5,
+            "name": "Race 207ae9b96203 (A)"
+          },
+          {
+            "company_id": 7,
+            "id": 6,
+            "name": "Race 207ae9b96203 (B)"
+          },
+          {
+            "company_id": 8,
+            "id": 7,
+            "name": "EOC-P61F-PERSIST Category A"
+          },
+          {
+            "company_id": 9,
+            "id": 8,
+            "name": "EOC-P61F-PERSIST Category B"
+          }
+        ]
+      },
+      "assets": [
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 18,
+          "name": "EOC-P61F-PERSIST-0 asset",
+          "purchase_amount": "100.25",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-0",
+          "responsible_user_id": 12,
+          "state": "draft"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 19,
+          "name": "EOC-P61F-PERSIST-1 asset",
+          "purchase_amount": "100.50",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-1",
+          "responsible_user_id": 12,
+          "state": "active"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 20,
+          "name": "EOC-P61F-PERSIST-2 asset",
+          "purchase_amount": "100.75",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-2",
+          "responsible_user_id": 12,
+          "state": "retired"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 21,
+          "name": "EOC-P61F-PERSIST-0 asset",
+          "purchase_amount": "200.25",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-0",
+          "responsible_user_id": 12,
+          "state": "draft"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 22,
+          "name": "EOC-P61F-PERSIST-1 asset",
+          "purchase_amount": "200.50",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-1",
+          "responsible_user_id": 12,
+          "state": "active"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 23,
+          "name": "EOC-P61F-PERSIST-2 asset",
+          "purchase_amount": "200.75",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-2",
+          "responsible_user_id": 12,
+          "state": "retired"
+        }
+      ],
+      "categories": [
+        {
+          "company_id": 8,
+          "id": 7,
+          "name": "EOC-P61F-PERSIST Category A"
+        },
+        {
+          "company_id": 9,
+          "id": 8,
+          "name": "EOC-P61F-PERSIST Category B"
+        }
+      ],
+      "companies": [
+        {
+          "currency_id": 1,
+          "id": 8,
+          "name": "EOC-P61F-PERSIST Company A"
+        },
+        {
+          "currency_id": 126,
+          "id": 9,
+          "name": "EOC-P61F-PERSIST Company B"
+        }
+      ],
+      "permissions": {
+        "company_a_visible_ids": [
+          18,
+          19,
+          20
+        ],
+        "company_b_visible_ids": [
+          21,
+          22,
+          23
+        ],
+        "denials": [
+          {
+            "assertion": "persisted_unauthorized_read",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_unassigned_create",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_other_company_read",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_unauthorized_delete",
+            "exception": "AccessError"
+          },
+          {
+            "assertion": "persisted_duplicate_in_company",
+            "exception": "UniqueViolation"
+          }
+        ],
+        "group_id": 15,
+        "operator_create": true,
+        "operator_create_probe_rolled_back": true,
+        "operator_read": true,
+        "operator_write": true
+      },
+      "users": [
+        {
+          "company_ids": [
+            8,
+            9
+          ],
+          "id": 12,
+          "in_asset_group": true,
+          "login": "EOC-P61F-PERSIST-operator"
+        },
+        {
+          "company_ids": [
+            8
+          ],
+          "id": 13,
+          "in_asset_group": false,
+          "login": "EOC-P61F-PERSIST-unassigned"
+        }
+      ],
+      "xml_ids": [
+        {
+          "database_id": 145,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_category_company"
+        },
+        {
+          "database_id": 144,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_category_user"
+        },
+        {
+          "database_id": 143,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_company"
+        },
+        {
+          "database_id": 142,
+          "model": "ir.access",
+          "xml_id": "eoc_demo_asset_register.access_asset_user"
+        },
+        {
+          "database_id": 79,
+          "model": "ir.actions.act_window",
+          "xml_id": "eoc_demo_asset_register.action_asset_register"
+        },
+        {
+          "database_id": 67,
+          "model": "ir.ui.menu",
+          "xml_id": "eoc_demo_asset_register.menu_asset_register"
+        },
+        {
+          "database_id": 187,
+          "model": "ir.ui.view",
+          "xml_id": "eoc_demo_asset_register.view_asset_form"
+        },
+        {
+          "database_id": 186,
+          "model": "ir.ui.view",
+          "xml_id": "eoc_demo_asset_register.view_asset_list"
+        },
+        {
+          "database_id": 188,
+          "model": "ir.ui.view",
+          "xml_id": "eoc_demo_asset_register.view_asset_search"
+        },
+        {
+          "database_id": 15,
+          "model": "res.groups",
+          "xml_id": "eoc_demo_asset_register.group_asset_register_user"
+        }
+      ]
+    },
+    "status": "PASS",
+    "user_count": 2
+  },
+  "business_rules": {
+    "allowed": [
+      "create_draft",
+      "read_same_company",
+      "write_name_and_amount",
+      "activate",
+      "retire",
+      "same_reference_in_different_companies",
+      "company_isolated_search"
+    ],
+    "business": "direct ORM through authorized ordinary users",
+    "installed_module": {
+      "latest_version": "20.0.1.0.0",
+      "name": "eoc_demo_asset_register",
+      "state": "installed"
+    },
+    "rejections": [
+      {
+        "assertion": "duplicate_reference_create",
+        "exception": "UniqueViolation"
+      },
+      {
+        "assertion": "negative_amount_create",
+        "exception": "ValidationError"
+      },
+      {
+        "assertion": "negative_amount_write",
+        "exception": "ValidationError"
+      },
+      {
+        "assertion": "draft_to_retired",
+        "exception": "ValidationError"
+      },
+      {
+        "assertion": "foreign_direct_read",
+        "exception": "AccessError"
+      },
+      {
+        "assertion": "foreign_direct_write",
+        "exception": "AccessError"
+      },
+      {
+        "assertion": "foreign_direct_create",
+        "exception": "AccessError"
+      },
+      {
+        "assertion": "unassigned_read",
+        "exception": "AccessError"
+      },
+      {
+        "assertion": "operator_unlink",
+        "exception": "AccessError"
+      },
+      {
+        "assertion": "operator_reassignment",
+        "exception": "ValidationError"
+      },
+      {
+        "assertion": "foreign_company_from_stored_default:eoc.demo.asset",
+        "exception": "AccessError",
+        "forbidden_rows_found": 0,
+        "resolved_default_company": 5,
+        "selected_company": 4
+      },
+      {
+        "assertion": "foreign_company_from_stored_default:eoc.demo.asset.category",
+        "exception": "AccessError",
+        "forbidden_rows_found": 0,
+        "resolved_default_company": 5,
+        "selected_company": 4
+      },
+      {
+        "assertion": "active_to_draft",
+        "exception": "ValidationError"
+      },
+      {
+        "assertion": "retired_to_active",
+        "exception": "ValidationError"
+      },
+      {
+        "assertion": "duplicate_reference_write",
+        "exception": "UniqueViolation"
+      }
+    ],
+    "status": "PASS",
+    "ui": {
+      "actions": [
+        {
+          "id": 79,
+          "xml_id": "eoc_demo_asset_register.action_asset_register"
+        }
+      ],
+      "authorized_operator_menu_ids": [
+        67
+      ],
+      "menus": [
+        {
+          "id": 67,
+          "xml_id": "eoc_demo_asset_register.menu_asset_register"
+        }
+      ],
+      "scope": "server-side compiled views, action references, and effective ordinary-user menu visibility",
+      "ungrouped_operator_menu_ids": [],
+      "views": [
+        {
+          "id": 187,
+          "type": "form",
+          "xml_id": "eoc_demo_asset_register.view_asset_form"
+        },
+        {
+          "id": 186,
+          "type": "list",
+          "xml_id": "eoc_demo_asset_register.view_asset_list"
+        },
+        {
+          "id": 188,
+          "type": "search",
+          "xml_id": "eoc_demo_asset_register.view_asset_search"
+        }
+      ]
+    }
+  },
+  "clean_install": {
+    "native_method_count": 9,
+    "native_methods": [
+      "TestAssetRegister.test_action_and_views",
+      "TestAssetRegister.test_company_creation_and_immutability",
+      "TestAssetRegister.test_company_relations",
+      "TestAssetRegister.test_currency_precision_and_negative_amount",
+      "TestAssetRegister.test_fields_and_draft_defaults",
+      "TestAssetRegister.test_lifecycle_direct_and_buttons",
+      "TestAssetRegister.test_mixed_lifecycle_batch_is_rejected",
+      "TestAssetRegister.test_ordinary_users_and_selected_companies",
+      "TestAssetRegister.test_reference_unique_per_company"
+    ],
+    "odoo_test_totals": [
+      [
+        0,
+        0,
+        11
+      ]
+    ]
+  },
+  "commands": [
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux version --format '{{json .}}'",
+      "duration_seconds": 0.016,
+      "exit_code": 0,
+      "log": "docker-version.log",
+      "log_sha256": "3441e6021e276fda8c67f0842ceda0f5feb889965f37940cfd5f1f0805950282",
+      "name": "docker-version",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/docker-version.txt",
+      "published_log_sha256": "3441e6021e276fda8c67f0842ceda0f5feb889965f37940cfd5f1f0805950282",
+      "started_at_utc": "2026-12-15T03:59:38.330686+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi version",
+      "duration_seconds": 0.058,
+      "exit_code": 0,
+      "log": "compose-version.log",
+      "log_sha256": "6d6841c290e7d1c4949f660c36aa44d8b6e7fd931ab9d7c499006f4859b3ba21",
+      "name": "compose-version",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/compose-version.txt",
+      "published_log_sha256": "6d6841c290e7d1c4949f660c36aa44d8b6e7fd931ab9d7c499006f4859b3ba21",
+      "started_at_utc": "2026-12-15T03:59:38.346885+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi up -d --wait db",
+      "duration_seconds": 0.608,
+      "exit_code": 0,
+      "log": "database-service.log",
+      "log_sha256": "45c7acb053d12c45546e3cf529adb2745a75a5f601c7f8ebb1a7fa58b09ff239",
+      "name": "database-service",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/database-service.txt",
+      "published_log_sha256": "45c7acb053d12c45546e3cf529adb2745a75a5f601c7f8ebb1a7fa58b09ff239",
+      "started_at_utc": "2026-12-15T03:59:38.405074+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi exec -T db psql -X -tA -U eoc_qa -d postgres --no-password -v ON_ERROR_STOP=1 -c 'SHOW server_version'",
+      "duration_seconds": 0.111,
+      "exit_code": 0,
+      "log": "database-version.log",
+      "log_sha256": "b19faade358f8458c4d7fa851b692e4faacf868c2febf664f3d9e8a685622d54",
+      "name": "database-version",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/database-version.txt",
+      "published_log_sha256": "b19faade358f8458c4d7fa851b692e4faacf868c2febf664f3d9e8a685622d54",
+      "started_at_utc": "2026-12-15T03:59:39.013293+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi exec -T db psql -X -tA -U eoc_qa -d postgres --no-password -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM pg_database WHERE datname = '\"'\"'eoc_p61f_asset_hvvhdi_cc82dac6af54'\"'\"''",
+      "duration_seconds": 0.082,
+      "exit_code": 0,
+      "log": "assert-empty-db.log",
+      "log_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "name": "assert-empty-db",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/assert-empty-db.txt",
+      "published_log_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "started_at_utc": "2026-12-15T03:59:39.124095+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T odoo --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_cc82dac6af54 --stop-after-init -i eoc_demo_asset_register --test-tags /eoc_demo_asset_register",
+      "duration_seconds": 12.217,
+      "exit_code": 0,
+      "log": "clean-install-tests.log",
+      "log_sha256": "3b701c32c7cded082debd39289246e33785c9a94e9a738e8e4bdac604173941c",
+      "name": "clean-install-tests",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/clean-install-tests.txt",
+      "published_log_sha256": "3b701c32c7cded082debd39289246e33785c9a94e9a738e8e4bdac604173941c",
+      "started_at_utc": "2026-12-15T03:59:39.205919+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T -e EOC_QA_OPER=business odoo shell --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_cc82dac6af54 < staged-fixed-QA-script",
+      "duration_seconds": 1.49,
+      "exit_code": 0,
+      "log": "business-direct-orm.log",
+      "log_sha256": "100e3e0c4001362d995388cac133b73592e280d1006b8bf5ea6c8ad0a77c83b5",
+      "name": "business-direct-orm",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/business-direct-orm.txt",
+      "published_log_sha256": "100e3e0c4001362d995388cac133b73592e280d1006b8bf5ea6c8ad0a77c83b5",
+      "started_at_utc": "2026-12-15T03:59:51.425215+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T -e EOC_QA_OPER=concurrency odoo shell --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_cc82dac6af54 < staged-fixed-QA-script",
+      "duration_seconds": 1.219,
+      "exit_code": 0,
+      "log": "concurrency.log",
+      "log_sha256": "831f11e6c647155531d5f5f7b4420483b5e298c0ee8b176b855bb8989b693575",
+      "name": "concurrency",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/concurrency.txt",
+      "published_log_sha256": "831f11e6c647155531d5f5f7b4420483b5e298c0ee8b176b855bb8989b693575",
+      "started_at_utc": "2026-12-15T03:59:52.915632+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T -e EOC_QA_OPER=seed odoo shell --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_cc82dac6af54 < staged-fixed-QA-script",
+      "duration_seconds": 1.464,
+      "exit_code": 0,
+      "log": "seed-and-read-nonempty.log",
+      "log_sha256": "470856d35f188bf03f46c045509e8e4674fa5c0ddad6675fbf4cb013a9cb2b59",
+      "name": "seed-and-read-nonempty",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/seed-and-read-nonempty.txt",
+      "published_log_sha256": "470856d35f188bf03f46c045509e8e4674fa5c0ddad6675fbf4cb013a9cb2b59",
+      "started_at_utc": "2026-12-15T03:59:54.135105+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T odoo --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_cc82dac6af54 --stop-after-init -u eoc_demo_asset_register --test-tags /eoc_demo_asset_register",
+      "duration_seconds": 2.134,
+      "exit_code": 0,
+      "log": "module-upgrade-tests.log",
+      "log_sha256": "b2a85f82f0ae96d3d08e51a1f9cc68a4c7140b1021e9f945c19b2af3151c4215",
+      "name": "module-upgrade-tests",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/module-upgrade-tests.txt",
+      "published_log_sha256": "b2a85f82f0ae96d3d08e51a1f9cc68a4c7140b1021e9f945c19b2af3151c4215",
+      "started_at_utc": "2026-12-15T03:59:55.600625+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T -e EOC_QA_OPER=after odoo shell --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_cc82dac6af54 < staged-fixed-QA-script",
+      "duration_seconds": 1.075,
+      "exit_code": 0,
+      "log": "post-upgrade-persistence.log",
+      "log_sha256": "d13ca4421ab47c3a93b164abff0d35f02a6293345522022caa7ae74440e02fd2",
+      "name": "post-upgrade-persistence",
+      "published_full_sanitized_log": true,
+      "published_log": "cc82dac6af54/post-upgrade-persistence.txt",
+      "published_log_sha256": "d13ca4421ab47c3a93b164abff0d35f02a6293345522022caa7ae74440e02fd2",
+      "started_at_utc": "2026-12-15T03:59:57.735588+00:00"
+    }
+  ],
+  "compose": "Docker Compose version v5.1.4",
+  "compose_project": "eoc_p61f_native_hvvhdi",
+  "concurrency": {
+    "authorized_actor": {
+      "company_ids": [
+        6,
+        7
+      ],
+      "superuser": false,
+      "user_id": 11
+    },
+    "database": "eoc_p61f_asset_hvvhdi_cc82dac6af54",
+    "fixture_namespace": "EOC-RACE-207ae9b96203",
+    "scenario_count": 4,
+    "scenarios": [
+      {
+        "contender_connection": {
+          "backend_pid": 9530,
+          "isolation": "repeatable read",
+          "snapshot": {
+            "company_id": 6,
+            "name": "Race asset simultaneous_activation",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_activation",
+            "state": "draft"
+          },
+          "xid": 1556
+        },
+        "contender_finished_before_first_commit": true,
+        "contender_result": {
+          "business_error": false,
+          "constraint": null,
+          "error_type": "LockError",
+          "framework_lock_conflict": true,
+          "message": "Cannot grab a lock on records",
+          "sqlstate": null,
+          "status": "REJECTED"
+        },
+        "final": {
+          "company_id": 6,
+          "name": "Race asset simultaneous_activation",
+          "purchase_amount": 125.5,
+          "reference": "EOC-RACE-207ae9b96203-simultaneous_activation",
+          "state": "active"
+        },
+        "fresh_duplicate_replay": {
+          "business_error": true,
+          "constraint": null,
+          "error_type": "ValidationError",
+          "framework_lock_conflict": false,
+          "message": "Assets can only move from Draft to Active to Retired.",
+          "sqlstate": null,
+          "status": "REJECTED"
+        },
+        "id": "simultaneous_activation",
+        "incumbent_connection": {
+          "backend_pid": 9529,
+          "isolation": "repeatable read",
+          "snapshot": {
+            "company_id": 6,
+            "name": "Race asset simultaneous_activation",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-207ae9b96203-simultaneous_activation",
+            "state": "draft"
+          },
+          "xid": 1555
+        },
+        "incumbent_result": {
+          "result": "active",
+          "status": "COMMITTED"
+        },
+        "observed_postgresql_blocker": false,
+        "status": "PASS"
+      },
+      {
+        "contender_connection": {
+          "backend_pid": 9531,
+          "isolation": "repeatable read",
+          "snapshot": 0,
+          "xid": 1559
+        },
+        "contender_finished_before_first_commit": false,
+        "contender_result": {
+          "business_error": false,
+          "constraint": "eoc_demo_asset_company_reference_unique",
+          "error_type": "UniqueViolation",
+          "framework_lock_conflict": false,
+          "message": "duplicate key value violates unique constraint \"eoc_demo_asset_company_reference_unique\"",
+          "sqlstate": "23505",
+          "status": "REJECTED"
+        },
+        "final": {
+          "company_a_reference_count": 1,
+          "company_b_record_id": 15,
+          "company_b_reference_count": 1
+        },
+        "id": "simultaneous_reference_create",
+        "incumbent_connection": {
+          "backend_pid": 9529,
+          "isolation": "repeatable read",
+          "snapshot": 0,
+          "xid": 1558
+        },
+        "incumbent_result": {
+          "result": 13,
+          "status": "COMMITTED"
+        },
+        "observed_postgresql_blocker": true,
+        "status": "PASS"
+      },
+      {
+        "after_race": {
+          "company_id": 6,
+          "name": "Race asset activation_then_retirement",
+          "purchase_amount": 125.5,
+          "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+          "state": "active"
+        },
+        "contender_connection": {
+          "backend_pid": 9529,
+          "isolation": "repeatable read",
+          "snapshot": {
+            "company_id": 6,
+            "name": "Race asset activation_then_retirement",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+            "state": "draft"
+          },
+          "xid": 1563
+        },
+        "contender_finished_before_first_commit": true,
+        "contender_result": {
+          "business_error": false,
+          "constraint": null,
+          "error_type": "LockError",
+          "framework_lock_conflict": true,
+          "message": "Cannot grab a lock on records",
+          "sqlstate": null,
+          "status": "REJECTED"
+        },
+        "explicit_retry_after_serialized_race": "retired",
+        "final": {
+          "company_id": 6,
+          "name": "Race asset activation_then_retirement",
+          "purchase_amount": 125.5,
+          "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+          "state": "retired"
+        },
+        "forbidden_reactivation": {
+          "business_error": true,
+          "constraint": null,
+          "error_type": "ValidationError",
+          "framework_lock_conflict": false,
+          "message": "Assets can only move from Draft to Active to Retired.",
+          "sqlstate": null,
+          "status": "REJECTED"
+        },
+        "id": "activation_then_retirement",
+        "incumbent_connection": {
+          "backend_pid": 9531,
+          "isolation": "repeatable read",
+          "snapshot": {
+            "company_id": 6,
+            "name": "Race asset activation_then_retirement",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+            "state": "draft"
+          },
+          "xid": 1562
+        },
+        "incumbent_result": {
+          "result": "active",
+          "status": "COMMITTED"
+        },
+        "observed_postgresql_blocker": false,
+        "status": "PASS"
+      },
+      {
+        "contender_connection": {
+          "backend_pid": 9530,
+          "isolation": "repeatable read",
+          "snapshot": {
+            "company_id": 6,
+            "name": "Race asset concurrent_disjoint_update",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-207ae9b96203-concurrent_disjoint_update",
+            "state": "draft"
+          },
+          "xid": 1568
+        },
+        "contender_finished_before_first_commit": false,
+        "contender_result": {
+          "business_error": false,
+          "constraint": null,
+          "error_type": "SerializationFailure",
+          "framework_lock_conflict": false,
+          "message": "could not serialize access due to concurrent update",
+          "sqlstate": "40001",
+          "status": "REJECTED"
+        },
+        "explicit_retry_after_serialization": 876.5,
+        "final": {
+          "company_id": 6,
+          "name": "Concurrent updated name",
+          "purchase_amount": 876.5,
+          "reference": "EOC-RACE-207ae9b96203-concurrent_disjoint_update",
+          "state": "draft"
+        },
+        "id": "concurrent_disjoint_update",
+        "incumbent_connection": {
+          "backend_pid": 9531,
+          "isolation": "repeatable read",
+          "snapshot": {
+            "company_id": 6,
+            "name": "Race asset concurrent_disjoint_update",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-207ae9b96203-concurrent_disjoint_update",
+            "state": "draft"
+          },
+          "xid": 1567
+        },
+        "incumbent_result": {
+          "result": "Concurrent updated name",
+          "status": "COMMITTED"
+        },
+        "observed_postgresql_blocker": true,
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "database_name": "eoc_p61f_asset_hvvhdi_cc82dac6af54",
+  "docker": {
+    "Client": {
+      "ApiVersion": "1.54",
+      "Arch": "arm64",
+      "BuildTime": "Wed Jun  3 17:59:08 2026",
+      "Context": "desktop-linux",
+      "DefaultAPIVersion": "1.54",
+      "GitCommit": "d1c06ef",
+      "GoVersion": "go1.26.4",
+      "Os": "darwin",
+      "Version": "29.5.3"
+    },
+    "Server": {
+      "ApiVersion": "1.54",
+      "Arch": "arm64",
+      "BuildTime": "2026-06-03T18:00:14.000000000+00:00",
+      "Components": [
+        {
+          "Details": {
+            "ApiVersion": "1.54",
+            "Arch": "arm64",
+            "BuildTime": "Wed Jun  3 18:00:14 2026",
+            "Experimental": "false",
+            "GitCommit": "285b471",
+            "GoVersion": "go1.26.4",
+            "KernelVersion": "6.12.76-linuxkit",
+            "MinAPIVersion": "1.40",
+            "Module": "github.com/moby/moby/v2",
+            "ModuleVersion": "v2.0.0+unknown",
+            "Os": "linux"
+          },
+          "Name": "Engine",
+          "Version": "29.5.3"
+        },
+        {
+          "Details": {
+            "GitCommit": "193637f7ee8ae5f5aa5248f49e7baa3e6164966e"
+          },
+          "Name": "containerd",
+          "Version": "v2.2.4"
+        },
+        {
+          "Details": {
+            "GitCommit": "v1.3.5-0-g488fc13e"
+          },
+          "Name": "runc",
+          "Version": "1.3.5"
+        },
+        {
+          "Details": {
+            "GitCommit": "de40ad0"
+          },
+          "Name": "docker-init",
+          "Version": "0.19.0"
+        }
+      ],
+      "GitCommit": "285b471",
+      "GoVersion": "go1.26.4",
+      "KernelVersion": "6.12.76-linuxkit",
+      "MinAPIVersion": "1.40",
+      "Os": "linux",
+      "Platform": {
+        "Name": "Docker Desktop 4.78.0 (229452)"
+      },
+      "Version": "29.5.3"
+    }
+  },
+  "docker_context": "desktop-linux",
+  "edition": "Community",
+  "execution_actor": "authorized local Docker operator",
+  "host_ports": [],
+  "module_inventory": {
+    "files": {
+      "README.md": "dfb3337824c0d1ddc1052b6e99a1c4c81f3b31f00d4a307468e3bdfd12531547",
+      "__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+      "__manifest__.py": "0281492795e7c06e60f944ec49cda2c9849f17ed7c2301056a01d25948426330",
+      "models/__init__.py": "750c89a153279b98a817de69b73ee659aec90a8211c5d218a85db70458bb14fe",
+      "models/asset.py": "7813091617ef79acf31dd88e974fc8db1a09c60ba981889ea8ae1ed75cbeae4a",
+      "models/asset_category.py": "48a23af389c2aa37f59529a94e39856631b8144df64a48f9372ee69703cbad75",
+      "security/asset_register_groups.xml": "358524a87260ff3a0f073407af84a83bcc738a849ce387018e717b7b58e4d590",
+      "security/ir.access.csv": "cc34d5b177f2f12d1548929c59ae31efef802295abdd2711a951c1e437891708",
+      "tests/__init__.py": "f6ad578399f8271e95bf10e3ccaee86262a33b977a69e9956c225cbf3eb07410",
+      "tests/test_asset_register.py": "f8af8742524111c348346e16613061709117f2e26173d8981de0ed01659a3b7c",
+      "views/asset_views.xml": "c5dafed6c0efe04b952745a1fc243ea20c3625c9e6ba72354dcc3806e7f43bf1"
+    },
+    "module": "eoc_demo_asset_register",
+    "sha256": "bca1d628f7fc4199849daceb1e15aae8d676479011862876dd24a73676536d1c"
+  },
+  "native_qa_launcher_attempt": "For V3 the native QA child withheld execution because required role and capability evidence was missing. The user-authorized operator executed the fixed launcher. An earlier V2 native shell attempt had no access to the Docker daemon.",
+  "persistence_status": "PASS",
+  "pinned_source": {
+    "source_archive_sha256": "a0d63077eeaea9f734156587530147335fba631361a268f71978128c9a8d7c1b",
+    "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "status": "PASS",
+    "tree_roots": [
+      "odoo",
+      "addons",
+      "odoo-bin"
+    ],
+    "verified_git_blobs_and_modes": 51140
+  },
+  "postgres_version": "16.16",
+  "status": "PASS",
+  "upgrade": {
+    "native_method_count": 9,
+    "native_methods": [
+      "TestAssetRegister.test_action_and_views",
+      "TestAssetRegister.test_company_creation_and_immutability",
+      "TestAssetRegister.test_company_relations",
+      "TestAssetRegister.test_currency_precision_and_negative_amount",
+      "TestAssetRegister.test_fields_and_draft_defaults",
+      "TestAssetRegister.test_lifecycle_direct_and_buttons",
+      "TestAssetRegister.test_mixed_lifecycle_batch_is_rejected",
+      "TestAssetRegister.test_ordinary_users_and_selected_companies",
+      "TestAssetRegister.test_reference_unique_per_company"
+    ],
+    "odoo_test_totals": [
+      [
+        0,
+        0,
+        9
+      ]
+    ]
+  },
+  "validation_scripts": {
+    "concurrency.py": "cad53f7d081bc9778a8a8aab5f835dae5962b29a4d18630eda4d613154b8b10e",
+    "oracle.py": "faa8e4463170b45e2a7f581419a51acacd0ffa61326f5d90090c26c1f3fe29a0",
+    "runtime.py": "026cc3c2a02aa7087af3a68b22ca99b9a0abc5b2996cc6b9ed855703f9f21c4a"
+  }
+}

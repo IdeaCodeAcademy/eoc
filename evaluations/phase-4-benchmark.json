@@ -1,0 +1,67 @@
+{
+  "body_reduction_percent": 97.12,
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8"
+  },
+  "estimation": "ceiling of UTF-8 bytes / 4; no provider tokenizer",
+  "exhaustive": {
+    "body_units": 22273,
+    "context": {
+      "median_ms": 35.144,
+      "p95_ms": 35.618
+    },
+    "context_units": 31455,
+    "load": {
+      "median_ms": 2.8,
+      "p95_ms": 2.905
+    },
+    "loaded_resources": 3,
+    "loaded_skills": 48,
+    "peak_python_bytes": 1411976
+  },
+  "initialize_registry": {
+    "median_ms": 3.61,
+    "p95_ms": 3.761
+  },
+  "materialize_level_1_metadata": {
+    "median_ms": 0.008,
+    "p95_ms": 0.008
+  },
+  "memory_measurement": "tracemalloc peak bytes in a separate single run per mode; Python allocations only",
+  "percentile": "nearest rank p95",
+  "progressive": {
+    "body_units": 641,
+    "context": {
+      "median_ms": 35.148,
+      "p95_ms": 35.728
+    },
+    "context_units": 6309,
+    "load": {
+      "median_ms": 0.06,
+      "p95_ms": 0.062
+    },
+    "loaded_resources": 0,
+    "loaded_skills": 1,
+    "peak_python_bytes": 2266468
+  },
+  "resolve_dependencies": {
+    "median_ms": 0.005,
+    "p95_ms": 0.006
+  },
+  "samples_per_stage": 40,
+  "scope": "Same request and target. Exhaustive materialization combines the existing packet with all registered bodies and resources without a final budget gate. Progressive EOC context applies the requested gate. Body-only comparison uses identical joining and excludes wrappers in both modes.",
+  "select_metadata": {
+    "median_ms": 0.932,
+    "p95_ms": 1.035
+  },
+  "whole_packet_reduction_percent": 79.94,
+  "workload": {
+    "budget": 8000,
+    "edition": "community",
+    "query": "Add a computed monetary field to purchase.order",
+    "task": "backend",
+    "version": "20.0"
+  }
+}

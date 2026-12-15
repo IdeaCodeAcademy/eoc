@@ -1,0 +1,17 @@
+{
+  "task_id": "DEMO-PO-05",
+  "project_id": "sample-approval",
+  "target_version": "20.0",
+  "target_edition": "community",
+  "objective": "Compare standard amount-based purchase approval before proposing customization.",
+  "requirements": ["Capture buyer and manager behavior around the approved amount for the fictional company."],
+  "acceptance_criteria": [
+    {"id": "AC-01", "description": "Describe below, equal and above threshold cases for a buyer.", "status": "UNRESOLVED", "required": true}
+  ],
+  "assumptions": ["The task is a planning example with synthetic data."],
+  "status": "ANALYZING",
+  "completion_scope": "analysis",
+  "related_rules": ["EOC-AI-001", "EOC-AI-002"],
+  "selected_skills": ["odoo-requirement-analysis"],
+  "recommended_next_action": "Collect authorized standard source pointers and confirm the decision boundary."
+}

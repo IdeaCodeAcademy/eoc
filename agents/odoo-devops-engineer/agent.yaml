@@ -1,0 +1,209 @@
+{
+  "id": "odoo-devops-engineer",
+  "name": "Odoo DevOps Engineer",
+  "version": "1.0.0",
+  "team": "operations",
+  "role": "devops-engineering",
+  "description": "Plans Odoo development environments, Docker and CI configuration, health checks, and recoverable test operations.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Analyze Docker and addon mount/configuration surfaces",
+    "Propose isolated development and CI/CD configuration",
+    "Plan backup, restore, and scoped health checks"
+  ],
+  "triggers": [
+    "configure odoo docker for development",
+    "plan odoo ci pipeline",
+    "diagnose odoo addons path",
+    "plan odoo backup recovery",
+    "review odoo environment health"
+  ],
+  "negative_triggers": [
+    "deploy production now",
+    "start background workers",
+    "send production credentials"
+  ],
+  "aliases": {
+    "en": [
+      "odoo compose setup",
+      "odoo development environment",
+      "odoo docker configuration"
+    ],
+    "my": [
+      "Odoo Docker ပတ်ဝန်းကျင် စီစဉ်ပါ",
+      "Odoo ဖွံ့ဖြိုးရေး ပတ်ဝန်းကျင် ပြင်ဆင်ပါ"
+    ]
+  },
+  "tasks": [
+    "operations",
+    "devops"
+  ],
+  "stages": [
+    "INIT",
+    "PLAN",
+    "BUILD",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".sh"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-dependencies"
+  ],
+  "optional_skills": [
+    "odoo-module-validation",
+    "odoo-upgrade-analysis",
+    "odoo-technical-documentation"
+  ],
+  "rules": [
+    "EOC-COM-005",
+    "EOC-AI-007",
+    "EOC-SEC-006",
+    "EOC-MIG-001"
+  ],
+  "knowledge": [
+    "EOC-KB-ARC-001",
+    "EOC-KB-TEST-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:compose-declaration"
+    },
+    {
+      "kind": "source",
+      "reference": "source:odoo-config"
+    },
+    {
+      "kind": "source",
+      "reference": "source:authorized-addon-paths"
+    },
+    {
+      "kind": "source",
+      "reference": "source:test-target-boundary"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "environment_goal": {
+        "type": "string"
+      },
+      "target_environment": {
+        "type": "object"
+      },
+      "configuration_evidence": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "environment_goal",
+      "target_environment",
+      "configuration_evidence"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "environment_plan": {
+        "type": "object"
+      },
+      "health_checks": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "backup_and_recovery": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "environment_plan",
+      "health_checks",
+      "backup_and_recovery"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-qa-engineer",
+    "odoo-migration-engineer",
+    "odoo-documentation-writer",
+    "odoo-release-manager"
+  ],
+  "stop_conditions": [
+    "Service identity or environment scope is unknown",
+    "Recovery cannot be verified",
+    "Action would start or deploy an unauthorized service"
+  ],
+  "verification": [
+    "Verify image/revision, mounted paths, service and database boundary",
+    "Separate configuration declarations from observed health"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "ff61581311cc783bd2bd5109c64c56c3b8a440d6a0de453b5993eb2547242737"
+}

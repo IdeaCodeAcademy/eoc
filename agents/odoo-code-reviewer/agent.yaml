@@ -1,0 +1,210 @@
+{
+  "id": "odoo-code-reviewer",
+  "name": "Odoo Code Reviewer",
+  "version": "1.0.0",
+  "team": "quality",
+  "role": "code-review",
+  "description": "Reviews an actual Odoo diff against requirements, engineering rules, verified source, and regression coverage.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Review proposed diff and applicable requirements",
+    "Assess correctness, maintainability, upgrade compatibility and test coverage",
+    "Report prioritized evidence-backed findings and review provenance"
+  ],
+  "triggers": [
+    "review a proposed custom module",
+    "review this merge request",
+    "review an odoo diff",
+    "review proposed odoo change"
+  ],
+  "negative_triggers": [
+    "review release readiness",
+    "implement backend patch",
+    "multi-company visibility issue"
+  ],
+  "aliases": {
+    "en": [
+      "odoo code review",
+      "review addon patch",
+      "review proposed module"
+    ],
+    "my": [
+      "Odoo ပြင်ဆင်ချက်ကို ပြန်လည်စစ်ဆေးပါ",
+      "Odoo merge request စစ်ဆေးပါ"
+    ]
+  },
+  "tasks": [
+    "review"
+  ],
+  "stages": [
+    "REVIEW",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py",
+    ".xml",
+    ".js",
+    ".csv"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-code-review"
+  ],
+  "optional_skills": [
+    "odoo-impact-analysis",
+    "odoo-security-review",
+    "odoo-regression-testing"
+  ],
+  "rules": [
+    "EOC-GIT-003",
+    "EOC-AI-003",
+    "EOC-ODO-007",
+    "EOC-TEST-003",
+    "EOC-MIG-002"
+  ],
+  "knowledge": [
+    "EOC-KB-INH-001",
+    "EOC-KB-TEST-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:actual-diff"
+    },
+    {
+      "kind": "source",
+      "reference": "source:base-revision"
+    },
+    {
+      "kind": "source",
+      "reference": "source:candidate-revision"
+    },
+    {
+      "kind": "source",
+      "reference": "source:criteria"
+    },
+    {
+      "kind": "source",
+      "reference": "source:observed-test-evidence"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "DENIED",
+    "workspace_edit": "DENIED",
+    "test_generation": "ALLOWED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "test_generation",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "code_proposal",
+    "workspace_edit",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "diff": {
+        "type": "object"
+      },
+      "criteria": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "review_provenance": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "objective",
+      "diff",
+      "criteria",
+      "review_provenance"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "coverage": {
+        "type": "object"
+      },
+      "review_provenance": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "findings",
+      "coverage",
+      "review_provenance"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-backend-developer",
+    "odoo-frontend-developer",
+    "odoo-security-reviewer",
+    "odoo-qa-engineer",
+    "odoo-release-manager"
+  ],
+  "stop_conditions": [
+    "Reviewed diff or applicable base is unavailable",
+    "Mandatory criterion or affected behavior cannot be traced"
+  ],
+  "verification": [
+    "Include severity, location, evidence, impact, correction and regression case in each finding",
+    "Disclose same-session, separate-session, separate-model, human or validator provenance accurately"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "61831b89c51b4464b61a5af363ee26a9f6353e044bcc63cd91a76dcfa44124a4"
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{HASH}}'; base-uri 'none'; form-action 'none'">
+<title>Compatibility matrix · Everything Odoo Code</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#f4f6fa;--panel:#fff;--ink:#16273f;--soft:#54647a;--stroke:#dce2eb;--tint:#edf2f8;--link:#3252b0;--pale:#eaf0ff;--green:#087254;--leaf:#e3f6ed;--red:#a32f3a;--rose:#ffeaed;--gold:#825005;--sand:#fff3d9;--violet:#6b389a;--lilac:#f3ebfd;margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body.dark{color-scheme:dark;--bg:#101824;--panel:#192538;--ink:#f1f5fb;--soft:#b3c1d6;--stroke:#33445c;--tint:#233248;--link:#a4bbff;--pale:#23375f;--green:#88e6bf;--leaf:#173f35;--red:#ffacb4;--rose:#542936;--gold:#f7ce81;--sand:#48391e;--violet:#d4afff;--lilac:#402954}
+.wrap{width:min(1240px,94%);margin:auto}header{background:var(--panel);border-bottom:1px solid var(--stroke)}
+header .wrap,.line,.tools,.brand,.summary,.barhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding-block:17px}.brand{font-weight:730;font-size:17px;letter-spacing:-.3px;justify-content:start}.brand svg{width:32px;height:32px}.brand small{color:var(--soft);font-weight:510;font-size:13px;letter-spacing:0}
+button,input,select{color:inherit;font:inherit;background:var(--panel);border:1px solid var(--stroke);border-radius:8px;padding:9px 11px;min-width:0;max-width:100%}button,summary,select{cursor:pointer}button:hover,select:hover{border-color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+button{font-weight:620;font-size:13px}button svg{height:16px;width:16px;vertical-align:-3px;margin-right:6px;stroke:currentColor;fill:none;stroke-width:1.8}.tools{gap:7px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,3.5vw,41px);letter-spacing:-.045em;line-height:1.15;margin:3px 0 8px}h2{font-size:20px;letter-spacing:-.025em}.muted,footer,.count{color:var(--soft);font-size:13px}.intro{padding:32px 0 22px}.kicker{color:var(--link);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:740}.intro p{color:var(--soft);font-size:15px}
+.chip{background:var(--tint);color:var(--soft);border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em;padding:4px 8px;display:inline-flex;gap:5px;align-items:center;line-height:1.45;white-space:nowrap}
+.chip:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:100%}.chip.PASS{color:var(--green);background:var(--leaf)}.chip.FAIL{color:var(--red);background:var(--rose)}.chip.PARTIAL{color:var(--gold);background:var(--sand)}.chip.BLOCKED{color:var(--violet);background:var(--lilac)}.chip.UNVERIFIED{color:var(--link);background:var(--pale)}
+.intro .chip{padding:7px 11px;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+section,.metric{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;min-width:0;box-shadow:0 1px 2px #16273f05}
+.metric{padding:18px}.metric>strong{display:block;letter-spacing:-.04em;font-size:30px;line-height:1.25;margin:6px 0}.metric .label{font-weight:650;font-size:14px}.meter{border-radius:5px;overflow:hidden;height:6px;background:var(--tint);display:flex;margin:12px 0 0}.meter i{background:var(--link)}
+section{margin-top:18px;padding:21px}.filters{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr 1fr auto;gap:9px;margin:18px 0}
+#reset{background:var(--tint);border-color:transparent}.heads,.record>summary{display:grid;grid-template-columns:1.46fr 1.2fr 1fr 1fr 1fr 1fr 1fr 1.15fr;gap:10px;align-items:center;list-style:none;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}.heads{background:var(--bg);padding:11px 10px;color:var(--soft);font-size:12px;font-weight:600;border-radius:8px}.record{border-bottom:1px solid var(--stroke)}.record:last-child{border:0}.record>summary{padding:15px 10px}.record>summary:hover,.record[open]>summary{background:var(--bg)}.record strong{font-size:15px;display:block}.record .release{display:flex;gap:9px;align-items:center}.release:before{content:"";width:7px;height:7px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(-45deg);flex:none;margin:0 1px 0 0}.record[open]>summary .release:before{transform:rotate(45deg)}.record .tagline,.record small{display:block;font-size:12px;color:var(--soft);font-weight:460}
+.record>summary .field:before{display:none}.record .content{padding:14px 12px 19px;overflow-wrap:anywhere}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:14px 0}.checks .line{border-radius:7px;padding:9px;background:var(--bg);font-size:13px}.message{background:var(--sand);color:var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.code{margin-top:12px;color:var(--link);font-weight:600}pre{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:420px;overflow:auto;padding:12px;border-radius:9px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.duo .record>summary{grid-template-columns:1fr auto;padding-left:0}.duo .record strong{font-size:14px}.duo .line{gap:7px}.empty{padding:20px 3px;color:var(--soft)}.scope{font-size:12px;color:var(--soft);margin-top:14px}.barhead{font-size:13px;margin-top:16px}.barhead span{color:var(--soft)}.split{margin:6px 0 8px;background:var(--tint);height:8px}.split i{background:var(--green)}#pairs .code{font-size:13px}.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#reconciliation>summary{color:var(--link);font-weight:640;padding-top:16px}.facts .chip{font-size:12px}.facts .chip:before{display:none}
+footer{padding:25px 0 32px}.summary{margin:12px 0;font-size:13px;color:var(--soft)}
+@media(max-width:1050px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.heads,.record>summary{gap:5px}.record>summary,.heads{padding-inline:4px}.chip{font-size:10px;padding:4px 6px}}
+@media(max-width:920px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.heads{display:none}.record>summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.record>summary .field:before{content:attr(data-label);display:block;color:var(--soft);font-size:12px;margin-bottom:4px}.record .release{grid-column:span 2}.record .field:last-child{grid-column:3;grid-row:1;justify-self:end}.record .field:last-child:before{display:none}.duo{grid-template-columns:1fr;gap:0}.duo .release{grid-column:auto}.duo .record>summary{gap:8px}.chip{font-size:11px}}
+@media(max-width:580px){.wrap{width:93%}header .wrap{padding-block:12px}.brand{font-size:15px;gap:7px}.brand small{display:none}.brand svg{width:25px;height:25px}.tools button{padding:7px 9px}.tools button svg{display:none}.intro{padding:22px 0 16px}.intro p{font-size:14px}.metric,section{padding:14px}.metric>strong{font-size:25px}.metric .label{font-size:13px}.metric .muted{font-size:12px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{grid-column:span 2}.filters button{grid-column:span 2;padding:7px}.record>summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 6px}.record .release{grid-column:1}.record .field:last-child{grid-column:2}.record .content{padding-inline:2px}section{margin-top:12px}.duo .record>summary{grid-template-columns:minmax(0,1fr) auto}.duo .record .chip{font-size:10px}.barhead{gap:3px}.record strong{font-size:14px}}
+@media print{body,body.dark{color-scheme:light;--bg:white;--ink:#111;--panel:white;--soft:#333;--stroke:#bbb;--link:#113469;--tint:white;--pale:white;--sand:white;--rose:white;--lilac:white;--leaf:white;--green:#093;--red:#700;--gold:#630;--violet:#414}header,.filters,.tools{display:none}.wrap{width:100%}.intro{padding:6px 0}.metric,section{border:none;padding:6px}.metrics{grid-template-columns:repeat(4,1fr)}.record>summary{break-inside:avoid}.chip{border:1px solid currentColor}pre{overflow:visible;max-height:none}.duo{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3555bc"/><path d="M8 9H24M8 16H20M8 23H24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="16" r="2" fill="#7ff0d6"/></svg>EOC <small id="product"></small></div>
+<div class="tools"><button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg><span>Dark mode</span></button><button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3H18V9 M6 18H3V9H21V18H18 M6 14H18V22H6Z"/></svg>Print</button></div>
+</div></header>
+<main class="wrap">
+<div class="line intro"><div><div class="kicker" id="eyebrow">Runtime validation</div><h1>Compatibility matrix</h1><p>Observed Odoo behavior, platform checks and unresolved evidence.</p></div><span class="chip BLOCKED">Production blocked</span></div>
+<div class="metrics" id="metrics"></div>
+<section>
+<div class="line"><h2>Odoo runtimes</h2><span class="count" id="count" aria-live="polite"></span></div>
+<div class="filters">
+<input type="search" id="search" placeholder="Search evidence" aria-label="Search evidence">
+<select id="version" aria-label="Odoo version"></select><select id="edition" aria-label="Edition"></select><select id="platform" aria-label="Platform"></select><select id="result" aria-label="Result"></select>
+<button id="reset">Reset filters</button>
+</div>
+<div class="heads" aria-hidden="true"><span>Release</span><span>Python / PG</span><span>Static</span><span>Install</span><span>Upgrade</span><span>Security</span><span>Browser</span><span>Overall</span></div>
+<div id="rows"></div>
+<p class="scope">Expand a row for the most recent run, including company isolation, concurrent transactions, preservation and transfer. Registry requirements are shown separately from observed versions.</p>
+</section>
+<div class="duo">
+<section><h2>Platform validation</h2><p class="muted">Host and container checks have separate scopes.</p><div id="platforms"></div></section>
+<section><h2>Source coverage</h2><p class="muted">Additional paired declarations in the original comparison set.</p><div id="pairs"></div><p class="scope">Green indicates paired static declarations. Other entries still need evidence. The source samples are incomplete.</p></section>
+</div>
+<section>
+<h2>Static and runtime evidence</h2><p class="muted">Decisions apply only to tested cases at the recorded revision.</p>
+<div class="facts" id="facts"></div><details id="reconciliation"><summary>Review evidence by finding</summary><div id="findings" class="duo"></div></details>
+</section>
+</main>
+<footer class="wrap">Offline report · Summary totals cover all available releases. Filters narrow runtimes and platform records. Print includes visible rows and open evidence. Major database upgrades are outside this validation.</footer>
+<script type="application/json" id="data">{{DATA}}</script><script>{{SCRIPT}}</script>
+</body></html>

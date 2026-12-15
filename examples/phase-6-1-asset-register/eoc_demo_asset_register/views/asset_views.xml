@@ -1,0 +1,80 @@
+<odoo>
+    <record id="view_asset_list" model="ir.ui.view">
+        <field name="name">eoc.demo.asset.list</field>
+        <field name="model">eoc.demo.asset</field>
+        <field name="arch" type="xml">
+            <list string="Assets" duplicate="0">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="responsible_id"/>
+                <field name="purchase_date"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="purchase_amount"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_form" model="ir.ui.view">
+        <field name="name">eoc.demo.asset.form</field>
+        <field name="model">eoc.demo.asset</field>
+        <field name="arch" type="xml">
+            <form string="Asset" duplicate="0">
+                <header>
+                    <button name="action_activate" type="object" string="Activate"
+                            invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_retire" type="object" string="Retire" invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="reference"/>
+                            <field name="category"/>
+                            <field name="company_id" readonly="id"/>
+                            <field name="responsible_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="purchase_date"/>
+                            <field name="currency_id" options="{'no_create': True}"/>
+                            <field name="purchase_amount"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_search" model="ir.ui.view">
+        <field name="name">eoc.demo.asset.search</field>
+        <field name="model">eoc.demo.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="category"/>
+                <field name="responsible_id"/>
+                <filter name="state_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="state_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="state_retired" string="Retired" domain="[('state', '=', 'retired')]"/>
+                <separator/>
+                <filter name="group_company" string="Company"
+                        context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_asset_register" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">eoc.demo.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_asset_list"/>
+        <field name="search_view_id" ref="view_asset_search"/>
+    </record>
+
+    <menuitem id="menu_asset_register" name="Demo Asset Register" action="action_asset_register"
+              groups="group_asset_register_user"/>
+</odoo>

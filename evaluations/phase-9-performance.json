@@ -1,0 +1,255 @@
+{
+  "hardware": {
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8",
+    "chip": "Apple M5",
+    "memory_bytes": 17179869184
+  },
+  "sdk": "1.30.0",
+  "protocol": "2025-11-25",
+  "schema": {
+    "full": {
+      "tools": 47,
+      "utf8_bytes": 80194,
+      "estimated_units": 20049
+    },
+    "developer": {
+      "tools": 38,
+      "utf8_bytes": 65215,
+      "estimated_units": 16304
+    },
+    "minimal": {
+      "tools": 4,
+      "utf8_bytes": 7110,
+      "estimated_units": 1778
+    }
+  },
+  "connector_normalization": {
+    "n": 20,
+    "median_ms": 0.0492,
+    "p95_ms": 0.0581
+  },
+  "direct": {
+    "tools_list": {
+      "n": 20,
+      "median_ms": 0.1027,
+      "p95_ms": 0.1065
+    },
+    "project_status": {
+      "n": 20,
+      "median_ms": 0.0555,
+      "p95_ms": 0.0593
+    },
+    "knowledge_search": {
+      "n": 20,
+      "median_ms": 24.0431,
+      "p95_ms": 24.7043
+    },
+    "source_model": {
+      "n": 20,
+      "median_ms": 1.4001,
+      "p95_ms": 1.5022
+    },
+    "discover": {
+      "n": 20,
+      "median_ms": 25.3602,
+      "p95_ms": 27.2715
+    },
+    "agents_select": {
+      "n": 20,
+      "median_ms": 8.4449,
+      "p95_ms": 9.0464
+    },
+    "memory_search": {
+      "n": 20,
+      "median_ms": 1.4461,
+      "p95_ms": 1.6087
+    },
+    "context_build": {
+      "n": 20,
+      "median_ms": 63.3423,
+      "p95_ms": 65.2669
+    }
+  },
+  "dispatch": {
+    "tools_list": {
+      "n": 20,
+      "median_ms": 0.0991,
+      "p95_ms": 0.1036
+    },
+    "project_status": {
+      "n": 20,
+      "median_ms": 0.3585,
+      "p95_ms": 0.383
+    },
+    "knowledge_search": {
+      "n": 20,
+      "median_ms": 24.7372,
+      "p95_ms": 26.7072
+    },
+    "source_model": {
+      "n": 20,
+      "median_ms": 1.8225,
+      "p95_ms": 1.9159
+    },
+    "discover": {
+      "n": 20,
+      "median_ms": 30.6413,
+      "p95_ms": 31.44
+    },
+    "agents_select": {
+      "n": 20,
+      "median_ms": 8.7159,
+      "p95_ms": 9.0925
+    },
+    "memory_search": {
+      "n": 20,
+      "median_ms": 1.8912,
+      "p95_ms": 1.9873
+    },
+    "context_build": {
+      "n": 20,
+      "median_ms": 69.6273,
+      "p95_ms": 81.3781
+    }
+  },
+  "stdio": {
+    "tools_list": {
+      "n": 20,
+      "median_ms": 3.2408,
+      "p95_ms": 3.3857
+    },
+    "project_status": {
+      "n": 20,
+      "median_ms": 2.5998,
+      "p95_ms": 2.7217
+    },
+    "knowledge_search": {
+      "n": 20,
+      "median_ms": 27.2826,
+      "p95_ms": 28.3313
+    },
+    "source_model": {
+      "n": 20,
+      "median_ms": 4.3076,
+      "p95_ms": 4.8266
+    },
+    "discover": {
+      "n": 20,
+      "median_ms": 33.1371,
+      "p95_ms": 34.3973
+    },
+    "agents_select": {
+      "n": 20,
+      "median_ms": 11.1292,
+      "p95_ms": 11.4708
+    },
+    "memory_search": {
+      "n": 20,
+      "median_ms": 4.358,
+      "p95_ms": 4.6871
+    },
+    "context_build": {
+      "n": 20,
+      "median_ms": 71.8619,
+      "p95_ms": 73.8859
+    },
+    "startup": {
+      "n": 5,
+      "median_ms": 2.5347,
+      "p95_ms": 20.4776
+    },
+    "initialize": {
+      "n": 5,
+      "median_ms": 490.266,
+      "p95_ms": 496.511
+    },
+    "ready": {
+      "n": 5,
+      "median_ms": 492.8008,
+      "p95_ms": 516.9886
+    },
+    "median_over_dispatch_ms": {
+      "tools_list": 3.1417,
+      "project_status": 2.2413,
+      "knowledge_search": 2.5454,
+      "source_model": 2.4851,
+      "discover": 2.4958,
+      "agents_select": 2.4133,
+      "memory_search": 2.4668,
+      "context_build": 2.2346
+    }
+  },
+  "streamable-http": {
+    "tools_list": {
+      "n": 20,
+      "median_ms": 4.4552,
+      "p95_ms": 4.6583
+    },
+    "project_status": {
+      "n": 20,
+      "median_ms": 3.2176,
+      "p95_ms": 3.3654
+    },
+    "knowledge_search": {
+      "n": 20,
+      "median_ms": 27.9843,
+      "p95_ms": 28.2788
+    },
+    "source_model": {
+      "n": 20,
+      "median_ms": 5.0535,
+      "p95_ms": 5.3176
+    },
+    "discover": {
+      "n": 20,
+      "median_ms": 34.1711,
+      "p95_ms": 35.2349
+    },
+    "agents_select": {
+      "n": 20,
+      "median_ms": 12.0712,
+      "p95_ms": 12.4055
+    },
+    "memory_search": {
+      "n": 20,
+      "median_ms": 5.0919,
+      "p95_ms": 5.4568
+    },
+    "context_build": {
+      "n": 20,
+      "median_ms": 72.8203,
+      "p95_ms": 73.6155
+    },
+    "startup": {
+      "n": 5,
+      "median_ms": 513.4933,
+      "p95_ms": 565.9323
+    },
+    "initialize": {
+      "n": 5,
+      "median_ms": 2.7455,
+      "p95_ms": 4.6576
+    },
+    "ready": {
+      "n": 5,
+      "median_ms": 516.1843,
+      "p95_ms": 570.5899
+    },
+    "median_over_dispatch_ms": {
+      "tools_list": 4.3561,
+      "project_status": 2.8591,
+      "knowledge_search": 3.2471,
+      "source_model": 3.231,
+      "discover": 3.5298,
+      "agents_select": 3.3553,
+      "memory_search": 3.2007,
+      "context_build": 3.193
+    }
+  },
+  "peak_rss_mib": {
+    "driver": 86.58,
+    "children": 80.11
+  }
+}

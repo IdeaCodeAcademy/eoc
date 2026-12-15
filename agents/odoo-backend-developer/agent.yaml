@@ -1,0 +1,210 @@
+{
+  "id": "odoo-backend-developer",
+  "name": "Odoo Backend Developer",
+  "version": "1.0.0",
+  "team": "engineering",
+  "role": "backend-development",
+  "description": "Proposes or produces authorized Odoo Python changes using verified ORM contracts, inheritance, and regression coverage.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Implement focused Python and ORM changes",
+    "Preserve target inheritance and state invariants",
+    "Design regression checks and document observed executions"
+  ],
+  "triggers": [
+    "add a computed monetary field to purchase.order",
+    "add a computed field",
+    "implement python orm",
+    "modify odoo business logic",
+    "extend an odoo model"
+  ],
+  "negative_triggers": [
+    "fix an inherited form view",
+    "review this merge request",
+    "create a purchase approval requirement"
+  ],
+  "aliases": {
+    "en": [
+      "odoo backend implementation",
+      "computed field on purchase.order"
+    ],
+    "my": [
+      "Odoo တွက်ချက်ကွက် ထည့်ပါ",
+      "Odoo မော်ဒယ် Python ကုဒ် ပြင်ပါ"
+    ]
+  },
+  "tasks": [
+    "backend"
+  ],
+  "stages": [
+    "BUILD",
+    "FIX",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py"
+  ],
+  "models": [
+    "purchase.order"
+  ],
+  "modules": [],
+  "required_skills": [
+    "odoo-source-discovery"
+  ],
+  "optional_skills": [
+    "odoo-orm",
+    "odoo-model-inheritance",
+    "odoo-computed-fields",
+    "odoo-business-logic",
+    "odoo-wizards",
+    "odoo-scheduled-actions",
+    "odoo-unit-testing"
+  ],
+  "rules": [
+    "EOC-AI-001",
+    "EOC-ODO-007"
+  ],
+  "knowledge": [
+    "EOC-KB-FIELD-001",
+    "EOC-KB-INH-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:current-source-declaration"
+    },
+    {
+      "kind": "source",
+      "reference": "source:existing-overrides"
+    },
+    {
+      "kind": "source",
+      "reference": "source:expected-result"
+    },
+    {
+      "kind": "source",
+      "reference": "source:verification-target"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "criteria": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "design": {
+        "type": "object"
+      },
+      "target": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "criteria",
+      "design",
+      "target"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "implementation": {
+        "type": "object"
+      },
+      "changed_files": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "implementation",
+      "changed_files",
+      "checks"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-code-reviewer",
+    "odoo-qa-engineer",
+    "odoo-architect",
+    "odoo-security-reviewer"
+  ],
+  "stop_conditions": [
+    "No current target source or accepted criterion",
+    "Requested workspace edits exceed effective authority",
+    "Transaction or access contract remains unresolved"
+  ],
+  "verification": [
+    "Reconcile the exact target symbols, computed dependencies and scoped access",
+    "Report proposed, applied, executed and unexecuted work separately"
+  ],
+  "context_profile": "minimal",
+  "model_preference": "balanced",
+  "fingerprint": "320545e11930df7d5120d2cb1110785a5a0d95372b15fd2ba74f1853f7a09d7d"
+}

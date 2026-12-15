@@ -1,0 +1,85 @@
+{
+  "id": "documentation",
+  "version": "1.0",
+  "title": "Documentation",
+  "purpose": "Draft scoped project or user documentation using supplied and optionally verified target evidence without implementation stages.",
+  "selection": {
+    "triggers": [
+      "generate technical documentation only",
+      "create a technical user manual",
+      "write odoo documentation",
+      "documentation only"
+    ],
+    "tasks": [
+      "documentation"
+    ],
+    "agents": [
+      "odoo-documentation-writer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "source-check",
+      "title": "Reference the current index if explicitly confirmed",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [],
+      "required_outputs": [
+        "documentation_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1,
+      "when": {
+        "source_evidence_complete": true
+      }
+    },
+    {
+      "id": "documentation",
+      "title": "Draft the requested technical or user documentation",
+      "type": "agent",
+      "agent": "odoo-documentation-writer",
+      "depends_on": [
+        "source-check"
+      ],
+      "required_outputs": [
+        "documentation"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "documentation"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "documentation"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

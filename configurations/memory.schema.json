@@ -1,0 +1,746 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC memory submission schema v1",
+  "description": "JSON or JSON-compatible YAML. The root describes a candidate submission. See #/$defs/record for saved records. Semantic checks, permissions, evidence validation and sensitive-data checks run in eoc.memory_schema and the store.",
+  "$ref": "#/$defs/input",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "list": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "catalog",
+            "ledger",
+            "project",
+            "source"
+          ],
+          "default": "project"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "common": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "type": {
+          "enum": [
+            "organization_memory",
+            "project_memory",
+            "agent_memory",
+            "architecture_decision",
+            "engineering_lesson",
+            "error_pattern",
+            "verified_solution",
+            "review_finding",
+            "regression_case",
+            "performance_finding",
+            "migration_lesson",
+            "developer_preference",
+            "business_rule",
+            "session_checkpoint",
+            "rejected_approach"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "organization",
+            "project",
+            "repository",
+            "agent",
+            "task",
+            "session"
+          ],
+          "default": "project"
+        },
+        "scope_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+        },
+        "migration_from": {"type": "string", "pattern": "^[1-9][0-9]*[.](0|[1-9][0-9]*)$"},
+        "migration_to": {"type": "string", "pattern": "^[1-9][0-9]*[.](0|[1-9][0-9]*)$"},
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*[.](0|[1-9][0-9]*)$"
+          }
+        },
+        "editions": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "community",
+              "enterprise"
+            ]
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "review_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "expiry_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "problem": {
+          "$ref": "#/$defs/text"
+        },
+        "root_cause": {
+          "$ref": "#/$defs/text"
+        },
+        "resolution": {
+          "$ref": "#/$defs/text"
+        },
+        "limitations": {
+          "$ref": "#/$defs/text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/text"
+        },
+        "decision_id": {
+          "$ref": "#/$defs/text"
+        },
+        "business_context": {
+          "$ref": "#/$defs/text"
+        },
+        "technical_context": {
+          "$ref": "#/$defs/text"
+        },
+        "tradeoffs": {
+          "$ref": "#/$defs/text"
+        },
+        "consequences": {
+          "$ref": "#/$defs/text"
+        },
+        "error_category": {
+          "$ref": "#/$defs/text"
+        },
+        "exception_type": {
+          "$ref": "#/$defs/text"
+        },
+        "regression_test": {
+          "$ref": "#/$defs/text"
+        },
+        "topic": {
+          "$ref": "#/$defs/text"
+        },
+        "next_action": {
+          "$ref": "#/$defs/text"
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$"
+        },
+        "error_signature": {
+          "$ref": "#/$defs/sha256"
+        },
+        "modules": {
+          "$ref": "#/$defs/list"
+        },
+        "models": {
+          "$ref": "#/$defs/list"
+        },
+        "fields": {
+          "$ref": "#/$defs/list"
+        },
+        "methods": {
+          "$ref": "#/$defs/list"
+        },
+        "skills": {
+          "$ref": "#/$defs/list"
+        },
+        "agents": {
+          "$ref": "#/$defs/list"
+        },
+        "rules": {
+          "$ref": "#/$defs/list"
+        },
+        "knowledge": {
+          "$ref": "#/$defs/list"
+        },
+        "workflows": {
+          "$ref": "#/$defs/list"
+        },
+        "gates": {
+          "$ref": "#/$defs/list"
+        },
+        "aliases": {
+          "$ref": "#/$defs/list"
+        },
+        "paths": {
+          "$ref": "#/$defs/list"
+        },
+        "stages": {
+          "$ref": "#/$defs/list"
+        },
+        "tasks": {
+          "$ref": "#/$defs/list"
+        },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "error_message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "type",
+        "versions",
+        "editions",
+        "title",
+        "summary",
+        "evidence"
+      ],
+      "allOf": [
+        {
+          "if": {"anyOf": [{"required": ["migration_from"]}, {"required": ["migration_to"]}]},
+          "then": {
+            "required": ["migration_from", "migration_to"],
+            "properties": {"type": {"const": "migration_lesson"}, "versions": {"maxItems": 1}}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "organization_memory"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rationale",
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "const": "organization"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "project_memory"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rationale"
+            ],
+            "properties": {
+              "scope": {
+                "const": "project"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "agent_memory"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "agents",
+              "rationale",
+              "scope"
+            ],
+            "properties": {
+              "agents": {
+                "minItems": 1
+              },
+              "scope": {
+                "const": "agent"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "architecture_decision"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decision_id",
+              "business_context",
+              "technical_context",
+              "alternatives",
+              "resolution",
+              "rationale",
+              "tradeoffs",
+              "consequences"
+            ],
+            "properties": {
+              "alternatives": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "engineering_lesson"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem",
+              "resolution"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "error_pattern"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error_category",
+              "exception_type",
+              "root_cause"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "verified_solution"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem",
+              "resolution",
+              "regression_test"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "review_finding"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "regression_case"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem",
+              "resolution",
+              "regression_test"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "performance_finding"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem",
+              "resolution"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "migration_lesson"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem",
+              "resolution"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "developer_preference"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rationale"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "business_rule"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "business_context",
+              "rationale"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "session_checkpoint"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "next_action",
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "const": "session"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "rejected_approach"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "problem",
+              "rationale"
+            ],
+            "properties": {}
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "const": "organization"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "organization_memory",
+                  "engineering_lesson",
+                  "migration_lesson"
+                ]
+              },
+              "paths": {
+                "maxItems": 0
+              },
+              "evidence": {
+                "items": {
+                  "required": [
+                    "origin"
+                  ],
+                  "properties": {
+                    "origin": {
+                      "const": "catalog"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "input": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/common"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "record": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/common"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "required": [
+        "id",
+        "project_id",
+        "repository_id",
+        "origin",
+        "status",
+        "verification",
+        "confidence",
+        "occurrences",
+        "content_hash",
+        "fingerprints",
+        "approval",
+        "last_verified",
+        "created_at",
+        "updated_at",
+        "review_due",
+        "expires_at",
+        "schema_version",
+        "scope",
+        "scope_id",
+        "expiry_days",
+        "review_days"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mem-[0-9a-f]{32}$"
+        },
+        "project_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "repository_id": {
+          "$ref": "#/$defs/text"
+        },
+        "origin": {
+          "enum": [
+            "operator",
+            "collector",
+            "fixture",
+            "promotion",
+            "import"
+          ]
+        },
+        "status": {
+          "enum": [
+            "CANDIDATE",
+            "PENDING_REVIEW",
+            "APPROVED",
+            "ACTIVE",
+            "STALE",
+            "CONFLICTED",
+            "REJECTED",
+            "SUPERSEDED",
+            "ARCHIVED"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/text"
+        },
+        "occurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "content_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "fingerprints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "approval": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "actor",
+                "at",
+                "reason",
+                "hash"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "actor": {
+                  "$ref": "#/$defs/text"
+                },
+                "at": {
+                  "$ref": "#/$defs/time"
+                },
+                "reason": {
+                  "$ref": "#/$defs/text"
+                },
+                "hash": {
+                  "$ref": "#/$defs/sha256"
+                }
+              }
+            }
+          ]
+        },
+        "last_verified": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/time"
+            }
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/time"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/time"
+        },
+        "review_due": {
+          "$ref": "#/$defs/time"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/time"
+        },
+        "error_message": false,
+        "superseded_by": {
+          "$ref": "#/$defs/text"
+        },
+        "promotion_source_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "import_provenance": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          },
+          "required": [
+            "package",
+            "source_id_hash",
+            "source_hash"
+          ]
+        }
+      }
+    }
+  }
+}

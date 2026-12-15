@@ -1,0 +1,6895 @@
+{
+  "protocol": "2025-11-25",
+  "sdk": "1.30.0",
+  "scope": "Reference only. All grants and fixture mappings.",
+  "operation_classes": [
+    "READ_ONLY",
+    "LOCAL_ARTIFACT",
+    "LOCAL_MUTATION",
+    "EXTERNAL_READ",
+    "EXTERNAL_WRITE",
+    "TEST_EXECUTION",
+    "DEPLOYMENT"
+  ],
+  "error_codes": {
+    "VALIDATION_FAILED": "Check the input and result contract.",
+    "PERMISSION_DENIED": "Access is outside the active project, role or profile.",
+    "UNSUPPORTED_CAPABILITY": "The operation is not available on this host.",
+    "MISSING_CONFIGURATION": "An operator must configure this capability first.",
+    "MISSING_EVIDENCE": "No matching authorized evidence was found.",
+    "STALE_EVIDENCE": "Recheck the target and refresh the evidence outside MCP.",
+    "APPROVAL_REQUIRED": "A separate human decision is required.",
+    "TIMEOUT": "The request exceeded its deadline.",
+    "CONNECTOR_UNAVAILABLE": "The configured peer could not complete the request.",
+    "RESULT_TOO_LARGE": "Narrow the request or reduce its page size.",
+    "INTERNAL_ERROR": "The service could not safely complete the request."
+  },
+  "tools": [
+    {
+      "name": "eoc_agents_list",
+      "description": "List compatible Odoo roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_agents_plan",
+      "description": "Plan role handoffs without executing a workflow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend",
+              "performance",
+              "migration",
+              "review",
+              "integration",
+              "documentation",
+              "discovery"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "status",
+                "stages"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "stages": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_agents_select",
+      "description": "Recommend an Odoo role without invoking a model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend",
+              "performance",
+              "migration",
+              "review",
+              "integration",
+              "documentation",
+              "discovery"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "status",
+                "execution"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "execution": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_agents_show",
+      "description": "Read one role definition.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "body"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_connector_capabilities",
+      "description": "Discover allowed capabilities of a configured peer.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "name",
+                "protocol",
+                "tools"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "protocol": {
+                  "type": "string"
+                },
+                "tools": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "external_read",
+          "operation": "EXTERNAL_READ",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_connector_list",
+      "description": "List operator-configured connector summaries.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "connector_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_connector_status",
+      "description": "Read local registration state by connector name.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "name",
+                "enabled",
+                "status"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "connector_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_context_build",
+      "description": "Build a bounded context with optional source, skills and approved memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "budget": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24000
+          },
+          "include_source": {
+            "type": "boolean"
+          },
+          "include_skills": {
+            "type": "boolean"
+          },
+          "include_memory": {
+            "type": "boolean"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend",
+              "performance",
+              "migration",
+              "review",
+              "integration",
+              "documentation",
+              "discovery"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "status",
+                "task",
+                "estimated_units"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "task": {
+                  "type": "string"
+                },
+                "estimated_units": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_discover",
+      "description": "Find feature candidates in knowledge and authorized static source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_gap_analyze",
+      "description": "Compare up to five proposed criteria with indexed evidence. Human review required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "source_scope",
+                "requirements"
+              ],
+              "properties": {
+                "source_scope": {
+                  "type": "object"
+                },
+                "requirements": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_discovery",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_impact_analyze",
+      "description": "Estimate static impact for an exact graph identifier in query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_discovery",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_knowledge_coverage",
+      "description": "List catalog coverage by topic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_knowledge_related",
+      "description": "List incoming and outgoing knowledge links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "incoming",
+                "outgoing"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "incoming": {
+                  "type": "array"
+                },
+                "outgoing": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_knowledge_search",
+      "description": "Rank compatible knowledge by keywords or symbols.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_knowledge_show",
+      "description": "Read a knowledge document and its evidence status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_memory_candidates",
+      "description": "List review-only draft metadata without approving it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "memory_review",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_memory_search",
+      "description": "Search current approved lessons within the authorized scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "memory_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_memory_show",
+      "description": "Read one eligible memory by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "scope",
+                "freshness"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "freshness": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "memory_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_project_capabilities",
+      "description": "List effective host grants and read-only boundaries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "profile",
+                "effective",
+                "read_only"
+              ],
+              "properties": {
+                "profile": {
+                  "type": "string"
+                },
+                "effective": {
+                  "type": "array"
+                },
+                "read_only": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_project_detect",
+      "description": "Detect project source metadata without scanning or running Odoo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "target",
+                "sources"
+              ],
+              "properties": {
+                "target": {
+                  "type": "object"
+                },
+                "sources": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_project_status",
+      "description": "Show the active project identity and configured Odoo target.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "project_id",
+                "target",
+                "read_only"
+              ],
+              "properties": {
+                "project_id": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "object"
+                },
+                "read_only": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_quality_explain",
+      "description": "Explain one registered quality gate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "checks"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "checks": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "quality_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_quality_report",
+      "description": "Read stored quality findings by report fingerprint.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "quality_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_quality_status",
+      "description": "Read the latest stored quality summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "status",
+                "scope",
+                "fingerprint"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "scope": {
+                  "type": "object"
+                },
+                "fingerprint": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "quality_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_rules_list",
+      "description": "List compatible engineering rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_rules_search",
+      "description": "Match literal text in scoped engineering rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_rules_select",
+      "description": "Select scoped engineering rules for a task and optional query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend",
+              "performance",
+              "migration",
+              "review",
+              "integration",
+              "documentation",
+              "discovery"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_rules_show",
+      "description": "Read one applicable engineering rule by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_skills_list",
+      "description": "List compatible Odoo procedures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_skills_select",
+      "description": "Select procedures and dependencies for a task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "backend",
+              "frontend",
+              "performance",
+              "migration",
+              "review",
+              "integration",
+              "documentation",
+              "discovery"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "status",
+                "selected"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "selected": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_skills_show",
+      "description": "Read a procedure by registered name or ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "body"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_dependencies",
+      "description": "Trace direct and missing module dependencies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "module": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "module"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_field",
+      "description": "Locate a field declaration by model and field.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "field"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_method",
+      "description": "Locate method declarations by model and method.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "method"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_model",
+      "description": "Locate model declarations and extensions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "model"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_modules",
+      "description": "List indexed modules, without claiming installation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_overrides",
+      "description": "Trace potential method overrides and super calls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "method"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_status",
+      "description": "Check the private Phase 3 index and target compatibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "state",
+                "target"
+              ],
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_source_views",
+      "description": "Find views for one model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "model"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "source_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_test_results",
+      "description": "Read local runner test counts with verified scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "request_id",
+                "test_counts",
+                "result_digest"
+              ],
+              "properties": {
+                "request_id": {
+                  "type": "string"
+                },
+                "test_counts": {
+                  "type": "object"
+                },
+                "result_digest": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "test_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_test_status",
+      "description": "Read local runner status by request ID, without executing tests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "request_id",
+                "state"
+              ],
+              "properties": {
+                "request_id": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "test_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_ticket_read",
+      "description": "Read an allowlisted ticket from a configured Odoo peer.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "ticket_id"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "ticket_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "connector",
+                "fixture",
+                "data",
+                "sha256"
+              ],
+              "properties": {
+                "connector": {
+                  "type": "string"
+                },
+                "fixture": {
+                  "type": "boolean"
+                },
+                "data": {
+                  "type": "object"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "external_read",
+          "operation": "EXTERNAL_READ",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_workflow_list",
+      "description": "List canonical workflow definitions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "items",
+                "total",
+                "offset",
+                "next_offset"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "offset": {
+                  "type": "integer"
+                },
+                "next_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "offset/limit",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_workflow_plan",
+      "description": "Plan an EOC workflow with no state change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "status",
+                "stages"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "stages": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_workflow_report",
+      "description": "Read verified workflow stage and artifact metadata by run ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "run_id",
+                "state",
+                "recent_artifacts"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "recent_artifacts": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "workflow_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_workflow_show",
+      "description": "Read a workflow definition by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "id",
+                "stages"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "stages": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "knowledge_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    },
+    {
+      "name": "eoc_workflow_status",
+      "description": "Read a workflow run's state after checking bindings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "tool",
+          "project",
+          "trust",
+          "data",
+          "evidence_sha256",
+          "code"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "tool": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "project": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust": {
+            "type": "string",
+            "const": "UNTRUSTED_DATA"
+          },
+          "data": {
+            "type": "object"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "PERMISSION_DENIED",
+              "UNSUPPORTED_CAPABILITY",
+              "MISSING_CONFIGURATION",
+              "MISSING_EVIDENCE",
+              "STALE_EVIDENCE",
+              "APPROVAL_REQUIRED",
+              "TIMEOUT",
+              "CONNECTOR_UNAVAILABLE",
+              "RESULT_TOO_LARGE",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "run_id",
+                "state",
+                "stages"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stages": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "eoc": {
+          "scope": "active_project",
+          "capability": "workflow_read",
+          "operation": "READ_ONLY",
+          "approval": "operator-configured grant",
+          "timeout_seconds": 15.0,
+          "pagination": "bounded",
+          "evidence": "project and redacted result SHA-256",
+          "errors": "isError and code"
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "eoc://project/status",
+      "name": "project",
+      "description": "Show the active project identity and configured Odoo target.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://rules/{id}",
+      "name": "rules",
+      "description": "Read one applicable engineering rule by ID.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://knowledge/{id}",
+      "name": "knowledge",
+      "description": "Read a knowledge document and its evidence status.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://skills/{id}",
+      "name": "skills",
+      "description": "Read a procedure by registered name or ID.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://agents/{id}",
+      "name": "agents",
+      "description": "Read one role definition.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://workflows/{id}",
+      "name": "workflows",
+      "description": "Read a workflow definition by ID.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://quality/{id}",
+      "name": "quality",
+      "description": "Read stored quality findings by report fingerprint.",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "eoc://memory/{id}",
+      "name": "memory",
+      "description": "Read one eligible memory by ID.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "requirement_analysis",
+      "description": "Separate confirmed business criteria, assumptions and open questions.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "feature_discovery",
+      "description": "Identify standard features and configurations before extensions.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "gap_analysis",
+      "description": "Map each requirement to supporting evidence and unresolved gaps.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "module_design",
+      "description": "Propose extension points, alternatives, company scope and a design approval gate.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "backend_development",
+      "description": "Plan a minimal ORM change and identify source checks and tests.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "frontend_development",
+      "description": "Plan view and client changes with accessibility and browser checks.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "code_review",
+      "description": "Prioritize regressions, unsafe permissions and missing test coverage.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "bug_investigation",
+      "description": "Identify a reproduction, likely causes and a bounded diagnostic plan.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "performance_analysis",
+      "description": "Propose a measured baseline and comparable regression workload.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "migration_planning",
+      "description": "Compare the source and target revisions, data risks and rollback evidence.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "test_planning",
+      "description": "Design ordinary-user, boundary, negative and multi-company test cases.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "release_readiness",
+      "description": "Identify missing quality, human approval and rollback evidence. Do not deploy.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "lesson_retrieval",
+      "description": "Check the supplied historical cases against current sources and policies.",
+      "arguments": [
+        {
+          "name": "query",
+          "description": "Scoped Odoo question in English or Myanmar",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

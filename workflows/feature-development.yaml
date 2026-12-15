@@ -1,0 +1,291 @@
+{
+  "id": "feature-development",
+  "version": "1.0",
+  "title": "Feature development",
+  "purpose": "Trace the agreed business behavior, assess existing Odoo support, approve a design, and plan verification and release readiness.",
+  "selection": {
+    "triggers": [
+      "implement purchase approval",
+      "implement a feature",
+      "develop an odoo feature",
+      "purchase approval by amount"
+    ],
+    "tasks": [
+      "backend",
+      "frontend",
+      "functional"
+    ],
+    "agents": [
+      "odoo-architect",
+      "odoo-business-analyst",
+      "odoo-backend-developer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "analyze",
+      "title": "Define requirements and acceptance boundaries",
+      "type": "agent",
+      "agent": "odoo-business-analyst",
+      "depends_on": [],
+      "required_outputs": [
+        "requirements"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "discovery"
+    },
+    {
+      "id": "discover",
+      "title": "Read the authorized source snapshot",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [
+        "analyze"
+      ],
+      "required_outputs": [
+        "discovery_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "gap",
+      "title": "Collect criterion-level gap evidence",
+      "type": "local",
+      "operation": "gap_analysis",
+      "depends_on": [
+        "analyze",
+        "discover"
+      ],
+      "required_outputs": [
+        "gap_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "impact",
+      "title": "Trace likely downstream effects",
+      "type": "local",
+      "operation": "impact_analysis",
+      "depends_on": [
+        "discover"
+      ],
+      "required_outputs": [
+        "impact_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "accounting-impact",
+      "title": "Assess relevant accounting effects",
+      "type": "agent",
+      "agent": "odoo-functional-consultant",
+      "depends_on": [
+        "discover",
+        "impact"
+      ],
+      "required_outputs": [
+        "accounting_assessment"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "discovery",
+      "required_skills": [
+        "odoo-accounting-impact"
+      ],
+      "when": {
+        "accounting": true
+      }
+    },
+    {
+      "id": "design",
+      "title": "Choose the smallest supported approach",
+      "type": "agent",
+      "agent": "odoo-architect",
+      "depends_on": [
+        "gap",
+        "impact",
+        "accounting-impact"
+      ],
+      "required_outputs": [
+        "architecture_design"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "backend"
+    },
+    {
+      "id": "design-approval",
+      "title": "Review the proposed design with a human",
+      "type": "approval",
+      "action": "approve-design",
+      "depends_on": [
+        "design"
+      ],
+      "required_outputs": [],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    },
+    {
+      "id": "implementation",
+      "title": "Prepare a backend change proposal",
+      "type": "agent",
+      "agent": "odoo-backend-developer",
+      "depends_on": [
+        "design-approval"
+      ],
+      "required_outputs": [
+        "proposed_change"
+      ],
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "backend",
+      "when": {
+        "implementation_required": true
+      }
+    },
+    {
+      "id": "frontend-implementation",
+      "title": "Prepare a frontend change proposal",
+      "type": "agent",
+      "agent": "odoo-frontend-developer",
+      "depends_on": [
+        "design-approval"
+      ],
+      "required_outputs": [
+        "frontend_proposal"
+      ],
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "frontend",
+      "when": {
+        "implementation_required": true,
+        "frontend": true
+      }
+    },
+    {
+      "id": "review",
+      "title": "Review proposed implementation independently when applicable",
+      "type": "agent",
+      "agent": "odoo-code-reviewer",
+      "depends_on": [
+        "implementation",
+        "frontend-implementation"
+      ],
+      "required_outputs": [
+        "review_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review",
+      "when": {
+        "implementation_required": true
+      }
+    },
+    {
+      "id": "qa-plan",
+      "title": "Prepare boundary and regression tests",
+      "type": "agent",
+      "agent": "odoo-qa-engineer",
+      "depends_on": [
+        "design-approval",
+        "review"
+      ],
+      "required_outputs": [
+        "qa_plan"
+      ],
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "release-readiness",
+      "title": "Assess requirements, tests and remaining approval blockers",
+      "type": "agent",
+      "agent": "odoo-release-manager",
+      "depends_on": [
+        "qa-plan"
+      ],
+      "required_outputs": [
+        "release_readiness"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "release-readiness"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 2
+}

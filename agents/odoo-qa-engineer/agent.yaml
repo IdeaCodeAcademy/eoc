@@ -1,0 +1,213 @@
+{
+  "id": "odoo-qa-engineer",
+  "name": "Odoo QA Engineer",
+  "version": "1.0.0",
+  "team": "quality",
+  "role": "quality-assurance",
+  "description": "Maps Odoo acceptance criteria to synthetic UAT, regression, installation, and upgrade tests and validates observed evidence.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Plan positive, negative, boundary and regression cases",
+    "Map UAT, clean install and upgrade checks to criteria",
+    "Distinguish plans, generated tests, observations and blockers"
+  ],
+  "triggers": [
+    "create uat test cases",
+    "prepare uat test cases",
+    "design acceptance coverage",
+    "validate odoo test evidence",
+    "prepare regression test matrix"
+  ],
+  "negative_triggers": [
+    "review release readiness",
+    "execute production tests",
+    "review this merge request"
+  ],
+  "aliases": {
+    "en": [
+      "odoo uat checklist",
+      "acceptance test plan",
+      "regression coverage"
+    ],
+    "my": [
+      "Odoo လက်ခံစမ်းသပ်ချက်များ ရေးပါ",
+      "စမ်းသပ်ရလဒ် အထောက်အထား စစ်ဆေးပါ"
+    ]
+  },
+  "tasks": [
+    "review",
+    "testing"
+  ],
+  "stages": [
+    "PLAN",
+    "TEST",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py",
+    ".js"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-regression-testing"
+  ],
+  "optional_skills": [
+    "odoo-unit-testing",
+    "odoo-integration-testing",
+    "odoo-module-validation"
+  ],
+  "rules": [
+    "EOC-TEST-001",
+    "EOC-TEST-002",
+    "EOC-TEST-003",
+    "EOC-TEST-004",
+    "EOC-AI-003"
+  ],
+  "knowledge": [
+    "EOC-KB-TEST-001",
+    "EOC-KB-SEC-002"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:criterion-ids"
+    },
+    {
+      "kind": "source",
+      "reference": "source:isolated-test-fixture"
+    },
+    {
+      "kind": "source",
+      "reference": "source:runner-selection"
+    },
+    {
+      "kind": "source",
+      "reference": "source:observed-command-result"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "DENIED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "code_proposal",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "acceptance_criteria": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "candidate_revision": {
+        "type": "string"
+      },
+      "test_target": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "acceptance_criteria",
+      "candidate_revision",
+      "test_target"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "test_matrix": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "criterion_coverage": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "execution_evidence": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "test_matrix",
+      "criterion_coverage",
+      "execution_evidence"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-release-manager",
+    "odoo-code-reviewer",
+    "odoo-backend-developer",
+    "odoo-frontend-developer",
+    "odoo-security-reviewer"
+  ],
+  "stop_conditions": [
+    "Required test target is not identified, authorized or disposable",
+    "Actual result, runner selection, or criterion mapping is missing"
+  ],
+  "verification": [
+    "Cover positive, denied and threshold cases for each critical criterion",
+    "Keep proposed, generated, executed, blocked, and NOT RUN test status clear"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "3cd8fd0ea3ef29543a04e72049106ee4245f461c778aa6a4faa642bdd0114fbd"
+}

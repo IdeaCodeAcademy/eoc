@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Everything Odoo Code",
+    "version": "0.2.0a4",
+    "phase": 0
+  },
+  "target": {
+    "framework": "Odoo",
+    "series": "20.0",
+    "editions": ["community", "enterprise"],
+    "deployment": "docker"
+  },
+  "languages": {
+    "conversation": "my",
+    "artifacts": "en"
+  },
+  "policy": {
+    "source_access": "explicitly_authorized",
+    "production_operations": false,
+    "runtime_integrations": false
+  },
+  "paths": {
+    "architecture": "docs/architecture.md",
+    "source_discovery": "docs/source-discovery.md",
+    "phase_acceptance": "docs/phase-acceptance.md"
+  }
+}

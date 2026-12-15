@@ -1,0 +1,1328 @@
+{
+  "schema_version": 1,
+  "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+  "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+  "workflow": "asset-evaluation-native-asset-register",
+  "workflow_version": "1.0",
+  "state": "WAITING_APPROVAL",
+  "mode": "MANUAL",
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "tree_fingerprint": null,
+  "stages": {
+    "analysis": {
+      "state": "COMPLETED",
+      "attempts": 1,
+      "error_code": null,
+      "latest_artifact": "art-7b16d9852016486ba18f6b805faff6bd"
+    },
+    "approve-design": {
+      "state": "WAITING_APPROVAL",
+      "attempts": 0,
+      "error_code": null,
+      "latest_artifact": null
+    },
+    "design": {
+      "state": "COMPLETED",
+      "attempts": 1,
+      "error_code": null,
+      "latest_artifact": "art-4098c61a96f3428398ee3a97e82bb1d7"
+    },
+    "development": {
+      "state": "PLANNED",
+      "attempts": 0,
+      "error_code": null,
+      "latest_artifact": null
+    },
+    "qa": {
+      "state": "PLANNED",
+      "attempts": 0,
+      "error_code": null,
+      "latest_artifact": null
+    },
+    "research": {
+      "state": "COMPLETED",
+      "attempts": 1,
+      "error_code": null,
+      "latest_artifact": "art-ee2483662f26420da6b3416841504c2b"
+    },
+    "review": {
+      "state": "PLANNED",
+      "attempts": 0,
+      "error_code": null,
+      "latest_artifact": null
+    }
+  },
+  "artifacts": [
+    {
+      "content_hash": "e2b93603cf0ed504e72db5569aa69f174554e49ceca8d8c637b4d1b8326e01b0",
+      "evidence": [],
+      "generation": "MANUAL_PACKAGE",
+      "hash": "e2b93603cf0ed504e72db5569aa69f174554e49ceca8d8c637b4d1b8326e01b0",
+      "hash_algorithm": "sha256",
+      "id": "art-2300c6d3f5334f0e81c6e0a52d0efe63",
+      "kind": "stage-result",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.165389Z",
+      "seq": 1
+    },
+    {
+      "content_hash": "8e20474bd00bec60d61a03a985e8f514f81038124d77745520d88aee54e31d1b",
+      "evidence": [],
+      "generation": "MANUAL_PROVIDED",
+      "hash": "8e20474bd00bec60d61a03a985e8f514f81038124d77745520d88aee54e31d1b",
+      "hash_algorithm": "sha256",
+      "id": "art-7b16d9852016486ba18f6b805faff6bd",
+      "kind": "stage-result",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.179079Z",
+      "seq": 2
+    },
+    {
+      "content_hash": "161ea1f5dfee3177126f73616cf96c234eb14792d400ba629ddc3b4f609c21c9",
+      "evidence": [],
+      "generation": "DETERMINISTIC",
+      "hash": "161ea1f5dfee3177126f73616cf96c234eb14792d400ba629ddc3b4f609c21c9",
+      "hash_algorithm": "sha256",
+      "id": "art-9f48a52e04b948689bbba2686f9e0edb",
+      "kind": "incoming-handoffs",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.191876Z",
+      "seq": 3
+    },
+    {
+      "content_hash": "88e80c451902ece91ce74a4b13a66c597e51a48319cd9505dc81802cf4819128",
+      "evidence": [],
+      "generation": "MANUAL_PACKAGE",
+      "hash": "88e80c451902ece91ce74a4b13a66c597e51a48319cd9505dc81802cf4819128",
+      "hash_algorithm": "sha256",
+      "id": "art-7af16dbf50ad4b75ae8d6b6bb6db2777",
+      "kind": "stage-result",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.268212Z",
+      "seq": 4
+    },
+    {
+      "content_hash": "379e5d0d190d0be0ffe6f52353b2dcac6b2f387bcec2a041d8eb525a7510bf89",
+      "evidence": [],
+      "generation": "MANUAL_PROVIDED",
+      "hash": "379e5d0d190d0be0ffe6f52353b2dcac6b2f387bcec2a041d8eb525a7510bf89",
+      "hash_algorithm": "sha256",
+      "id": "art-ee2483662f26420da6b3416841504c2b",
+      "kind": "stage-result",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:13:43.846017Z",
+      "seq": 5
+    },
+    {
+      "content_hash": "df76b0f972824afa340c927566f24f3daf632c89f9c99217aa3775294045331e",
+      "evidence": [],
+      "generation": "DETERMINISTIC",
+      "hash": "df76b0f972824afa340c927566f24f3daf632c89f9c99217aa3775294045331e",
+      "hash_algorithm": "sha256",
+      "id": "art-12cfc5bd4b004c1fb29c0b241ee9c959",
+      "kind": "incoming-handoffs",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.857817Z",
+      "seq": 6
+    },
+    {
+      "content_hash": "e3df919deba1ae390361105ea014b16a3e2f17b0839854773dbac5b2e1f79797",
+      "evidence": [],
+      "generation": "MANUAL_PACKAGE",
+      "hash": "e3df919deba1ae390361105ea014b16a3e2f17b0839854773dbac5b2e1f79797",
+      "hash_algorithm": "sha256",
+      "id": "art-a39d9ff67dbb4fe195489abec513c398",
+      "kind": "stage-result",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.948775Z",
+      "seq": 7
+    },
+    {
+      "content_hash": "78dbcaa19d5e838110d7bc44da2e56f6779cd5ea874d2a8e7edf014e765e0aa1",
+      "evidence": [],
+      "generation": "MANUAL_PROVIDED",
+      "hash": "78dbcaa19d5e838110d7bc44da2e56f6779cd5ea874d2a8e7edf014e765e0aa1",
+      "hash_algorithm": "sha256",
+      "id": "art-4098c61a96f3428398ee3a97e82bb1d7",
+      "kind": "stage-result",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:16:45.374936Z",
+      "seq": 8
+    }
+  ],
+  "generation_methods": [
+    "DETERMINISTIC",
+    "MANUAL_PACKAGE",
+    "MANUAL_PROVIDED"
+  ],
+  "runtime_verification": "NOT RUN",
+  "production_release_readiness": "UNVERIFIED",
+  "operator_authority": "Local decisions are recorded as assertions. No external identity is authenticated.",
+  "events": [
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_created",
+      "new_state": "PLANNED",
+      "previous_state": null,
+      "reason": "Workflow request recorded",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:10:12.061238Z",
+      "seq": 1
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "denied": [],
+        "required": {}
+      },
+      "evidence": [],
+      "kind": "capability_decision",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Effective declarations evaluated",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.095184Z",
+      "seq": 2
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "agent": "odoo-business-analyst",
+        "operation": null
+      },
+      "evidence": [],
+      "kind": "stage_assigned",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Eligible stage claimed",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.095370Z",
+      "seq": 3
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "status": "RUNNING"
+      },
+      "evidence": [],
+      "kind": "stage_attempt",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.095461Z",
+      "seq": 4
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "RUNNING",
+      "previous_state": "PLANNED",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:10:22.095530Z",
+      "seq": 5
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "stage_transition",
+      "new_state": "RUNNING",
+      "previous_state": "PLANNED",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.095563Z",
+      "seq": 6
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "e2b93603cf0ed504e72db5569aa69f174554e49ceca8d8c637b4d1b8326e01b0",
+        "kind": "stage-result"
+      },
+      "evidence": [
+        "art-2300c6d3f5334f0e81c6e0a52d0efe63"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.171040Z",
+      "seq": 7
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "status": "WAITING_INPUT"
+      },
+      "evidence": [],
+      "kind": "stage_attempt",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.171181Z",
+      "seq": 8
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "budget": 8000,
+        "estimated_units": 7210,
+        "role": "odoo-business-analyst"
+      },
+      "evidence": [
+        "art-2300c6d3f5334f0e81c6e0a52d0efe63"
+      ],
+      "kind": "stage_context_generated",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Portable stage context ready for manual review",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.171210Z",
+      "seq": 9
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "generation": "MANUAL_PACKAGE"
+      },
+      "evidence": [
+        "art-2300c6d3f5334f0e81c6e0a52d0efe63"
+      ],
+      "kind": "stage_outcome",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "MANUAL_PACKAGE",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.171253Z",
+      "seq": 10
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "WAITING_INPUT",
+      "previous_state": "RUNNING",
+      "reason": "Commit adapter outcome and evidence",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:10:22.171314Z",
+      "seq": 11
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-2300c6d3f5334f0e81c6e0a52d0efe63"
+      ],
+      "kind": "stage_transition",
+      "new_state": "WAITING_INPUT",
+      "previous_state": "RUNNING",
+      "reason": "Commit adapter outcome and evidence",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.171348Z",
+      "seq": 12
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "8e20474bd00bec60d61a03a985e8f514f81038124d77745520d88aee54e31d1b",
+        "kind": "stage-result"
+      },
+      "evidence": [
+        "art-7b16d9852016486ba18f6b805faff6bd"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.179644Z",
+      "seq": 13
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-7b16d9852016486ba18f6b805faff6bd"
+      ],
+      "kind": "manual_result_validated",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Bound portable operator-supplied stage result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.179741Z",
+      "seq": 14
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "READY",
+      "previous_state": "WAITING_INPUT",
+      "reason": "Import validated manual result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:10:22.179810Z",
+      "seq": 15
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-7b16d9852016486ba18f6b805faff6bd"
+      ],
+      "kind": "stage_transition",
+      "new_state": "COMPLETED",
+      "previous_state": "WAITING_INPUT",
+      "reason": "Import validated manual result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "analysis",
+      "timestamp": "2026-12-15T03:10:22.179844Z",
+      "seq": 16
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "denied": [],
+        "required": {}
+      },
+      "evidence": [],
+      "kind": "capability_decision",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Effective declarations evaluated",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.183777Z",
+      "seq": 17
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "161ea1f5dfee3177126f73616cf96c234eb14792d400ba629ddc3b4f609c21c9",
+        "kind": "incoming-handoffs"
+      },
+      "evidence": [
+        "art-9f48a52e04b948689bbba2686f9e0edb"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.192103Z",
+      "seq": 18
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "agent": "odoo-source-researcher",
+        "operation": null
+      },
+      "evidence": [],
+      "kind": "stage_assigned",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Eligible stage claimed",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.192164Z",
+      "seq": 19
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "status": "RUNNING"
+      },
+      "evidence": [],
+      "kind": "stage_attempt",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.192242Z",
+      "seq": 20
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "RUNNING",
+      "previous_state": "READY",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:10:22.192304Z",
+      "seq": 21
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "stage_transition",
+      "new_state": "RUNNING",
+      "previous_state": "PLANNED",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.192336Z",
+      "seq": 22
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "88e80c451902ece91ce74a4b13a66c597e51a48319cd9505dc81802cf4819128",
+        "kind": "stage-result"
+      },
+      "evidence": [
+        "art-7af16dbf50ad4b75ae8d6b6bb6db2777"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.271426Z",
+      "seq": 23
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "status": "WAITING_INPUT"
+      },
+      "evidence": [],
+      "kind": "stage_attempt",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.271550Z",
+      "seq": 24
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "budget": 8000,
+        "estimated_units": 7151,
+        "role": "odoo-source-researcher"
+      },
+      "evidence": [
+        "art-7af16dbf50ad4b75ae8d6b6bb6db2777"
+      ],
+      "kind": "stage_context_generated",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Portable stage context ready for manual review",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.271578Z",
+      "seq": 25
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "generation": "MANUAL_PACKAGE"
+      },
+      "evidence": [
+        "art-7af16dbf50ad4b75ae8d6b6bb6db2777"
+      ],
+      "kind": "stage_outcome",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "MANUAL_PACKAGE",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.271621Z",
+      "seq": 26
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "WAITING_INPUT",
+      "previous_state": "RUNNING",
+      "reason": "Commit adapter outcome and evidence",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:10:22.271678Z",
+      "seq": 27
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-7af16dbf50ad4b75ae8d6b6bb6db2777"
+      ],
+      "kind": "stage_transition",
+      "new_state": "WAITING_INPUT",
+      "previous_state": "RUNNING",
+      "reason": "Commit adapter outcome and evidence",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.271713Z",
+      "seq": 28
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "379e5d0d190d0be0ffe6f52353b2dcac6b2f387bcec2a041d8eb525a7510bf89",
+        "kind": "stage-result"
+      },
+      "evidence": [
+        "art-ee2483662f26420da6b3416841504c2b"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:13:43.846695Z",
+      "seq": 29
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-ee2483662f26420da6b3416841504c2b"
+      ],
+      "kind": "manual_result_validated",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Bound portable operator-supplied stage result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:13:43.846771Z",
+      "seq": 30
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "READY",
+      "previous_state": "WAITING_INPUT",
+      "reason": "Import validated manual result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:13:43.846839Z",
+      "seq": 31
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-ee2483662f26420da6b3416841504c2b"
+      ],
+      "kind": "stage_transition",
+      "new_state": "COMPLETED",
+      "previous_state": "WAITING_INPUT",
+      "reason": "Import validated manual result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:13:43.846872Z",
+      "seq": 32
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "denied": [],
+        "required": {}
+      },
+      "evidence": [],
+      "kind": "capability_decision",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Effective declarations evaluated",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.849215Z",
+      "seq": 33
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "df76b0f972824afa340c927566f24f3daf632c89f9c99217aa3775294045331e",
+        "kind": "incoming-handoffs"
+      },
+      "evidence": [
+        "art-12cfc5bd4b004c1fb29c0b241ee9c959"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.858058Z",
+      "seq": 34
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "agent": "odoo-architect",
+        "operation": null
+      },
+      "evidence": [],
+      "kind": "stage_assigned",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Eligible stage claimed",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.858115Z",
+      "seq": 35
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "status": "RUNNING"
+      },
+      "evidence": [],
+      "kind": "stage_attempt",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.858193Z",
+      "seq": 36
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "RUNNING",
+      "previous_state": "READY",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:13:43.858259Z",
+      "seq": 37
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "stage_transition",
+      "new_state": "RUNNING",
+      "previous_state": "PLANNED",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.858293Z",
+      "seq": 38
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "e3df919deba1ae390361105ea014b16a3e2f17b0839854773dbac5b2e1f79797",
+        "kind": "stage-result"
+      },
+      "evidence": [
+        "art-a39d9ff67dbb4fe195489abec513c398"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.952654Z",
+      "seq": 39
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "status": "WAITING_INPUT"
+      },
+      "evidence": [],
+      "kind": "stage_attempt",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.952791Z",
+      "seq": 40
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "budget": 8000,
+        "estimated_units": 7771,
+        "role": "odoo-architect"
+      },
+      "evidence": [
+        "art-a39d9ff67dbb4fe195489abec513c398"
+      ],
+      "kind": "stage_context_generated",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Portable stage context ready for manual review",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.952820Z",
+      "seq": 41
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "generation": "MANUAL_PACKAGE"
+      },
+      "evidence": [
+        "art-a39d9ff67dbb4fe195489abec513c398"
+      ],
+      "kind": "stage_outcome",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "MANUAL_PACKAGE",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.952862Z",
+      "seq": 42
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "WAITING_INPUT",
+      "previous_state": "RUNNING",
+      "reason": "Commit adapter outcome and evidence",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:13:43.952938Z",
+      "seq": 43
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-a39d9ff67dbb4fe195489abec513c398"
+      ],
+      "kind": "stage_transition",
+      "new_state": "WAITING_INPUT",
+      "previous_state": "RUNNING",
+      "reason": "Commit adapter outcome and evidence",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.952981Z",
+      "seq": 44
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "hash": "78dbcaa19d5e838110d7bc44da2e56f6779cd5ea874d2a8e7edf014e765e0aa1",
+        "kind": "stage-result"
+      },
+      "evidence": [
+        "art-4098c61a96f3428398ee3a97e82bb1d7"
+      ],
+      "kind": "artifact_created",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:16:45.375720Z",
+      "seq": 45
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-4098c61a96f3428398ee3a97e82bb1d7"
+      ],
+      "kind": "manual_result_validated",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Bound portable operator-supplied stage result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:16:45.375820Z",
+      "seq": 46
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "READY",
+      "previous_state": "WAITING_INPUT",
+      "reason": "Import validated manual result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:16:45.375912Z",
+      "seq": 47
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [
+        "art-4098c61a96f3428398ee3a97e82bb1d7"
+      ],
+      "kind": "stage_transition",
+      "new_state": "COMPLETED",
+      "previous_state": "WAITING_INPUT",
+      "reason": "Import validated manual result",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:16:45.375984Z",
+      "seq": 48
+    },
+    {
+      "actor": "operator",
+      "details": {
+        "action": "approve-design",
+        "artifact_hashes": [
+          "sha256:78dbcaa19d5e838110d7bc44da2e56f6779cd5ea874d2a8e7edf014e765e0aa1"
+        ],
+        "digest": "19f7c73fc30780f502cb1cf39b6fb7ea6d78eca210c1e43a23defed52e96bec2",
+        "plan_hash": "1f07d2edbbdbc72f64933a46dbef34475baa9a05cd515242b52378712c632f17",
+        "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+        "requirements_hash": "3a3d7781f2ad7171a6875cd10ae7475eb4fcf44fb47d1f4a8d9913a1840a788d",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+        "schema_version": 1,
+        "scope": {
+          "environment": "local",
+          "mode": "MANUAL"
+        },
+        "scope_hash": "391a99373e46abcb264384a46891fe4cd5409d228cf50493643e680b3b7952a0",
+        "stage_id": "approve-design",
+        "tree_fingerprint": null
+      },
+      "evidence": [],
+      "kind": "approval_requested",
+      "new_state": null,
+      "previous_state": null,
+      "reason": "Operator decision required",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "approve-design",
+      "timestamp": "2026-12-15T03:16:45.379743Z",
+      "seq": 49
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "workflow_transition",
+      "new_state": "WAITING_APPROVAL",
+      "previous_state": "READY",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": null,
+      "timestamp": "2026-12-15T03:16:45.380062Z",
+      "seq": 50
+    },
+    {
+      "actor": "operator",
+      "details": {},
+      "evidence": [],
+      "kind": "stage_transition",
+      "new_state": "WAITING_APPROVAL",
+      "previous_state": "PLANNED",
+      "reason": "Claim eligible workflow stage",
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "stage_id": "approve-design",
+      "timestamp": "2026-12-15T03:16:45.380137Z",
+      "seq": 51
+    }
+  ],
+  "approval_records": [],
+  "phase_5_handoffs": [
+    {
+      "content": [
+        {
+          "acceptance_criteria": [],
+          "approval_status": {
+            "required": false,
+            "status": "NOT_REQUIRED"
+          },
+          "assumptions": [],
+          "changed_files": [],
+          "completed_work": [],
+          "completion_scope": "engineering",
+          "decisions": [],
+          "from_agent": "odoo-business-analyst",
+          "objective": "Evaluate native agent handoffs on the synthetic asset register for Odoo 20.0 Community.",
+          "open_questions": [],
+          "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+          "recommended_next_action": "Review the scope and outstanding evidence before advancing the task.",
+          "related_rules": [],
+          "required_capabilities": [],
+          "required_evidence": [],
+          "requirements": [
+            "Review the integrity-checked predecessor artifact art-7b16d9852016486ba18f6b805faff6bd before proceeding."
+          ],
+          "review_findings": [],
+          "risks": [],
+          "schema_version": 1,
+          "selected_skills": [],
+          "source_references": [],
+          "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "status": "ANALYZING",
+          "target_edition": "community",
+          "target_version": "20.0",
+          "task_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+          "test_evidence": [],
+          "to_agent": "odoo-source-researcher",
+          "tree_fingerprint": null
+        }
+      ],
+      "content_hash": "161ea1f5dfee3177126f73616cf96c234eb14792d400ba629ddc3b4f609c21c9",
+      "evidence": [],
+      "generation": "DETERMINISTIC",
+      "hash": "161ea1f5dfee3177126f73616cf96c234eb14792d400ba629ddc3b4f609c21c9",
+      "hash_algorithm": "sha256",
+      "id": "art-9f48a52e04b948689bbba2686f9e0edb",
+      "kind": "incoming-handoffs",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "research",
+      "timestamp": "2026-12-15T03:10:22.191876Z",
+      "seq": 3
+    },
+    {
+      "content": [
+        {
+          "acceptance_criteria": [],
+          "approval_status": {
+            "required": false,
+            "status": "NOT_REQUIRED"
+          },
+          "assumptions": [],
+          "changed_files": [],
+          "completed_work": [],
+          "completion_scope": "engineering",
+          "decisions": [],
+          "from_agent": "odoo-source-researcher",
+          "objective": "Evaluate native agent handoffs on the synthetic asset register for Odoo 20.0 Community.",
+          "open_questions": [],
+          "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+          "recommended_next_action": "Review the scope and outstanding evidence before advancing the task.",
+          "related_rules": [],
+          "required_capabilities": [],
+          "required_evidence": [],
+          "requirements": [
+            "Review the integrity-checked predecessor artifact art-ee2483662f26420da6b3416841504c2b before proceeding."
+          ],
+          "review_findings": [],
+          "risks": [],
+          "schema_version": 1,
+          "selected_skills": [],
+          "source_references": [],
+          "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "status": "ANALYZING",
+          "target_edition": "community",
+          "target_version": "20.0",
+          "task_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+          "test_evidence": [],
+          "to_agent": "odoo-architect",
+          "tree_fingerprint": null
+        }
+      ],
+      "content_hash": "df76b0f972824afa340c927566f24f3daf632c89f9c99217aa3775294045331e",
+      "evidence": [],
+      "generation": "DETERMINISTIC",
+      "hash": "df76b0f972824afa340c927566f24f3daf632c89f9c99217aa3775294045331e",
+      "hash_algorithm": "sha256",
+      "id": "art-12cfc5bd4b004c1fb29c0b241ee9c959",
+      "kind": "incoming-handoffs",
+      "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+      "redacted": false,
+      "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+      "schema_version": 1,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "stage_id": "design",
+      "timestamp": "2026-12-15T03:13:43.857817Z",
+      "seq": 6
+    }
+  ],
+  "native_calls": {
+    "host": {
+      "cli": "codex-cli 0.166.0",
+      "authentication": "CHATGPT"
+    },
+    "analysis": {
+      "exit_code": 0,
+      "duration_seconds": 80.359,
+      "timestamp_utc": "2026-12-15T03:05:54.451Z",
+      "input_sha256": "669de7a5d800406f8d7b5366e9826b063c85b65c90fd1e2c7166dd74d3b10a20",
+      "coordinator": {
+        "thread_id": "01a277a9-c6a7-7420-906f-29dceade0b20",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 149242,
+          "cached_input_tokens": 117603,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 609,
+          "reasoning_output_tokens": 250
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-business-analyst",
+      "child_thread_id": "01a277a9-ebec-74d2-93bb-a4e441f46d9c",
+      "parent_thread_id": "01a277a9-c6a7-7420-906f-29dceade0b20",
+      "agent_path": "/root/phase_61_qa",
+      "turn_id": "01a277a9-ec03-7053-a2bc-66d7a6e5cfd4",
+      "duration_ms": 61700,
+      "platform_token_usage": {
+        "input_tokens": 421365,
+        "cached_input_tokens": 379010,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2563,
+        "reasoning_output_tokens": 199,
+        "total_tokens": 423928
+      },
+      "raw_output_sha256": "d1877eb1fc9328b0aaaa6595c62be8f7ddae2884a322819713b96ccef7e4fee2",
+      "artifact_status": "VALID",
+      "input_route": "Standalone analyst probe imported after independent host verification.",
+      "parsed_artifact_sha256": "48ec65ba829f8baef7cab1a40eb3731229a3fa85e85d5fde2ddf3da2202bc76a",
+      "coordinator_started_at_utc": "2026-12-15T03:05:44.613005+00:00"
+    },
+    "research": {
+      "input_sha256": "f2d226a78065ee5a68beda16f5a4c0582f9d588e682614e246718785199a7969",
+      "exit_code": 124,
+      "timestamp_utc": "2026-12-15T03:12:36.104Z",
+      "duration_seconds": 160.027,
+      "workspace_git_unchanged": false,
+      "coordinator": {
+        "thread_id": "01a277ae-02c8-7630-85a7-e747a257bb04",
+        "hosted_turn_completed": false,
+        "usage": null
+      },
+      "status": "EXECUTED",
+      "role": "odoo-source-researcher",
+      "child_thread_id": "01a277b0-0c89-7d31-bd38-76d5a43fe28f",
+      "parent_thread_id": "01a277ae-02c8-7630-85a7-e747a257bb04",
+      "agent_path": "/root/asset_research",
+      "turn_id": "01a277b0-0caa-75c0-8d63-9a5ba31bb120",
+      "duration_ms": 16182,
+      "platform_token_usage": {
+        "input_tokens": 37563,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 859,
+        "reasoning_output_tokens": 72,
+        "total_tokens": 38422
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "raw_output_sha256": "83cf9b8be1a4e14201e6b7be08e1d20cb389eddacabe91d360163a65b34cd1f9",
+      "artifact_status": "VALID",
+      "input_route": "Phase 6 manual package and admitted Analyst output.",
+      "coordinator_started_at_utc": "2026-12-15T03:10:22.273646+00:00",
+      "workspace_reconciliation": "The concurrent standalone probe emitted its expected side-run.json record while the research request was open. Git was empty. All six role definitions, task and workflow definitions were independently matched with the repository originals before manual admission. The native child completed before coordinator timeout.",
+      "ledger_input_hash": "a7d879c0f11da5b1ba3313a0a211ea7994c6f81acaff40232ad68f8baf9de48d",
+      "parsed_artifact_sha256": "c1cb15aadd80e6f77df4ea93c56f8479fc05c48ae73bc0cd58d5d3150b922e99"
+    },
+    "design": {
+      "input_sha256": "880b25986647fa80e20cb81c945c1dc1e9c6b5eb74ac281d75dd2148668b4948",
+      "exit_code": 0,
+      "coordinator_started_at_utc": "2026-12-15T03:13:43.958265+00:00",
+      "duration_seconds": 181.408,
+      "workspace_git_unchanged": true,
+      "coordinator": {
+        "thread_id": "01a277b1-16d6-7971-9e2f-b62fb16b3c25",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 136103,
+          "cached_input_tokens": 86791,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10855,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-architect",
+      "child_thread_id": "01a277b3-56f5-7150-b797-2139bde8bd04",
+      "parent_thread_id": "01a277b1-16d6-7971-9e2f-b62fb16b3c25",
+      "agent_path": "/root/asset_design",
+      "turn_id": "01a277b3-5727-7ca2-b2e6-10c45edad830",
+      "duration_ms": 19222,
+      "platform_token_usage": {
+        "input_tokens": 38451,
+        "cached_input_tokens": 12160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1039,
+        "reasoning_output_tokens": 236,
+        "total_tokens": 39490
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "timestamp_utc": "2026-12-15T03:16:11.713Z",
+      "raw_output_sha256": "91b3db08751024eb9059d627d47b6e89a7fe8857a750154928d46a551e36aa34",
+      "artifact_status": "VALID",
+      "input_route": "Phase 6 manual package, admitted Source Researcher output, and Analyst criteria.",
+      "ledger_input_hash": "f76dc588ae3399566437b036c90fa86d06da73ab33b59101763a46802e8ad539",
+      "parsed_artifact_sha256": "53b4fa693d42f5cd4ea9646051b2d2140e9bf83d901154f328dffb78984176ed"
+    }
+  },
+  "controlled_build": "WAITING_FOR_HUMAN_APPROVAL",
+  "database_bytes": 225280,
+  "artifact_content_bytes": 117091,
+  "admitted_contexts": {
+    "analysis": {
+      "estimated_units": 7210,
+      "budget": 8000,
+      "identity": {
+        "input_hash": "ce7473b2481d89b0b639ac6c101ff07e7bb11086e292bcd8e5bc60302a9fc809",
+        "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+        "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+        "stage_id": "analysis"
+      },
+      "context_sha256": "f0d998fc7b93ffd03045e0005a842b29cfcf1408edb379baea228c668925f889"
+    },
+    "design": {
+      "estimated_units": 7771,
+      "budget": 8000,
+      "identity": {
+        "input_hash": "f76dc588ae3399566437b036c90fa86d06da73ab33b59101763a46802e8ad539",
+        "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+        "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+        "stage_id": "design"
+      },
+      "context_sha256": "791a6e06d73b5c1b20c885bf8138490f7b85ac7adec9c48ff7758120ab35096a"
+    },
+    "research": {
+      "estimated_units": 7151,
+      "budget": 8000,
+      "identity": {
+        "input_hash": "a7d879c0f11da5b1ba3313a0a211ea7994c6f81acaff40232ad68f8baf9de48d",
+        "project_id": "5cfd827851b099e2cdc4d972d72e062b81b65bedc31f6925d9f4cc8a1fcd30a1",
+        "run_id": "run-3a10c1eb409d41e19c734aee6813c78e",
+        "stage_id": "research"
+      },
+      "context_sha256": "54e29199b0e18ceada07c85bf9ca2cf4751c71b31d781e880c21708aa9a8064c"
+    }
+  },
+  "elapsed_scope": {
+    "resume_after_research_seconds": 181.58,
+    "persisted_workflow_to_approval_seconds": 393.319,
+    "prior_analyst_probe_included_in_persisted_workflow": false
+  }
+}

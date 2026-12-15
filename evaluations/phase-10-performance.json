@@ -1,0 +1,36 @@
+{
+  "environment": {
+    "os": "27.2.1",
+    "arch": "Apple Silicon arm64",
+    "cpu": "Apple M5",
+    "ram_GiB": 16,
+    "python": "3.14.8"
+  },
+  "scope": "One fresh managed full profile on a synthetic local purchase project. Commands ran under sandbox-exec with network denied. See phase-10-onboarding.json for run details.",
+  "method": "perf_counter elapsed milliseconds around subprocess calls. Cold is first explicit version command after installer health checks, warm is the median of five further new CLI processes. Filesystem caches were not purged. Doctor is the initial check. MCP ready is SDK negotiation, mcp is the entire STDIO probe. Logical bytes sum regular files after install before update. Peak RSS is RUSAGE_CHILDREN ru_maxrss in bytes on macOS, not aggregate or Python heap size.",
+  "dependency_download": "Separate preparation. No download during installation. Download duration not measured.",
+  "bytes": {
+    "eoc-0.1.0-portable.zip": 812229,
+    "eoc-chatgpt-developer.zip": 11679,
+    "eoc-mcp-wheels-macos-arm64-cp314.zip": 9531043,
+    "everything_odoo_code-0.1.0-py3-none-any.whl": 806387,
+    "everything_odoo_code-0.1.0.tar.gz": 557928
+  },
+  "installed_bytes": 53863951,
+  "peak_child_rss_bytes": 89751552,
+  "milliseconds": {
+    "install": 3390.388,
+    "cold_cli": 455.635,
+    "doctor": 216.514,
+    "init": 125.904,
+    "index": 127.076,
+    "mcp": 759.007,
+    "update": 3652.143,
+    "rollback": 876.552,
+    "uninstall": 920.624,
+    "warm_cli_median": 114.962,
+    "mcp_ready": 222.655
+  },
+  "doctor_peak_python_allocated_bytes": 17924207,
+  "allocation_method": "Separate CPython 3.14.8 full wheel venv. Start tracemalloc before importing eoc.__main__. Run doctor --offline --json in process and read the traced peak after parsing its successful output. This excludes native allocations and child processes."
+}

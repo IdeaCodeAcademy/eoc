@@ -1,0 +1,35 @@
+{
+  "id": "release-readiness",
+  "name": "Acceptance and release readiness",
+  "description": "Block release checkpoints on missing required review, approval or runtime evidence.",
+  "events": [
+    "before_release",
+    "task_completion"
+  ],
+  "priority": 100,
+  "conditions": {},
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-12",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-AI-007",
+    "EOC-TEST-004",
+    "EOC-DOC-001"
+  ],
+  "related_gates": [
+    "QG-12"
+  ],
+  "profiles": [
+    "STRICT"
+  ],
+  "cache": false
+}

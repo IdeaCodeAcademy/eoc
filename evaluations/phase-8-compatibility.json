@@ -1,0 +1,570 @@
+{
+  "status": "PASS",
+  "scope": "Pre-delivery clean checkout and Phase 7 baseline. The external verification receipt binds the final archive.",
+  "phase_7_before_editing": {
+    "builds": {
+      "3.11.15": {
+        "status": "PASS",
+        "tests_passed": [
+          293,
+          293
+        ],
+        "unittest_seconds": 25.908,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-7": 0
+        }
+      },
+      "3.12.13": {
+        "status": "PASS",
+        "tests_passed": [
+          293,
+          293
+        ],
+        "unittest_seconds": 26.707,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-7": 0
+        }
+      },
+      "3.13.16": {
+        "status": "PASS",
+        "tests_passed": [
+          293,
+          293
+        ],
+        "unittest_seconds": 27.778,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-7": 0
+        }
+      },
+      "3.14.6": {
+        "status": "PASS",
+        "tests_passed": [
+          293,
+          293
+        ],
+        "unittest_seconds": 25.029,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-7": 0
+        }
+      },
+      "3.14.8": {
+        "status": "PASS",
+        "tests_passed": [
+          293,
+          293
+        ],
+        "unittest_seconds": 27.371,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-7": 0
+        }
+      },
+      "3.14.10": {
+        "status": "PASS",
+        "tests_passed": [
+          293,
+          293
+        ],
+        "unittest_seconds": 25.268,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-7": 0
+        }
+      }
+    },
+    "supplementary_exit_codes": {
+      "native_role_discovery": 0,
+      "native_skill_discovery": 0,
+      "synthetic_workflow_recovery": 0,
+      "offline_rework": 0
+    }
+  },
+  "phase_8_clean_extraction": {
+    "builds": {
+      "3.11.15": {
+        "status": "PASS",
+        "tests_passed": [
+          355,
+          355
+        ],
+        "unittest_seconds": 34.769,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-8": [
+            26,
+            26
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-8": 0,
+          "phase-7": 0
+        }
+      },
+      "3.12.13": {
+        "status": "PASS",
+        "tests_passed": [
+          355,
+          355
+        ],
+        "unittest_seconds": 38.149,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-8": [
+            26,
+            26
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-8": 0,
+          "phase-7": 0
+        }
+      },
+      "3.13.16": {
+        "status": "PASS",
+        "tests_passed": [
+          355,
+          355
+        ],
+        "unittest_seconds": 39.798,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-8": [
+            26,
+            26
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-8": 0,
+          "phase-7": 0
+        }
+      },
+      "3.14.6": {
+        "status": "PASS",
+        "tests_passed": [
+          355,
+          355
+        ],
+        "unittest_seconds": 36.908,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-8": [
+            26,
+            26
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-8": 0,
+          "phase-7": 0
+        }
+      },
+      "3.14.8": {
+        "status": "PASS",
+        "tests_passed": [
+          355,
+          355
+        ],
+        "unittest_seconds": 39.701,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-8": [
+            26,
+            26
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-8": 0,
+          "phase-7": 0
+        }
+      },
+      "3.14.10": {
+        "status": "PASS",
+        "tests_passed": [
+          355,
+          355
+        ],
+        "unittest_seconds": 37.147,
+        "evaluations_passed": {
+          "phase-4": [
+            15,
+            15
+          ],
+          "phase-5": [
+            20,
+            20
+          ],
+          "phase-6": [
+            24,
+            24
+          ],
+          "phase-8": [
+            26,
+            26
+          ],
+          "phase-7": [
+            26,
+            26
+          ]
+        },
+        "phase_6_byte_match": true,
+        "checks": {
+          "unittest": 0,
+          "repository": 0,
+          "rules": 0,
+          "knowledge": 0,
+          "skills": 0,
+          "agents": 0,
+          "commands": 0,
+          "workflows": 0,
+          "hooks": 0,
+          "phase-4": 0,
+          "phase-5": 0,
+          "phase-6": 0,
+          "phase-8": 0,
+          "phase-7": 0
+        }
+      }
+    },
+    "supplementary_exit_codes": {
+      "native_role_discovery": 0,
+      "native_skill_discovery": 0,
+      "synthetic_workflow_recovery": 0,
+      "offline_rework": 0
+    }
+  },
+  "historical_addon_comparison": {
+    "install": {
+      "same_named_addon_methods": 9,
+      "phase_7_total": 11
+    },
+    "upgrade": {
+      "same_named_addon_methods": 9,
+      "phase_7_total": 9
+    }
+  },
+  "production_release": "BLOCKED",
+  "phase_8_odoo_runtime": "NOT RUN"
+}

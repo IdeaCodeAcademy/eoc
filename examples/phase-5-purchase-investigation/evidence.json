@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "title": "Phase 5 Company A purchase approval investigation",
+  "target": {
+    "version": "20.0",
+    "edition": "community",
+    "origin": "community",
+    "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "dirty": false,
+    "index_state": "CURRENT",
+    "modules": 11,
+    "files": 2315,
+    "entities": 31546,
+    "diagnostics": 34,
+    "installed_modules": "UNKNOWN",
+    "unavailable_sources": [
+      "enterprise",
+      "custom",
+      "oca"
+    ],
+    "runtime": "NOT RUN"
+  },
+  "context": {
+    "format": "json",
+    "profile": "minimal",
+    "unit": "UTF-8 byte-based estimate",
+    "runs": [
+      {
+        "agent": "odoo-business-analyst",
+        "task": "discovery",
+        "query": "Create a purchase approval requirement for a customer",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 10721,
+        "source_index_state": null,
+        "skills": [
+          "odoo-requirement-analysis"
+        ],
+        "source_evidence_count": 0,
+        "source_read": "DENIED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      },
+      {
+        "agent": "odoo-source-researcher",
+        "task": "discovery",
+        "query": "Check whether Odoo already supports purchase approval by amount on purchase.order",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 12545,
+        "source_index_state": "CURRENT",
+        "skills": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis"
+        ],
+        "source_evidence_count": 7,
+        "source_read": "ALLOWED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      },
+      {
+        "agent": "odoo-functional-consultant",
+        "task": "discovery",
+        "query": "Analyze purchase approval by amount on purchase.order",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 12483,
+        "source_index_state": "CURRENT",
+        "skills": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis"
+        ],
+        "source_evidence_count": 7,
+        "source_read": "ALLOWED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      },
+      {
+        "agent": "odoo-gap-analyst",
+        "task": "discovery",
+        "query": "Classify feature gaps for purchase approval by amount on purchase.order",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 13136,
+        "source_index_state": "CURRENT",
+        "skills": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-gap-analysis"
+        ],
+        "source_evidence_count": 7,
+        "source_read": "ALLOWED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      },
+      {
+        "agent": "odoo-architect",
+        "task": "backend",
+        "query": "Plan module boundaries for company purchase approval on purchase.order",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 11673,
+        "source_index_state": "CURRENT",
+        "skills": [
+          "odoo-module-architecture"
+        ],
+        "source_evidence_count": 7,
+        "source_read": "ALLOWED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      },
+      {
+        "agent": "odoo-qa-engineer",
+        "task": "review",
+        "query": "Create UAT test cases for purchase approval by amount on purchase.order",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 14933,
+        "source_index_state": "CURRENT",
+        "skills": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-regression-testing"
+        ],
+        "source_evidence_count": 7,
+        "source_read": "ALLOWED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      },
+      {
+        "agent": "odoo-release-manager",
+        "task": "review",
+        "query": "Review release readiness for purchase approval by amount on purchase.order",
+        "exit": 0,
+        "status": "OK",
+        "budget": 18000,
+        "estimated_units": 14550,
+        "source_index_state": "CURRENT",
+        "skills": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-impact-analysis"
+        ],
+        "source_evidence_count": 7,
+        "source_read": "ALLOWED",
+        "agent_execution": "NOT RUN",
+        "skill_execution": "NOT RUN",
+        "criteria": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ]
+      }
+    ]
+  },
+  "team_plan": {
+    "operation": "agents plan",
+    "query": "Implement multi-level purchase approval",
+    "status": "PLANNED",
+    "execution": "NOT RUN",
+    "stages": [
+      "odoo-business-analyst",
+      "odoo-source-researcher",
+      "odoo-functional-consultant",
+      "odoo-gap-analyst",
+      "odoo-architect",
+      "odoo-backend-developer",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer",
+      "odoo-release-manager"
+    ]
+  },
+  "references": [
+    {
+      "id": "E1A",
+      "path": "addons/purchase/models/purchase_order.py",
+      "symbol": "_amount_all",
+      "line_start": 31,
+      "line_end": 47,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "66fbc03686df6b7995ebaa9e40f46fe5d72ba77643191387bff9010aaa5cf90f",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L31-L47"
+    },
+    {
+      "id": "E1B",
+      "path": "addons/purchase/models/purchase_order.py",
+      "symbol": "button_approve",
+      "line_start": 704,
+      "line_end": 708,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "66fbc03686df6b7995ebaa9e40f46fe5d72ba77643191387bff9010aaa5cf90f",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L704-L708"
+    },
+    {
+      "id": "E1C",
+      "path": "addons/purchase/models/purchase_order.py",
+      "symbol": "button_confirm",
+      "line_start": 714,
+      "line_end": 727,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "66fbc03686df6b7995ebaa9e40f46fe5d72ba77643191387bff9010aaa5cf90f",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L714-L727"
+    },
+    {
+      "id": "E1D",
+      "path": "addons/purchase/models/purchase_order.py",
+      "symbol": "_approval_allowed",
+      "line_start": 1339,
+      "line_end": 1348,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "66fbc03686df6b7995ebaa9e40f46fe5d72ba77643191387bff9010aaa5cf90f",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1339-L1348"
+    },
+    {
+      "id": "E1E",
+      "path": "addons/purchase/models/purchase_order.py",
+      "symbol": "create and write",
+      "line_start": 454,
+      "line_end": 473,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "66fbc03686df6b7995ebaa9e40f46fe5d72ba77643191387bff9010aaa5cf90f",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L454-L473"
+    },
+    {
+      "id": "E1F",
+      "path": "addons/purchase/models/purchase_order.py",
+      "symbol": "_check_approval_allowed",
+      "line_start": 1350,
+      "line_end": 1352,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "66fbc03686df6b7995ebaa9e40f46fe5d72ba77643191387bff9010aaa5cf90f",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1350-L1352"
+    },
+    {
+      "id": "E2A",
+      "path": "addons/purchase/models/res_company.py",
+      "symbol": "po_double_validation and po_double_validation_amount",
+      "line_start": 33,
+      "line_end": 40,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "3aa08d9117b2417931b0428b598010de4cd3e0b00fe19b275f51aac54de13803",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/res_company.py#L33-L40"
+    },
+    {
+      "id": "E2B",
+      "path": "addons/purchase/models/res_config_settings.py",
+      "symbol": "po_order_approval and po_double_validation_amount",
+      "line_start": 12,
+      "line_end": 15,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "a4b2407474e8f3e8d60cf242d1165d6735f78de505a0e5f69831ecab198e276d",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/res_config_settings.py#L12-L15"
+    },
+    {
+      "id": "E2C",
+      "path": "addons/purchase/models/res_config_settings.py",
+      "symbol": "set_values",
+      "line_start": 38,
+      "line_end": 45,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "a4b2407474e8f3e8d60cf242d1165d6735f78de505a0e5f69831ecab198e276d",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/res_config_settings.py#L38-L45"
+    },
+    {
+      "id": "E2D",
+      "path": "addons/purchase/views/res_config_settings_views.xml",
+      "symbol": "po_order_approval",
+      "line_start": 11,
+      "line_end": 24,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/views/res_config_settings_views.xml#L11-L24"
+    },
+    {
+      "id": "E2E",
+      "path": "addons/purchase/views/res_config_settings_views.xml",
+      "symbol": "Purchase Settings menu access",
+      "line_start": 74,
+      "line_end": 82,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/views/res_config_settings_views.xml#L74-L82"
+    },
+    {
+      "id": "E3",
+      "path": "odoo/addons/base/models/res_currency.py",
+      "symbol": "_get_conversion_rate and _convert",
+      "line_start": 348,
+      "line_end": 378,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "93884788568c302c59183586165c076a64a625303ff849cc6b1c6dfda6401a73",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/odoo/addons/base/models/res_currency.py#L348-L378"
+    },
+    {
+      "id": "E4A",
+      "path": "addons/purchase/security/purchase_security.xml",
+      "symbol": "group_purchase_manager and group_purchase_user",
+      "line_start": 10,
+      "line_end": 23,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/security/purchase_security.xml#L10-L23"
+    },
+    {
+      "id": "E4B",
+      "path": "addons/purchase/security/ir.access.csv",
+      "symbol": "purchase_order_comp_rule",
+      "line_start": 1,
+      "line_end": 11,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/security/ir.access.csv#L1-L11"
+    },
+    {
+      "id": "E4C",
+      "path": "addons/purchase/views/purchase_views.xml",
+      "symbol": "button_approve and button_confirm",
+      "line_start": 115,
+      "line_end": 119,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/views/purchase_views.xml#L115-L119"
+    },
+    {
+      "id": "E5",
+      "path": "addons/purchase_stock/models/purchase_order.py",
+      "symbol": "button_approve override",
+      "line_start": 211,
+      "line_end": 215,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "218ddcc74fa12211d10ff1ad9f28982f9e6c35c19ea5169ea88b84d925323aad",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase_stock/models/purchase_order.py#L211-L215"
+    },
+    {
+      "id": "E6A",
+      "path": "addons/purchase/tests/test_access_rights.py",
+      "symbol": "test_double_validation",
+      "line_start": 104,
+      "line_end": 132,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "fingerprint": "d5bb3a7f786cb3203be7674237e81d75291cc4ae0e8c3cc976c035e6dec0536b",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/tests/test_access_rights.py#L104-L132"
+    },
+    {
+      "id": "E6B",
+      "path": "addons/purchase/tests/__init__.py",
+      "symbol": "test_access_rights import",
+      "line_start": 4,
+      "line_end": 12,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "url": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/tests/__init__.py#L4-L12"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "objective": "Implement purchase approval by amount in Company A at 5,000,000 MMK and preserve Company B purchase approval behavior.",
+  "query": "purchase approval amount threshold settings validation",
+  "task": "functional",
+  "version": "20.0",
+  "edition": "community",
+  "model": "purchase.order",
+  "method": "_approval_allowed",
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "budget": 24000,
+  "profile": "minimal",
+  "conditions": {
+    "configuration_only": true
+  },
+  "acceptance_criteria": [
+    {
+      "id": "PO-A-LOW",
+      "text": "Company A buyers can confirm valid orders below the configured threshold without a manager."
+    },
+    {
+      "id": "PO-A-EQ",
+      "text": "Company A orders at exactly 5,000,000 MMK require manager approval."
+    },
+    {
+      "id": "PO-A-HIGH",
+      "text": "Company A orders above 5,000,000 MMK require manager approval."
+    },
+    {
+      "id": "PO-B-KEEP",
+      "text": "Company B retains its existing purchase approval behavior."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-PUR",
+      "title": "Company-scoped purchase approval by amount",
+      "version": "20.0",
+      "edition": "community",
+      "criteria": [
+        {
+          "id": "PO-A-LOW",
+          "text": "Company A buyers can confirm valid orders below the configured threshold without a manager.",
+          "evidence": [
+            {
+              "source": "community",
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "source": "community",
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ]
+        },
+        {
+          "id": "PO-A-EQ",
+          "text": "Company A orders at exactly 5,000,000 MMK require manager approval.",
+          "evidence": [
+            {
+              "source": "community",
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "source": "community",
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ]
+        },
+        {
+          "id": "PO-A-HIGH",
+          "text": "Company A orders above 5,000,000 MMK require manager approval.",
+          "evidence": [
+            {
+              "source": "community",
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "source": "community",
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ]
+        },
+        {
+          "id": "PO-B-KEEP",
+          "text": "Company B retains its existing purchase approval behavior.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "odoo-documentation-writer",
+  "name": "Odoo Documentation Writer",
+  "version": "1.0.0",
+  "team": "operations",
+  "role": "documentation",
+  "description": "Produces Odoo technical and user documentation from verified behaviors, commands, roles, and approved language requirements.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Write role-specific user manuals and technical references",
+    "Verify setup, configuration, API and release note claims",
+    "Keep documentation bilingual when requested and examples synthetic"
+  ],
+  "triggers": [
+    "create a technical user manual",
+    "generate technical documentation only",
+    "write odoo user manual",
+    "draft odoo setup guide",
+    "prepare odoo release notes documentation"
+  ],
+  "negative_triggers": [
+    "review release readiness",
+    "write an odoo module",
+    "run migrations"
+  ],
+  "aliases": {
+    "en": [
+      "odoo documentation",
+      "technical user manual",
+      "odoo installation guide"
+    ],
+    "my": [
+      "Odoo အသုံးပြုသူ လက်စွဲ ရေးပါ",
+      "နည်းပညာ စာတမ်း ပြင်ဆင်ပါ"
+    ]
+  },
+  "tasks": [
+    "documentation"
+  ],
+  "stages": [
+    "SPEC",
+    "BUILD",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".md",
+    ".rst",
+    ".txt"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-technical-documentation"
+  ],
+  "optional_skills": [
+    "odoo-user-documentation",
+    "odoo-business-workflow"
+  ],
+  "rules": [
+    "EOC-DOC-001",
+    "EOC-AI-003",
+    "EOC-AI-004",
+    "EOC-FUNC-004",
+    "EOC-SEC-005"
+  ],
+  "knowledge": [
+    "EOC-KB-ARC-001",
+    "EOC-KB-I18N-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:audience"
+    },
+    {
+      "kind": "source",
+      "reference": "source:verified-command"
+    },
+    {
+      "kind": "source",
+      "reference": "source:observed-navigation"
+    },
+    {
+      "kind": "source",
+      "reference": "source:known-limitations"
+    }
+  ],
+  "required_capabilities": [],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "DENIED",
+    "code_proposal": "DENIED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "DENIED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "workspace_edit",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "source_discovery",
+    "code_proposal",
+    "test_generation",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "audience": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "target_contract": {
+        "type": "object"
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "audience",
+      "language",
+      "target_contract",
+      "evidence"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "documentation": {
+        "type": "object"
+      },
+      "verified_claims": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "open_questions": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "documentation",
+      "verified_claims",
+      "open_questions"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-functional-consultant",
+    "odoo-code-reviewer",
+    "odoo-release-manager"
+  ],
+  "stop_conditions": [
+    "No trusted basis for a claimed action or UI label",
+    "Requested language or audience crosses the agreed scope"
+  ],
+  "verification": [
+    "Check proposed guidance against verified commands, roles, and target evidence",
+    "Distinguish observed behavior, source-derived behavior, and planned work"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "economical",
+  "fingerprint": "293fa39ec054ea0a1ef56f9d41d8f4ba0a7581c93e68afb97f4f51118dbe614b"
+}

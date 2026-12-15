@@ -1,0 +1,40 @@
+{
+  "id": "model-review",
+  "name": "ORM declarations",
+  "description": "Inspect changed Odoo ORM declarations and identify review candidates.",
+  "events": [
+    "after_python_edit",
+    "before_merge"
+  ],
+  "priority": 20,
+  "conditions": {
+    "suffixes": [
+      ".py"
+    ]
+  },
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-04",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-ODO-003",
+    "EOC-ODO-005",
+    "EOC-ODO-008"
+  ],
+  "related_gates": [
+    "QG-04"
+  ],
+  "profiles": [
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

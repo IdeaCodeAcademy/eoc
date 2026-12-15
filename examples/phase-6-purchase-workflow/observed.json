@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "classification": "REAL_PUBLIC_COMMUNITY_INDEX",
+  "target": {
+    "edition": "community",
+    "version": "20.0",
+    "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "index_state": "CURRENT",
+    "dirty": false,
+    "modules": 11,
+    "files": 2315,
+    "entities": 31546,
+    "diagnostics": 34
+  },
+  "workflow": "feature-development",
+  "workflow_version": "1.0",
+  "mode": "SUPERVISED",
+  "operations": [
+    {
+      "operation": "run",
+      "exit": 10,
+      "state": "WAITING_INPUT"
+    },
+    {
+      "operation": "export-analyze",
+      "exit": 0,
+      "state": null
+    },
+    {
+      "operation": "import-analyze",
+      "exit": 0,
+      "state": "READY"
+    },
+    {
+      "operation": "resume-source",
+      "exit": 10,
+      "state": "WAITING_INPUT"
+    },
+    {
+      "operation": "export-design",
+      "exit": 0,
+      "state": null
+    },
+    {
+      "operation": "import-design",
+      "exit": 0,
+      "state": "READY"
+    },
+    {
+      "operation": "resume-gate",
+      "exit": 10,
+      "state": "WAITING_APPROVAL"
+    },
+    {
+      "operation": "export-audit",
+      "exit": 0,
+      "state": "WAITING_APPROVAL"
+    }
+  ],
+  "state": "WAITING_APPROVAL",
+  "stages": {
+    "accounting-impact": {
+      "state": "SKIPPED",
+      "attempts": 0
+    },
+    "analyze": {
+      "state": "COMPLETED",
+      "attempts": 1
+    },
+    "design": {
+      "state": "COMPLETED",
+      "attempts": 1
+    },
+    "design-approval": {
+      "state": "WAITING_APPROVAL",
+      "attempts": 0
+    },
+    "discover": {
+      "state": "COMPLETED",
+      "attempts": 1
+    },
+    "final-report": {
+      "state": "PLANNED",
+      "attempts": 0
+    },
+    "frontend-implementation": {
+      "state": "SKIPPED",
+      "attempts": 0
+    },
+    "gap": {
+      "state": "COMPLETED",
+      "attempts": 1
+    },
+    "impact": {
+      "state": "COMPLETED",
+      "attempts": 1
+    },
+    "implementation": {
+      "state": "SKIPPED",
+      "attempts": 0
+    },
+    "qa-plan": {
+      "state": "PLANNED",
+      "attempts": 0
+    },
+    "release-readiness": {
+      "state": "PLANNED",
+      "attempts": 0
+    },
+    "review": {
+      "state": "SKIPPED",
+      "attempts": 0
+    }
+  },
+  "approval": {
+    "stage": "design-approval",
+    "status": "WAITING_APPROVAL",
+    "decision_count": 0
+  },
+  "audit": {
+    "event_counts": {
+      "approval_requested": 1,
+      "artifact_created": 7,
+      "capability_decision": 5,
+      "manual_result_validated": 2,
+      "stage_assigned": 5,
+      "stage_attempt": 10,
+      "stage_context_generated": 2,
+      "stage_outcome": 5,
+      "stage_transition": 13,
+      "workflow_created": 1,
+      "workflow_transition": 13
+    },
+    "attempt_records": 10
+  },
+  "artifacts": {
+    "analyze": {
+      "content_sha256": "7293f707823bf4deb17f8f41861be7a39ed5564deee2fb306877ae165dfa069c",
+      "generation": "MANUAL_PROVIDED"
+    },
+    "discover": {
+      "content_sha256": "192a02c3676cecb168ddabffdfbfdc529aee1af1749fe465440a6d47729dd2ac",
+      "generation": "DETERMINISTIC",
+      "candidates": 15,
+      "indexed_matches": 8,
+      "model_anchors": 1,
+      "related_entities": 12,
+      "functional_fit": "UNVERIFIED",
+      "index_state": "CURRENT",
+      "missing_source_origins": [
+        "enterprise",
+        "custom",
+        "oca"
+      ]
+    },
+    "gap": {
+      "content_sha256": "9fe14cba8d63b8e0b41a427f1a4f490218009a2b7d8d8b84abcaf2da5efa07d1",
+      "generation": "DETERMINISTIC",
+      "classification": "UNVERIFIED",
+      "criteria": [
+        {
+          "id": "PO-A-LOW",
+          "classification": "UNVERIFIED",
+          "references": [
+            {
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "line_end": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "line_end": 1348,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ],
+          "missing": [
+            "No scoped human decision was provided for this criterion."
+          ]
+        },
+        {
+          "id": "PO-A-EQ",
+          "classification": "UNVERIFIED",
+          "references": [
+            {
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "line_end": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "line_end": 1348,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ],
+          "missing": [
+            "No scoped human decision was provided for this criterion."
+          ]
+        },
+        {
+          "id": "PO-A-HIGH",
+          "classification": "UNVERIFIED",
+          "references": [
+            {
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "line_end": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "line_end": 1348,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ],
+          "missing": [
+            "No scoped human decision was provided for this criterion."
+          ]
+        },
+        {
+          "id": "PO-B-KEEP",
+          "classification": "UNVERIFIED",
+          "references": [],
+          "missing": [
+            "No scoped human decision was provided for this criterion."
+          ]
+        }
+      ]
+    },
+    "impact": {
+      "content_sha256": "643f5f42cb02782c71c90a5a57b09c28ea67d58b28d93ad1c88a3afff77023a2",
+      "generation": "DETERMINISTIC",
+      "target": "purchase.order",
+      "existing_test_candidates": 371,
+      "runtime_resolution": "UNKNOWN"
+    },
+    "design": {
+      "content_sha256": "423c1cc54bf73a147f63bb8c10d92532802ac2f153ac9c00178bf4bbf1063fb3",
+      "generation": "MANUAL_PROVIDED"
+    }
+  },
+  "context_packets": {
+    "analyze": {
+      "budget": 24000,
+      "estimated_units": 9268,
+      "actual_invocation": "NOT RUN",
+      "package_generated": true
+    },
+    "design": {
+      "budget": 24000,
+      "estimated_units": 11835,
+      "actual_invocation": "NOT RUN",
+      "package_generated": true
+    },
+    "qa-draft": {
+      "status": "OK",
+      "budget": 18000,
+      "estimated_units": 14934,
+      "agent_execution": "NOT RUN",
+      "skill_execution": "NOT RUN",
+      "criterion_ids": [
+        "PO-A-LOW",
+        "PO-A-EQ",
+        "PO-A-HIGH",
+        "PO-B-KEEP"
+      ],
+      "source_evidence_count": 7,
+      "workflow_stage_executed": false
+    },
+    "release-draft": {
+      "status": "OK",
+      "budget": 18000,
+      "estimated_units": 14551,
+      "agent_execution": "NOT RUN",
+      "skill_execution": "NOT RUN",
+      "criterion_ids": [
+        "PO-A-LOW",
+        "PO-A-EQ",
+        "PO-A-HIGH",
+        "PO-B-KEEP"
+      ],
+      "source_evidence_count": 7,
+      "workflow_stage_executed": false
+    }
+  },
+  "runtime_verification": "NOT RUN",
+  "production_release_readiness": "UNVERIFIED",
+  "company_b_behavior": "UNVERIFIED",
+  "plan_branch_note": "The configuration-only flag constrained this investigation to the configuration candidate. It did not attest actual fitness."
+}

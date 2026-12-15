@@ -1,0 +1,744 @@
+{
+  "additional_files": 50,
+  "baseline_inventory_sha256": "cb0a7f09e7c15ace10cec82aa5524d85603b8ccead3cd7cf82228d564362e7f7",
+  "directions": [
+    {
+      "after": 937,
+      "before": 1015,
+      "causes": {
+        "AMBIGUOUS_RENAME": 132,
+        "DYNAMIC_DECLARATION": 2,
+        "MISSING_ENTERPRISE_EVIDENCE": 0,
+        "MISSING_RUNTIME_EVIDENCE": 0,
+        "MISSING_SOURCE_COVERAGE": 550,
+        "MISSING_TARGET_COVERAGE": 241,
+        "OTHER": 0,
+        "UNRESOLVED_INHERITANCE": 12,
+        "UNSUPPORTED_PARSER": 0
+      },
+      "examples": [
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            494,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "00a6e4168635d2bdf956805a5b14a4873410e26648ec8335a6dfe9bb5b32455f",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            339,
+            "1e7c6a705ac72ac294d089273cdc6726f8015f61d71b35ec69af67915bcf522b"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "method",
+            "stock.picking.type",
+            "_compute_print_label"
+          ]
+        },
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            183,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "0236b023f049e92c7bcb4ebfe1803a6abddae9fd1ac4edc7d3c9636242ce28a0",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            121,
+            "1e7c6a705ac72ac294d089273cdc6726f8015f61d71b35ec69af67915bcf522b"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "field",
+            "stock.picking.type",
+            "count_picking_ready"
+          ]
+        },
+        {
+          "after": "MODIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [
+            "selection"
+          ],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            125,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "03a55e91c17d96dc87c4ecd5784a041edfe67565cf1ef7f0ab6ebb63fc8792d9",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            97,
+            "1e7c6a705ac72ac294d089273cdc6726f8015f61d71b35ec69af67915bcf522b"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "field",
+            "stock.picking.type",
+            "lot_label_format"
+          ]
+        }
+      ],
+      "expanded_all_unverified": 1231,
+      "observed_side_before": {
+        "after": 628,
+        "before": 387
+      },
+      "pair_ids_sha256": "28454c38000af0085778d1e2f6279c9f36d8cad813605d6738be4c6c4d217681",
+      "paired": {
+        "MODIFIED": 8,
+        "UNCHANGED": 70
+      },
+      "purchase_review": {
+        "changes": [
+          "body",
+          "references"
+        ],
+        "declaration": "method",
+        "implications": [
+          "CODE_ADJUSTMENT",
+          "MANUAL_VERIFICATION"
+        ],
+        "model": "purchase.order",
+        "module": "purchase",
+        "name": "button_confirm",
+        "source": {
+          "line_start": 631,
+          "path": "addons/purchase/models/purchase_order.py",
+          "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+          "symbol": "button_confirm"
+        },
+        "target": {
+          "line_start": 714,
+          "path": "addons/purchase/models/purchase_order.py",
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "symbol": "button_confirm"
+        }
+      },
+      "resolved": 78,
+      "source": "19.0",
+      "target": "20.0",
+      "unresolved_examples": [
+        {
+          "after": "UNVERIFIED",
+          "cause": "AMBIGUOUS_RENAME",
+          "id": "00173f8a34c329563fcf52ef23a80e93d0915ee8a38bd415b5de216d9916d173",
+          "original": [
+            "addons/account/security/ir.access.csv",
+            26,
+            "80872a4117bdd32fb76cc9c7dd92b114640296b01ece717a8d4b9a86365d7a3b"
+          ],
+          "side": "after",
+          "symbol": [
+            "account",
+            "access",
+            null,
+            "account.account_bank_statement_line_rule_readonly_user"
+          ]
+        },
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_SOURCE_COVERAGE",
+          "id": "001bd62a9c9968033f7a8e093a97b20432abbcc5e6943b75b5a999596a1ffc61",
+          "original": [
+            "addons/mrp/security/ir.access.csv",
+            33,
+            "a9e873596ce69fe91fa61277d5325bb8b6475c3815947d6b729f325ac3ff8354"
+          ],
+          "side": "after",
+          "symbol": [
+            "mrp",
+            "access",
+            null,
+            "mrp.mrp_workorder_rule"
+          ]
+        }
+      ]
+    },
+    {
+      "after": 1463,
+      "before": 1539,
+      "causes": {
+        "AMBIGUOUS_RENAME": 132,
+        "DYNAMIC_DECLARATION": 2,
+        "MISSING_ENTERPRISE_EVIDENCE": 0,
+        "MISSING_RUNTIME_EVIDENCE": 0,
+        "MISSING_SOURCE_COVERAGE": 896,
+        "MISSING_TARGET_COVERAGE": 415,
+        "OTHER": 0,
+        "UNRESOLVED_INHERITANCE": 18,
+        "UNSUPPORTED_PARSER": 0
+      },
+      "examples": [
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            217,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "00b10ecc81acc51fcca4f2bef55af6c6b1e4b92115ba820db93014ff47d2feb3",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            148,
+            "fc32f877719c0e7b7d82a82f2c70705701260c9c6ae1be767e31846d290c3e7f"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "field",
+            "stock.picking.type",
+            "kanban_dashboard_graph"
+          ]
+        },
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            667,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "0108f236e8e64b6c8a31db5d7cdb1ac7cd845c76e32ae5dcc0bf0cd67ff1890c",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            496,
+            "fc32f877719c0e7b7d82a82f2c70705701260c9c6ae1be767e31846d290c3e7f"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "method",
+            "stock.picking.type",
+            "_prepare_graph_data"
+          ]
+        },
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            110,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "0e594074796a4d2c34254a5c88efd580445f203884a2872214b9b3402bc8cf3f",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            78,
+            "fc32f877719c0e7b7d82a82f2c70705701260c9c6ae1be767e31846d290c3e7f"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "field",
+            "stock.picking.type",
+            "auto_print_return_slip"
+          ]
+        }
+      ],
+      "expanded_all_unverified": 2019,
+      "observed_side_before": {
+        "after": 977,
+        "before": 562
+      },
+      "pair_ids_sha256": "bb688ef6305b09b44bbf48e1944f3af2aaa84ef3fcf4430e0e2992098656e40e",
+      "paired": {
+        "MODIFIED": 14,
+        "UNCHANGED": 62
+      },
+      "purchase_review": {
+        "changes": [
+          "body",
+          "references"
+        ],
+        "declaration": "method",
+        "implications": [
+          "CODE_ADJUSTMENT",
+          "MANUAL_VERIFICATION"
+        ],
+        "model": "purchase.order",
+        "module": "purchase",
+        "name": "button_confirm",
+        "source": {
+          "line_start": 541,
+          "path": "addons/purchase/models/purchase_order.py",
+          "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+          "symbol": "button_confirm"
+        },
+        "target": {
+          "line_start": 714,
+          "path": "addons/purchase/models/purchase_order.py",
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "symbol": "button_confirm"
+        }
+      },
+      "resolved": 76,
+      "source": "18.0",
+      "target": "20.0",
+      "unresolved_examples": [
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "id": "0027419588e74f73a2819d0d5003050f7082925a398f752d735bd99b0bac06a7",
+          "original": [
+            "addons/stock/security/ir.model.access.csv",
+            22,
+            "9404f40c36aef8ce5108f3c80e2bea63a0514279afb662f840a5eb1b9e077a10"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "access",
+            null,
+            "stock.access_product_template_stock_manager"
+          ]
+        },
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_SOURCE_COVERAGE",
+          "id": "002a6d523b85b7978a38d07269957a944f532b61bf327788e01957e222908e8c",
+          "original": [
+            "addons/stock/security/ir.access.csv",
+            10,
+            "f160d2620d0599bef892e511f7d720db2a7ef147495186838eff4da769cc491e"
+          ],
+          "side": "after",
+          "symbol": [
+            "stock",
+            "access",
+            null,
+            "stock.access_stock_picking_batch"
+          ]
+        }
+      ]
+    },
+    {
+      "after": 2342,
+      "before": 2632,
+      "causes": {
+        "AMBIGUOUS_RENAME": 120,
+        "DYNAMIC_DECLARATION": 2,
+        "MISSING_ENTERPRISE_EVIDENCE": 0,
+        "MISSING_RUNTIME_EVIDENCE": 0,
+        "MISSING_SOURCE_COVERAGE": 1482,
+        "MISSING_TARGET_COVERAGE": 685,
+        "OTHER": 0,
+        "UNRESOLVED_INHERITANCE": 53,
+        "UNSUPPORTED_PARSER": 0
+      },
+      "examples": [
+        {
+          "after": "MODIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [
+            "body",
+            "references"
+          ],
+          "counterpart": [
+            "addons/project/models/project_task.py",
+            541,
+            "697da14be5c0f442fb27c01d8fffcb220ee06df3fe6bcf717fc2e4d965fe11b5"
+          ],
+          "id": "01c673ec798c6d7902526e9656671c87ee403338a5f10e5998df219579ec1604",
+          "original": [
+            "addons/project/models/project.py",
+            1491,
+            "8b3be39afd64bae2b19993e262b33073dbb142392bf0969bb200953f9af2db71"
+          ],
+          "side": "before",
+          "symbol": [
+            "project",
+            "method",
+            "project.task",
+            "_compute_repeat"
+          ]
+        },
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/stock/models/stock_picking_type.py",
+            182,
+            "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90"
+          ],
+          "id": "02912b452e3a82c2d0da23986a47247ee0664bd715a5bb1439985d42b89800df",
+          "original": [
+            "addons/stock/models/stock_picking.py",
+            80,
+            "ff52c10a52d78b770e398f034e49b36a79b5aa263b4ac0c8c433d88b03988cf7"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "field",
+            "stock.picking.type",
+            "count_picking_draft"
+          ]
+        },
+        {
+          "after": "MODIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [
+            "compute",
+            "default",
+            "store"
+          ],
+          "counterpart": [
+            "addons/project/models/project_task_type.py",
+            47,
+            "8e1b6cb0ed57fb7534e908d0784c835387be7b633be9c47b1dea30fa0a7dc3b7"
+          ],
+          "id": "02e794aa59e2dfc7e56af44c06e175e114119e75a60751e34aa69fedd6c213a8",
+          "original": [
+            "addons/project/models/project.py",
+            109,
+            "8b3be39afd64bae2b19993e262b33073dbb142392bf0969bb200953f9af2db71"
+          ],
+          "side": "before",
+          "symbol": [
+            "project",
+            "field",
+            "project.task.type",
+            "user_id"
+          ]
+        }
+      ],
+      "expanded_all_unverified": 2967,
+      "observed_side_before": {
+        "after": 1574,
+        "before": 1058
+      },
+      "pair_ids_sha256": "7aa64cbc975eef4818142b84e390f278ca39774bdbc4b9e63e26b2da6552be2a",
+      "paired": {
+        "MODIFIED": 173,
+        "UNCHANGED": 117
+      },
+      "purchase_review": {
+        "changes": [
+          "body",
+          "references"
+        ],
+        "declaration": "method",
+        "implications": [
+          "CODE_ADJUSTMENT",
+          "MANUAL_VERIFICATION"
+        ],
+        "model": "purchase.order",
+        "module": "purchase",
+        "name": "button_confirm",
+        "source": {
+          "line_start": 500,
+          "path": "addons/purchase/models/purchase.py",
+          "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+          "symbol": "button_confirm"
+        },
+        "target": {
+          "line_start": 714,
+          "path": "addons/purchase/models/purchase_order.py",
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "symbol": "button_confirm"
+        }
+      },
+      "resolved": 290,
+      "source": "16.0",
+      "target": "20.0",
+      "unresolved_examples": [
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_SOURCE_COVERAGE",
+          "id": "0000ca569e5c2f1319a4e6526c9eae6ec2b7036c798e5e9579fdd70b606aff0d",
+          "original": [
+            "addons/stock/views/stock_picking_views.xml",
+            749,
+            "6760ae2d0f572d32d44f51ec453bfa296993f8514bc59ef7fd7743478b0958b3"
+          ],
+          "side": "after",
+          "symbol": [
+            "stock",
+            "action",
+            null,
+            "stock.action_install_barcode"
+          ]
+        },
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_SOURCE_COVERAGE",
+          "id": "000885bdba3afc14cad0438e6d784e9a015e1197768e129ca2ad8cc1314ae8bf",
+          "original": [
+            "addons/project/__manifest__.py",
+            73,
+            "9d8ef109fd71b0135f609cafd2b5a6dff04fc7d1020f3921dfae82a3e65135e2"
+          ],
+          "side": "after",
+          "symbol": [
+            "project",
+            "asset",
+            null,
+            "project/static/src/actions/client_actions.js"
+          ]
+        }
+      ]
+    },
+    {
+      "after": 1698,
+      "before": 1952,
+      "causes": {
+        "AMBIGUOUS_RENAME": 4,
+        "DYNAMIC_DECLARATION": 0,
+        "MISSING_ENTERPRISE_EVIDENCE": 0,
+        "MISSING_RUNTIME_EVIDENCE": 0,
+        "MISSING_SOURCE_COVERAGE": 1092,
+        "MISSING_TARGET_COVERAGE": 561,
+        "OTHER": 0,
+        "UNRESOLVED_INHERITANCE": 41,
+        "UNSUPPORTED_PARSER": 0
+      },
+      "examples": [
+        {
+          "after": "MODIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [
+            "readonly",
+            "store"
+          ],
+          "counterpart": [
+            "addons/purchase/models/purchase_order_line.py",
+            92,
+            "15ad8bbf831cba6fdf42a6da836a702727f38f7c95d0d4fbf30e7200217a0d79"
+          ],
+          "id": "00942f4ab34b15fe5b00029a50900cdb69d80c637a769368ed07496b59b939fa",
+          "original": [
+            "addons/purchase/models/purchase.py",
+            1010,
+            "ec987eea443c74f8b5524b1f77f7cff5783a4fb4395c44e7be611da96a43943a"
+          ],
+          "side": "before",
+          "symbol": [
+            "purchase",
+            "field",
+            "purchase.order.line",
+            "currency_id"
+          ]
+        },
+        {
+          "after": "MODIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [
+            "domain",
+            "domain_digest",
+            "inverse",
+            "tracking"
+          ],
+          "counterpart": [
+            "addons/project/models/project_task.py",
+            248,
+            "d57e840f5a8a0d09e5b5b0c9f3160431838dac3fa36c1dc78ce38c1549b0eaef"
+          ],
+          "id": "0096b326489693aa3ebbbc7d4f75a53f2a11fbd50574b6cfbc7cc85b86b88489",
+          "original": [
+            "addons/project/models/project.py",
+            1214,
+            "8b3be39afd64bae2b19993e262b33073dbb142392bf0969bb200953f9af2db71"
+          ],
+          "side": "before",
+          "symbol": [
+            "project",
+            "field",
+            "project.task",
+            "parent_id"
+          ]
+        },
+        {
+          "after": "UNCHANGED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "changed": [],
+          "counterpart": [
+            "addons/project/models/project_task_type.py",
+            23,
+            "fe5eaab282843119266516a8ed0dfc7d8d18661cf9928f2c7232acf8c1334cec"
+          ],
+          "id": "00a1e54587aed0f6e4d5243190698519864a63bd9b469df412f041174dec4afa",
+          "original": [
+            "addons/project/models/project.py",
+            75,
+            "8b3be39afd64bae2b19993e262b33073dbb142392bf0969bb200953f9af2db71"
+          ],
+          "side": "before",
+          "symbol": [
+            "project",
+            "field",
+            "project.task.type",
+            "active"
+          ]
+        }
+      ],
+      "expanded_all_unverified": 2119,
+      "observed_side_before": {
+        "after": 1114,
+        "before": 838
+      },
+      "pair_ids_sha256": "4015314f1584d5e5b79395779402c2a34b277430365f297dca68da6530d012a4",
+      "paired": {
+        "MODIFIED": 150,
+        "UNCHANGED": 104
+      },
+      "purchase_review": {
+        "changes": [
+          "body",
+          "references"
+        ],
+        "declaration": "method",
+        "implications": [
+          "CODE_ADJUSTMENT",
+          "MANUAL_VERIFICATION"
+        ],
+        "model": "purchase.order",
+        "module": "purchase",
+        "name": "button_confirm",
+        "source": {
+          "line_start": 500,
+          "path": "addons/purchase/models/purchase.py",
+          "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+          "symbol": "button_confirm"
+        },
+        "target": {
+          "line_start": 631,
+          "path": "addons/purchase/models/purchase_order.py",
+          "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+          "symbol": "button_confirm"
+        }
+      },
+      "resolved": 254,
+      "source": "16.0",
+      "target": "19.0",
+      "unresolved_examples": [
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_TARGET_COVERAGE",
+          "id": "002f73fab5fe110d68e21f97bac058ebe9befa3587822d60df4817ba439ee32b",
+          "original": [
+            "addons/stock/security/ir.model.access.csv",
+            37,
+            "fa4189828458a46f7a29a87836bb19d71309fdd713e0b26fb59a4bc41000b76e"
+          ],
+          "side": "before",
+          "symbol": [
+            "stock",
+            "access",
+            null,
+            "stock.access_stock_package_level_stock_manager"
+          ]
+        },
+        {
+          "after": "UNVERIFIED",
+          "cause": "MISSING_SOURCE_COVERAGE",
+          "id": "0042c445cd8f79a576c5cbedd7133e153252d2b2049f32e29e33d949a5c36560",
+          "original": [
+            "addons/sale/models/sale_order.py",
+            42,
+            "1dbf5ac9415afb29622a85ae569d120f15d8e3b10b852cba01617e99e3bdda35"
+          ],
+          "side": "after",
+          "symbol": [
+            "sale",
+            "constraint",
+            "sale.order",
+            "_date_order_conditional_required"
+          ]
+        }
+      ]
+    }
+  ],
+  "extra_files": {
+    "16.0": {
+      "addons/account/security/account_security.xml": "ba4f32b9c91d54966978dd925cb61afd4dd34568afb7c77be1ced7233af56581",
+      "addons/hr/models/hr_employee_base.py": "289509569de9cb981fef624c12e09df8d4fdd2f48082ab53381894c2a2bfad84",
+      "addons/hr/security/hr_security.xml": "5777a319ec9798b3ce53b8837be97204e3fb580971fa8b6ade276339ca0b2e24",
+      "addons/mrp/security/mrp_security.xml": "1efe3794294475b9c12416febf8869281f30bbb46c783429e9fa15d5cc237597",
+      "addons/project/security/project_security.xml": "562853207420efe8d50904daf4e56366fec236bc7311f583d692d1a476b751fc",
+      "addons/sale/security/ir_rules.xml": "e419cf586b85f6df87885f76c796ae1697ef5772193683f031dbad529f2012f4",
+      "addons/sale/security/res_groups.xml": "493524021ce307d0362b4026a3e367ee350f167f952c6fd9291470ab6ce27a29",
+      "addons/stock/security/stock_security.xml": "4815bf15da027fa21f26a07fb0f2618d3e4443c6649c1a91b2a3e6dd7e248905"
+    },
+    "18.0": {
+      "addons/account/security/account_security.xml": "64083f082db9f2baa26938b72a7f57d54c1bf3fabec1d7aa6814751d977cb888",
+      "addons/hr/models/hr_employee_base.py": "72c73e38970af0bdaa694404aea1a8be63d39d86eea2e3cd9389e9af02be6752",
+      "addons/hr/security/hr_security.xml": "51861dfefc58e47c27c8b870f557d5d62804cb841c3a3345f14d4f6edfae0651",
+      "addons/mrp/security/mrp_security.xml": "1efe3794294475b9c12416febf8869281f30bbb46c783429e9fa15d5cc237597",
+      "addons/project/models/project_tags.py": "0231f692b4b08333e9546c2b9a1cb37c601f8f749d0ebcebea25c4bee0eb721e",
+      "addons/project/models/project_task.py": "9f63185d0e16d8289da392cc6a0526236e193ab438f677923753e74bd1aaa228",
+      "addons/project/models/project_task_type.py": "3cf370e30d8aaa80135016553de1585d722e229025b574150d65fcae561dfe43",
+      "addons/project/security/project_security.xml": "60a699ee810f6cfd99402b9517b17eed04c92acd95cb906c0b53d505c3e91b86",
+      "addons/project/views/project_task_type_views.xml": "99992e9f00f85a5d981b7b2aca63653dab5038ab7902b65044086aee91f65af7",
+      "addons/project/views/project_task_views.xml": "dd5d129fda52c31f02ce2560e200666a0d21f998a3326a9e2650b760f16eb0aa",
+      "addons/purchase/models/purchase_order_line.py": "57697d740902cf797899360866d150da4c6c548970cf60aefb8fe0334fb86a68",
+      "addons/sale/security/ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+      "addons/sale/security/res_groups.xml": "e286020f323c1e595f00ee153ed972de494b5277a3bcafc03fd2bae657fbc89e",
+      "addons/stock/security/stock_security.xml": "afc0cf04d5872ce7e3f677ae5a3dd0a6a869d48c4b94ce8999a80bfb8cfa5311"
+    },
+    "19.0": {
+      "addons/account/security/account_security.xml": "1cdc88906e0336bf48a084ddde1a01b4c8a07c9cc9cadffcd218b449b351ee93",
+      "addons/hr/models/hr_version.py": "6c8929102ebf2903b4578cbf2b22fb4b4c1262b79973d10dc4330f588c54cc49",
+      "addons/hr/security/hr_security.xml": "0f3aa62f0fc8fa27b9ea3d4e6d205cdb3e5c52a6cc6d5e6cc92c382c740a355b",
+      "addons/mrp/security/mrp_security.xml": "da87b4ea4d0c4e6e2198215342e0cbb3cf370ee9b3bae2fda187aa2a6d310184",
+      "addons/project/models/project_tags.py": "01781bad5883301ba7a5f94b76462b16dfb49a37b821522eb5fd67ea1b07fbc1",
+      "addons/project/models/project_task.py": "d57e840f5a8a0d09e5b5b0c9f3160431838dac3fa36c1dc78ce38c1549b0eaef",
+      "addons/project/models/project_task_type.py": "fe5eaab282843119266516a8ed0dfc7d8d18661cf9928f2c7232acf8c1334cec",
+      "addons/project/security/project_security.xml": "6ac3ae4c51d132237b7242635c188a842dad8b8b5e63bacb3dc79f176b0e33c8",
+      "addons/project/views/project_task_type_views.xml": "aca10662e19a2cb6ada3e436f8dc4fa04913ad534ef8fea10458fcd5c93957fe",
+      "addons/project/views/project_task_views.xml": "33ac350a022356abccc73320442b38132fb513afc6ad41f101f33eb41ac81147",
+      "addons/purchase/models/purchase_order_line.py": "15ad8bbf831cba6fdf42a6da836a702727f38f7c95d0d4fbf30e7200217a0d79",
+      "addons/sale/security/ir_rules.xml": "0ca75d7fc2338cd60a6dfd1c4e7afa368356c0fdb54b0855cbf9027a5dbf6e52",
+      "addons/sale/security/res_groups.xml": "c732092c61b6ed49235448ce5e0fdd8339b15ea2f2c6bd52888405f54452031e",
+      "addons/stock/security/stock_security.xml": "99622bb77e4395a16901f3cf2a15ddd88346bfde19a6d3315afe71cae8bb4982"
+    },
+    "20.0": {
+      "addons/account/security/account_security.xml": "16c36685c1caba3bf191966ed60086ca8d7b01a5534be958037dcb09f1464ce5",
+      "addons/hr/models/hr_version.py": "de4ee450f8bad53a2d9cfa0bf65d568e72d4f4d9d0269b49e10a59d51cc425b8",
+      "addons/hr/security/hr_security.xml": "cd70fd5922ae44f32bb33d7d6ad93ab575e8916e04a420c953cf1130c7980540",
+      "addons/mrp/security/mrp_security.xml": "b7ac4dac7fdf5cf67964dc77fc44b37952b1ca7bb41f0d867be62a7d5f3f819e",
+      "addons/project/models/project_tags.py": "1a97f3457294edc776563239971114415229ebcdd7f74f00cbb44325220656a2",
+      "addons/project/models/project_task.py": "697da14be5c0f442fb27c01d8fffcb220ee06df3fe6bcf717fc2e4d965fe11b5",
+      "addons/project/models/project_task_type.py": "8e1b6cb0ed57fb7534e908d0784c835387be7b633be9c47b1dea30fa0a7dc3b7",
+      "addons/project/security/project_security.xml": "5b04943b1e3b7909e9ce7ed1748655492f80d26538743905542bede7205b257d",
+      "addons/project/views/project_task_type_views.xml": "5670592b8b2b86afdbc04f27493d0ed3d73e0ba895487fa10f1f902041da90a4",
+      "addons/project/views/project_task_views.xml": "cbe78a267e63f5549df222db185608712deacf25720c63bc90815fa6205c0f0e",
+      "addons/purchase/models/purchase_order_line.py": "89d08c2e9bc7c317f162fb0c565f4978a61c891f1f6e404c0ada6daa4652b043",
+      "addons/sale/security/res_groups.xml": "12cabc98ed4d80d4a1f06a17375e00898a16bf3ca4674eab0718eaaebec05b1c",
+      "addons/stock/models/stock_picking_type.py": "dfcf87f32c0a33bd3d25fd4a659dd794e673c7495ba803fcb16e6d03da70da90",
+      "addons/stock/security/stock_security.xml": "16731505e1f8a24cc590f21ca0aea52810c2456c5201ddb74e500fdfcc0f531c"
+    }
+  },
+  "ledger_sha256": "1bd009075a1af5f92d1d1dee5610b11a93009c405d0bfa16e4e06c034143c93e",
+  "limitations": [
+    "No record was removed from the historical cohort. Expanded totals include new cases.",
+    "Single-sided declarations remain uncertain. Paired declarations do not prove behavior."
+  ],
+  "reproduced_files": 210,
+  "revisions": {
+    "16.0": "02572729553986a67a54c6e2f2da1afaf45347c7",
+    "17.0": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+    "18.0": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+    "19.0": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+    "20.0": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+  },
+  "runtime_resolutions": 0,
+  "schema": 1,
+  "scope": "Four directed 11B cohorts. Static declaration pairs only.",
+  "status": "PARTIAL"
+}

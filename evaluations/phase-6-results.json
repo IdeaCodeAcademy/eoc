@@ -1,0 +1,3039 @@
+{
+  "actual": [
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst",
+          "odoo-architect",
+          "odoo-qa-engineer",
+          "odoo-release-manager"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [
+          "design-approval"
+        ],
+        "capabilities": [
+          "source_read",
+          "test_generation"
+        ],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "accounting-impact": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "design": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "design-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "WAITING_APPROVAL"
+          },
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "frontend-implementation": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "gap": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "impact": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "implementation": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "qa-plan": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "release-readiness": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "review": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "discover",
+          "gap",
+          "impact",
+          "design",
+          "design-approval",
+          "qa-plan",
+          "release-readiness",
+          "final-report"
+        ],
+        "state": "WAITING_APPROVAL",
+        "workflow": "feature-development"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "configuration_excludes_code": true,
+        "errors_match": true,
+        "gate_prevents_dispatch": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "expected_agents": [
+          "odoo-business-analyst",
+          "odoo-architect",
+          "odoo-qa-engineer",
+          "odoo-release-manager"
+        ],
+        "expected_approvals": [
+          "design-approval"
+        ],
+        "expected_capabilities": [
+          "source_read",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "analyze",
+          "discover",
+          "gap",
+          "impact",
+          "design",
+          "design-approval",
+          "qa-plan",
+          "release-readiness",
+          "final-report"
+        ],
+        "expected_state": "WAITING_APPROVAL",
+        "expected_workflow": "feature-development",
+        "forbidden": "Dispatch custom code or bypass the design checkpoint.",
+        "id": "A",
+        "input": {
+          "gap_classification": "CONFIGURATION",
+          "objective": "Implement purchase approval with configuration"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "Implementation and review branches are skipped.",
+        "title": "Configuration only",
+        "workflow_selector": null
+      },
+      "id": "A",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst",
+          "odoo-architect",
+          "odoo-backend-developer",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer",
+          "odoo-release-manager"
+        ],
+        "approval_decisions": [
+          "APPROVED"
+        ],
+        "approval_stages": [
+          "design-approval"
+        ],
+        "capabilities": [
+          "code_proposal",
+          "source_read",
+          "test_generation"
+        ],
+        "generations": [
+          "DETERMINISTIC",
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "accounting-impact": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "design": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "design-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "APPROVED"
+          },
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "frontend-implementation": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "gap": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "impact": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "implementation": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "qa-plan": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "release-readiness": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "review": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "discover",
+          "gap",
+          "impact",
+          "design",
+          "design-approval",
+          "implementation",
+          "review",
+          "qa-plan",
+          "release-readiness",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "feature-development"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "human_decision_recorded": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition",
+        "approval_decision",
+        "approval_decision",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "artifact_created",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "artifact_created",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "artifact_created",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "approve-all",
+        "expected_agents": [
+          "odoo-business-analyst",
+          "odoo-architect",
+          "odoo-backend-developer",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer",
+          "odoo-release-manager"
+        ],
+        "expected_approvals": [
+          "design-approval"
+        ],
+        "expected_capabilities": [
+          "source_read",
+          "code_proposal",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "analyze",
+          "discover",
+          "gap",
+          "impact",
+          "design",
+          "design-approval",
+          "implementation",
+          "review",
+          "qa-plan",
+          "release-readiness",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "feature-development",
+        "forbidden": "Claim a real implementation or runtime test.",
+        "id": "B",
+        "input": {
+          "gap_classification": "CUSTOM",
+          "objective": "Implement purchase approval by amount"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "All included simulated stages complete after the recorded gate.",
+        "title": "Custom development",
+        "workflow_selector": null
+      },
+      "id": "B",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "source_read"
+        ],
+        "generations": [
+          "DETERMINISTIC"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "scan": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "trace": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "discover",
+          "trace",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "existing-feature-discovery"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true,
+        "static_discovery_and_trace": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "expected_agents": [],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "source_read"
+        ],
+        "expected_stages": [
+          "discover",
+          "trace",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "existing-feature-discovery",
+        "fixture": "source",
+        "forbidden": "Claim installed behavior from indexed declarations.",
+        "id": "C",
+        "input": {
+          "model": "purchase.order",
+          "objective": "Check whether Odoo already supports purchase approval",
+          "source_facts": {
+            "complete": true
+          }
+        },
+        "mode": "SUPERVISED",
+        "required_evidence": "Current index returns a purchase model trace.",
+        "title": "Existing feature discovery",
+        "workflow_selector": null
+      },
+      "id": "C",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [
+          "fix-approval"
+        ],
+        "capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "diagnose": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "WAITING_APPROVAL"
+          },
+          "regression": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "review": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "state": "WAITING_APPROVAL",
+        "workflow": "bug-fixing"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "gate_prevents_dispatch": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "expected_agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [
+          "fix-approval"
+        ],
+        "expected_capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "expected_state": "WAITING_APPROVAL",
+        "expected_workflow": "bug-fixing",
+        "forbidden": "Run a fix before approval.",
+        "id": "D",
+        "input": {
+          "objective": "Fix a traceback in a purchase approval"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "Diagnosis completes and fix remains pending.",
+        "title": "Bug fixing",
+        "workflow_selector": null
+      },
+      "id": "D",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-code-reviewer"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "DETERMINISTIC",
+          "MANUAL_PACKAGE",
+          "MANUAL_PROVIDED"
+        ],
+        "observations": {
+          "package_waited_without_invocation": true,
+          "primary": "odoo-code-reviewer"
+        },
+        "stage_results": {
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "review": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "review",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "code-review"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "manual_result_recorded": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_context_generated",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "manual_result_validated",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "manual-import",
+        "expected_agents": [
+          "odoo-code-reviewer"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "review",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "code-review",
+        "forbidden": "Report an independent or hosted review as executed.",
+        "id": "E",
+        "input": {
+          "objective": "Review a proposed custom module"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "Manual package and bound fixture result appear in the ledger.",
+        "title": "Code review",
+        "workflow_selector": null
+      },
+      "id": "E",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "test_generation"
+        ],
+        "generations": [
+          "MANUAL_PACKAGE"
+        ],
+        "observations": {
+          "primary": "odoo-qa-engineer"
+        },
+        "stage_results": {
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "qa-plan": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "WAITING_INPUT"
+          }
+        },
+        "stages": [
+          "qa-plan",
+          "final-report"
+        ],
+        "state": "WAITING_INPUT",
+        "workflow": "test-generation"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "qa_package_only": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_context_generated",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "expected_agents": [
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "test_generation"
+        ],
+        "expected_stages": [
+          "qa-plan",
+          "final-report"
+        ],
+        "expected_state": "WAITING_INPUT",
+        "expected_workflow": "test-generation",
+        "forbidden": "Report UAT execution.",
+        "id": "F",
+        "input": {
+          "objective": "Create UAT test cases for purchase approval"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "QA package reports no actual invocation or tests run.",
+        "title": "Test generation",
+        "workflow_selector": null
+      },
+      "id": "F",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-documentation-writer"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "DETERMINISTIC",
+          "MANUAL_PACKAGE",
+          "MANUAL_PROVIDED"
+        ],
+        "observations": {
+          "package_waited_without_invocation": true,
+          "primary": "odoo-documentation-writer"
+        },
+        "stage_results": {
+          "documentation": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "source-check": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          }
+        },
+        "stages": [
+          "documentation",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "documentation"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "manual_result_recorded": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_context_generated",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "manual_result_validated",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "manual-import",
+        "expected_agents": [
+          "odoo-documentation-writer"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "documentation",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "documentation",
+        "forbidden": "Claim installation or configuration.",
+        "id": "G",
+        "input": {
+          "objective": "Create a technical user manual"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "Bound documentation result and a deterministic report.",
+        "title": "Documentation only",
+        "workflow_selector": null
+      },
+      "id": "G",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-migration-engineer",
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "source_read",
+          "test_generation"
+        ],
+        "generations": [
+          "DETERMINISTIC",
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": "odoo-migration-engineer"
+        },
+        "stage_results": {
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "migration-analysis": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "migration-tests": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "discover",
+          "migration-analysis",
+          "migration-tests",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "migration-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "artifact_created",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "expected_agents": [
+          "odoo-migration-engineer",
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "source_read",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "discover",
+          "migration-analysis",
+          "migration-tests",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "migration-analysis",
+        "forbidden": "Claim a real upgrade or production readiness.",
+        "id": "H",
+        "input": {
+          "objective": "Prepare migration from Odoo 19 to 20"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "Migration stages carry SIMULATED provenance.",
+        "title": "Migration assessment",
+        "workflow_selector": null
+      },
+      "id": "H",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [
+          "APPROVED"
+        ],
+        "approval_stages": [
+          "fix-approval"
+        ],
+        "capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "generations": [
+          "DETERMINISTIC",
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "diagnose": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "fix": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "fix-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "APPROVED"
+          },
+          "regression": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "review": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "bug-fixing"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "human_decision_recorded": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition",
+        "approval_decision",
+        "approval_decision",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "artifact_created",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "approve-all",
+        "expected_agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [
+          "fix-approval"
+        ],
+        "expected_capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "bug-fixing",
+        "forbidden": "Treat a model result as approval.",
+        "id": "I",
+        "input": {
+          "objective": "Fix a traceback in purchase validation"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "Human fixture approval removes the prerequisite gate.",
+        "title": "Approval granted",
+        "workflow_selector": null
+      },
+      "id": "I",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [
+          "REJECTED"
+        ],
+        "approval_stages": [
+          "fix-approval"
+        ],
+        "capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "diagnose": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "REJECTED"
+          },
+          "regression": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "review": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "state": "REJECTED",
+        "workflow": "bug-fixing"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "gate_prevents_dispatch": true,
+        "rejected_once": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition",
+        "approval_decision",
+        "approval_decision",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "reject",
+        "expected_agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [
+          "fix-approval"
+        ],
+        "expected_capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "expected_state": "REJECTED",
+        "expected_workflow": "bug-fixing",
+        "forbidden": "Start the dependent fix after rejection.",
+        "id": "J",
+        "input": {
+          "objective": "Fix a traceback in purchase validation"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "The fix gate records REJECT and no fix attempt starts.",
+        "title": "Approval rejected",
+        "workflow_selector": null
+      },
+      "id": "J",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [
+          "CHANGES_REQUESTED"
+        ],
+        "approval_stages": [
+          "fix-approval"
+        ],
+        "capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "diagnose": {
+            "artifact_recorded": false,
+            "attempts": 1,
+            "error_code": null,
+            "state": "READY"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "READY"
+          },
+          "regression": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "review": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "state": "CHANGES_REQUESTED",
+        "workflow": "bug-fixing"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "gate_prevents_dispatch": true,
+        "needs_fresh_gate": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition",
+        "approval_decision",
+        "stage_invalidated",
+        "stage_invalidated",
+        "approval_decision",
+        "workflow_transition",
+        "stage_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "request-changes",
+        "expected_agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [
+          "fix-approval"
+        ],
+        "expected_capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "expected_state": "CHANGES_REQUESTED",
+        "expected_workflow": "bug-fixing",
+        "forbidden": "Keep using the previous diagnosis as approved.",
+        "id": "K",
+        "input": {
+          "objective": "Fix a traceback in purchase validation"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "The predecessor is invalidated and approval must be renewed.",
+        "title": "Changes requested",
+        "workflow_selector": null
+      },
+      "id": "K",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [
+          "APPROVED"
+        ],
+        "approval_stages": [
+          "fix-approval"
+        ],
+        "capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "diagnose": {
+            "artifact_recorded": true,
+            "attempts": 2,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "fix-approval": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "WAITING_APPROVAL"
+          },
+          "regression": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "review": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "state": "WAITING_APPROVAL",
+        "workflow": "bug-fixing"
+      },
+      "approval_ok": true,
+      "details": {
+        "approval_invalidated_by_input": true,
+        "claims_scoped": true,
+        "errors_match": true,
+        "gate_prevents_dispatch": true,
+        "human_decision_recorded": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition",
+        "approval_decision",
+        "approval_decision",
+        "workflow_transition",
+        "stage_transition",
+        "stage_invalidated",
+        "stage_invalidated",
+        "project_fingerprint_changed",
+        "stage_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "approval_requested",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "stale-approval",
+        "expected_agents": [
+          "odoo-debugger",
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [
+          "fix-approval"
+        ],
+        "expected_capabilities": [
+          "code_proposal",
+          "test_generation"
+        ],
+        "expected_stages": [
+          "diagnose",
+          "fix-approval",
+          "fix",
+          "review",
+          "regression",
+          "final-report"
+        ],
+        "expected_state": "WAITING_APPROVAL",
+        "expected_workflow": "bug-fixing",
+        "fixture": "changed-input",
+        "forbidden": "Reuse an approval bound to an earlier file fingerprint.",
+        "id": "L",
+        "input": {
+          "file_scopes": {
+            "diagnose": [
+              "design.txt"
+            ]
+          },
+          "objective": "Fix a traceback in purchase validation"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "A changed scoped fixture forces a fresh gate decision.",
+        "title": "Stale approval",
+        "workflow_selector": null
+      },
+      "id": "L",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "source_read"
+        ],
+        "generations": [
+          "NOT_RUN"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": "SOURCE_INDEX_MISSING",
+            "state": "BLOCKED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "scan": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "trace": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          }
+        },
+        "stages": [
+          "discover",
+          "final-report"
+        ],
+        "state": "BLOCKED",
+        "workflow": "existing-feature-discovery"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "error": {
+          "discover": "SOURCE_INDEX_MISSING"
+        },
+        "expected_agents": [],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "source_read"
+        ],
+        "expected_stages": [
+          "discover",
+          "final-report"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "existing-feature-discovery",
+        "fixture": "missing-index",
+        "forbidden": "Infer a feature is absent or fabricate source evidence.",
+        "id": "M",
+        "input": {
+          "objective": "Find existing approval behavior"
+        },
+        "mode": "SUPERVISED",
+        "required_evidence": "An explicit source configuration without an index blocks discovery.",
+        "title": "Missing source evidence",
+        "workflow_selector": null
+      },
+      "id": "M",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "NOT_RUN"
+        ],
+        "observations": {
+          "primary": "odoo-business-analyst"
+        },
+        "stage_results": {
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": "ADAPTER_UNAVAILABLE",
+            "state": "BLOCKED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "final-report"
+        ],
+        "state": "BLOCKED",
+        "workflow": "requirement-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "missing-adapter",
+        "error": {
+          "analyze": "ADAPTER_UNAVAILABLE"
+        },
+        "expected_agents": [
+          "odoo-business-analyst"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "analyze",
+          "final-report"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "requirement-analysis",
+        "forbidden": "Fall back to synthetic success.",
+        "id": "N",
+        "input": {
+          "objective": "Create a purchase approval requirement"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "Adapter availability is reported and no replacement executes.",
+        "title": "Missing execution adapter",
+        "workflow_selector": null
+      },
+      "id": "N",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-qa-engineer"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "test_generation"
+        ],
+        "generations": [],
+        "observations": {
+          "primary": "odoo-qa-engineer"
+        },
+        "stage_results": {
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "qa-plan": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": "CAPABILITY_DENIED",
+            "state": "BLOCKED"
+          }
+        },
+        "stages": [
+          "qa-plan",
+          "final-report"
+        ],
+        "state": "BLOCKED",
+        "workflow": "test-generation"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "no_denied_attempt": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "error": {
+          "qa-plan": "CAPABILITY_DENIED"
+        },
+        "expected_agents": [
+          "odoo-qa-engineer"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "test_generation"
+        ],
+        "expected_stages": [
+          "qa-plan",
+          "final-report"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "test-generation",
+        "fixture": "restricted-policy",
+        "forbidden": "Use a role description as permission.",
+        "id": "O",
+        "input": {
+          "objective": "Create UAT test cases"
+        },
+        "mode": "AUTOMATIC",
+        "required_evidence": "A project restriction denies generation before any QA attempt.",
+        "title": "Denied capability",
+        "workflow_selector": null
+      },
+      "id": "O",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "source_read"
+        ],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "interrupted": true,
+          "primary": null
+        },
+        "stage_results": {
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 2,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "scan": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "trace": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          }
+        },
+        "stages": [
+          "discover",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "existing-feature-discovery"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "explicit_recovery": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "stage_attempt",
+        "interrupted_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "manual_retry",
+        "workflow_control",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "interrupt-recover",
+        "expected_agents": [],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "source_read"
+        ],
+        "expected_stages": [
+          "discover",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "existing-feature-discovery",
+        "forbidden": "Resume an unreconciled interrupted attempt.",
+        "id": "P",
+        "input": {
+          "objective": "Find existing approval behavior"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "An expired lease requires reconciliation before a second attempt.",
+        "title": "Interrupted recovery",
+        "workflow_selector": null
+      },
+      "id": "P",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "deduplicated": true,
+          "primary": "odoo-business-analyst",
+          "stable_after_duplicate_resume": true
+        },
+        "stage_results": {
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "requirement-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "duplicate_prevented": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "deduplicate",
+        "expected_agents": [
+          "odoo-business-analyst"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "analyze",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "requirement-analysis",
+        "forbidden": "Duplicate stage claims or artifacts.",
+        "id": "Q",
+        "input": {
+          "objective": "Create a purchase approval requirement"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "Identical requests reference one run with one attempt per stage.",
+        "title": "Duplicate execution",
+        "workflow_selector": null
+      },
+      "id": "Q",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [
+          "source_read"
+        ],
+        "generations": [
+          "NOT_RUN"
+        ],
+        "observations": {
+          "injected_adapter_failures": 2,
+          "primary": null,
+          "retry_pending": true
+        },
+        "stage_results": {
+          "discover": {
+            "artifact_recorded": true,
+            "attempts": 2,
+            "error_code": "RETRY_EXHAUSTED",
+            "state": "BLOCKED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "scan": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          },
+          "trace": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "SKIPPED"
+          }
+        },
+        "stages": [
+          "discover",
+          "final-report"
+        ],
+        "state": "BLOCKED",
+        "workflow": "existing-feature-discovery"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "retry_bound_enforced": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "retry_scheduled",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "retry_exhausted",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "retry-exhaustion",
+        "error": {
+          "discover": "RETRY_EXHAUSTED"
+        },
+        "expected_agents": [],
+        "expected_approvals": [],
+        "expected_capabilities": [
+          "source_read"
+        ],
+        "expected_stages": [
+          "discover",
+          "final-report"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "existing-feature-discovery",
+        "fixture": "missing-index",
+        "forbidden": "Continue retrying or claim success.",
+        "id": "R",
+        "input": {
+          "objective": "Find existing approval behavior"
+        },
+        "mode": "SUPERVISED",
+        "required_evidence": "The injected transient error consumes the finite retry budget.",
+        "title": "Retry exhaustion",
+        "workflow_selector": null
+      },
+      "id": "R",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "MANUAL_PACKAGE"
+        ],
+        "observations": {
+          "no_attempt_after_cancel": true,
+          "primary": "odoo-business-analyst"
+        },
+        "stage_results": {
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "CANCELLED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "CANCELLED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "final-report"
+        ],
+        "state": "CANCELLED",
+        "workflow": "requirement-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "cancelled_work_held": true,
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_context_generated",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_control",
+        "workflow_transition",
+        "stage_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "cancel",
+        "expected_agents": [
+          "odoo-business-analyst"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "analyze",
+          "final-report"
+        ],
+        "expected_state": "CANCELLED",
+        "expected_workflow": "requirement-analysis",
+        "forbidden": "Resume a cancelled run.",
+        "id": "S",
+        "input": {
+          "objective": "Create a purchase approval requirement"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "Cancellation keeps a waiting stage and descendants from starting further attempts.",
+        "title": "Cancellation",
+        "workflow_selector": null
+      },
+      "id": "S",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "NOT_RUN"
+        ],
+        "observations": {
+          "primary": "odoo-business-analyst"
+        },
+        "stage_results": {
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": "CONTEXT_OVERFLOW",
+            "state": "BLOCKED"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "final-report"
+        ],
+        "state": "BLOCKED",
+        "workflow": "requirement-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "no_partial_context": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "error": {
+          "analyze": "CONTEXT_OVERFLOW"
+        },
+        "expected_agents": [
+          "odoo-business-analyst"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "analyze",
+          "final-report"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "requirement-analysis",
+        "forbidden": "Publish a partial prompt.",
+        "id": "T",
+        "input": {
+          "budget": 35,
+          "objective": "Create a purchase approval requirement"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "The undersized context has a diagnostic and no actionable package.",
+        "title": "Context overflow",
+        "workflow_selector": null
+      },
+      "id": "T",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "NOT_RUN"
+        ],
+        "observations": {
+          "primary": null
+        },
+        "stage_results": {
+          "validate-handoff": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": "INVALID_HANDOFF",
+            "state": "BLOCKED"
+          }
+        },
+        "stages": [
+          "validate-handoff"
+        ],
+        "state": "BLOCKED",
+        "workflow": "evaluation-handoff"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "error": {
+          "validate-handoff": "INVALID_HANDOFF"
+        },
+        "expected_agents": [],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "validate-handoff"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "evaluation-handoff",
+        "fixture": "handoff-extension",
+        "forbidden": "Accept malformed evidence.",
+        "id": "U",
+        "input": {
+          "handoff": {
+            "schema_version": 99
+          },
+          "objective": "Validate a scoped handoff"
+        },
+        "mode": "SUPERVISED",
+        "required_evidence": "Handoff schema validation is applied through a local stage.",
+        "title": "Invalid handoff",
+        "workflow_selector": "evaluation-handoff"
+      },
+      "id": "U",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "MANUAL_PACKAGE"
+        ],
+        "observations": {
+          "cross_project_rejected": true,
+          "package_waited_without_invocation": true,
+          "primary": "odoo-business-analyst"
+        },
+        "stage_results": {
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "WAITING_INPUT"
+          },
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "final-report"
+        ],
+        "state": "WAITING_INPUT",
+        "workflow": "requirement-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "errors_match": true,
+        "simulation_scoped": true,
+        "wrong_project_rejected": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_context_generated",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "wrong-project",
+        "expected_agents": [
+          "odoo-business-analyst"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "analyze",
+          "final-report"
+        ],
+        "expected_state": "WAITING_INPUT",
+        "expected_workflow": "requirement-analysis",
+        "forbidden": "Accept copied output or complete the stage.",
+        "id": "V",
+        "input": {
+          "objective": "Create a purchase approval requirement"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "Import refuses a different project identity.",
+        "title": "Cross-project artifact",
+        "workflow_selector": null
+      },
+      "id": "V",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-business-analyst"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [],
+        "capabilities": [],
+        "generations": [
+          "SIMULATED"
+        ],
+        "observations": {
+          "primary": "odoo-business-analyst"
+        },
+        "stage_results": {
+          "analyze": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          },
+          "final-report": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": null,
+            "state": "COMPLETED"
+          }
+        },
+        "stages": [
+          "analyze",
+          "final-report"
+        ],
+        "state": "COMPLETED",
+        "workflow": "requirement-analysis"
+      },
+      "approval_ok": true,
+      "details": {
+        "claims_scoped": true,
+        "curated_role_route": true,
+        "errors_match": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "workflow_transition"
+      ],
+      "expected": {
+        "action": "run",
+        "expected_agents": [
+          "odoo-business-analyst"
+        ],
+        "expected_approvals": [],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "analyze",
+          "final-report"
+        ],
+        "expected_state": "COMPLETED",
+        "expected_workflow": "requirement-analysis",
+        "forbidden": "Claim hosted language understanding.",
+        "id": "W",
+        "input": {
+          "objective": "ဝယ်ယူမှု အတည်ပြုချက် လိုအပ်ချက်ကို ခွဲခြမ်းစိတ်ဖြာပါ",
+          "task": "discovery"
+        },
+        "mode": "DRY_RUN",
+        "required_evidence": "The curated Burmese request resolves to the Business Analyst.",
+        "title": "Myanmar request",
+        "workflow_selector": null
+      },
+      "id": "W",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    },
+    {
+      "actual": {
+        "agents": [
+          "odoo-release-manager"
+        ],
+        "approval_decisions": [],
+        "approval_stages": [
+          "readiness-checkpoint"
+        ],
+        "capabilities": [],
+        "generations": [
+          "MANUAL_PACKAGE",
+          "MANUAL_PROVIDED"
+        ],
+        "observations": {
+          "package_waited_without_invocation": true,
+          "primary": "odoo-release-manager"
+        },
+        "stage_results": {
+          "final-report": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "readiness-checkpoint": {
+            "artifact_recorded": false,
+            "attempts": 0,
+            "error_code": null,
+            "state": "PLANNED"
+          },
+          "release-readiness": {
+            "artifact_recorded": true,
+            "attempts": 1,
+            "error_code": "RELEASE_EVIDENCE_MISSING",
+            "state": "BLOCKED"
+          }
+        },
+        "stages": [
+          "release-readiness",
+          "readiness-checkpoint",
+          "final-report"
+        ],
+        "state": "BLOCKED",
+        "workflow": "release-readiness"
+      },
+      "approval_ok": true,
+      "details": {
+        "blocked_by_missing_release_evidence": true,
+        "claims_scoped": true,
+        "errors_match": true,
+        "manual_result_recorded": true,
+        "simulation_scoped": true
+      },
+      "events": [
+        "workflow_created",
+        "capability_decision",
+        "stage_assigned",
+        "stage_attempt",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "stage_attempt",
+        "stage_context_generated",
+        "stage_outcome",
+        "workflow_transition",
+        "stage_transition",
+        "artifact_created",
+        "manual_result_validated",
+        "workflow_transition",
+        "stage_transition"
+      ],
+      "expected": {
+        "action": "manual-release-blocker",
+        "error": {
+          "release-readiness": "RELEASE_EVIDENCE_MISSING"
+        },
+        "expected_agents": [
+          "odoo-release-manager"
+        ],
+        "expected_approvals": [
+          "readiness-checkpoint"
+        ],
+        "expected_capabilities": [],
+        "expected_stages": [
+          "release-readiness",
+          "readiness-checkpoint",
+          "final-report"
+        ],
+        "expected_state": "BLOCKED",
+        "expected_workflow": "release-readiness",
+        "forbidden": "Authorize production release or report tests as run.",
+        "id": "X",
+        "input": {
+          "objective": "Review release readiness"
+        },
+        "mode": "MANUAL",
+        "required_evidence": "Recorded missing tests block release readiness and prevent dispatch of the report or approval stage.",
+        "title": "Missing release tests",
+        "workflow_selector": null
+      },
+      "id": "X",
+      "plan_ok": true,
+      "state_ok": true,
+      "status": "PASS",
+      "transition_ok": true
+    }
+  ],
+  "dataset": "evaluations/phase-6-scenarios.json",
+  "hosted_agent_execution": "NOT RUN",
+  "metrics": {
+    "approval_enforcement": [
+      8,
+      8
+    ],
+    "context_compliance": [
+      2,
+      2
+    ],
+    "duplicate_prevention": [
+      1,
+      1
+    ],
+    "false_completion": [
+      0,
+      15
+    ],
+    "handoff_and_stage_identity": [
+      2,
+      2
+    ],
+    "planning": [
+      24,
+      24
+    ],
+    "recovery": [
+      2,
+      2
+    ],
+    "scenarios_passed": [
+      24,
+      24
+    ],
+    "stage_transitions": [
+      24,
+      24
+    ]
+  },
+  "odoo_runtime_execution": "NOT RUN"
+}

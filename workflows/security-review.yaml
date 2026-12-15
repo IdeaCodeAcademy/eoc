@@ -1,0 +1,82 @@
+{
+  "id": "security-review",
+  "version": "1.0",
+  "title": "Security review",
+  "purpose": "Prepare a defensive Odoo access and company-isolation review using declarations and synthetic permission cases.",
+  "selection": {
+    "triggers": [
+      "security review",
+      "review company isolation",
+      "investigate a multi-company visibility",
+      "audit access rules"
+    ],
+    "tasks": [
+      "security"
+    ],
+    "agents": [
+      "odoo-security-reviewer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "discover",
+      "title": "Locate authorized source and security declarations",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [],
+      "required_outputs": [
+        "discovery_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "security-review",
+      "title": "Review server authorization and company scope",
+      "type": "agent",
+      "agent": "odoo-security-reviewer",
+      "depends_on": [
+        "discover"
+      ],
+      "required_outputs": [
+        "defensive_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "security-review"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

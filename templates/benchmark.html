@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{HASH}}'; base-uri 'none'; form-action 'none'">
+<title>Benchmark review · Everything Odoo Code</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#f3f5f8;--paper:#fff;--ink:#16273f;--soft:#51627a;--edge:#dbe2ec;--lane:#edf1f7;--blue:#3153b3;--sea:#117868;--plum:#7251a9;--gold:#8b4c04;--red:#a52643;--good:#dff6ed;--warn:#fff1d7;--bad:#ffebef;
+margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media screen{body.dark{color-scheme:dark;--bg:#101824;--paper:#192539;--ink:#f3f6ff;--soft:#b6c3d8;--edge:#35455e;--lane:#25344c;--blue:#a1baff;--sea:#6ddebe;--plum:#ccabff;--gold:#ffd28c;--red:#ff9fb3;--good:#153e38;--warn:#47361c;--bad:#512838}}
+a{color:var(--blue);text-underline-offset:3px}button,input,select{background:var(--paper);border:1px solid var(--edge);color:inherit;font:inherit;min-width:0;max-width:100%;padding:8px 11px;border-radius:7px}
+button,select,summary{cursor:pointer}button{font-size:13px;font-weight:600}button:hover,select:hover{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.23}
+h1{font-size:clamp(29px,3.2vw,40px)}h2{font-size:21px}h3{font-size:14px;font-weight:650}p,.hint,footer{color:var(--soft);font-size:13px}
+small{font-size:12px;color:var(--soft)}code,.mono{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.wrap{width:min(1230px,94%);margin:auto}.line,header .wrap,.brand,.tools,nav,.tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line,header .wrap{justify-content:space-between}header{background:var(--paper);border-bottom:1px solid var(--edge)}header .wrap{padding:14px 0}
+.brand{font-size:17px;font-weight:740;letter-spacing:-.03em}.brand svg{width:30px;height:30px}.brand small{font-weight:500;letter-spacing:0}
+.tools{gap:6px}.tools button{display:flex;gap:6px;align-items:center}.tools svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+#json{color:var(--paper);background:var(--blue);border-color:transparent}.intro{padding:26px 0 21px}.intro p{font-size:15px;margin-top:6px}
+.kicker{letter-spacing:.13em;font-size:11px;font-weight:710;color:var(--blue);text-transform:uppercase;display:block;margin-bottom:5px}
+nav{margin-bottom:18px;gap:7px 20px}nav a{text-decoration:none;font-weight:580;font-size:13px}
+nav a:hover{text-decoration:underline}section,.panel{background:var(--paper);border:1px solid var(--edge);border-radius:13px;padding:20px;min-width:0}
+section,.grid{margin-bottom:16px;scroll-margin-top:12px}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}.panel>*+*{margin-top:13px}
+#overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:17px 0}
+.measure{padding:0 20px;border-left:1px solid var(--edge)}.measure:first-child{border:0}.measure b{font-size:28px;letter-spacing:-.04em;line-height:1.2;display:block;margin:5px 0}
+.measure .text{font-size:21px;line-height:1.6}.measure>span{font-weight:610;font-size:13px}.pill{display:inline-block;border-radius:6px;padding:4px 8px;background:var(--lane);font-size:11px;letter-spacing:.025em;font-weight:700;color:var(--soft);width:max-content;max-width:100%}
+.PASS{color:var(--sea);background:var(--good)}.FAIL{color:var(--red);background:var(--bad)}.BLOCKED,.PARTIAL,.UNVERIFIED{color:var(--gold);background:var(--warn)}
+#distributions{grid-template-columns:1.2fr 1fr}.counts{display:grid;gap:8px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.counts button{border:0;padding:0;background:transparent;text-align:left;font-size:13px;font-weight:500}
+.counts button:hover span{text-decoration:underline}.counts em{font-style:normal;color:var(--soft);font-size:12px}
+.track,.stack{display:flex;height:7px;background:var(--lane);border-radius:4px;overflow:hidden;margin-top:6px}
+.track i,.stack i{background:var(--blue)}.stack{gap:2px;height:12px}.stack i:nth-child(2){background:var(--sea)}.stack i:nth-child(3){background:var(--plum)}.stack i:nth-child(4){background:var(--gold)}
+.legend{display:flex;gap:3px 13px;flex-wrap:wrap;margin-top:6px}.legend button{background:none;border:none;padding:3px 0;font-weight:500}
+.legend button:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--dot);margin-right:6px}
+.legend button:hover{text-decoration:underline}.twins{display:grid;grid-template-columns:1fr 1fr;gap:14px}.twins>*{min-width:0}
+.filters{display:grid;grid-template-columns:1.7fr repeat(5,minmax(0,1fr)) auto;gap:8px;margin:15px 0}
+.filters :is(input,select){width:100%;font-size:13px}.filters input{border-color:var(--soft)}#reset{background:var(--lane)}
+.scroll{max-height:460px;overflow:auto;scrollbar-gutter:stable}.scroll:focus-within{scroll-padding:9px}.head,.record>summary{display:grid;align-items:center;gap:9px;padding:11px 8px}
+.head{color:var(--soft);background:var(--lane);border-radius:6px;font-weight:580;font-size:12px}.record{border-bottom:1px solid var(--edge);min-width:0}
+.record>summary{list-style:none;font-size:13px}.record>summary::-webkit-details-marker{display:none}.record>summary:hover,.record[open]>summary{background:var(--bg)}
+.record>summary:focus-visible{outline-offset:-3px}.record .mono{color:var(--blue);display:flex;align-items:center;gap:10px}
+.record>summary .mono:before{content:"";width:6px;height:6px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.record[open]>summary .mono:before{transform:rotate(45deg)}.task>summary,.taskHead{grid-template-columns:.8fr 3.2fr 1.1fr .85fr .65fr 1fr}
+.case>summary,.caseHead{grid-template-columns:1.1fr 2.7fr 1fr 1fr .6fr .85fr}.cycle>summary,.runHead{grid-template-columns:1.1fr repeat(6,1fr)}
+.content{padding:13px 11px 17px;min-width:0}.content p{color:var(--ink);font-size:14px;max-width:90ch;line-height:1.75}
+.content ul{margin:8px 0;padding-left:20px}.content h3{margin-top:12px}.sub{color:var(--blue);font-size:13px;font-weight:570;margin-top:10px}
+pre{font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);border-radius:6px;background:var(--lane);padding:12px;max-height:350px;overflow:auto}
+.note,.empty{margin:12px 0 0;padding:12px;border-radius:8px;background:var(--lane);font-size:13px}.empty{color:var(--soft)}
+.tags{margin:12px 0}.tags .pill{font-size:12px}.description{margin:7px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{padding:9px 7px;border-bottom:1px solid var(--edge);text-align:right}
+th:first-child,td:first-child{text-align:left}th{background:var(--lane);font-weight:620}td{color:var(--soft)}.wide{overflow:auto}
+.wide table{min-width:640px}#comparison th:first-child{width:41%}footer{padding:3px 0 30px}
+@media(max-width:980px){
+#distributions,.grid{grid-template-columns:1fr}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters input{grid-column:span 2}
+#overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}.measure:nth-child(odd){border:0}.measure b{font-size:25px}
+.task>summary,.taskHead{grid-template-columns:.8fr 2fr 1fr .85fr .6fr 1fr}}
+@media(max-width:760px){
+.head{display:none}.record>summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.record>summary .title{grid-column:span 2}
+.record .field:before{content:attr(data-label);font-size:11px;color:var(--soft);display:block}
+.scroll{max-height:540px}header .wrap{gap:13px}nav{gap:8px 16px}.brand{font-size:16px}}
+@media(max-width:540px){
+.wrap{width:93%}.intro{padding:18px 0 14px}.intro p{font-size:14px}section,.panel{padding:14px}
+section,.grid{margin-bottom:12px}.grid{gap:12px}#overview{gap:12px 0}.measure{padding:0 12px}
+.measure b{font-size:23px}.measure .text{font-size:17px}.measure>span{font-size:12px}
+button,input,select{padding:8px}.tools button{padding:7px 9px}.tools button svg{display:none}
+.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input,.filters #reset{grid-column:span 2}
+.record>summary{grid-template-columns:repeat(2,minmax(0,1fr))}.record>summary .title{grid-column:span 2;grid-row:2}
+.counts{gap:8px 13px}.counts .line{gap:4px;align-items:start}.counts span{max-width:80%}.twins{grid-template-columns:1fr}
+th,td{font-size:12px;padding:7px 4px}.brand small{font-size:11px}}
+@media print{
+body{background:#fff;color:#121212;font-size:11px}header,nav,.filters,.tools{display:none}.wrap{width:100%}
+.scroll,.wide,pre{max-height:none;overflow:visible}.wide table{min-width:0}.grid,#distributions{display:block}
+section,.panel{padding:5px;border:none;margin-bottom:9px}.record>summary,table,.panel{break-inside:avoid}
+h1{font-size:24px}h2{font-size:18px}h2,h3,summary{break-after:avoid}.record>summary{font-size:11px}
+.counts,.stack,.pill{print-color-adjust:exact}.record .content{padding:5px}.intro{padding:6px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3555bc"/><path d="M8 9H24M8 16H20M8 23H24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="16" r="2" fill="#7ff0d6"/></svg>EOC <small id="product"></small></div>
+<div class="tools">
+<button id="theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg><span>Dark mode</span></button>
+<button id="print">Print</button><button id="csv" title="Export visible task inventory">Task CSV</button><button id="json" title="Export this complete offline report">Report JSON</button>
+</div></div></header>
+<main class="wrap">
+<div class="intro line"><div><span class="kicker">Phase 12A · Community</span><h1>Benchmark review</h1>
+<p>Inspect task coverage, evaluator controls and disposable Odoo runs.</p></div><span class="pill BLOCKED">Native AI comparison · NOT RUN</span></div>
+<nav aria-label="Report sections"><a href="#inventory">Task inventory</a><a href="#controls">Calibration</a><a href="#community">Runtime</a><a href="#experiment">Experiment</a><a href="#resources">Resources</a><a href="#limits">Limitations</a></nav>
+<noscript>Enable JavaScript to read this local report or open the accompanying JSON export.</noscript>
+<section id="overview" aria-label="Observed totals"></section>
+<div class="grid" id="distributions">
+<div class="panel"><div class="line"><h2>Task categories</h2><small>Choose a category to filter</small></div><div id="categories" class="counts"></div></div>
+<div class="panel"><h2>Dataset coverage</h2><div id="levels"></div><div id="versions"></div><div id="splits"></div>
+<details class="sub"><summary>Dataset identity and evaluator coverage</summary><div id="coverage"></div></details></div>
+</div>
+<section id="inventory">
+<div class="line"><h2>Task inventory</h2><span id="count" class="hint" aria-live="polite"></span></div>
+<div class="filters"><input id="search" type="search" placeholder="Search ID or requirement" aria-label="Search tasks">
+<select id="category" aria-label="Filter category"></select><select id="difficulty" aria-label="Filter difficulty"></select>
+<select id="version" aria-label="Filter Odoo version"></select><select id="split" aria-label="Filter split"></select>
+<select id="sort" aria-label="Sort tasks"><option value="id">Task ID</option><option value="title">Title</option><option value="difficulty">Difficulty</option><option value="version">Version</option><option value="category">Category</option></select><button id="reset">Reset</button></div>
+<div class="head taskHead"><span>Task ID</span><span>Business requirement</span><span>Category</span><span>Difficulty</span><span>Odoo</span><span>Split</span></div>
+<div id="rows" class="scroll"></div>
+</section>
+<section id="controls"><div class="line"><h2>Synthetic calibration</h2><div id="calStatus"></div></div>
+<p class="description">Each control checks a known decision. A rejected defective solution counts as a match. Installation here is simulated.</p>
+<div id="calTotals" class="tags"></div>
+<div class="head caseHead"><span>Case</span><span>Control</span><span>Expected</span><span>Observed</span><span>Score</span><span>Detection</span></div>
+<div id="calibration" class="scroll"></div></section>
+<section id="community"><div class="line"><h2>Community runtime</h2><div id="runStatus"></div></div>
+<p class="description">Live evidence covers disposable reference fixtures. Install and upgrade counts include named addon tests only.</p>
+<div class="head runHead"><span>Odoo</span><span>Install</span><span>Upgrade</span><span>Browser</span><span>Elapsed</span><span>Cleanup</span><span>Overall</span></div>
+<div id="runtime"></div></section>
+<div class="grid" id="experiment">
+<div class="panel"><h2>Experiment plan</h2><div id="plan"></div><div id="protocol"></div></div>
+<div class="panel"><h2>Native comparison</h2>
+<p>Phase 12B needs separate authorization. No model execution or billing was observed.</p><div id="comparison"></div>
+<p>Paired differences and confidence intervals are unavailable until matched trials exist. Sample size and power remain unverified.</p></div>
+</div>
+<section id="resources"><h2>Execution estimates</h2><p class="description">One memory mode, both conditions. API equivalents depend on supplied usage and rates. Subscription billing is unavailable.</p><div class="wide" id="planning"></div></section>
+<section id="limits"><h2>Review limits</h2><ul>
+<li>Cold and warm results must remain separate. Synthetic controls cannot establish an advantage for either arm.</li>
+<li>Rapid actions on 17.0 and 18.0 can leave a stale badge. Inspect console categories separately from page and addon errors.</li>
+<li>Independent human review, Enterprise qualification and hosted comparison remain unverified. Production release is blocked.</li>
+</ul></section>
+<footer>Offline snapshot · Filters apply to the task inventory and CSV. Print includes matching tasks and expanded evidence.</footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

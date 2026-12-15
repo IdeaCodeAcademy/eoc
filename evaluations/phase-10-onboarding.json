@@ -1,0 +1,955 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic project and local release files, no development tree import",
+  "interpreter": "3.14.8",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "bundle_manifest_sha256": "2e8bce31e96eb7cfa1df48ce26e9523bd334433d28fc18b697636c60758a3ec5",
+  "upgrade_manifest_sha256": "52a368695af316ebded9d07377257af7abad0a18f660032816284d2d39b04708",
+  "installed_bytes": 53863951,
+  "ms": {
+    "install": 3390.388,
+    "cold_cli": 455.635,
+    "doctor": 216.514,
+    "init": 125.904,
+    "index": 127.076,
+    "mcp": 759.007,
+    "update": 3652.143,
+    "rollback": 876.552,
+    "uninstall": 920.624,
+    "warm_cli_median": 114.962,
+    "mcp_ready": 222.655
+  },
+  "doctor": {
+    "architecture": "arm64",
+    "authorized_capabilities": "Separate project and operation grants required",
+    "available_components": [
+      "adapters",
+      "agents",
+      "context",
+      "core",
+      "git",
+      "hooks",
+      "knowledge",
+      "mcp",
+      "memory",
+      "organization",
+      "quality",
+      "rules",
+      "runner",
+      "skills",
+      "source",
+      "workflows"
+    ],
+    "checks": [
+      {
+        "check": "python",
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "core_dependencies",
+        "detail": {
+          "sqlite": "3.53.4"
+        },
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "resources",
+        "detail": {
+          "verification": "sha256",
+          "verified": 356
+        },
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "registries",
+        "detail": {
+          "agents": 18,
+          "commands": 20,
+          "events": 25,
+          "hooks": 15,
+          "knowledge": 31,
+          "memory_types": 15,
+          "prompts": 13,
+          "quality_gates": 12,
+          "resources": 8,
+          "rules": 71,
+          "skills": 48,
+          "tools": 47,
+          "workflows": 14
+        },
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "installation",
+        "detail": "managed",
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "project_identity",
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "mcp_sdk",
+        "detail": "1.30.0",
+        "required": false,
+        "status": "PASS"
+      },
+      {
+        "check": "source_directories",
+        "detail": {
+          "roots": 1
+        },
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "source_index",
+        "detail": "CURRENT",
+        "required": false,
+        "status": "PASS"
+      },
+      {
+        "check": "memory_store",
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "workflows_store",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "quality_store",
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "source_store",
+        "required": true,
+        "status": "PASS"
+      },
+      {
+        "check": "knowledge_store",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "runner_store",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "mcp_configuration",
+        "detail": {
+          "tools": 33
+        },
+        "required": false,
+        "status": "PASS"
+      },
+      {
+        "check": "git",
+        "detail": "executable lookup only",
+        "required": false,
+        "status": "PASS"
+      },
+      {
+        "check": "docker",
+        "detail": "executable lookup only",
+        "remedy": "Install separately if needed.",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "codex",
+        "detail": "executable lookup only",
+        "remedy": "Install separately if needed.",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "ruff",
+        "detail": "executable lookup only",
+        "remedy": "Install separately if needed.",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "git_project",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      },
+      {
+        "check": "controlled_runner",
+        "remedy": "Use a separate runner preflight and obtain approval for a disposable target.",
+        "required": false,
+        "status": "NOT_CONFIGURED"
+      }
+    ],
+    "enabled_components": [
+      "adapters",
+      "agents",
+      "context",
+      "core",
+      "git",
+      "hooks",
+      "knowledge",
+      "mcp",
+      "memory",
+      "organization",
+      "quality",
+      "rules",
+      "runner",
+      "skills",
+      "source",
+      "workflows"
+    ],
+    "executable": "eoc",
+    "external_writes": "BLOCKED",
+    "initialized": true,
+    "installation_profile": "full",
+    "installed_components": [
+      "adapters",
+      "agents",
+      "context",
+      "core",
+      "git",
+      "hooks",
+      "knowledge",
+      "mcp",
+      "memory",
+      "organization",
+      "quality",
+      "rules",
+      "runner",
+      "skills",
+      "source",
+      "workflows"
+    ],
+    "installed_core": true,
+    "managed": true,
+    "mcp_sdk": "1.30.0",
+    "name": "everything-odoo-code",
+    "odoo_target": "20.0",
+    "offline": true,
+    "platform": "darwin",
+    "production_release": "BLOCKED",
+    "profile": "full",
+    "project": {
+      "docker": "native",
+      "edition": "community",
+      "git": "ignore",
+      "language": "en",
+      "mcp": "local",
+      "memory": "manual",
+      "platform": "manual",
+      "profile": "full",
+      "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c",
+      "quality_profile": "STANDARD",
+      "required_rules": [],
+      "requires_eoc": ">=0.1.0,<1.0.0",
+      "scope": "shared",
+      "version": "20.0"
+    },
+    "python": "3.14.8",
+    "schemas": {
+      "configuration": 1,
+      "installation": 1,
+      "memory": 2,
+      "project": 1,
+      "source": 1,
+      "workflow": 1
+    },
+    "status": "PASS",
+    "version": "0.1.0"
+  },
+  "max_child_rss_bytes": 89751552,
+  "project_original_hashes_preserved": {
+    ".gitignore": "2a29972c3122764e12dbe53bbe7d96856a1dc27dcf821df7977ad318bcdb3842",
+    "AGENTS.md": "77be50a91137994370e6db32ba9870618e3fedc04795b2311b52851aa7161d9e",
+    "lesson.json": "40c1b1c93bfa7688a37499fb29bc78c7502b4deb45344eb1cde75aefcdccb732",
+    "custom-addons/purchase/order.py": "4aff0c3e2b6be82d9902b111a56473261e1361cd1c76284ff3f21ff5d9908f88",
+    "custom-addons/purchase/__init__.py": "fa6e5aa16d111586298cff113152bcc25063e70257b2c441c2204625fe41d490",
+    "custom-addons/purchase/__manifest__.py": "56694c0c96c27c93920627ca84e1e18d4aee65653b218f6bf02a51a44b8c5bf3"
+  },
+  "update_and_rollback_hashes_preserved": {
+    ".eoc/project.yaml": "058352917a5d1d218ede43c6c8d292db4366aa41f29f1dea2d41ec0087a10577",
+    ".eoc/local.yaml": "7ab3844cd8bb4b1047b2a24dbfc569bbe088ee93f1fecdf524e419996f00370b",
+    ".eoc/memory.sqlite3": "ae4101ee73bc735fef14c9e9b546d32a2953a3b0f68018841c814c4c75962123",
+    ".eoc/source.sqlite3": "28af13a4c032381a13cdc707417ae7faf33493b86ff68da71e504f17f5a50d3b",
+    ".eoc/quality.sqlite3": "17365fb9cc9ff0ee0111ba77fd84b409eea2ac0342341843f697699a96fde7df",
+    ".gitignore": "3c6b1c8390cdf7ce8bdab232a4887695e2db507795506a57edc318ca1798bb04"
+  },
+  "project_databases_retained": true,
+  "uninstalled": true,
+  "calls": [
+    {
+      "step": "install",
+      "argv": [
+        "$BUNDLE/install.sh",
+        "--install-root",
+        "$APP",
+        "--profile",
+        "full",
+        "--wheelhouse",
+        "$WHEELS",
+        "--offline",
+        "--non-interactive",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 3390.388,
+      "stdout_sha256": "77cf2ef013d441a4f495c0eeee5ccbf80465a43b64bba916dff924680824d259",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "changed": true,
+        "profile": "full",
+        "target": "0.1.0",
+        "external_writes": false,
+        "health": "PASS"
+      }
+    },
+    {
+      "step": "cold_cli",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 455.635,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "warm_cli_0",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 114.234,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "warm_cli_1",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 114.962,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "warm_cli_2",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 115.103,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "warm_cli_3",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 115.163,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "warm_cli_4",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 114.716,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "doctor",
+      "argv": [
+        "$APP/bin/eoc",
+        "doctor",
+        "--offline",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 216.514,
+      "stdout_sha256": "db7eaea977e99b6d5a901cfc71ae7f80944ff6a314780eb029c774936a05dde4",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "profile": "full",
+        "external_writes": "BLOCKED"
+      }
+    },
+    {
+      "step": "init",
+      "argv": [
+        "$APP/bin/eoc",
+        "init",
+        "--profile",
+        "full",
+        "--mcp",
+        "local",
+        "--git",
+        "ignore",
+        "--non-interactive",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 125.904,
+      "stdout_sha256": "0214a9e4ea16e5320c4c1efd8d444db6eeff998844dc9c679c799c7a9f951af6",
+      "summary": {
+        "status": "PASS",
+        "profile": "full",
+        "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c"
+      }
+    },
+    {
+      "step": "detect",
+      "argv": [
+        "$APP/bin/eoc",
+        "source",
+        "detect",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 124.225,
+      "stdout_sha256": "0a026d121a530f842d590bae623b8d77a081e1c6ad5e303d07c245c2ff122a11",
+      "summary": {}
+    },
+    {
+      "step": "index",
+      "argv": [
+        "$APP/bin/eoc",
+        "scan",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 127.076,
+      "stdout_sha256": "fb66a4ef8905592f976daaa54d73487b295a7bd6088a21e6bcf9d84484d7027a",
+      "summary": {
+        "state": "CURRENT"
+      }
+    },
+    {
+      "step": "discover",
+      "argv": [
+        "$APP/bin/eoc",
+        "discover",
+        "purchase approval",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 156.228,
+      "stdout_sha256": "59d9b0be811a2ac196598e51198e27e6344cbfec5ca310c6baf870c0ce993621",
+      "summary": {
+        "candidates": 2,
+        "knowledge": 5
+      }
+    },
+    {
+      "step": "skill",
+      "argv": [
+        "$APP/bin/eoc",
+        "skills",
+        "select",
+        "purchase approval",
+        "--skill",
+        "odoo-source-discovery",
+        "--task",
+        "discovery",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 134.359,
+      "stdout_sha256": "c2f6b9af8649103bf3060c0c70e6ecf019e4bf85dc13134b513cfd22a79b365e",
+      "summary": {
+        "status": "GUIDE_ONLY",
+        "primary": "odoo-source-discovery"
+      }
+    },
+    {
+      "step": "agent",
+      "argv": [
+        "$APP/bin/eoc",
+        "agents",
+        "select",
+        "Implement Python ORM model for purchase.order approval",
+        "--task",
+        "backend",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 136.95,
+      "stdout_sha256": "0188ad8a6b55efc8264efd1552f3ad37656bfb25bea825c06abb00330e9e2e80",
+      "summary": {
+        "status": "GUIDE_ONLY",
+        "primary": "odoo-backend-developer"
+      }
+    },
+    {
+      "step": "context",
+      "argv": [
+        "$APP/bin/eoc",
+        "context",
+        "build",
+        "--task",
+        "discovery",
+        "--query",
+        "purchase approval",
+        "--include-source",
+        "--include-skills",
+        "--budget",
+        "16000",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 205.46,
+      "stdout_sha256": "ca143ae780390cff6a77615339938af2f42993b25312c3e6df1837e1e8b50111",
+      "summary": {
+        "version": "20.0",
+        "status": "OK",
+        "source_evidence": true
+      }
+    },
+    {
+      "step": "mcp",
+      "argv": [
+        "$APP/bin/eoc",
+        "mcp",
+        "test",
+        "--transport",
+        "stdio",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 759.007,
+      "stdout_sha256": "05c4547a4335106905c98231c49de8897b872e0d8ec94d8ad373b28fc4d7fb65",
+      "summary": {
+        "status": "PASS",
+        "tools": 33,
+        "protocol": "2025-11-25"
+      }
+    },
+    {
+      "step": "quality",
+      "argv": [
+        "$APP/bin/eoc",
+        "quality",
+        "check",
+        "--profile",
+        "FAST",
+        "--module",
+        "purchase",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 143.208,
+      "stdout_sha256": "9f868d1dfff112aed3e56401288002ff0124e4f480dc805388830550324b08d4",
+      "summary": {
+        "status": "WARNING",
+        "profile": "FAST",
+        "blocking": false,
+        "warnings": [
+          "manifest-dependency",
+          "access-model"
+        ]
+      }
+    },
+    {
+      "step": "plan",
+      "argv": [
+        "$APP/bin/eoc",
+        "workflows",
+        "plan",
+        "purchase approval",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 138.533,
+      "stdout_sha256": "dc2ec430812ff85369dc36379cfab7776a4ae8d2711a01868b03cf36c698b4c1",
+      "summary": {
+        "version": "1.0",
+        "status": "PLANNED",
+        "workflow": "requirement-analysis"
+      }
+    },
+    {
+      "step": "memory_add",
+      "argv": [
+        "$APP/bin/eoc",
+        "memory",
+        "add",
+        "--input",
+        "lesson.json",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 128.787,
+      "stdout_sha256": "3c60ed5e45ded44094cc938abea0677859a8c870ec7dd108af8aa37682e02b0a",
+      "summary": {
+        "status": "CANDIDATE",
+        "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c",
+        "id": "mem-536e8feccbc148309d4b0b4aa44589a0"
+      }
+    },
+    {
+      "step": "memory_review",
+      "argv": [
+        "$APP/bin/eoc",
+        "memory",
+        "review",
+        "mem-536e8feccbc148309d4b0b4aa44589a0",
+        "--actor",
+        "fixture-reviewer",
+        "--reason",
+        "Synthetic test",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 126.602,
+      "stdout_sha256": "5832f77f81620c93a7c7f9a4593ed44812b6c933b62b2802dbd2874e837b8e1f",
+      "summary": {
+        "status": "PENDING_REVIEW",
+        "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c",
+        "id": "mem-536e8feccbc148309d4b0b4aa44589a0"
+      }
+    },
+    {
+      "step": "memory_approve",
+      "argv": [
+        "$APP/bin/eoc",
+        "memory",
+        "approve",
+        "mem-536e8feccbc148309d4b0b4aa44589a0",
+        "--actor",
+        "fixture-reviewer",
+        "--reason",
+        "Synthetic test",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 127.045,
+      "stdout_sha256": "5327cf2d6f046fcff58fc8d9a4ce228dea1382d93cb7e71638f6724b138b346d",
+      "summary": {
+        "status": "APPROVED",
+        "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c",
+        "id": "mem-536e8feccbc148309d4b0b4aa44589a0"
+      }
+    },
+    {
+      "step": "memory_activate",
+      "argv": [
+        "$APP/bin/eoc",
+        "memory",
+        "activate",
+        "mem-536e8feccbc148309d4b0b4aa44589a0",
+        "--actor",
+        "fixture-reviewer",
+        "--reason",
+        "Synthetic test",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 125.943,
+      "stdout_sha256": "0f7d8fa40927e0a91fad10ae8027fce558e5f48887112a81ca30d5f2ea2a1792",
+      "summary": {
+        "status": "ACTIVE",
+        "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c",
+        "id": "mem-536e8feccbc148309d4b0b4aa44589a0"
+      }
+    },
+    {
+      "step": "memory_recall",
+      "argv": [
+        "$APP/bin/eoc",
+        "memory",
+        "search",
+        "purchase",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 127.481,
+      "stdout_sha256": "6ae45f4e485c6f4881cec0ec63573b2fc7f6408858242f82fc8c42ad5d0c44fc",
+      "summary": {
+        "selected": [
+          "mem-536e8feccbc148309d4b0b4aa44589a0"
+        ]
+      }
+    },
+    {
+      "step": "reinstall",
+      "argv": [
+        "$BUNDLE/install.sh",
+        "--install-root",
+        "$APP",
+        "--profile",
+        "full",
+        "--wheelhouse",
+        "$WHEELS",
+        "--offline",
+        "--non-interactive",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 689.455,
+      "stdout_sha256": "f57c7e4db23a91ffdc293e393c486c075082e2c9e134ce817f76f249e8bfc05d",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "changed": false,
+        "profile": "full",
+        "target": "0.1.0",
+        "external_writes": false
+      }
+    },
+    {
+      "step": "repeat_init",
+      "argv": [
+        "$APP/bin/eoc",
+        "init",
+        "--profile",
+        "full",
+        "--mcp",
+        "local",
+        "--git",
+        "ignore",
+        "--non-interactive",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 124.139,
+      "stdout_sha256": "3ddcb91fe8b0d909b9bd4a64c0749af024d35ccddf5f078c03d8a4cfdb65ebbe",
+      "summary": {
+        "status": "PASS",
+        "profile": "full",
+        "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c"
+      }
+    },
+    {
+      "step": "update_preview",
+      "argv": [
+        "$APP/bin/eoc",
+        "update",
+        "--dry-run",
+        "--from",
+        "$UPDATE",
+        "--wheelhouse",
+        "$WHEELS",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 296.404,
+      "stdout_sha256": "dfa0fb75fdc7668980777b29648c2a1c40b2386d5e588f0c622b4f3d2b933d04",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "changed": false,
+        "profile": "full",
+        "target": "0.1.1",
+        "external_writes": false
+      }
+    },
+    {
+      "step": "update",
+      "argv": [
+        "$APP/bin/eoc",
+        "update",
+        "--from",
+        "$UPDATE",
+        "--wheelhouse",
+        "$WHEELS",
+        "--non-interactive",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 3652.143,
+      "stdout_sha256": "7ec8abc647d100dbf66c61a07883b69ef1b9f1c87b4d7f99bfb5e8c28acebb74",
+      "summary": {
+        "version": "0.1.1",
+        "status": "PASS",
+        "changed": true,
+        "profile": "full",
+        "target": "0.1.1",
+        "external_writes": false,
+        "health": "PASS"
+      }
+    },
+    {
+      "step": "upgraded_cli",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 119.801,
+      "stdout_sha256": "de206c709c74c843d45d002f4e2f7cd214fa83edf6e134b5eb21d2c4879df80b",
+      "summary": {
+        "version": "0.1.1"
+      }
+    },
+    {
+      "step": "rollback_preview",
+      "argv": [
+        "$APP/bin/eoc",
+        "rollback",
+        "--dry-run",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 493.219,
+      "stdout_sha256": "ae83bca32f5bb7825efcee084f3b085c0ac4f7fd5c865ea8d6dec22d90725ee6",
+      "summary": {
+        "version": "0.1.1",
+        "status": "PASS",
+        "changed": false,
+        "profile": "full",
+        "target": "0.1.0",
+        "external_writes": false
+      }
+    },
+    {
+      "step": "rollback",
+      "argv": [
+        "$APP/bin/eoc",
+        "rollback",
+        "--to",
+        "0.1.0",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 876.552,
+      "stdout_sha256": "4e06e1c02f2460b52fc06a475d48355e5221d7d91bbb98fd801b871f46eadc8a",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "changed": true,
+        "profile": "full",
+        "target": "0.1.0",
+        "external_writes": false
+      }
+    },
+    {
+      "step": "restored_cli",
+      "argv": [
+        "$APP/bin/eoc",
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 116.18,
+      "stdout_sha256": "7ea3b2f0d1286e5d1449a5583202adf1b6ba9930dc976e4d6e7d0dc51874fecb",
+      "summary": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "final_doctor",
+      "argv": [
+        "$APP/bin/eoc",
+        "doctor",
+        "--offline",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 226.092,
+      "stdout_sha256": "8a7c95878660e6f4b2d6fd46c821b7008c4a36070f3430c5295b8087b683f78c",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "profile": "full",
+        "external_writes": "BLOCKED"
+      }
+    },
+    {
+      "step": "detach",
+      "argv": [
+        "$APP/bin/eoc",
+        "project",
+        "detach",
+        "--non-interactive",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 120.432,
+      "stdout_sha256": "146efba426015e82c54806f63d38e0d615538b9c8b04fe3d6bf61293ad36d019",
+      "summary": {
+        "status": "PASS"
+      }
+    },
+    {
+      "step": "uninstall_preview",
+      "argv": [
+        "$APP/bin/eoc",
+        "uninstall",
+        "--dry-run",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 663.808,
+      "stdout_sha256": "ba64b5af9a960656ec7f9532111632436523a29abe4e210c3e7d39ea8831ae08",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "profile": "full",
+        "external_writes": false
+      }
+    },
+    {
+      "step": "uninstall",
+      "argv": [
+        "$APP/bin/eoc",
+        "uninstall",
+        "--yes",
+        "--json"
+      ],
+      "exit": 0,
+      "ms": 920.624,
+      "stdout_sha256": "a47f46f95219f587bd9b2ed33fd07d93c423d2b1bd695cb86c6bd8a58b7dd635",
+      "summary": {
+        "version": "0.1.0",
+        "status": "PASS",
+        "profile": "full",
+        "external_writes": false
+      }
+    }
+  ]
+}

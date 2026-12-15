@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "type": "engineering_lesson",
+  "title": "Legacy access declarations in a company-specific addon design",
+  "summary": "An architect proposed the legacy access file despite current source links. On the verified Community pin, compare the manifest and CSV loader with ir.access, check the exact header and selected-company restriction, and reject an active legacy declaration before approval.",
+  "problem": "The design named security/ir.model.access.csv for an Odoo 20.0 addon.",
+  "root_cause": "The original package linked the current filename but omitted the explicit authoring convention. Admission checked structure without checking the security semantics.",
+  "resolution": "The required architecture procedure now specifies the source-bound convention. A typed design check verifies the filename, header, operation encoding and company domain. The corrected design passed this check.",
+  "regression_test": "Keep a negative control with the old filename even when the correct header is also present. Check ordinary-user cross-company denial separately.",
+  "limitations": "This finding covers one Community revision. Missing inputs do not establish a model's private reasoning. Static checks cannot prove effective permissions.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "modules": ["base", "purchase"],
+  "models": ["ir.access"],
+  "fields": ["company_id"],
+  "paths": ["security/ir.access.csv", "security/ir.model.access.csv"],
+  "aliases": ["multi-company access declarations", "legacy ACL", "ကုမ္ပဏီအလိုက် အသုံးပြုခွင့်"],
+  "rules": ["EOC-V20-001", "EOC-SEC-001", "EOC-SEC-002"],
+  "knowledge": ["EOC-KB-SEC-001", "EOC-KB-SEC-002"],
+  "skills": ["odoo-module-architecture", "odoo-access-rights", "odoo-multi-company"],
+  "agents": ["odoo-architect", "odoo-backend-developer", "odoo-security-reviewer", "odoo-qa-engineer"],
+  "workflows": ["module-development", "security-review"],
+  "evidence": [
+    {"origin": "catalog", "path": "docs/phase-6-1-security-root-cause.md"},
+    {"origin": "catalog", "path": "docs/phase-6-1-remediation.md"},
+    {"origin": "catalog", "path": "evaluations/phase-6-1-native.json"}
+  ]
+}

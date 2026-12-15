@@ -1,0 +1,322 @@
+{
+  "python": "3.14.8",
+  "architecture": "arm64",
+  "system": "Darwin",
+  "os_version": "27.2.1",
+  "series": [
+    "20.0",
+    "19.0",
+    "18.0",
+    "17.0",
+    "16.0"
+  ],
+  "prompt": "Create a company-specific asset register with access control and lifecycle validation.",
+  "warm_repeats": 5,
+  "operations": {
+    "source_detect": [
+      "source",
+      "detect"
+    ],
+    "rules": [
+      "rules",
+      "select",
+      "--task",
+      "backend",
+      "--version",
+      "20.0",
+      "--edition",
+      "community"
+    ],
+    "knowledge": [
+      "knowledge",
+      "search",
+      "Create a company-specific asset register with access control and lifecycle validation.",
+      "--version",
+      "20.0",
+      "--edition",
+      "community"
+    ],
+    "skills": [
+      "skills",
+      "select",
+      "Create a company-specific asset register with access control and lifecycle validation.",
+      "--task",
+      "backend",
+      "--version",
+      "20.0",
+      "--edition",
+      "community"
+    ],
+    "context": [
+      "context",
+      "build",
+      "--task",
+      "backend",
+      "--query",
+      "Create a company-specific asset register with access control and lifecycle validation.",
+      "--version",
+      "20.0",
+      "--edition",
+      "community",
+      "--include-source",
+      "--include-skills",
+      "--skill",
+      "odoo-access-rights",
+      "--include-memory",
+      "--budget",
+      "8000"
+    ],
+    "index_switch": [
+      "source",
+      "status"
+    ],
+    "versions_detect": [
+      "versions",
+      "detect"
+    ],
+    "fact_lookup": [
+      "compatibility",
+      "explain",
+      "security.access.19"
+    ],
+    "detect_api": [],
+    "fact_api": []
+  },
+  "scope": "Local wheel, synthetic Community projects, no runtime. Cold includes EOC imports in a fresh process. Warm repeats use the same process. Each switch visits five existing indexes.",
+  "phase_10": {
+    "wheel_bytes": 806387,
+    "wheel_sha256": "b7c54a45a4d5b8f6afbf74b39cf8d3c3a22e56798eb39991bb2f5510db535a04",
+    "installed_eoc_bytes": 2510580,
+    "timings": {
+      "source_detect": {
+        "cold_ms": 145.4777,
+        "warm_median_ms": 8.0578,
+        "warm_ms": [
+          8.0525,
+          9.6465,
+          8.0163,
+          8.0578,
+          8.0907
+        ]
+      },
+      "rules": {
+        "cold_ms": 152.8786,
+        "warm_median_ms": 16.0865,
+        "warm_ms": [
+          16.3231,
+          17.6037,
+          15.8627,
+          16.0563,
+          16.0865
+        ]
+      },
+      "knowledge": {
+        "cold_ms": 176.9072,
+        "warm_median_ms": 34.9724,
+        "warm_ms": [
+          36.9428,
+          36.147,
+          34.1746,
+          33.9993,
+          34.9724
+        ]
+      },
+      "skills": {
+        "cold_ms": 155.5645,
+        "warm_median_ms": 13.722,
+        "warm_ms": [
+          13.722,
+          14.8985,
+          13.5895,
+          13.4028,
+          14.9502
+        ],
+        "primary": null,
+        "clarification": true
+      },
+      "context": {
+        "cold_ms": 226.8898,
+        "warm_median_ms": 83.6364,
+        "warm_ms": [
+          81.0727,
+          79.4488,
+          85.5832,
+          84.4693,
+          83.6364
+        ],
+        "estimated_units": 7464,
+        "budget": 8000
+      },
+      "index_switch": {
+        "cold_ms": 186.6618,
+        "warm_median_ms": 44.7205,
+        "warm_ms": [
+          46.0565,
+          43.9538,
+          45.2467,
+          43.1068,
+          44.7205
+        ],
+        "projects": 5
+      },
+      "versions_detect": {
+        "status": "NOT RUN",
+        "reason": "Absent from Phase 10"
+      },
+      "fact_lookup": {
+        "status": "NOT RUN",
+        "reason": "Absent from Phase 10"
+      },
+      "detect_api": {
+        "status": "NOT RUN",
+        "reason": "Absent from Phase 10"
+      },
+      "fact_api": {
+        "status": "NOT RUN",
+        "reason": "Absent from Phase 10"
+      }
+    },
+    "prepare": {
+      "projects": 5
+    },
+    "heap": {
+      "peak_heap_bytes": 27604973,
+      "end_heap_bytes": 20957644,
+      "rounds": 5
+    }
+  },
+  "phase_11a": {
+    "wheel_bytes": 869742,
+    "wheel_sha256": "1c819f9cba3131f9ac23ed980a41df9ea772c5fc82d066db3a0cfcfe4dfb5f8e",
+    "installed_eoc_bytes": 2879793,
+    "timings": {
+      "source_detect": {
+        "cold_ms": 155.768,
+        "warm_median_ms": 8.8396,
+        "warm_ms": [
+          8.8396,
+          10.0392,
+          8.4713,
+          8.3504,
+          10.3092
+        ]
+      },
+      "rules": {
+        "cold_ms": 165.3778,
+        "warm_median_ms": 17.7514,
+        "warm_ms": [
+          17.7514,
+          18.9796,
+          17.1707,
+          17.0442,
+          18.7534
+        ]
+      },
+      "knowledge": {
+        "cold_ms": 184.3126,
+        "warm_median_ms": 37.339,
+        "warm_ms": [
+          37.5468,
+          39.2025,
+          36.6028,
+          37.339,
+          37.2795
+        ]
+      },
+      "skills": {
+        "cold_ms": 170.3427,
+        "warm_median_ms": 15.0602,
+        "warm_ms": [
+          15.0602,
+          16.6054,
+          14.7659,
+          15.9586,
+          14.8582
+        ],
+        "primary": "odoo-module-architecture",
+        "clarification": false
+      },
+      "context": {
+        "cold_ms": 242.884,
+        "warm_median_ms": 90.8889,
+        "warm_ms": [
+          90.8889,
+          89.5559,
+          90.7644,
+          94.4956,
+          93.6495
+        ],
+        "estimated_units": 7464,
+        "budget": 8000
+      },
+      "index_switch": {
+        "cold_ms": 198.296,
+        "warm_median_ms": 49.605,
+        "warm_ms": [
+          49.605,
+          47.8333,
+          48.5042,
+          50.376,
+          57.7973
+        ],
+        "projects": 5
+      },
+      "versions_detect": {
+        "cold_ms": 158.7115,
+        "warm_median_ms": 9.2292,
+        "warm_ms": [
+          9.2292,
+          10.4946,
+          9.0342,
+          8.9952,
+          10.6327
+        ]
+      },
+      "fact_lookup": {
+        "cold_ms": 150.3249,
+        "warm_median_ms": 8.0041,
+        "warm_ms": [
+          8.0041,
+          10.0598,
+          7.8143,
+          7.7884,
+          9.4779
+        ]
+      },
+      "detect_api": {
+        "cold_ms": 30.65,
+        "warm_median_ms": 1.0944,
+        "warm_ms": [
+          1.1241,
+          1.094,
+          1.0944,
+          1.0845,
+          1.1815
+        ]
+      },
+      "fact_api": {
+        "cold_ms": 7.1845,
+        "warm_median_ms": 0.0371,
+        "warm_ms": [
+          0.0519,
+          0.0418,
+          0.0371,
+          0.0362,
+          0.0357
+        ]
+      }
+    },
+    "prepare": {
+      "projects": 5
+    },
+    "heap": {
+      "peak_heap_bytes": 29806351,
+      "end_heap_bytes": 23021069,
+      "rounds": 5
+    }
+  },
+  "size_delta": {
+    "wheel_bytes": 63355,
+    "installed_eoc_bytes": 369213
+  }
+}

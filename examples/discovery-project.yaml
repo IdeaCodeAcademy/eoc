@@ -1,0 +1,15 @@
+{
+  "discovery": {
+    "enabled": true,
+    "version": "20.0",
+    "edition": "community",
+    "sources": [
+      {"name": "community", "type": "community", "path": "odoo", "addons": ["odoo/addons", "addons"]},
+      {"name": "enterprise", "type": "enterprise", "path": "enterprise", "optional": true},
+      {"name": "custom", "type": "custom", "path": "custom-addons", "optional": true},
+      {"name": "oca", "type": "oca", "path": "oca", "optional": true}
+    ],
+    "index": {"backend": "sqlite", "incremental": true},
+    "behavior": {"read_only": true, "follow_symlinks": false, "include_tests": true}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "git-review",
+  "name": "Before merge and push review",
+  "description": "Evaluate the available review and release evidence for Git checkpoints.",
+  "events": [
+    "before_merge",
+    "after_commit"
+  ],
+  "priority": 70,
+  "conditions": {},
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "advisory",
+  "operation": "quality:QG-12",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-GIT-003",
+    "EOC-AI-007"
+  ],
+  "related_gates": [
+    "QG-12"
+  ],
+  "profiles": [
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

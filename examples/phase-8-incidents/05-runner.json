@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "type": "verified_solution",
+  "title": "Controlled local runner for scoped QA verification",
+  "summary": "A read-only QA proposal led to an authorized local runner request. Verify the project, operation, approval, source pin, exact module digest and positive test counts before accepting a runtime result.",
+  "problem": "A read-only reviewer needed reliable runtime evidence while retaining separate control over execution.",
+  "root_cause": "The reviewer lacked direct runtime access and a proposal alone could not establish executed test coverage.",
+  "resolution": "A dedicated local runner performed the fixed operation and cleanup. An independent QA review admitted the matching result on stable inputs. Install counted eleven framework tests including nine addon methods. Upgrade counted nine.",
+  "regression_test": "Reject mismatched scope or module digest, a repeated claim and a result with zero actual methods. Require populated upgrade persistence evidence.",
+  "limitations": "The persistence and concurrency checks were specific to the reviewed synthetic addon. Production release remained blocked.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "rules": ["EOC-TEST-004", "EOC-AI-003", "EOC-AI-007"],
+  "knowledge": ["EOC-KB-TEST-001"],
+  "skills": ["odoo-module-validation", "odoo-integration-testing"],
+  "agents": ["odoo-qa-engineer", "odoo-devops-engineer", "odoo-release-manager"],
+  "evidence": [
+    {"origin": "catalog", "path": "docs/phase-7-acceptance.md"},
+    {"origin": "catalog", "path": "evaluations/phase-7-runner-evidence.json"},
+    {"origin": "catalog", "path": "evaluations/phase-7-native-qa-evidence.json"}
+  ]
+}

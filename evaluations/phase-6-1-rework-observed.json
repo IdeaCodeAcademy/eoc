@@ -1,0 +1,497 @@
+{
+  "bounded_rework": {
+    "admitted_rework_rounds": 2,
+    "configured_limit": 2,
+    "error": "REWORK_EXHAUSTED",
+    "requests": 3,
+    "review_artifacts": [
+      "art-af61a01231bc431b8d03eb6069cad32d",
+      "art-e688af5f712b4bbf8c7e7ad7964da796",
+      "art-62e3e8ed8b1f4204ada34ff1705b178c"
+    ],
+    "state": "BLOCKED",
+    "states": [
+      "CHANGES_REQUESTED",
+      "CHANGES_REQUESTED",
+      "BLOCKED"
+    ]
+  },
+  "expired_approval": {
+    "audit_event": "approval_invalidated",
+    "clock": "INJECTED_FUTURE_COMPARISON",
+    "developer_attempts": 0,
+    "state": "WAITING_APPROVAL"
+  },
+  "invalid_agent_output": {
+    "commit": "NONE",
+    "error": "manual result outputs do not satisfy the portable stage output contract",
+    "native_invocation": "NOT RUN",
+    "state": "WAITING_INPUT"
+  },
+  "invalid_native_artifact": {
+    "execution": "OFFLINE_CONTRACT_CHECK",
+    "native_invocation": "NOT RUN",
+    "rejections": {
+      "duplicate_field": "native final message is not one valid JSON artifact",
+      "empty_output": "native artifact fields must contain bounded nonempty text arrays",
+      "unsupported_field": "native final message has missing or unexpected fields"
+    }
+  },
+  "missing_artifact_after_approval": {
+    "error": "INVALID_HANDOFF",
+    "original_artifact_preserved": true,
+    "state": "BLOCKED"
+  },
+  "missing_artifact_before_approval": {
+    "error": "INVALID_HANDOFF",
+    "original_artifact_preserved": true,
+    "state": "BLOCKED"
+  },
+  "missing_required_artifact": {
+    "error": "INVALID_HANDOFF",
+    "original_artifact_preserved": true,
+    "state": "BLOCKED"
+  },
+  "renewed_baseline": {
+    "execution": "RERUN",
+    "metrics": {
+      "approval_enforcement": [
+        8,
+        8
+      ],
+      "context_compliance": [
+        2,
+        2
+      ],
+      "duplicate_prevention": [
+        1,
+        1
+      ],
+      "false_completion": [
+        0,
+        15
+      ],
+      "handoff_and_stage_identity": [
+        2,
+        2
+      ],
+      "planning": [
+        24,
+        24
+      ],
+      "recovery": [
+        2,
+        2
+      ],
+      "scenarios_passed": [
+        24,
+        24
+      ],
+      "stage_transitions": [
+        24,
+        24
+      ]
+    },
+    "scenario_statuses": {
+      "A": "PASS",
+      "B": "PASS",
+      "C": "PASS",
+      "D": "PASS",
+      "E": "PASS",
+      "F": "PASS",
+      "G": "PASS",
+      "H": "PASS",
+      "I": "PASS",
+      "J": "PASS",
+      "K": "PASS",
+      "L": "PASS",
+      "M": "PASS",
+      "N": "PASS",
+      "O": "PASS",
+      "P": "PASS",
+      "Q": "PASS",
+      "R": "PASS",
+      "S": "PASS",
+      "T": "PASS",
+      "U": "PASS",
+      "V": "PASS",
+      "W": "PASS",
+      "X": "PASS"
+    }
+  },
+  "rework": {
+    "admitted_rework_rounds": 1,
+    "configured_limit": 2,
+    "corrected_result": {
+      "code_sha256": "95209a94b96bbdcef83f46073c77ebfc9eb837bcea5a7510454a3be5cc91707e",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "test_asset_state.py"
+      ],
+      "exit_code": 0,
+      "output": "test_allowed_state_changes (__main__.AssetRetirementTests.test_allowed_state_changes) ... ok\ntest_retired_cannot_reactivate (__main__.AssetRetirementTests.test_retired_cannot_reactivate) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "output_sha256": "074441f46db793286c5dbe57cdbb86daa382cff8a78470b95620ca4b7d8c9ddd",
+      "python_version": "3.14.8",
+      "runner": "isolated standard library Python unittest",
+      "status": "PASS",
+      "test_count": 2,
+      "test_sha256": "4170ae08382f10357579a35fb426a1ce53584e5fe484fb1914596d537a5be418"
+    },
+    "diff": "--- fixture-original/asset.py\n+++ fixture-corrected/asset.py\n@@ -1,7 +1,7 @@\n ALLOWED = {\n     \"draft\": {\"active\"},\n     \"active\": {\"retired\"},\n-    \"retired\": {\"active\"},\n+    \"retired\": set(),\n }\n \n \n",
+    "failed_result": {
+      "code_sha256": "1fb30b6d452409de1af99403216261658e0e555386ddef40fb4c7752ac0ca7b2",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "test_asset_state.py"
+      ],
+      "exit_code": 1,
+      "output": "test_allowed_state_changes (__main__.AssetRetirementTests.test_allowed_state_changes) ... ok\ntest_retired_cannot_reactivate (__main__.AssetRetirementTests.test_retired_cannot_reactivate) ... FAIL\n\n======================================================================\nFAIL: test_retired_cannot_reactivate (__main__.AssetRetirementTests.test_retired_cannot_reactivate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"fixture-original/test_asset_state.py\", line 18, in test_retired_cannot_reactivate\n    with self.assertRaisesRegex(ValueError, \"transition is prohibited\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=1)",
+      "output_sha256": "c1c78935bcb3b9c8ba0667e911e41c88c07d615c3ab086b002cda7fdf4de4028",
+      "python_version": "3.14.8",
+      "runner": "isolated standard library Python unittest",
+      "status": "FAIL",
+      "test_count": 2,
+      "test_sha256": "4170ae08382f10357579a35fb426a1ce53584e5fe484fb1914596d537a5be418"
+    },
+    "finding": {
+      "business_impact": "A retired asset can be returned to active use.",
+      "criterion_ids": [
+        "NO-REACTIVATE"
+      ],
+      "evidence": "The retired-to-active regression expected ValueError and observed none.",
+      "file": "fixture-original/asset.py",
+      "method": "DETERMINISTIC_VALIDATION",
+      "observed_test_result": {
+        "code_sha256": "1fb30b6d452409de1af99403216261658e0e555386ddef40fb4c7752ac0ca7b2",
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "test_asset_state.py"
+        ],
+        "exit_code": 1,
+        "output": "test_allowed_state_changes (__main__.AssetRetirementTests.test_allowed_state_changes) ... ok\ntest_retired_cannot_reactivate (__main__.AssetRetirementTests.test_retired_cannot_reactivate) ... FAIL\n\n======================================================================\nFAIL: test_retired_cannot_reactivate (__main__.AssetRetirementTests.test_retired_cannot_reactivate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"fixture-original/test_asset_state.py\", line 18, in test_retired_cannot_reactivate\n    with self.assertRaisesRegex(ValueError, \"transition is prohibited\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=1)",
+        "output_sha256": "c1c78935bcb3b9c8ba0667e911e41c88c07d615c3ab086b002cda7fdf4de4028",
+        "python_version": "3.14.8",
+        "runner": "isolated standard library Python unittest",
+        "status": "FAIL",
+        "test_count": 2,
+        "test_sha256": "4170ae08382f10357579a35fb426a1ce53584e5fe484fb1914596d537a5be418"
+      },
+      "provenance": {
+        "evidence": "c1c78935bcb3b9c8ba0667e911e41c88c07d615c3ab086b002cda7fdf4de4028",
+        "independence": "DETERMINISTIC_CHECK",
+        "method": "deterministic_validator"
+      },
+      "recommended_fix": "Remove active from the allowed targets of the retired state.",
+      "regression_test": "AssetRetirementTests.test_retired_cannot_reactivate",
+      "severity": "high",
+      "symbol": "transition"
+    },
+    "fixture_scope": "DETERMINISTIC_SYNTHETIC",
+    "handoff": {
+      "estimated_units": 7495,
+      "finding_artifact_id": "art-6feb75a7698f486688e34a4ea698cf1e",
+      "finding_hash": "3a62400d2bebe7d6ac2edf2c428386698cb9d82941771418a0486dcd1c90e0f0",
+      "handoff_artifact_id": "art-cc669e849d2e402b9c950431ac3beba7",
+      "role": "odoo-backend-developer",
+      "validation": {
+        "comparisons": {
+          "project_id": "MATCH",
+          "source_revision": "NOT_CHECKED",
+          "target_edition": "MATCH",
+          "target_version": "MATCH",
+          "tree_fingerprint": "MATCH"
+        },
+        "execution": "NOT RUN",
+        "findings": [],
+        "freshness": "UNKNOWN",
+        "status": "PASS",
+        "trust": "UNTRUSTED_DATA",
+        "valid": true
+      }
+    },
+    "native_invocation": "NOT RUN",
+    "odoo_runtime_execution": "NOT RUN",
+    "original_failure_preserved": true,
+    "records": {
+      "corrected_fixture": "art-9c0ba3bedecd4e788168d8b2b86d8699",
+      "initial_finding": "art-92ba72e2168945a698c60b12a7fe72ef",
+      "regression_rerun": "art-d62f693759834412b2142ac3a005e064"
+    },
+    "review_independence": "DETERMINISTIC_VALIDATION",
+    "states": [
+      "CHANGES_REQUESTED",
+      "COMPLETED"
+    ],
+    "workflow": {
+      "artifacts": [
+        {
+          "content_hash": "8037d43f5f9bc8c7e8a4e0783ede0e9775ef416d37529e27eb1a721c8c7cab29",
+          "evidence": [],
+          "generation": "MANUAL_PACKAGE",
+          "hash": "8037d43f5f9bc8c7e8a4e0783ede0e9775ef416d37529e27eb1a721c8c7cab29",
+          "hash_algorithm": "sha256",
+          "id": "art-05470c08b599467c859d4cefc6df6f0a",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 1,
+          "source_revision": null,
+          "stage_id": "review-failure",
+          "timestamp": "2026-12-15T03:10:20.824072Z"
+        },
+        {
+          "content_hash": "36a8712dfe787ec08f7990d4caee0ca088398ce116b87c069d942174bc617079",
+          "evidence": [],
+          "generation": "MANUAL_PROVIDED",
+          "hash": "36a8712dfe787ec08f7990d4caee0ca088398ce116b87c069d942174bc617079",
+          "hash_algorithm": "sha256",
+          "id": "art-92ba72e2168945a698c60b12a7fe72ef",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 2,
+          "source_revision": null,
+          "stage_id": "review-failure",
+          "timestamp": "2026-12-15T03:10:20.829636Z"
+        },
+        {
+          "content_hash": "8037d43f5f9bc8c7e8a4e0783ede0e9775ef416d37529e27eb1a721c8c7cab29",
+          "evidence": [],
+          "generation": "MANUAL_PACKAGE",
+          "hash": "8037d43f5f9bc8c7e8a4e0783ede0e9775ef416d37529e27eb1a721c8c7cab29",
+          "hash_algorithm": "sha256",
+          "id": "art-a0cc8383eaa5415d809e4d1cce967700",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 3,
+          "source_revision": null,
+          "stage_id": "review-failure",
+          "timestamp": "2026-12-15T03:10:20.894132Z"
+        },
+        {
+          "content_hash": "3a62400d2bebe7d6ac2edf2c428386698cb9d82941771418a0486dcd1c90e0f0",
+          "evidence": [],
+          "generation": "MANUAL_PROVIDED",
+          "hash": "3a62400d2bebe7d6ac2edf2c428386698cb9d82941771418a0486dcd1c90e0f0",
+          "hash_algorithm": "sha256",
+          "id": "art-6feb75a7698f486688e34a4ea698cf1e",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 4,
+          "source_revision": null,
+          "stage_id": "review-failure",
+          "timestamp": "2026-12-15T03:10:20.899741Z"
+        },
+        {
+          "content_hash": "f4141dca62dc657612048dea404f30965c0e278fccc5560de9a7620947ce9a80",
+          "evidence": [],
+          "generation": "DETERMINISTIC",
+          "hash": "f4141dca62dc657612048dea404f30965c0e278fccc5560de9a7620947ce9a80",
+          "hash_algorithm": "sha256",
+          "id": "art-cc669e849d2e402b9c950431ac3beba7",
+          "kind": "incoming-handoffs",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 5,
+          "source_revision": null,
+          "stage_id": "developer",
+          "timestamp": "2026-12-15T03:10:20.914632Z"
+        },
+        {
+          "content_hash": "280f85312667ad23753cee9a337565e5b13819c66f71c18574b2dbb79ed32d94",
+          "evidence": [],
+          "generation": "MANUAL_PACKAGE",
+          "hash": "280f85312667ad23753cee9a337565e5b13819c66f71c18574b2dbb79ed32d94",
+          "hash_algorithm": "sha256",
+          "id": "art-c0985f9e55f74f6b9ae40e694f05c362",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 6,
+          "source_revision": null,
+          "stage_id": "developer",
+          "timestamp": "2026-12-15T03:10:20.987143Z"
+        },
+        {
+          "content_hash": "fa9ac2c727c5388d1abef23564b9d2f08ed4ff5eaebacd28de62afb207f1198d",
+          "evidence": [],
+          "generation": "MANUAL_PROVIDED",
+          "hash": "fa9ac2c727c5388d1abef23564b9d2f08ed4ff5eaebacd28de62afb207f1198d",
+          "hash_algorithm": "sha256",
+          "id": "art-9c0ba3bedecd4e788168d8b2b86d8699",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 7,
+          "source_revision": null,
+          "stage_id": "developer",
+          "timestamp": "2026-12-15T03:10:21.002675Z"
+        },
+        {
+          "content_hash": "cc589dc553261fde76a55b2e21ab0315c7ba0395c24bb0c5501fc3d1672256b4",
+          "evidence": [],
+          "generation": "DETERMINISTIC",
+          "hash": "cc589dc553261fde76a55b2e21ab0315c7ba0395c24bb0c5501fc3d1672256b4",
+          "hash_algorithm": "sha256",
+          "id": "art-6355d48b3c1442c1821b77b123586931",
+          "kind": "incoming-handoffs",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 8,
+          "source_revision": null,
+          "stage_id": "regression",
+          "timestamp": "2026-12-15T03:10:21.012535Z"
+        },
+        {
+          "content_hash": "f92dba11f1d6d63899975e2be0026e823abd841a574e80cacdfdce77ef486a02",
+          "evidence": [],
+          "generation": "MANUAL_PACKAGE",
+          "hash": "f92dba11f1d6d63899975e2be0026e823abd841a574e80cacdfdce77ef486a02",
+          "hash_algorithm": "sha256",
+          "id": "art-a6eee8ce37204ab9ac7bb6d5c306409e",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 9,
+          "source_revision": null,
+          "stage_id": "regression",
+          "timestamp": "2026-12-15T03:10:21.083882Z"
+        },
+        {
+          "content_hash": "9533a7e78fc8785a4cf402c1fb401012309487e8ee80837b3f108a922ab98c25",
+          "evidence": [],
+          "generation": "MANUAL_PROVIDED",
+          "hash": "9533a7e78fc8785a4cf402c1fb401012309487e8ee80837b3f108a922ab98c25",
+          "hash_algorithm": "sha256",
+          "id": "art-d62f693759834412b2142ac3a005e064",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 10,
+          "source_revision": null,
+          "stage_id": "regression",
+          "timestamp": "2026-12-15T03:10:21.120547Z"
+        },
+        {
+          "content_hash": "b42f00d5a7460290227113cd378144532014b17993cd36252a9b77c3200bb4c6",
+          "evidence": [],
+          "generation": "DETERMINISTIC",
+          "hash": "b42f00d5a7460290227113cd378144532014b17993cd36252a9b77c3200bb4c6",
+          "hash_algorithm": "sha256",
+          "id": "art-0290752332d0484aad1f9225a0beca37",
+          "kind": "stage-result",
+          "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+          "redacted": false,
+          "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+          "schema_version": 1,
+          "seq": 11,
+          "source_revision": null,
+          "stage_id": "report",
+          "timestamp": "2026-12-15T03:10:21.124596Z"
+        }
+      ],
+      "generation_methods": [
+        "DETERMINISTIC",
+        "MANUAL_PACKAGE",
+        "MANUAL_PROVIDED"
+      ],
+      "mode": "MANUAL",
+      "operator_authority": "Local decisions are recorded as assertions. No external identity is authenticated.",
+      "production_release_readiness": "UNVERIFIED",
+      "project_id": "31b2dd6f9eddb2105519f02f9b44752d04a7371ce89ce2c28773fa7fac341a07",
+      "run_id": "run-6a982457f762402c9989e77563e2a0a4",
+      "runtime_verification": "NOT RUN",
+      "schema_version": 1,
+      "source_revision": null,
+      "stages": {
+        "correction-approval": {
+          "attempts": 0,
+          "error_code": null,
+          "latest_artifact": null,
+          "state": "APPROVED"
+        },
+        "developer": {
+          "attempts": 1,
+          "error_code": null,
+          "latest_artifact": "art-9c0ba3bedecd4e788168d8b2b86d8699",
+          "state": "COMPLETED"
+        },
+        "regression": {
+          "attempts": 1,
+          "error_code": null,
+          "latest_artifact": "art-d62f693759834412b2142ac3a005e064",
+          "state": "COMPLETED"
+        },
+        "report": {
+          "attempts": 1,
+          "error_code": null,
+          "latest_artifact": "art-0290752332d0484aad1f9225a0beca37",
+          "state": "COMPLETED"
+        },
+        "review-failure": {
+          "attempts": 2,
+          "error_code": null,
+          "latest_artifact": "art-6feb75a7698f486688e34a4ea698cf1e",
+          "state": "COMPLETED"
+        }
+      },
+      "state": "COMPLETED",
+      "tree_fingerprint": "b8f4ef8bf0288d4814b74d70278767b600ac157c08b3809dc12303f3185e3224",
+      "workflow": "phase-rework",
+      "workflow_version": "1.0"
+    }
+  },
+  "stale_handoff": {
+    "error": "INVALID_HANDOFF",
+    "phase_5_observation": {
+      "comparisons": {
+        "project_id": "MATCH",
+        "source_revision": "MISMATCH",
+        "target_edition": "NOT_CHECKED",
+        "target_version": "NOT_CHECKED",
+        "tree_fingerprint": "NOT_CHECKED"
+      },
+      "execution": "NOT RUN",
+      "findings": [
+        {
+          "code": "stale_revision",
+          "field": "source_revision",
+          "message": "Recorded scope differs from the supplied observation."
+        }
+      ],
+      "freshness": "STALE",
+      "status": "FAIL",
+      "trust": "UNTRUSTED_DATA",
+      "valid": false
+    },
+    "state": "BLOCKED"
+  }
+}

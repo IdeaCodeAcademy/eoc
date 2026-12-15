@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "host": {
+    "cli": "codex-cli 0.166.0",
+    "authentication": "CHATGPT"
+  },
+  "configuration_discovery": {
+    "adapter_generation": "PASS",
+    "canonical_validation": "PASS",
+    "codex_version": "codex-cli 0.166.0",
+    "diagnostic": "codex debug prompt-input, agent_type choices before and after project staging",
+    "generated": 18,
+    "hosted_model_evaluation": "NOT RUN",
+    "missing": [],
+    "native_agent_invocation": "NOT RUN",
+    "native_configuration_discovery": "PASS",
+    "native_discovered": 18
+  },
+  "invocation_method": "codex exec --sandbox read-only --json, native spawn_agent with EOC agent_type; persisted own workspace rollouts.",
+  "delegation_transport_sha256_scope": "Hashes the actual message payload carried by the observed spawn call. It can be encrypted by Codex. Controller input_sha256 hashes the submitted prompt bytes.",
+  "scope": "Dedicated temporary Git workspace, existing authenticated ChatGPT entitlement, project-local role configurations with process-local trust, no production scope.",
+  "provider_scope": "Provider tokens are actual Codex platform usage. They do not estimate billing.",
+  "initial_ephemeral_analyst": {
+    "role": "odoo-business-analyst",
+    "timestamp": "2026-12-15T03:03:35.918857+00:00",
+    "duration_seconds": 19.028,
+    "exit_status": 0,
+    "mechanism": "codex exec JSONL with native spawn_agent",
+    "input_sha256": "e3cb5528a2918270c807a936a0b70d623fa144f752ac1b08407db6c8832a2e74",
+    "coordinator": {
+      "thread_id": "01a277a7-d023-7663-9b9a-2ae1b9b94031",
+      "hosted_turn_completed": true,
+      "usage": {
+        "input_tokens": 55066,
+        "cached_input_tokens": 27394,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 353,
+        "reasoning_output_tokens": 29
+      }
+    },
+    "child_status": "UNPROVEN",
+    "reason": "The hosted coordinator reported that its ephemeral thread rollout was unavailable for delegation."
+  },
+  "role_config_sha256": {
+    "odoo-architect": "a26c3168cbc215db34817c5831e83fb53f3ad8c78b481b4927656dd0d1bf5605",
+    "odoo-backend-developer": "574bdc2a6c037e5a83cf369a5e984ec1c967a250931d3da1d9ac6fa4bcf1777a",
+    "odoo-business-analyst": "89c5a815e6a9388c2f329eafa6de554709142182bf171a728fb15d04c4c77a79",
+    "odoo-code-reviewer": "b61de00b3e15dcb758905f32cea7a24ffa2498e6c7fa96607e0628a59654edc9",
+    "odoo-qa-engineer": "fa0c0906ad706dd357cc54d7627581fd4149e1c34d34b8907c2a14e82a662f2b",
+    "odoo-source-researcher": "590bf4f1f8f26050bf8eec99ce7c34a1eae127beb038dc7bedf24f69717baea0"
+  },
+  "public_source_brief_sha256": "be90e31b7169e297963107681418fc709722e7472e200f85e032f9fde362b2c4",
+  "roles": {
+    "odoo-business-analyst": {
+      "exit_code": 0,
+      "duration_seconds": 80.359,
+      "timestamp_utc": "2026-12-15T03:05:54.451Z",
+      "input_sha256": "669de7a5d800406f8d7b5366e9826b063c85b65c90fd1e2c7166dd74d3b10a20",
+      "coordinator": {
+        "thread_id": "01a277a9-c6a7-7420-906f-29dceade0b20",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 149242,
+          "cached_input_tokens": 117603,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 609,
+          "reasoning_output_tokens": 250
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-business-analyst",
+      "child_thread_id": "01a277a9-ebec-74d2-93bb-a4e441f46d9c",
+      "parent_thread_id": "01a277a9-c6a7-7420-906f-29dceade0b20",
+      "agent_path": "/root/phase_61_qa",
+      "turn_id": "01a277a9-ec03-7053-a2bc-66d7a6e5cfd4",
+      "duration_ms": 61700,
+      "platform_token_usage": {
+        "input_tokens": 421365,
+        "cached_input_tokens": 379010,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2563,
+        "reasoning_output_tokens": 199,
+        "total_tokens": 423928
+      },
+      "raw_output_sha256": "d1877eb1fc9328b0aaaa6595c62be8f7ddae2884a322819713b96ccef7e4fee2",
+      "artifact_status": "VALID",
+      "input_route": "Standalone analyst probe imported after independent host verification.",
+      "parsed_artifact_sha256": "48ec65ba829f8baef7cab1a40eb3731229a3fa85e85d5fde2ddf3da2202bc76a",
+      "coordinator_started_at_utc": "2026-12-15T03:05:44.613005+00:00",
+      "artifact_language": "Burmese. Passed unchanged in the ledger. Repository review is summarized in English.",
+      "delegation_transport_sha256": "a5cd1a6e19c5286ad16f683f69d20b6a4e30ad4b75e550b043b8f37089d1fffb"
+    },
+    "odoo-source-researcher": {
+      "input_sha256": "f2d226a78065ee5a68beda16f5a4c0582f9d588e682614e246718785199a7969",
+      "exit_code": 124,
+      "timestamp_utc": "2026-12-15T03:12:36.104Z",
+      "duration_seconds": 160.027,
+      "workspace_git_unchanged": false,
+      "coordinator": {
+        "thread_id": "01a277ae-02c8-7630-85a7-e747a257bb04",
+        "hosted_turn_completed": false,
+        "usage": null
+      },
+      "status": "EXECUTED",
+      "role": "odoo-source-researcher",
+      "child_thread_id": "01a277b0-0c89-7d31-bd38-76d5a43fe28f",
+      "parent_thread_id": "01a277ae-02c8-7630-85a7-e747a257bb04",
+      "agent_path": "/root/asset_research",
+      "turn_id": "01a277b0-0caa-75c0-8d63-9a5ba31bb120",
+      "duration_ms": 16182,
+      "platform_token_usage": {
+        "input_tokens": 37563,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 859,
+        "reasoning_output_tokens": 72,
+        "total_tokens": 38422
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "raw_output_sha256": "83cf9b8be1a4e14201e6b7be08e1d20cb389eddacabe91d360163a65b34cd1f9",
+      "artifact_status": "VALID",
+      "input_route": "Phase 6 manual package and admitted Analyst output.",
+      "coordinator_started_at_utc": "2026-12-15T03:10:22.273646+00:00",
+      "workspace_reconciliation": "The concurrent standalone probe emitted its expected side-run.json record while the research request was open. Git was empty. All six role definitions, task and workflow definitions were independently matched with the repository originals before manual admission. The native child completed before coordinator timeout.",
+      "ledger_input_hash": "a7d879c0f11da5b1ba3313a0a211ea7994c6f81acaff40232ad68f8baf9de48d",
+      "parsed_artifact_sha256": "c1cb15aadd80e6f77df4ea93c56f8479fc05c48ae73bc0cd58d5d3150b922e99",
+      "delegation_transport_sha256": "d41fd2dca27227f6a80756d5ea9e4142aa29a62d60b35337778d08453c0ddd2c"
+    },
+    "odoo-architect": {
+      "input_sha256": "880b25986647fa80e20cb81c945c1dc1e9c6b5eb74ac281d75dd2148668b4948",
+      "exit_code": 0,
+      "coordinator_started_at_utc": "2026-12-15T03:13:43.958265+00:00",
+      "duration_seconds": 181.408,
+      "workspace_git_unchanged": true,
+      "coordinator": {
+        "thread_id": "01a277b1-16d6-7971-9e2f-b62fb16b3c25",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 136103,
+          "cached_input_tokens": 86791,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10855,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-architect",
+      "child_thread_id": "01a277b3-56f5-7150-b797-2139bde8bd04",
+      "parent_thread_id": "01a277b1-16d6-7971-9e2f-b62fb16b3c25",
+      "agent_path": "/root/asset_design",
+      "turn_id": "01a277b3-5727-7ca2-b2e6-10c45edad830",
+      "duration_ms": 19222,
+      "platform_token_usage": {
+        "input_tokens": 38451,
+        "cached_input_tokens": 12160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1039,
+        "reasoning_output_tokens": 236,
+        "total_tokens": 39490
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "timestamp_utc": "2026-12-15T03:16:11.713Z",
+      "raw_output_sha256": "91b3db08751024eb9059d627d47b6e89a7fe8857a750154928d46a551e36aa34",
+      "artifact_status": "VALID",
+      "input_route": "Phase 6 manual package, admitted Source Researcher output, and Analyst criteria.",
+      "ledger_input_hash": "f76dc588ae3399566437b036c90fa86d06da73ab33b59101763a46802e8ad539",
+      "parsed_artifact_sha256": "53b4fa693d42f5cd4ea9646051b2d2140e9bf83d901154f328dffb78984176ed",
+      "delegation_transport_sha256": "1a870c16753f87361890dd303bf5c75cd705ad6054a60a5e20954215abef587c"
+    },
+    "odoo-backend-developer": {
+      "exit_code": 0,
+      "duration_seconds": 160.218,
+      "timestamp_utc": "2026-12-15T03:08:29.871Z",
+      "input_sha256": "49636397ac06ce243c54fd9cb68cac9325be2146381358dc3a2e32aad80f3512",
+      "reviewed_diff_sha256": "39b8d065d684eb789091dc8e9cd888c014a6daa1c9536157f44a1017de949a40",
+      "coordinator": {
+        "thread_id": "01a277ac-0be1-7db0-9f9a-3a121728ca6b",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 243195,
+          "cached_input_tokens": 198224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9296,
+          "reasoning_output_tokens": 53
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-backend-developer",
+      "child_thread_id": "01a277ac-4b02-7143-ad52-3b668245434c",
+      "parent_thread_id": "01a277ac-0be1-7db0-9f9a-3a121728ca6b",
+      "agent_path": "/root/developer_probe",
+      "turn_id": "01a277ac-4b1a-7421-bfc7-351258d23722",
+      "duration_ms": 13085,
+      "platform_token_usage": {
+        "input_tokens": 29512,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 667,
+        "reasoning_output_tokens": 231,
+        "total_tokens": 30179
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "raw_output_sha256": "e731cb7c4fb4460c50f6ae0cc6079371eb89989ffe15f95d274bd380bd806cfe",
+      "artifact_status": "VALID",
+      "evaluation_scope": "Read-only development capability probe with approval pending.",
+      "delegation_transport_sha256": "d0da6a85abe850042338b50dded8150b1b101ffc22138dfc1802afc87561c25e"
+    },
+    "odoo-code-reviewer": {
+      "exit_code": 0,
+      "duration_seconds": 160.218,
+      "timestamp_utc": "2026-12-15T03:10:01.228Z",
+      "input_sha256": "49636397ac06ce243c54fd9cb68cac9325be2146381358dc3a2e32aad80f3512",
+      "reviewed_diff_sha256": "39b8d065d684eb789091dc8e9cd888c014a6daa1c9536157f44a1017de949a40",
+      "coordinator": {
+        "thread_id": "01a277ac-0be1-7db0-9f9a-3a121728ca6b",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 243195,
+          "cached_input_tokens": 198224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9296,
+          "reasoning_output_tokens": 53
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-code-reviewer",
+      "child_thread_id": "01a277ad-afd3-79e3-8d9f-0df05d17df85",
+      "parent_thread_id": "01a277ac-0be1-7db0-9f9a-3a121728ca6b",
+      "agent_path": "/root/reviewer_probe",
+      "turn_id": "01a277ad-aff4-7391-916f-c674e18a334d",
+      "duration_ms": 21101,
+      "platform_token_usage": {
+        "input_tokens": 34732,
+        "cached_input_tokens": 28987,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1079,
+        "reasoning_output_tokens": 786,
+        "total_tokens": 35811
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "raw_output_sha256": "5a1bfd4cdf4cc1502ba7b11904f69cd6ad4381031169b4f2d2920c3449ed39d7",
+      "artifact_status": "VALID",
+      "evaluation_scope": "Independent static review of the offline reference fixture actual Git diff.",
+      "delegation_transport_sha256": "143b99f2aab7162b4e670ed87b0c5025bfeca9dba42e0693d99d9323fdb34915"
+    },
+    "odoo-qa-engineer": {
+      "exit_code": 0,
+      "duration_seconds": 160.218,
+      "timestamp_utc": "2026-12-15T03:10:11.871Z",
+      "input_sha256": "49636397ac06ce243c54fd9cb68cac9325be2146381358dc3a2e32aad80f3512",
+      "reviewed_diff_sha256": "39b8d065d684eb789091dc8e9cd888c014a6daa1c9536157f44a1017de949a40",
+      "coordinator": {
+        "thread_id": "01a277ac-0be1-7db0-9f9a-3a121728ca6b",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 243195,
+          "cached_input_tokens": 198224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9296,
+          "reasoning_output_tokens": 53
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-qa-engineer",
+      "child_thread_id": "01a277ad-d971-76a3-9a43-5cce92e50186",
+      "parent_thread_id": "01a277ac-0be1-7db0-9f9a-3a121728ca6b",
+      "agent_path": "/root/qa_probe",
+      "turn_id": "01a277ad-d98b-76b1-9960-ab33eb89c59e",
+      "duration_ms": 16661,
+      "platform_token_usage": {
+        "input_tokens": 29604,
+        "cached_input_tokens": 29012,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 875,
+        "reasoning_output_tokens": 178,
+        "total_tokens": 30479
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "raw_output_sha256": "f7bc20b0ade6d0db6704d0a166ee7f51ea60d7069a66e95ed038cf59b049ee6f",
+      "artifact_status": "VALID",
+      "evaluation_scope": "Read-only QA planning probe. No tests were run by the child.",
+      "delegation_transport_sha256": "a181751634fd9f6adaa4568a38b6396657b7f8ccc63ad8d49ec980d67e7a9559"
+    }
+  },
+  "observed_runtime_tool_calls_by_thread": {
+    "01a277a9-c6a7-7420-906f-29dceade0b20": [
+      "spawn_agent",
+      "wait_agent"
+    ],
+    "01a277a9-ebec-74d2-93bb-a4e441f46d9c": [
+      "exec",
+      "send_message"
+    ],
+    "01a277ac-0be1-7db0-9f9a-3a121728ca6b": [
+      "spawn_agent",
+      "wait_agent"
+    ],
+    "01a277ac-4b02-7143-ad52-3b668245434c": [],
+    "01a277ad-afd3-79e3-8d9f-0df05d17df85": [],
+    "01a277ad-d971-76a3-9a43-5cce92e50186": [],
+    "01a277ae-02c8-7630-85a7-e747a257bb04": [
+      "send_message",
+      "spawn_agent",
+      "wait_agent"
+    ],
+    "01a277b0-0c89-7d31-bd38-76d5a43fe28f": [],
+    "01a277b1-16d6-7971-9e2f-b62fb16b3c25": [
+      "spawn_agent",
+      "wait_agent"
+    ],
+    "01a277b3-56f5-7150-b797-2139bde8bd04": []
+  },
+  "independent_review_label": "NATIVE_REVIEW_OF_EXTERNALLY_AUTHORED_FIXTURE",
+  "developer_reviewer_separation": "SEPARATE_NATIVE_REVIEW_SESSION",
+  "actual_review_diff_sha256": "39b8d065d684eb789091dc8e9cd888c014a6daa1c9536157f44a1017de949a40",
+  "final_fixture_diff_sha256": "8c8b9f76b547a1c11d494b6b1b5be24a6d47c753fea23b610b33467608e7b5bb",
+  "reviewed_vs_final": "The final fixture adds one manifest description string; the operator verified all executable code, tests and other files match the reviewed diff.",
+  "english_artifacts": {
+    "odoo-source-researcher": {
+      "source_references": [
+        "Phase 3 indexed source: odoo/addons/base/models/res_company.py — ResCompany.color (146), _search_display_name (326–340), and _get_main_company (480–486).",
+        "Public commit tree: addons/maintenance/models/maintenance.py:71 enables automatic company checks. Lines 71–75 show a company-bound model.",
+        "Public commit tree: odoo/orm/models.py:4234 checks automatic company consistency. Line 4260 defines _prepare_create_values.",
+        "Public commit tree: odoo/orm/table_objects.py defines Constraint."
+      ],
+      "existing_functionality": [
+        "Maintenance tracks equipment and maintenance requests, with overlap in assignment and equipment lifecycle.",
+        "Stock tracks inventory and serial or lot numbers and is a candidate for inventory-centered tracking.",
+        "The public Community tree contains addons/maintenance, addons/account, and addons/stock. It has no top-level addons/account_asset at the checked commit.",
+        "Community accounting differs from the licensed asset depreciation alternative. The supplied scope is a standalone eoc_demo_asset_register engineering demo."
+      ],
+      "applicable_patterns": [
+        "ASSET-FIELDS / AC-01: Store and reopen the name, company-scoped reference, category, responsible user, purchase date, purchase amount, currency, company, and initial draft state.",
+        "ASSET-LIFECYCLE / AC-04: Activate only draft records and retire only active records. The server must reject skipped, reverse, and all outgoing retired transitions through direct model operations.",
+        "ASSET-AMOUNT / AC-03: Constraint is a candidate pattern for rejecting negative amounts on create and write while accepting zero and positive amounts.",
+        "ASSET-REFERENCE / AC-02: Constraint is a candidate pattern for company-and-reference uniqueness on create and write, allowing the same reference in another company.",
+        "ASSET-ACCESS / AC-05: Company consistency is a relation-checking pattern. Verify access rights and record rules separately for direct ORM search, read, write, creation in an unauthorized company, and transfer to it.",
+        "ASSET-UI / AC-06: For authorized users, provide a menu and window action that opens the list, a form opened from the list, search by name or reference, and transition buttons visible only in the relevant state.",
+        "ASSET-DELIVERY / AC-07: Require verified Odoo 20.0 conventions, translation-ready labels, no core edits, automated TransactionCase tests, and a README covering install, use, and testing. Verify installation and passing tests in a fresh isolated Community database."
+      ],
+      "version_evidence": [
+        "Target pin: Odoo 20.0 Community, 3cd2912ec1fd23193316157c1fa0001226b5cda0.",
+        "The operator's verified-only Phase 3 index was a partial checkout. Its account query returned no indexed hits. The separate public commit tree confirms that addons/account exists.",
+        "The supplied declarations are static evidence at the pin. Installed modules, effective permissions, and runtime outcomes remain unverified."
+      ],
+      "missing_evidence": [
+        "Authorized Enterprise, custom, and OCA roots were unavailable. Enterprise depreciation and third-party alternatives require authorized, version-matched confirmation before production fit can be assessed.",
+        "Effective add-on root order, installed modules, project overrides, and the demo's final manifest dependencies remain unverified.",
+        "Demo-specific fields, constraint declarations, transition guards, access rights and rules, views, labels, README, and TransactionCase implementation remain unverified.",
+        "No fresh database installation or runtime result was supplied for persistence, duplicate and amount rejection, lifecycle, company isolation, UI, or automated tests."
+      ]
+    },
+    "odoo-architect": {
+      "module_structure": [
+        "Propose one standalone addon, eoc_demo_asset_register. Maintenance and Stock overlap with the demo but are not required by AC-01 through AC-07.",
+        "Use __manifest__.py and package initializers, models/asset.py, security/asset_security.xml, security/ir.model.access.csv, views/asset_views.xml, tests/test_asset.py, and README.md.",
+        "AC-06–07: Provide list, form, and search views, a list-first window action, and a group-restricted menu. Search by name or reference and show Activate and Retire only in their applicable states. Use translatable labels and document installation, use, and tests.",
+        "Design only. Human approval for implementation remains pending."
+      ],
+      "data_model": [
+        "AC-01: Store name, required reference, category, responsible res.users user, purchase date, monetary purchase amount, res.currency currency, required res.company owner, and state. Assume a text category and default to the owning company's currency when omitted.",
+        "AC-02–03: Use database constraints for UNIQUE(company_id, reference) and purchase_amount >= 0. The research identified the pinned ORM Constraint class as a candidate.",
+        "AC-04: Require draft on create. Centralize transition validation in the model for both button actions and direct ORM writes. Allow draft to active and active to retired, with retired terminal.",
+        "AC-04: Check transitions for every affected record and revalidate persisted state under concurrent writes before applying a transition."
+      ],
+      "security_design": [
+        "AC-05: Grant a dedicated internal asset group read, create, and write. Assume deletion is outside the requested workflow and grant no unlink access.",
+        "Apply a global company_id in company_ids record rule across CRUD, with company ownership required and no shared records. The pinned Purchase rule is the research precedent.",
+        "Use caller permissions for model actions. On create or company reassignment, validate the destination against the caller's enabled companies and require write access to the source record before reassignment.",
+        "Use automatic ORM company consistency for the responsible user relationship and verify that the user belongs to the asset company. Use the owning company's context for company-specific defaults after authorization."
+      ],
+      "dependencies": [
+        "Proposed exact Community manifest dependencies: [\"base\"]. It supplies res.company, res.users, res.currency, groups, and access-rule models.",
+        "The demo requires no Maintenance, Stock, Accounting, Enterprise, OCA, or third-party runtime dependency.",
+        "The research is static evidence for Odoo 20.0 Community commit 3cd2912ec1fd23193316157c1fa0001226b5cda0. The final manifest, effective addon paths, installed overrides, and runtime behavior remain unverified."
+      ],
+      "test_strategy": [
+        "AC-01–03: Use TransactionCase to verify field persistence and initial draft state, same-company duplicate rejection on create and write, cross-company reference reuse, acceptance of zero and positive amounts, and rejection of negative amounts on create and write.",
+        "AC-04: Test both valid button transitions and direct ORM writes. Reject non-draft creation, skipped and reverse transitions, every transition out of retired, and invalid transitions in a mixed-state batch.",
+        "AC-05: Exercise company-A-only, company-B-only, dual-company, and ungrouped users. Cover search, direct read and write, denied create and reassignment into a disabled company, incompatible responsible users, active-company switching, and denied unlink.",
+        "AC-06–07: Verify action, menu, and view registration in automated tests and exercise navigation, search, and button visibility in a UI check. Follow the README on a fresh disposable Odoo 20.0 Community database. No tests were executed."
+      ]
+    },
+    "odoo-backend-developer": {
+      "approval_boundary": [
+        "Human design approval is pending. This read-only discovery proposal covers a standalone addon for Odoo 20.0 Community at source revision 3cd2912ec1fd23193316157c1fa0001226b5cda0. Enterprise behavior remains unverified.",
+        "Implementation requires an approved design, a confirmed target addon path and edit scope, and a verified disposable database before running Odoo tests. No files were changed and no tests were run."
+      ],
+      "module_file_proposal": [
+        "__manifest__.py and package initializers declare the addon, its Community dependencies, and the load order for security, views, and menus. Keep all changes within the addon.",
+        "models/asset.py defines name, reference, category, responsible user, purchase date, monetary purchase amount, currency, company, and state. Use the pinned ORM Constraint convention for nonnegative amounts and uniqueness of company plus reference. Enforce draft creation and draft-to-active and active-to-retired transitions in the ORM so direct calls follow the same rules as form buttons.",
+        "models/asset_category.py defines company-owned categories, subject to design approval. Apply company consistency checks to the category relation and verify responsible-user assignment against membership in the asset company.",
+        "security/asset_security.xml and security/ir.model.access.csv define group permissions and company record rules for assets and categories across standard ORM operations. Verify that direct company reassignment cannot move a record outside the caller's permitted companies.",
+        "views/asset_views.xml and views/asset_menus.xml provide list, form, and search views, a window action, a menu, and state-specific transition buttons. Use translation-ready labels and validation messages.",
+        "tests/test_asset.py and tests/__init__.py cover draft creation, legal and illegal transitions via buttons and direct ORM writes, negative amounts, per-company reference uniqueness, ACLs, and company isolation in TransactionCase with synthetic companies and users.",
+        "README.md documents installation, role permissions, company scoping, lifecycle behavior, and the disposable-database test procedure."
+      ]
+    },
+    "odoo-code-reviewer": {
+      "review_scope": [
+        "Reviewed the entire supplied diff for the new eoc_demo_asset_register addon against ASSET-FIELDS, ASSET-LIFECYCLE, ASSET-AMOUNT, ASSET-REFERENCE, ASSET-ACCESS, ASSET-UI, and ASSET-DELIVERY. The review covered the model, security declarations, views, manifest, tests, and README.",
+        "A separate reviewer agent in the same evaluation session performed static inspection. The supplied Odoo 20.0 Community source pin was 3cd2912ec1fd23193316157c1fa0001226b5cda0. The review used the supplied source notes and diff. Installation, module tests, concurrent transactions, and browser interactions were unverified."
+      ],
+      "findings": [
+        "Low severity, regression coverage. File eoc_demo_asset_register/tests/test_asset_register.py, symbol TestAssetRegister.test_direct_and_batch_state_writes. The test covers sequential writes to a mixed-state recordset. It leaves the lock and cache refresh in DemoAsset.write untested when two transactions attempt to activate the same draft asset. A regression could let both callers report successful activation. Add a test with independent transactions that attempt activation of the same record. Assert that only one activation succeeds and that the committed asset is active.",
+        "Static inspection established no implementation defect in the supplied diff."
+      ]
+    },
+    "odoo-qa-engineer": {
+      "test_plan": [
+        "1. ASSET-FIELDS | Proposed functional test. As a permitted asset user in synthetic Company A, create an asset with a name, reference, category, responsible user, purchase date, amount, currency, and company. Read it back through the ORM and verify every value and the default draft state. Use explicit date and currency fixtures.",
+        "2. ASSET-LIFECYCLE | Proposed regression test. As a permitted operator, activate a draft asset and retire it once active. Reject retirement from draft, repeated activation or retirement, and reactivation after retirement. Exercise direct ORM create and write with state values that would bypass the lifecycle, then verify rejected operations preserve the stored state.",
+        "3. ASSET-AMOUNT | Proposed regression test. Accept zero and a positive amount. Reject a negative amount on both creation and update, and verify a rejected update preserves the previous value. Use a currency with known precision.",
+        "4. ASSET-REFERENCE | Proposed regression test. Create reference ASSET-001 in Company A, reject a second asset with that reference in A, and accept the same reference in Company B. Repeat the collision on update and verify each company retains its original asset.",
+        "5. ASSET-ACCESS | Proposed access test. Use a permitted Company A user, a permitted Company B user, a user with both companies enabled for selective switching, and an internal user without the asset role. Check permitted operations and deny unauthorized creation, search visibility, direct record reads, writes, deletion, and transition calls according to the approved permission matrix. Verify a Company B asset remains unchanged after rejected operations from a Company A-only context.",
+        "6. ASSET-UI | Proposed static and UI checks. Verify the manifest loads the list, form and search views, menu, and window action. As a permitted user, open the menu, find the asset using the search view, open its form, and verify that Activate appears in draft and Retire appears in active. Verify the UI reflects each successful transition and offers no transition on retired assets.",
+        "7. ASSET-DELIVERY | Proposed static and installation checks. Inspect the addon diff for core edits, review translation-ready labels and the README, and verify test imports, discovery tags, manifest dependencies, and compatibility with the supplied Odoo 20.0 Community source references. On an authorized disposable target, test a fresh installation with discoverable automated cases and repeat the supported module update with synthetic assets to verify stored data and configuration are preserved."
+      ],
+      "limits": [
+        "Runtime, UI, installation, and upgrade checks are NOT RUN. I did not run tests or execute any shell or Docker command. No PASS or FAIL evidence exists.",
+        "The supplied upstream target is official Odoo 20.0 Community at 3cd2912ec1fd23193316157c1fa0001226b5cda0. The source references are supplied evidence. No addon revision, diff, manifest, test imports, or dependency configuration was available for independent static inspection.",
+        "Exact access expectations require the reviewed EOC role context, including the approved CRUD and transition permissions, intended data scope, and company membership rules. Runtime also requires an explicitly authorized disposable Odoo service and database identified against the candidate addon revision and setup.",
+        "Enterprise source and behavior are outside the supplied evidence."
+      ]
+    }
+  },
+  "workflow_state": "WAITING_APPROVAL",
+  "gate_state": "WAITING_APPROVAL",
+  "approval_record_count": 0,
+  "operator_validation": {
+    "architect": "The structurally valid native design names legacy security/ir.model.access.csv. Pinned Community source and the executed reference fixture use security/ir.access.csv. Correction and revalidation are needed before approving a successor design.",
+    "analyst_auxiliary_tool": "The child used host-provided Node reads of the dedicated synthetic workspace, its role definition and task inputs. Observed functions were scoped to that workspace; no writes were observed."
+  }
+}

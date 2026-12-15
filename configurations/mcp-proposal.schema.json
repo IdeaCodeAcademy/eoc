@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC Phase 9 data-only external action proposal",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"},
+    "target": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}){0,5}$"},
+    "revision": {"type": "string", "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"},
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "project_id", "run_id", "stage_id", "action", "requirements_hash", "plan_hash",
+        "revision", "tree_fingerprint", "artifact_hashes", "scope", "scope_hash", "digest"
+      ],
+      "properties": {
+        "schema_version": {"const": 1},
+        "project_id": {"$ref": "#/$defs/id"},
+        "run_id": {"$ref": "#/$defs/id"},
+        "stage_id": {"$ref": "#/$defs/id"},
+        "action": {"type": "string", "pattern": "^external-[a-z_]+$"},
+        "requirements_hash": {"$ref": "#/$defs/sha"},
+        "plan_hash": {"$ref": "#/$defs/sha"},
+        "revision": {"$ref": "#/$defs/revision"},
+        "tree_fingerprint": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/fingerprint"}]},
+        "artifact_hashes": {
+          "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/fingerprint"}
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["proposal_sha256", "connector", "target"],
+          "properties": {
+            "proposal_sha256": {"$ref": "#/$defs/sha"},
+            "connector": {"$ref": "#/$defs/id"},
+            "target": {"$ref": "#/$defs/target"}
+          }
+        },
+        "scope_hash": {"$ref": "#/$defs/sha"},
+        "digest": {"$ref": "#/$defs/sha"}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "classification", "execution", "project_id", "run_id", "stage_id",
+    "connector", "target", "operation", "changes", "source_revision", "evidence",
+    "required_approval", "created_at", "expires_at", "content_sha256", "binding"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "classification": {"const": "EXTERNAL_WRITE"},
+    "execution": {"const": "DISABLED"},
+    "project_id": {"$ref": "#/$defs/id"},
+    "run_id": {"$ref": "#/$defs/id"},
+    "stage_id": {"$ref": "#/$defs/id"},
+    "connector": {"$ref": "#/$defs/id"},
+    "target": {"$ref": "#/$defs/target"},
+    "operation": {"type": "string"},
+    "changes": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1, "maxLength": 500}},
+    "source_revision": {"$ref": "#/$defs/revision"},
+    "evidence": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/sha"}},
+    "required_approval": {"const": "HUMAN"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "content_sha256": {"$ref": "#/$defs/sha"},
+    "binding": {"$ref": "#/$defs/binding"}
+  },
+  "oneOf": [
+    {"properties": {
+      "operation": {"const": "branch_creation"},
+      "changes": {"required": ["branch", "base"], "maxProperties": 2}
+    }},
+    {"properties": {
+      "operation": {"const": "draft_merge_request"},
+      "changes": {"required": ["title", "source_branch", "target_branch", "summary"], "maxProperties": 4}
+    }},
+    {"properties": {
+      "operation": {"const": "review_comment"},
+      "changes": {"required": ["comment"], "maxProperties": 1}
+    }},
+    {"properties": {
+      "operation": {"const": "issue_status_update"},
+      "changes": {"required": ["status", "reason"], "maxProperties": 2}
+    }},
+    {"properties": {
+      "operation": {"const": "ticket_update"},
+      "changes": {"required": ["status", "summary"], "maxProperties": 2}
+    }}
+  ]
+}

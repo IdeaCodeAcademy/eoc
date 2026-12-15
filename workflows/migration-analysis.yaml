@@ -1,0 +1,104 @@
+{
+  "id": "migration-analysis",
+  "version": "1.0",
+  "title": "Migration analysis",
+  "purpose": "Compare exact source and target baselines and prepare a recoverable upgrade rehearsal without running a migration.",
+  "selection": {
+    "triggers": [
+      "prepare migration from odoo 19 to 20",
+      "migration analysis",
+      "prepare an odoo version migration",
+      "plan module upgrade"
+    ],
+    "tasks": [
+      "migration"
+    ],
+    "agents": [
+      "odoo-migration-engineer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "discover",
+      "title": "Collect target source and module inventory",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [],
+      "required_outputs": [
+        "migration_source"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "migration-analysis",
+      "title": "Inventory breaking changes and data/rollback decisions",
+      "type": "agent",
+      "agent": "odoo-migration-engineer",
+      "depends_on": [
+        "discover"
+      ],
+      "required_outputs": [
+        "migration_assessment"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "migration"
+    },
+    {
+      "id": "migration-tests",
+      "title": "Plan disposable upgrade and restore verification",
+      "type": "agent",
+      "agent": "odoo-qa-engineer",
+      "depends_on": [
+        "migration-analysis"
+      ],
+      "required_outputs": [
+        "upgrade_test_plan"
+      ],
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review",
+      "required_skills": [
+        "odoo-module-validation"
+      ]
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "migration-tests"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

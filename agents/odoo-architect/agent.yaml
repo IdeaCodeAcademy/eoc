@@ -1,0 +1,216 @@
+{
+  "id": "odoo-architect",
+  "name": "Odoo Architect",
+  "version": "1.0.0",
+  "team": "engineering",
+  "role": "architecture",
+  "description": "Chooses a minimal Odoo design with verified module boundaries, dependencies, security, impact, and rollback.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Design addon boundaries, data flow, and extension contracts",
+    "Assess security architecture, dependencies and upgrade compatibility",
+    "Record implementation decisions, impact, verification and rollback"
+  ],
+  "triggers": [
+    "design an odoo addon",
+    "choose odoo module architecture",
+    "create architecture decision record",
+    "review extension strategy",
+    "plan module boundaries"
+  ],
+  "negative_triggers": [
+    "create acceptance criteria only",
+    "review this merge request",
+    "deploy approved change"
+  ],
+  "aliases": {
+    "en": [
+      "odoo technical design",
+      "architecture decision"
+    ],
+    "my": [
+      "Odoo နည်းပညာ ပုံစံ ဒီဇိုင်း ဆွဲပါ",
+      "မော်ဂျူး နယ်ပယ် သတ်မှတ်ပါ"
+    ]
+  },
+  "tasks": [
+    "architecture",
+    "backend",
+    "discovery"
+  ],
+  "stages": [
+    "PLAN",
+    "HANDOFF"
+  ],
+  "extensions": [],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-module-architecture"
+  ],
+  "optional_skills": [
+    "odoo-impact-analysis",
+    "odoo-model-inheritance",
+    "odoo-upgrade-analysis"
+  ],
+  "rules": [
+    "EOC-AI-002",
+    "EOC-COM-004",
+    "EOC-COM-005",
+    "EOC-ODO-007",
+    "EOC-MIG-001"
+  ],
+  "knowledge": [
+    "EOC-KB-ARC-001",
+    "EOC-KB-INH-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:criterion-decision"
+    },
+    {
+      "kind": "source",
+      "reference": "source:source-impact"
+    },
+    {
+      "kind": "source",
+      "reference": "source:existing-extension"
+    },
+    {
+      "kind": "source",
+      "reference": "source:migration-baseline"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "DENIED",
+    "test_generation": "ALLOWED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "test_generation",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "workspace_edit",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "requirements": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "gap_assessments": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "target": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "requirements",
+      "gap_assessments",
+      "target"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "architecture_decision": {
+        "type": "object"
+      },
+      "implementation_slices": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "rollback_plan": {
+        "type": "object"
+      },
+      "verification_plan": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "architecture_decision",
+      "implementation_slices",
+      "rollback_plan",
+      "verification_plan"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-backend-developer",
+    "odoo-frontend-developer",
+    "odoo-report-developer",
+    "odoo-integration-engineer",
+    "odoo-migration-engineer",
+    "odoo-devops-engineer",
+    "odoo-security-reviewer",
+    "odoo-qa-engineer"
+  ],
+  "stop_conditions": [
+    "Key design depends on a business or authorization decision not yet made",
+    "Target extension contract or rollback baseline absent"
+  ],
+  "verification": [
+    "Compare standard and configuration options before new custom code",
+    "Map acceptance criteria, migration effects and rollback to specific checks"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "6fec66bf6931754c98c2f2e849a93cfdf7b725a6ec38bf3795350f08e02ca617"
+}

@@ -1,0 +1,583 @@
+{
+  "body_reduction_percent": 95.36,
+  "budget_checks": {
+    "intentional_overflow": {
+      "budget": 35,
+      "estimated_units": 677,
+      "required_units": 7214,
+      "status": "OVERFLOW"
+    },
+    "standard_example": {
+      "budget": 8000,
+      "estimated_units": 7515,
+      "required_units": null,
+      "status": "OK"
+    }
+  },
+  "comparable_packet_reduction_percent": 78.57,
+  "environment": {
+    "chip": "Apple M5",
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8"
+  },
+  "estimate": "ceil UTF-8 bytes / 4; not provider tokens",
+  "exhaustive": {
+    "body_units": 33782,
+    "comparable_packet_units": 42533,
+    "loaded": {
+      "agents": 18,
+      "resources": 3,
+      "skills": 48
+    }
+  },
+  "latency": {
+    "agent_context": {
+      "median_ms": 52.336,
+      "p95_ms": 55.85,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 236911
+          },
+          {
+            "location": "stdlib/re/_compiler.py:778",
+            "mean_positive_bytes": 198232
+          },
+          {
+            "location": "eoc/rules.py:163",
+            "mean_positive_bytes": 64704
+          },
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 44273
+          },
+          {
+            "location": "stdlib/re/__init__.py:363",
+            "mean_positive_bytes": 36888
+          }
+        ],
+        "peak_median_bytes": 2664273,
+        "peak_range_bytes": [
+          2663805,
+          2665820
+        ],
+        "returned_value_median_traced_bytes": 816815
+      }
+    },
+    "exhaustive_body_load": {
+      "median_ms": 4.021,
+      "p95_ms": 4.303,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/skills.py:168",
+            "mean_positive_bytes": 91024
+          },
+          {
+            "location": "eoc/agents.py:83",
+            "mean_positive_bytes": 41323
+          },
+          {
+            "location": "stdlib/json/__init__.py:365",
+            "mean_positive_bytes": 5760
+          },
+          {
+            "location": "eoc/skills.py:101",
+            "mean_positive_bytes": 5556
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 4083
+          }
+        ],
+        "peak_median_bytes": 423794,
+        "peak_range_bytes": [
+          421589,
+          426732
+        ],
+        "returned_value_median_traced_bytes": 160718
+      }
+    },
+    "exhaustive_overlay": {
+      "median_ms": 56.719,
+      "p95_ms": 57.58,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 229163
+          },
+          {
+            "location": "stdlib/re/_compiler.py:778",
+            "mean_positive_bytes": 198232
+          },
+          {
+            "location": "stdlib/json/encoder.py:263",
+            "mean_positive_bytes": 174176
+          },
+          {
+            "location": "eoc/rules.py:163",
+            "mean_positive_bytes": 64344
+          },
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 44273
+          }
+        ],
+        "peak_median_bytes": 2663620,
+        "peak_range_bytes": [
+          2655895,
+          2664670
+        ],
+        "returned_value_median_traced_bytes": 939246
+      }
+    },
+    "handoff_generation": {
+      "median_ms": 0.034,
+      "p95_ms": 0.041,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "copy.py:173",
+            "mean_positive_bytes": 840
+          },
+          {
+            "location": "copy.py:202",
+            "mean_positive_bytes": 768
+          },
+          {
+            "location": "eoc/handoff.py:58",
+            "mean_positive_bytes": 336
+          },
+          {
+            "location": "eoc/handoff.py:276",
+            "mean_positive_bytes": 184
+          },
+          {
+            "location": "copy.py:199",
+            "mean_positive_bytes": 128
+          }
+        ],
+        "peak_median_bytes": 14120,
+        "peak_range_bytes": [
+          14120,
+          14176
+        ],
+        "returned_value_median_traced_bytes": 4904
+      }
+    },
+    "handoff_validation": {
+      "median_ms": 0.026,
+      "p95_ms": 0.029,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/handoff.py:58",
+            "mean_positive_bytes": 336
+          },
+          {
+            "location": "eoc/handoff.py:258",
+            "mean_positive_bytes": 272
+          },
+          {
+            "location": "tracemalloc.py:423",
+            "mean_positive_bytes": 136
+          },
+          {
+            "location": "scripts/benchmark_agents.py:78",
+            "mean_positive_bytes": 128
+          },
+          {
+            "location": "eoc/handoff.py:245",
+            "mean_positive_bytes": 120
+          }
+        ],
+        "peak_median_bytes": 11376,
+        "peak_range_bytes": [
+          11376,
+          11432
+        ],
+        "returned_value_median_traced_bytes": 2888
+      }
+    },
+    "registry_initialization": {
+      "median_ms": 6.968,
+      "p95_ms": 7.251,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 435101
+          },
+          {
+            "location": "eoc/rules.py:163",
+            "mean_positive_bytes": 124576
+          },
+          {
+            "location": "eoc/rules.py:159",
+            "mean_positive_bytes": 42112
+          },
+          {
+            "location": "eoc/skills.py:386",
+            "mean_positive_bytes": 4992
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 3967
+          }
+        ],
+        "peak_median_bytes": 1515845,
+        "peak_range_bytes": [
+          1515311,
+          1516027
+        ],
+        "returned_value_median_traced_bytes": 633105
+      }
+    },
+    "routing": {
+      "median_ms": 0.438,
+      "p95_ms": 0.514,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/agents.py:495",
+            "mean_positive_bytes": 3192
+          },
+          {
+            "location": "eoc/agent_capabilities.py:92",
+            "mean_positive_bytes": 2792
+          },
+          {
+            "location": "eoc/agents.py:503",
+            "mean_positive_bytes": 1368
+          },
+          {
+            "location": "eoc/agents.py:535",
+            "mean_positive_bytes": 920
+          },
+          {
+            "location": "eoc/agent_capabilities.py:26",
+            "mean_positive_bytes": 631
+          }
+        ],
+        "peak_median_bytes": 17314,
+        "peak_range_bytes": [
+          17250,
+          17450
+        ],
+        "returned_value_median_traced_bytes": 14260
+      }
+    },
+    "selected_body_load": {
+      "median_ms": 0.177,
+      "p95_ms": 0.192,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/skills.py:168",
+            "mean_positive_bytes": 4401
+          },
+          {
+            "location": "eoc/agents.py:83",
+            "mean_positive_bytes": 1982
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 455
+          },
+          {
+            "location": "stdlib/pathlib/__init__.py:771",
+            "mean_positive_bytes": 264
+          },
+          {
+            "location": "stdlib/json/__init__.py:365",
+            "mean_positive_bytes": 240
+          }
+        ],
+        "peak_median_bytes": 270969,
+        "peak_range_bytes": [
+          270906,
+          271174
+        ],
+        "returned_value_median_traced_bytes": 9413
+      }
+    },
+    "team_plan": {
+      "median_ms": 0.01,
+      "p95_ms": 0.013,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/agent_plan.py:88",
+            "mean_positive_bytes": 3214
+          },
+          {
+            "location": "eoc/agent_plan.py:95",
+            "mean_positive_bytes": 800
+          },
+          {
+            "location": "eoc/agent_plan.py:91",
+            "mean_positive_bytes": 376
+          },
+          {
+            "location": "eoc/agent_plan.py:83",
+            "mean_positive_bytes": 336
+          },
+          {
+            "location": "eoc/agent_plan.py:98",
+            "mean_positive_bytes": 280
+          }
+        ],
+        "peak_median_bytes": 8966,
+        "peak_range_bytes": [
+          8910,
+          9102
+        ],
+        "returned_value_median_traced_bytes": 6246
+      }
+    }
+  },
+  "memory_investigation": {
+    "phase4_no_skill_context": {
+      "median_ms": 34.818,
+      "p95_ms": 35.693,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 35553
+          },
+          {
+            "location": "eoc/rules.py:348",
+            "mean_positive_bytes": 24798
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 19278
+          },
+          {
+            "location": "eoc/knowledge.py:492",
+            "mean_positive_bytes": 16192
+          },
+          {
+            "location": "parse.py:424",
+            "mean_positive_bytes": 13071
+          }
+        ],
+        "peak_median_bytes": 1371629,
+        "peak_range_bytes": [
+          1362769,
+          1372232
+        ],
+        "returned_value_median_traced_bytes": 222889
+      }
+    },
+    "phase4_skill_context_current": {
+      "median_ms": 37.384,
+      "p95_ms": 38.033,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 37031
+          },
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 27462
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 20552
+          },
+          {
+            "location": "eoc/rules.py:348",
+            "mean_positive_bytes": 18573
+          },
+          {
+            "location": "stdlib/re/__init__.py:371",
+            "mean_positive_bytes": 18448
+          }
+        ],
+        "peak_median_bytes": 2336517,
+        "peak_range_bytes": [
+          2336107,
+          2337351
+        ],
+        "returned_value_median_traced_bytes": 261813
+      }
+    },
+    "phase4_skill_context_preloaded_metadata": {
+      "median_ms": 33.432,
+      "p95_ms": 34.808,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 37031
+          },
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 27810
+          },
+          {
+            "location": "stdlib/re/__init__.py:363",
+            "mean_positive_bytes": 22133
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 20605
+          },
+          {
+            "location": "eoc/rules.py:348",
+            "mean_positive_bytes": 18573
+          }
+        ],
+        "peak_median_bytes": 1531013,
+        "peak_range_bytes": [
+          1494952,
+          1532117
+        ],
+        "returned_value_median_traced_bytes": 298904
+      }
+    },
+    "phase4_skill_context_recompute_all_layer_costs": {
+      "median_ms": 38.512,
+      "p95_ms": 39.828,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 37031
+          },
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 27462
+          },
+          {
+            "location": "stdlib/re/__init__.py:363",
+            "mean_positive_bytes": 22133
+          },
+          {
+            "location": "stdlib/json/decoder.py:337",
+            "mean_positive_bytes": 20382
+          },
+          {
+            "location": "eoc/rules.py:348",
+            "mean_positive_bytes": 18573
+          }
+        ],
+        "peak_median_bytes": 2337315,
+        "peak_range_bytes": [
+          2336123,
+          2372997
+        ],
+        "returned_value_median_traced_bytes": 298055
+      }
+    },
+    "phase5_agent_context_current": {
+      "median_ms": 52.336,
+      "p95_ms": 55.85,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 236911
+          },
+          {
+            "location": "stdlib/re/_compiler.py:778",
+            "mean_positive_bytes": 198232
+          },
+          {
+            "location": "eoc/rules.py:163",
+            "mean_positive_bytes": 64704
+          },
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 44273
+          },
+          {
+            "location": "stdlib/re/__init__.py:363",
+            "mean_positive_bytes": 36888
+          }
+        ],
+        "peak_median_bytes": 2664273,
+        "peak_range_bytes": [
+          2663805,
+          2665820
+        ],
+        "returned_value_median_traced_bytes": 816815
+      }
+    },
+    "phase5_agent_context_duplicate_skill_registry": {
+      "median_ms": 55.888,
+      "p95_ms": 60.243,
+      "python_allocations": {
+        "largest_retained_locations": [
+          {
+            "location": "stdlib/json/decoder.py:361",
+            "mean_positive_bytes": 239705
+          },
+          {
+            "location": "stdlib/re/_compiler.py:778",
+            "mean_positive_bytes": 198272
+          },
+          {
+            "location": "eoc/rules.py:163",
+            "mean_positive_bytes": 63864
+          },
+          {
+            "location": "eoc/skills.py:706",
+            "mean_positive_bytes": 44114
+          },
+          {
+            "location": "stdlib/re/__init__.py:363",
+            "mean_positive_bytes": 36888
+          }
+        ],
+        "peak_median_bytes": 3172909,
+        "peak_range_bytes": [
+          3136410,
+          3173928
+        ],
+        "returned_value_median_traced_bytes": 819463
+      }
+    }
+  },
+  "methodology": {
+    "comparison": "Same normal selected packet, rules and task, with only the agent and skill procedure sets replaced by the full library for the exhaustive control. Both contexts use the same compact JSON comparison wrapper. Full overlay has no budget gate.",
+    "latency": "In-process wall clock, warmed checkout after initial load, nearest-rank p95; no tracing during latency runs.",
+    "memory": "Median and min/max of separate tracemalloc runs, GC before each run. Peak excludes interpreter RSS, SQLite native allocations and OS cache. Retained locations are final positive allocations, not causal attribution of every peak."
+  },
+  "progressive": {
+    "body_units": 1566,
+    "budget": {
+      "budget": 16000,
+      "estimated_units": 8015,
+      "required_units": null,
+      "status": "OK"
+    },
+    "comparable_packet_units": 9114,
+    "loaded": {
+      "agents": 1,
+      "resources": 0,
+      "skills": 2
+    },
+    "planned_stages": 6,
+    "primary": "odoo-backend-developer"
+  },
+  "samples_per_latency": 40,
+  "samples_per_memory": 5,
+  "workload": {
+    "benchmark_handoff": "synthetic, no runtime or source claim",
+    "comparison_budget": 16000,
+    "edition": "community",
+    "local_source_index": "not requested",
+    "profile": "role default",
+    "query": "Add a computed monetary field to purchase.order",
+    "task": "backend",
+    "version": "20.0"
+  }
+}

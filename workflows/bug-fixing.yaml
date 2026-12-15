@@ -1,0 +1,129 @@
+{
+  "id": "bug-fixing",
+  "version": "1.0",
+  "title": "Bug fixing",
+  "purpose": "Investigate a redacted failure, review the correction scope and propose a focused regression test.",
+  "selection": {
+    "triggers": [
+      "fix a bug",
+      "debug odoo failure",
+      "fix a traceback",
+      "repair a migration failure"
+    ],
+    "tasks": [
+      "debugging"
+    ],
+    "agents": [
+      "odoo-debugger"
+    ]
+  },
+  "stages": [
+    {
+      "id": "diagnose",
+      "title": "Trace the first actionable failure",
+      "type": "agent",
+      "agent": "odoo-debugger",
+      "depends_on": [],
+      "required_outputs": [
+        "diagnosis"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "backend"
+    },
+    {
+      "id": "fix-approval",
+      "title": "Review the diagnosed cause and correction scope",
+      "type": "approval",
+      "action": "approve-fix-scope",
+      "depends_on": [
+        "diagnose"
+      ],
+      "required_outputs": [],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    },
+    {
+      "id": "fix",
+      "title": "Propose the smallest correction",
+      "type": "agent",
+      "agent": "odoo-debugger",
+      "depends_on": [
+        "fix-approval"
+      ],
+      "required_outputs": [
+        "proposed_change"
+      ],
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "backend"
+    },
+    {
+      "id": "review",
+      "title": "Review the correction and compatibility",
+      "type": "agent",
+      "agent": "odoo-code-reviewer",
+      "depends_on": [
+        "fix"
+      ],
+      "required_outputs": [
+        "review_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "regression",
+      "title": "Prepare the failing and corrected regression cases",
+      "type": "agent",
+      "agent": "odoo-qa-engineer",
+      "depends_on": [
+        "review"
+      ],
+      "required_outputs": [
+        "regression_plan"
+      ],
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "regression"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 2
+}

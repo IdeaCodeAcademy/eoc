@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "namespace": "asset-evaluation",
+  "workflows": ["workflows/asset-evaluation-native-asset-register.yaml"]
+}

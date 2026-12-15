@@ -1,0 +1,27 @@
+{
+  "metrics": {
+    "scenarios_passed": [
+      15,
+      15
+    ]
+  },
+  "scenarios": {
+    "contradiction": true,
+    "different_pin": true,
+    "different_scope": true,
+    "edition_cannot_borrow": true,
+    "edition_isolation": true,
+    "edition_missing": true,
+    "exact_pin": true,
+    "missing_pin": true,
+    "missing_runtime_proof": true,
+    "no_implicit_confirmation": true,
+    "one_observation": true,
+    "stable_denominator": true,
+    "unexecuted": true,
+    "unsupported_series": true,
+    "wrong_image": true
+  },
+  "scope": "Synthetic adapter checks plus recorded cohort integrity. No runtime invocation.",
+  "status": "PASS"
+}

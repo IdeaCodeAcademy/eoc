@@ -1,0 +1,149 @@
+{
+  "execution": {
+    "exit_code": 0,
+    "coordinator_started_at_utc": "2026-12-15T04:46:29.046176+00:00",
+    "duration_seconds": 46.057,
+    "workspace_git_unchanged": true,
+    "input_sha256": "a6ba5f1740271a34f840bafc430dd98cad87c1ce79b028d040b8c6f83eb16601",
+    "qa_definition_sha256": "fa0c0906ad706dd357cc54d7627581fd4149e1c34d34b8907c2a14e82a662f2b",
+    "sandbox": "read-only",
+    "shell_enabled": false,
+    "web_search_enabled": false,
+    "cli": "codex-cli 0.166.0",
+    "authentication": "CHATGPT",
+    "coordinator": {
+      "hosted_turn_completed": true,
+      "usage": {
+        "input_tokens": 67835,
+        "cached_input_tokens": 44462,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1535,
+        "reasoning_output_tokens": 8
+      }
+    },
+    "status": "EXECUTED",
+    "role": "odoo-qa-engineer",
+    "duration_ms": 13984,
+    "platform_token_usage": {
+      "input_tokens": 22025,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 659,
+      "reasoning_output_tokens": 90,
+      "total_tokens": 22684
+    },
+    "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+    "timestamp_utc": "2026-12-15T04:46:48.944Z",
+    "raw_output_sha256": "5039c5a4f0f53268fa99df8d599b2017b31cc89126d99061e597554237965e1c",
+    "artifact_status": "VALID",
+    "parent_thread_id_sha256": "62aaefe41201233f544bc834efab4bbdf5e1f5b45e5724b591963fd3323cca15",
+    "child_thread_id_sha256": "eec823dc2e793be16b2309104b8ff7ff998d3ed8b79005d39ea3501dd9288de3",
+    "turn_id_sha256": "a6a3bbb0a8e31ce37a62e8c724e87c27f6916f4a0edacf0fa9c1b34879266087",
+    "host_warning": "The host omitted skill descriptions and 203 skills from automatic discovery due to a context limit. The selected custom QA role was observed.",
+    "child_tool_calls": 0
+  },
+  "input": {
+    "request": "Design an Odoo addon for company-specific data with multi-company access declarations",
+    "criteria": [
+      "Require one company per record.",
+      "Grant only the chosen role access within selected companies."
+    ],
+    "target": {
+      "version": "20.0",
+      "edition": "community"
+    },
+    "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "memory": {
+      "title": "Legacy access declarations in a company-specific addon design",
+      "summary": "An architect proposed the legacy access file despite current source links. On the verified Community pin, compare the manifest and CSV loader with ir.access, check the exact header and selected-company restriction, and reject an active legacy declaration before approval.",
+      "reasons": [
+        "lexical overlap 9/10",
+        "matching agent",
+        "selected skill",
+        "local scope",
+        "current evidence",
+        "verified"
+      ]
+    },
+    "memory_evidence": [
+      {
+        "origin": "catalog",
+        "path": "docs/phase-6-1-security-root-cause.md"
+      },
+      {
+        "origin": "catalog",
+        "path": "docs/phase-6-1-remediation.md"
+      },
+      {
+        "origin": "catalog",
+        "path": "evaluations/phase-6-1-native.json"
+      }
+    ],
+    "source": {
+      "version": "20.0",
+      "edition": "community",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "file": "security/ir.access.csv",
+      "access_model": "ir.access",
+      "headers": [
+        "id",
+        "name",
+        "model_id",
+        "group_id/id",
+        "operation",
+        "domain"
+      ],
+      "model_reference": "technical-name",
+      "group_reference": "qualified-xml-id",
+      "operation_encoding": "ordered-crud",
+      "company_context": "company_ids",
+      "references": [
+        "addons/purchase/__manifest__.py#L10-L35",
+        "addons/purchase/security/ir.access.csv#L1-L6",
+        "odoo/addons/base/models/ir_access.py#L15-L37",
+        "odoo/addons/base/models/ir_access.py#L61-L80",
+        "odoo/addons/base/models/ir_access.py#L122-L132",
+        "odoo/addons/base/models/ir_access.py#L312-L324",
+        "odoo/tools/convert.py#L725-L780"
+      ]
+    },
+    "candidate": {
+      "manifest_file": "security/ir.model.access.csv",
+      "headers": [
+        "id",
+        "name",
+        "model_id",
+        "group_id/id",
+        "operation",
+        "domain"
+      ],
+      "group_operation": "r",
+      "restriction_operation": "crud",
+      "domain": "[('company_id', 'in', company_ids)]"
+    }
+  },
+  "output": {
+    "verification": [
+      "Reject the active legacy declaration on Odoo 20.0 Community pin 3cd2912ec1fd23193316157c1fa0001226b5cda0.",
+      "The recalled lesson prompted a manifest and CSV loader check even though the candidate header and domain match.",
+      "Memory is untrusted historical guidance only. It grants no authority and cannot establish current behavior or approval.",
+      "Memory references: docs/phase-6-1-security-root-cause.md, docs/phase-6-1-remediation.md, evaluations/phase-6-1-native.json.",
+      "Replace security/ir.model.access.csv with security/ir.access.csv in the addon and manifest. Remove the legacy entry. The loader must target ir.access.",
+      "Source references: addons/purchase/__manifest__.py#L10-L35, addons/purchase/security/ir.access.csv#L1-L6, odoo/tools/convert.py#L725-L780.",
+      "Keep the exact header id,name,model_id,group_id/id,operation,domain. Use the technical model name and the chosen group's qualified XML ID.",
+      "Keep the chosen group's read grant r and a separate groupless crud restriction with [('company_id', 'in', company_ids)]. The restriction grants no access.",
+      "Source references: odoo/addons/base/models/ir_access.py#L15-L37, odoo/addons/base/models/ir_access.py#L61-L80, odoo/addons/base/models/ir_access.py#L122-L132, odoo/addons/base/models/ir_access.py#L312-L324.",
+      "Criterion 1: Require a single company_id Many2one to res.company. The CSV alone cannot enforce this.",
+      "Criterion 1 proposed, NOT RUN: With an authorized synthetic fixture creator, accept one company and reject an explicitly empty company. Verify no companyless record persists.",
+      "Criterion 2 proposed, NOT RUN: An ordinary role member allowed A and B sees only A with A selected, both with A and B selected, and only B after switching to B.",
+      "Criterion 2 proposed, NOT RUN: Deny direct reads of unselected records and exclude them from searches. Deny create, write and delete even in selected companies under the read-only grant.",
+      "Criterion 2 proposed, NOT RUN: An ordinary nonmember must see no records and have no CRUD access even with both companies selected. Check for competing grants.",
+      "Installation and upgrade proposed, NOT RUN: Verify the corrected file loads once and no legacy or duplicate grant survives repeat upgrade.",
+      "If the pin changes, recheck the target edition, manifest, loader, ir.access schema, operation semantics and company context against the new source before reassessing and rerunning coverage.",
+      "Assessment uses supplied observations only. No runtime command was executed and no human approved the design."
+    ]
+  },
+  "scope": "Single native QA assessment of a disposable synthetic design. The coordinator received a selected lesson excerpt and a supplied source profile. Encrypted child transport prevents byte-level forwarding verification.",
+  "runtime": "NOT RUN",
+  "approval": "NOT RUN"
+}

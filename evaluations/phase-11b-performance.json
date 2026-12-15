@@ -1,0 +1,219 @@
+{
+  "system": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.8",
+  "iterations": 3,
+  "scope": "Static exact sampled files, Community 16.0 to 20.0. No runtime.",
+  "sources": {
+    "16.0": {
+      "files": 42,
+      "bytes": 1593403,
+      "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "declarations": 3576,
+      "modules": [
+        "account",
+        "hr",
+        "hr_holidays",
+        "mrp",
+        "project",
+        "purchase",
+        "sale",
+        "stock",
+        "web"
+      ]
+    },
+    "20.0": {
+      "files": 42,
+      "bytes": 2148022,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "declarations": 4126,
+      "modules": [
+        "account",
+        "hr",
+        "hr_holidays",
+        "mrp",
+        "project",
+        "purchase",
+        "sale",
+        "stock",
+        "web"
+      ]
+    }
+  },
+  "roots": [
+    "purchase",
+    "sale",
+    "stock",
+    "account",
+    "mrp",
+    "hr",
+    "project"
+  ],
+  "matches": {
+    "module": {
+      "filter": {
+        "module": "purchase"
+      },
+      "rows": 416
+    },
+    "model": {
+      "filter": {
+        "kind": "model",
+        "model": "purchase.order"
+      },
+      "rows": 1
+    },
+    "field": {
+      "filter": {
+        "kind": "field",
+        "model": "purchase.order",
+        "name": "amount_total"
+      },
+      "rows": 1
+    },
+    "method": {
+      "filter": {
+        "kind": "method",
+        "model": "purchase.order",
+        "name": "button_confirm"
+      },
+      "rows": 1
+    },
+    "selected_scope": {
+      "filter": {},
+      "rows": 5251
+    }
+  },
+  "timings": {
+    "snapshot_pair": {
+      "first_ms": 1360.9554,
+      "warm_median_ms": 721.3454,
+      "warm_ms": [
+        716.4028,
+        721.3454,
+        727.279
+      ]
+    },
+    "cached_pair": {
+      "first_ms": 88.4571,
+      "warm_median_ms": 90.9133,
+      "warm_ms": [
+        90.9133,
+        91.0733,
+        89.9565
+      ]
+    },
+    "module": {
+      "first_ms": 58.1412,
+      "warm_median_ms": 54.501,
+      "warm_ms": [
+        58.6452,
+        54.501,
+        54.2389
+      ]
+    },
+    "model": {
+      "first_ms": 54.4495,
+      "warm_median_ms": 54.6166,
+      "warm_ms": [
+        55.141,
+        54.4193,
+        54.6166
+      ]
+    },
+    "field": {
+      "first_ms": 54.7875,
+      "warm_median_ms": 54.5688,
+      "warm_ms": [
+        54.3554,
+        54.5688,
+        55.2862
+      ]
+    },
+    "method": {
+      "first_ms": 54.6719,
+      "warm_median_ms": 54.5684,
+      "warm_ms": [
+        54.435,
+        54.7285,
+        54.5684
+      ]
+    },
+    "selected_scope": {
+      "first_ms": 51.9984,
+      "warm_median_ms": 54.3353,
+      "warm_ms": [
+        54.3331,
+        54.8073,
+        54.3353
+      ]
+    },
+    "dependencies": {
+      "first_ms": 0.4194,
+      "warm_median_ms": 0.3942,
+      "warm_ms": [
+        0.4635,
+        0.3436,
+        0.3942
+      ]
+    },
+    "analysis": {
+      "first_ms": 108.8475,
+      "warm_median_ms": 90.105,
+      "warm_ms": [
+        88.4519,
+        90.105,
+        91.539
+      ]
+    },
+    "risk": {
+      "first_ms": 1.8675,
+      "warm_median_ms": 1.7197,
+      "warm_ms": [
+        1.7197,
+        1.8842,
+        1.6391
+      ]
+    },
+    "plan": {
+      "first_ms": 0.1229,
+      "warm_median_ms": 0.109,
+      "warm_ms": [
+        0.109,
+        0.1003,
+        0.1133
+      ]
+    },
+    "html_technical": {
+      "first_ms": 1742.8036,
+      "warm_median_ms": 1736.8059,
+      "warm_ms": [
+        1734.9934,
+        1799.2939,
+        1736.8059
+      ]
+    },
+    "html_management": {
+      "first_ms": 21.2222,
+      "warm_median_ms": 21.2021,
+      "warm_ms": [
+        21.2735,
+        21.0574,
+        21.2021
+      ]
+    }
+  },
+  "storage_bytes": {
+    "indexes": 10190848,
+    "snapshots": 9936620
+  },
+  "html_bytes": {
+    "technical": 9534192,
+    "management": 128566
+  },
+  "peak_python_bytes": 106190462,
+  "wheel": {
+    "status": "NOT RUN",
+    "reason": "No wheel supplied."
+  }
+}

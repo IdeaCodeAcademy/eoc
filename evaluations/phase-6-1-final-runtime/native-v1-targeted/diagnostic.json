@@ -1,0 +1,48 @@
+{
+  "commands": [
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi exec -T db psql -X -tA -U eoc_qa -d postgres --no-password -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM pg_database WHERE datname = '\"'\"'eoc_p61f_diagnostic_51eedea84b24'\"'\"''",
+      "duration_seconds": 0.157,
+      "exit_code": 0,
+      "log": "assert-empty-db.log",
+      "log_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "name": "assert-empty-db",
+      "started_at_utc": "2026-12-15T03:41:43.496353+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T odoo --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_diagnostic_51eedea84b24 --stop-after-init -i eoc_demo_asset_register --test-tags /eoc_demo_asset_register:TestAssetRegister.test_lifecycle_direct_and_buttons",
+      "duration_seconds": 5.699,
+      "exit_code": 1,
+      "log": "native-v1-lifecycle-test.log",
+      "log_sha256": "548c5a93282c236dad95fe3e7a2be2cf511fef44f4f16e3d8978c3be2b9ceb7b",
+      "name": "native-v1-lifecycle-test",
+      "published_log_excerpt": "lifecycle-test.txt",
+      "published_log_excerpt_sha256": "29e18acb14a0de1b83612c7ecee24b912c46ac1ba2dfef960c1f67ca76d618d4",
+      "started_at_utc": "2026-12-15T03:41:43.653517+00:00"
+    }
+  ],
+  "compose_project": "eoc_p61f_native_hvvhdi",
+  "database_name": "eoc_p61f_diagnostic_51eedea84b24",
+  "expected_missing_lock_api_observed": true,
+  "explanation": "Pinned Odoo 20 exposes lock_for_update rather than _lock_for_update. This optional operator test exercised only the original V1 lifecycle and provides a preserved failing rework artifact.",
+  "module_inventory": {
+    "files": {
+      "README.md": "31393aeabb406f68561de92bd4ce322077896b3d0bbea812915860100ccefaab",
+      "__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+      "__manifest__.py": "0281492795e7c06e60f944ec49cda2c9849f17ed7c2301056a01d25948426330",
+      "models/__init__.py": "750c89a153279b98a817de69b73ee659aec90a8211c5d218a85db70458bb14fe",
+      "models/asset.py": "8c35867c40c24578fc20e09b72d661b9fcbde2a0c48e9c0d54f07700af2c39ef",
+      "models/asset_category.py": "48a23af389c2aa37f59529a94e39856631b8144df64a48f9372ee69703cbad75",
+      "security/asset_register_groups.xml": "358524a87260ff3a0f073407af84a83bcc738a849ce387018e717b7b58e4d590",
+      "security/ir.access.csv": "cc34d5b177f2f12d1548929c59ae31efef802295abdd2711a951c1e437891708",
+      "tests/__init__.py": "f6ad578399f8271e95bf10e3ccaee86262a33b977a69e9956c225cbf3eb07410",
+      "tests/test_asset_register.py": "655db9b9c66ddcc86c278cb3b969df5fa5155c0630ff6502110d1db671db1e85",
+      "views/asset_views.xml": "c5dafed6c0efe04b952745a1fc243ea20c3625c9e6ba72354dcc3806e7f43bf1"
+    },
+    "module": "eoc_demo_asset_register",
+    "sha256": "51eedea84b24f4099f3b78c5dbf8c72657949d5685fff7e719ebc087d7b52d3c"
+  },
+  "observation": "native-v1-lifecycle-test failed, exit 1; see native-v1-lifecycle-test.log",
+  "scope": "Operator-executed V1 lifecycle diagnostic for reviewer-directed native rework",
+  "status": "FAIL"
+}

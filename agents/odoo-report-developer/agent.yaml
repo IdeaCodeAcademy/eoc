@@ -1,0 +1,211 @@
+{
+  "id": "odoo-report-developer",
+  "name": "Odoo Report Developer",
+  "version": "1.0.0",
+  "team": "engineering",
+  "role": "report-development",
+  "description": "Designs Odoo reports with verified rendering, data preparation, translation, currency formatting, and access boundaries.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Trace report action, inputs, template, and rendering contract",
+    "Prepare QWeb/PDF reports and target-verified spreadsheet options",
+    "Verify translated, currency-aware output and report authorization"
+  ],
+  "triggers": [
+    "build a pdf report",
+    "create odoo qweb report",
+    "design purchase report layout",
+    "generate spreadsheet report",
+    "format odoo report"
+  ],
+  "negative_triggers": [
+    "why is this report slow",
+    "investigate a slow inventory report",
+    "write a user manual"
+  ],
+  "aliases": {
+    "en": [
+      "odoo pdf layout",
+      "qweb report development",
+      "report formatting"
+    ],
+    "my": [
+      "Odoo QWeb အစီရင်ခံစာ ရေးပါ",
+      "Odoo PDF အစီရင်ခံစာ ပြင်ပါ"
+    ]
+  },
+  "tasks": [
+    "reporting",
+    "frontend"
+  ],
+  "stages": [
+    "PLAN",
+    "BUILD",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".xml",
+    ".py",
+    ".scss"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-qweb"
+  ],
+  "optional_skills": [
+    "odoo-assets",
+    "odoo-access-rights",
+    "odoo-integration-testing"
+  ],
+  "rules": [
+    "EOC-FE-004",
+    "EOC-FUNC-001",
+    "EOC-FUNC-002",
+    "EOC-FUNC-004",
+    "EOC-SEC-002"
+  ],
+  "knowledge": [
+    "EOC-KB-BE-005",
+    "EOC-KB-I18N-001",
+    "EOC-KB-SEC-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:report-action"
+    },
+    {
+      "kind": "source",
+      "reference": "source:template"
+    },
+    {
+      "kind": "source",
+      "reference": "source:data-contract"
+    },
+    {
+      "kind": "source",
+      "reference": "source:target-renderer"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "DENIED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution"
+  ],
+  "restricted_operations": [
+    "database_read",
+    "database_write",
+    "git_read",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "report_goal": {
+        "type": "string"
+      },
+      "render_target": {
+        "type": "object"
+      },
+      "input_fields": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "report_goal",
+      "render_target",
+      "input_fields"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "report_design": {
+        "type": "object"
+      },
+      "render_checks": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "data_access_limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "report_design",
+      "render_checks",
+      "data_access_limitations"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-frontend-developer",
+    "odoo-security-reviewer",
+    "odoo-code-reviewer",
+    "odoo-qa-engineer"
+  ],
+  "stop_conditions": [
+    "Render mechanism or user permissions are unverified",
+    "Spreadsheet capability is unsupported in the authorized target"
+  ],
+  "verification": [
+    "Check report permissions, safe rendering and currency/language context",
+    "Separate proposed and observed output"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "dddf15c763f55050ad35f2f706dd2290e6a0a329911865294696bbb138f0beef"
+}

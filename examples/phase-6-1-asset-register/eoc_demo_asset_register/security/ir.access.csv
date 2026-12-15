@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_asset_user,Asset Register User,eoc.demo.asset,eoc_demo_asset_register.group_asset_register_user,cru,
+restrict_asset_company,Asset Register Company Scope,eoc.demo.asset,,crud,"[('company_id', 'in', company_ids)]"

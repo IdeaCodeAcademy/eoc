@@ -1,0 +1,382 @@
+{
+  "all_module_assets": 11,
+  "all_module_categories": 4,
+  "asset_count": 6,
+  "category_count": 2,
+  "company_count": 2,
+  "installed_module": {
+    "latest_version": "20.0.1.0.0",
+    "name": "eoc_demo_asset_register",
+    "state": "installed"
+  },
+  "snapshot": {
+    "all_module_rows": {
+      "assets": [
+        {
+          "category_id": 5,
+          "company_id": 6,
+          "currency_id": 1,
+          "id": 12,
+          "name": "Race asset simultaneous_activation",
+          "purchase_amount": "125.50",
+          "purchase_date": "2026-12-15",
+          "reference": "EOC-RACE-207ae9b96203-simultaneous_activation",
+          "responsible_user_id": 11,
+          "state": "active"
+        },
+        {
+          "category_id": 5,
+          "company_id": 6,
+          "currency_id": 1,
+          "id": 13,
+          "name": "Race asset simultaneous_reference_create",
+          "purchase_amount": "125.50",
+          "purchase_date": "2026-12-15",
+          "reference": "EOC-RACE-207ae9b96203-simultaneous_reference_create",
+          "responsible_user_id": 11,
+          "state": "draft"
+        },
+        {
+          "category_id": 6,
+          "company_id": 7,
+          "currency_id": 126,
+          "id": 15,
+          "name": "Race asset simultaneous_reference_create",
+          "purchase_amount": "125.50",
+          "purchase_date": "2026-12-15",
+          "reference": "EOC-RACE-207ae9b96203-simultaneous_reference_create",
+          "responsible_user_id": 11,
+          "state": "draft"
+        },
+        {
+          "category_id": 5,
+          "company_id": 6,
+          "currency_id": 1,
+          "id": 16,
+          "name": "Race asset activation_then_retirement",
+          "purchase_amount": "125.50",
+          "purchase_date": "2026-12-15",
+          "reference": "EOC-RACE-207ae9b96203-activation_then_retirement",
+          "responsible_user_id": 11,
+          "state": "retired"
+        },
+        {
+          "category_id": 5,
+          "company_id": 6,
+          "currency_id": 1,
+          "id": 17,
+          "name": "Concurrent updated name",
+          "purchase_amount": "876.50",
+          "purchase_date": "2026-12-15",
+          "reference": "EOC-RACE-207ae9b96203-concurrent_disjoint_update",
+          "responsible_user_id": 11,
+          "state": "draft"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 18,
+          "name": "EOC-P61F-PERSIST-0 asset",
+          "purchase_amount": "100.25",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-0",
+          "responsible_user_id": 12,
+          "state": "draft"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 19,
+          "name": "EOC-P61F-PERSIST-1 asset",
+          "purchase_amount": "100.50",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-1",
+          "responsible_user_id": 12,
+          "state": "active"
+        },
+        {
+          "category_id": 7,
+          "company_id": 8,
+          "currency_id": 1,
+          "id": 20,
+          "name": "EOC-P61F-PERSIST-2 asset",
+          "purchase_amount": "100.75",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-2",
+          "responsible_user_id": 12,
+          "state": "retired"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 21,
+          "name": "EOC-P61F-PERSIST-0 asset",
+          "purchase_amount": "200.25",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-0",
+          "responsible_user_id": 12,
+          "state": "draft"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 22,
+          "name": "EOC-P61F-PERSIST-1 asset",
+          "purchase_amount": "200.50",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-1",
+          "responsible_user_id": 12,
+          "state": "active"
+        },
+        {
+          "category_id": 8,
+          "company_id": 9,
+          "currency_id": 126,
+          "id": 23,
+          "name": "EOC-P61F-PERSIST-2 asset",
+          "purchase_amount": "200.75",
+          "purchase_date": "2026-12-01",
+          "reference": "EOC-P61F-PERSIST-2",
+          "responsible_user_id": 12,
+          "state": "retired"
+        }
+      ],
+      "categories": [
+        {
+          "company_id": 6,
+          "id": 5,
+          "name": "Race 207ae9b96203 (A)"
+        },
+        {
+          "company_id": 7,
+          "id": 6,
+          "name": "Race 207ae9b96203 (B)"
+        },
+        {
+          "company_id": 8,
+          "id": 7,
+          "name": "EOC-P61F-PERSIST Category A"
+        },
+        {
+          "company_id": 9,
+          "id": 8,
+          "name": "EOC-P61F-PERSIST Category B"
+        }
+      ]
+    },
+    "assets": [
+      {
+        "category_id": 7,
+        "company_id": 8,
+        "currency_id": 1,
+        "id": 18,
+        "name": "EOC-P61F-PERSIST-0 asset",
+        "purchase_amount": "100.25",
+        "purchase_date": "2026-12-01",
+        "reference": "EOC-P61F-PERSIST-0",
+        "responsible_user_id": 12,
+        "state": "draft"
+      },
+      {
+        "category_id": 7,
+        "company_id": 8,
+        "currency_id": 1,
+        "id": 19,
+        "name": "EOC-P61F-PERSIST-1 asset",
+        "purchase_amount": "100.50",
+        "purchase_date": "2026-12-01",
+        "reference": "EOC-P61F-PERSIST-1",
+        "responsible_user_id": 12,
+        "state": "active"
+      },
+      {
+        "category_id": 7,
+        "company_id": 8,
+        "currency_id": 1,
+        "id": 20,
+        "name": "EOC-P61F-PERSIST-2 asset",
+        "purchase_amount": "100.75",
+        "purchase_date": "2026-12-01",
+        "reference": "EOC-P61F-PERSIST-2",
+        "responsible_user_id": 12,
+        "state": "retired"
+      },
+      {
+        "category_id": 8,
+        "company_id": 9,
+        "currency_id": 126,
+        "id": 21,
+        "name": "EOC-P61F-PERSIST-0 asset",
+        "purchase_amount": "200.25",
+        "purchase_date": "2026-12-01",
+        "reference": "EOC-P61F-PERSIST-0",
+        "responsible_user_id": 12,
+        "state": "draft"
+      },
+      {
+        "category_id": 8,
+        "company_id": 9,
+        "currency_id": 126,
+        "id": 22,
+        "name": "EOC-P61F-PERSIST-1 asset",
+        "purchase_amount": "200.50",
+        "purchase_date": "2026-12-01",
+        "reference": "EOC-P61F-PERSIST-1",
+        "responsible_user_id": 12,
+        "state": "active"
+      },
+      {
+        "category_id": 8,
+        "company_id": 9,
+        "currency_id": 126,
+        "id": 23,
+        "name": "EOC-P61F-PERSIST-2 asset",
+        "purchase_amount": "200.75",
+        "purchase_date": "2026-12-01",
+        "reference": "EOC-P61F-PERSIST-2",
+        "responsible_user_id": 12,
+        "state": "retired"
+      }
+    ],
+    "categories": [
+      {
+        "company_id": 8,
+        "id": 7,
+        "name": "EOC-P61F-PERSIST Category A"
+      },
+      {
+        "company_id": 9,
+        "id": 8,
+        "name": "EOC-P61F-PERSIST Category B"
+      }
+    ],
+    "companies": [
+      {
+        "currency_id": 1,
+        "id": 8,
+        "name": "EOC-P61F-PERSIST Company A"
+      },
+      {
+        "currency_id": 126,
+        "id": 9,
+        "name": "EOC-P61F-PERSIST Company B"
+      }
+    ],
+    "permissions": {
+      "company_a_visible_ids": [
+        18,
+        19,
+        20
+      ],
+      "company_b_visible_ids": [
+        21,
+        22,
+        23
+      ],
+      "denials": [
+        {
+          "assertion": "persisted_unauthorized_read",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "persisted_unassigned_create",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "persisted_other_company_read",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "persisted_unauthorized_delete",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "persisted_duplicate_in_company",
+          "exception": "UniqueViolation"
+        }
+      ],
+      "group_id": 15,
+      "operator_create": true,
+      "operator_create_probe_rolled_back": true,
+      "operator_read": true,
+      "operator_write": true
+    },
+    "users": [
+      {
+        "company_ids": [
+          8,
+          9
+        ],
+        "id": 12,
+        "in_asset_group": true,
+        "login": "EOC-P61F-PERSIST-operator"
+      },
+      {
+        "company_ids": [
+          8
+        ],
+        "id": 13,
+        "in_asset_group": false,
+        "login": "EOC-P61F-PERSIST-unassigned"
+      }
+    ],
+    "xml_ids": [
+      {
+        "database_id": 145,
+        "model": "ir.access",
+        "xml_id": "eoc_demo_asset_register.access_asset_category_company"
+      },
+      {
+        "database_id": 144,
+        "model": "ir.access",
+        "xml_id": "eoc_demo_asset_register.access_asset_category_user"
+      },
+      {
+        "database_id": 143,
+        "model": "ir.access",
+        "xml_id": "eoc_demo_asset_register.access_asset_company"
+      },
+      {
+        "database_id": 142,
+        "model": "ir.access",
+        "xml_id": "eoc_demo_asset_register.access_asset_user"
+      },
+      {
+        "database_id": 79,
+        "model": "ir.actions.act_window",
+        "xml_id": "eoc_demo_asset_register.action_asset_register"
+      },
+      {
+        "database_id": 67,
+        "model": "ir.ui.menu",
+        "xml_id": "eoc_demo_asset_register.menu_asset_register"
+      },
+      {
+        "database_id": 187,
+        "model": "ir.ui.view",
+        "xml_id": "eoc_demo_asset_register.view_asset_form"
+      },
+      {
+        "database_id": 186,
+        "model": "ir.ui.view",
+        "xml_id": "eoc_demo_asset_register.view_asset_list"
+      },
+      {
+        "database_id": 188,
+        "model": "ir.ui.view",
+        "xml_id": "eoc_demo_asset_register.view_asset_search"
+      },
+      {
+        "database_id": 15,
+        "model": "res.groups",
+        "xml_id": "eoc_demo_asset_register.group_asset_register_user"
+      }
+    ]
+  },
+  "status": "PASS",
+  "user_count": 2
+}

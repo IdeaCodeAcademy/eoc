@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "type": "error_pattern",
+  "title": "Coordinator timeout after a completed child result",
+  "summary": "A coordinator exited with code 124 after its child finished. Verify the unique direct child, workspace integrity, package identity and current input before reconciling an outstanding result.",
+  "error_category": "coordinator_timeout",
+  "exception_type": "TimeoutExpired",
+  "problem": "The source research child completed about ten seconds before the coordinator timed out.",
+  "root_cause": "The coordinator exceeded its deadline without a completed-turn event. The cause of its outstanding wait remains unknown.",
+  "resolution": "The original operator admitted the child manually after independent checks. Replay matched its output digests. Later offline tests proved idempotent transaction receipts and rejection of stale or ambiguous evidence.",
+  "limitations": "The original run predated automatic reconciliation. Its concurrent workspace change would need independent reconciliation. Local host evidence assumes a trusted operator.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "rules": ["EOC-AI-003", "EOC-COM-006"],
+  "knowledge": ["EOC-KB-TEST-001"],
+  "skills": ["odoo-debugging", "odoo-root-cause-analysis"],
+  "agents": ["odoo-source-researcher", "odoo-debugger", "odoo-qa-engineer"],
+  "evidence": [
+    {"origin": "catalog", "path": "docs/phase-6-1-timeout-recovery.md"},
+    {"origin": "catalog", "path": "evaluations/phase-6-1-native.json"}
+  ]
+}

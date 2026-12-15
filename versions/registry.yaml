@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scope": "EOC capabilities only. No vendor support or runtime certification.",
+  "policies": {
+    "sampled": {
+      "version_detection": "STATIC_VERIFIED",
+      "edition_detection": "PARTIALLY_VERIFIED",
+      "source_parsing": "PARTIALLY_VERIFIED",
+      "engineering_rules": "PARTIALLY_VERIFIED",
+      "knowledge": "PARTIALLY_VERIFIED",
+      "skills": "PARTIALLY_VERIFIED",
+      "agents": "PARTIALLY_VERIFIED",
+      "quality_gates": "PARTIALLY_VERIFIED",
+      "runtime_installation": "NOT_VERIFIED",
+      "runtime_upgrade": "NOT_VERIFIED",
+      "enterprise_source": "NOT_VERIFIED",
+      "migration_analysis": "EXPERIMENTAL"
+    },
+    "detection": {
+      "version_detection": "DETECTION_ONLY",
+      "edition_detection": "NOT_VERIFIED",
+      "source_parsing": "NOT_VERIFIED",
+      "engineering_rules": "NOT_VERIFIED",
+      "knowledge": "NOT_VERIFIED",
+      "skills": "NOT_VERIFIED",
+      "agents": "NOT_VERIFIED",
+      "quality_gates": "NOT_VERIFIED",
+      "runtime_installation": "NOT_VERIFIED",
+      "runtime_upgrade": "NOT_VERIFIED",
+      "enterprise_source": "NOT_VERIFIED",
+      "migration_analysis": "NOT_VERIFIED"
+    }
+  },
+  "profiles": {
+    "20.0": {
+      "tier": "P0",
+      "policy": "sampled",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "identity": "odoo/odoo@3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "limitations": [
+        "Community declarations sampled at one revision. Verify local overrides and runtime separately."
+      ]
+    },
+    "19.0": {
+      "tier": "P0",
+      "policy": "sampled",
+      "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "identity": "odoo/odoo@dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "limitations": [
+        "Community declarations sampled at one revision. Verify local overrides and runtime separately."
+      ]
+    },
+    "18.0": {
+      "tier": "P0",
+      "policy": "sampled",
+      "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "identity": "odoo/odoo@f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "limitations": [
+        "Community declarations sampled at one revision. Verify local overrides and runtime separately."
+      ]
+    },
+    "17.0": {
+      "tier": "P1",
+      "policy": "sampled",
+      "revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "identity": "odoo/odoo@f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "limitations": [
+        "Community declarations sampled at one revision. Verify local overrides and runtime separately."
+      ]
+    },
+    "16.0": {
+      "tier": "P1",
+      "policy": "sampled",
+      "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "identity": "odoo/odoo@02572729553986a67a54c6e2f2da1afaf45347c7",
+      "limitations": [
+        "Community declarations sampled at one revision. Verify local overrides and runtime separately."
+      ]
+    },
+    "15.0": {
+      "tier": "P2",
+      "policy": "detection",
+      "revision": "3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+      "identity": "odoo/odoo@3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+      "limitations": [
+        "Release and purchase declaration samples only. No validated technical procedure or migration guidance."
+      ]
+    },
+    "14.0": {
+      "tier": "P2",
+      "policy": "detection",
+      "revision": "cc0060e889603eb2e47fa44a8a22a70d7d784185",
+      "identity": "odoo/odoo@cc0060e889603eb2e47fa44a8a22a70d7d784185",
+      "limitations": [
+        "Release and purchase declaration samples only. No validated technical procedure or migration guidance."
+      ]
+    },
+    "13.0": {
+      "tier": "P2",
+      "policy": "detection",
+      "revision": "4cc086d330b73514fbc64a7fcf22d8a7a9f1b691",
+      "identity": "odoo/odoo@4cc086d330b73514fbc64a7fcf22d8a7a9f1b691",
+      "limitations": [
+        "Release and purchase declaration samples only. No validated technical procedure or migration guidance."
+      ]
+    },
+    "12.0": {
+      "tier": "P3",
+      "policy": "detection",
+      "revision": "ba1ba88874e2ae9716e59ec199eb739d58c3f771",
+      "identity": "odoo/odoo@ba1ba88874e2ae9716e59ec199eb739d58c3f771",
+      "limitations": [
+        "Release and purchase declaration samples only. No validated technical procedure or migration guidance."
+      ]
+    },
+    "11.0": {
+      "tier": "P3",
+      "policy": "detection",
+      "revision": "d07ffce41df433e51d1239be855cd52867b905e0",
+      "identity": "odoo/odoo@d07ffce41df433e51d1239be855cd52867b905e0",
+      "limitations": [
+        "Release and purchase declaration samples only. No validated technical procedure or migration guidance."
+      ]
+    }
+  }
+}

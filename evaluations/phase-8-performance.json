@@ -1,0 +1,693 @@
+{
+  "context_duplicate_startup_trials": 7,
+  "fixture": "Generated, disposable, 80% project and 20% task scope.",
+  "hardware": {
+    "chip": "Apple M5",
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8"
+  },
+  "runs": [
+    {
+      "active": 100,
+      "authorized_scope": {
+        "median_ms": 0.287,
+        "p95_ms": 0.324,
+        "python_peak_median_bytes": 416941,
+        "python_peak_range_bytes": [
+          416941,
+          416941
+        ]
+      },
+      "backend": "fts5",
+      "batched_fixture_lifecycle_ms": 51.566,
+      "conflict_detection": {
+        "median_ms": 0.193,
+        "p95_ms": 0.275,
+        "python_peak_median_bytes": 29479,
+        "python_peak_range_bytes": [
+          29479,
+          29479
+        ]
+      },
+      "context_units": {
+        "memory": 176,
+        "with_recall": 8395,
+        "without_recall": 8219
+      },
+      "context_with_recall": {
+        "median_ms": 62.633,
+        "p95_ms": 66.304,
+        "python_peak_median_bytes": 2663620,
+        "python_peak_range_bytes": [
+          2663620,
+          2663620
+        ]
+      },
+      "context_without_recall": {
+        "median_ms": 59.878,
+        "p95_ms": 87.55,
+        "python_peak_median_bytes": 2665076,
+        "python_peak_range_bytes": [
+          2665076,
+          2665076
+        ]
+      },
+      "denied_scope": {
+        "median_ms": 0.165,
+        "p95_ms": 0.201,
+        "python_peak_median_bytes": 10419,
+        "python_peak_range_bytes": [
+          10419,
+          10419
+        ]
+      },
+      "duplicate": {
+        "median_ms": 0.389,
+        "p95_ms": 0.87,
+        "python_peak_median_bytes": 404509,
+        "python_peak_range_bytes": [
+          404509,
+          404509
+        ]
+      },
+      "exact_search": {
+        "median_ms": 0.354,
+        "p95_ms": 0.435,
+        "python_peak_median_bytes": 416689,
+        "python_peak_range_bytes": [
+          416689,
+          416689
+        ]
+      },
+      "initialize_ms": 5.205,
+      "insert_ms": 25.226,
+      "insert_records_per_second": 3964.23,
+      "interpreter": {
+        "median_ms": 18.953,
+        "p95_ms": 26.425
+      },
+      "rebuild_ms": 8.87,
+      "scope_hits": {
+        "authorized": 1,
+        "denied": 0
+      },
+      "selected_titles": [
+        "Fixture purchase approval sample00000"
+      ],
+      "startup_delta_ms": 39.057,
+      "startup_with_stats": {
+        "median_ms": 58.01,
+        "p95_ms": 66.957
+      },
+      "storage": {
+        "lexical_index_bytes": 479232,
+        "sqlite_bytes": 1847296
+      },
+      "topic_search": {
+        "median_ms": 0.358,
+        "p95_ms": 0.42,
+        "python_peak_median_bytes": 416756,
+        "python_peak_range_bytes": [
+          416756,
+          416756
+        ]
+      }
+    },
+    {
+      "active": 100,
+      "authorized_scope": {
+        "median_ms": 0.246,
+        "p95_ms": 0.356,
+        "python_peak_median_bytes": 416622,
+        "python_peak_range_bytes": [
+          416622,
+          416622
+        ]
+      },
+      "backend": "fallback",
+      "batched_fixture_lifecycle_ms": 50.085,
+      "conflict_detection": {
+        "median_ms": 0.176,
+        "p95_ms": 0.214,
+        "python_peak_median_bytes": 29479,
+        "python_peak_range_bytes": [
+          29479,
+          29479
+        ]
+      },
+      "context_units": {
+        "memory": 176,
+        "with_recall": 8395,
+        "without_recall": 8219
+      },
+      "context_with_recall": {
+        "median_ms": 52.948,
+        "p95_ms": 55.955,
+        "python_peak_median_bytes": 2664369,
+        "python_peak_range_bytes": [
+          2664369,
+          2664369
+        ]
+      },
+      "context_without_recall": {
+        "median_ms": 57.368,
+        "p95_ms": 61.25,
+        "python_peak_median_bytes": 2662010,
+        "python_peak_range_bytes": [
+          2662010,
+          2662010
+        ]
+      },
+      "denied_scope": {
+        "median_ms": 0.141,
+        "p95_ms": 0.189,
+        "python_peak_median_bytes": 9892,
+        "python_peak_range_bytes": [
+          9892,
+          9892
+        ]
+      },
+      "duplicate": {
+        "median_ms": 0.35,
+        "p95_ms": 0.762,
+        "python_peak_median_bytes": 404509,
+        "python_peak_range_bytes": [
+          404509,
+          404509
+        ]
+      },
+      "exact_search": {
+        "median_ms": 0.311,
+        "p95_ms": 0.428,
+        "python_peak_median_bytes": 416368,
+        "python_peak_range_bytes": [
+          416368,
+          416368
+        ]
+      },
+      "initialize_ms": 0.712,
+      "insert_ms": 23.06,
+      "insert_records_per_second": 4336.5,
+      "interpreter": {
+        "median_ms": 15.952,
+        "p95_ms": 23.545
+      },
+      "rebuild_ms": 6.923,
+      "scope_hits": {
+        "authorized": 1,
+        "denied": 0
+      },
+      "selected_titles": [
+        "Fixture purchase approval sample00000"
+      ],
+      "startup_delta_ms": 35.916,
+      "startup_with_stats": {
+        "median_ms": 51.868,
+        "p95_ms": 55.865
+      },
+      "storage": {
+        "lexical_index_bytes": 352256,
+        "sqlite_bytes": 1720320
+      },
+      "topic_search": {
+        "median_ms": 0.304,
+        "p95_ms": 0.399,
+        "python_peak_median_bytes": 416456,
+        "python_peak_range_bytes": [
+          416456,
+          416456
+        ]
+      }
+    },
+    {
+      "active": 1000,
+      "authorized_scope": {
+        "median_ms": 0.703,
+        "p95_ms": 0.95,
+        "python_peak_median_bytes": 416945,
+        "python_peak_range_bytes": [
+          416945,
+          416945
+        ]
+      },
+      "backend": "fts5",
+      "batched_fixture_lifecycle_ms": 463.93,
+      "conflict_detection": {
+        "median_ms": 0.183,
+        "p95_ms": 0.223,
+        "python_peak_median_bytes": 29479,
+        "python_peak_range_bytes": [
+          29479,
+          29479
+        ]
+      },
+      "context_units": {
+        "memory": 492,
+        "with_recall": 8711,
+        "without_recall": 8219
+      },
+      "context_with_recall": {
+        "median_ms": 53.841,
+        "p95_ms": 54.64,
+        "python_peak_median_bytes": 2665119,
+        "python_peak_range_bytes": [
+          2665119,
+          2665119
+        ]
+      },
+      "context_without_recall": {
+        "median_ms": 57.325,
+        "p95_ms": 59.315,
+        "python_peak_median_bytes": 2662421,
+        "python_peak_range_bytes": [
+          2662421,
+          2662421
+        ]
+      },
+      "denied_scope": {
+        "median_ms": 0.168,
+        "p95_ms": 0.261,
+        "python_peak_median_bytes": 10419,
+        "python_peak_range_bytes": [
+          10419,
+          10419
+        ]
+      },
+      "duplicate": {
+        "median_ms": 0.344,
+        "p95_ms": 0.748,
+        "python_peak_median_bytes": 404509,
+        "python_peak_range_bytes": [
+          404509,
+          404509
+        ]
+      },
+      "exact_search": {
+        "median_ms": 0.804,
+        "p95_ms": 1.147,
+        "python_peak_median_bytes": 416689,
+        "python_peak_range_bytes": [
+          416689,
+          416689
+        ]
+      },
+      "initialize_ms": 0.713,
+      "insert_ms": 229.41,
+      "insert_records_per_second": 4359.02,
+      "interpreter": {
+        "median_ms": 15.036,
+        "p95_ms": 21.063
+      },
+      "rebuild_ms": 92.411,
+      "scope_hits": {
+        "authorized": 10,
+        "denied": 0
+      },
+      "selected_titles": [
+        "Fixture purchase approval sample00900",
+        "Fixture purchase approval sample00800",
+        "Fixture purchase approval sample00700",
+        "Fixture purchase approval sample00600",
+        "Fixture purchase approval sample00500",
+        "Fixture purchase approval sample00400",
+        "Fixture purchase approval sample00300",
+        "Fixture purchase approval sample00200",
+        "Fixture purchase approval sample00100",
+        "Fixture purchase approval sample00000"
+      ],
+      "startup_delta_ms": 32.996,
+      "startup_with_stats": {
+        "median_ms": 48.032,
+        "p95_ms": 51.847
+      },
+      "storage": {
+        "lexical_index_bytes": 4526080,
+        "sqlite_bytes": 17625088
+      },
+      "topic_search": {
+        "median_ms": 1.246,
+        "p95_ms": 1.474,
+        "python_peak_median_bytes": 416760,
+        "python_peak_range_bytes": [
+          416760,
+          416760
+        ]
+      }
+    },
+    {
+      "active": 1000,
+      "authorized_scope": {
+        "median_ms": 0.613,
+        "p95_ms": 0.644,
+        "python_peak_median_bytes": 416626,
+        "python_peak_range_bytes": [
+          416626,
+          416626
+        ]
+      },
+      "backend": "fallback",
+      "batched_fixture_lifecycle_ms": 455.662,
+      "conflict_detection": {
+        "median_ms": 0.175,
+        "p95_ms": 0.193,
+        "python_peak_median_bytes": 29479,
+        "python_peak_range_bytes": [
+          29479,
+          29479
+        ]
+      },
+      "context_units": {
+        "memory": 492,
+        "with_recall": 8711,
+        "without_recall": 8219
+      },
+      "context_with_recall": {
+        "median_ms": 53.385,
+        "p95_ms": 53.97,
+        "python_peak_median_bytes": 2684383,
+        "python_peak_range_bytes": [
+          2684383,
+          2684383
+        ]
+      },
+      "context_without_recall": {
+        "median_ms": 52.026,
+        "p95_ms": 53.62,
+        "python_peak_median_bytes": 2662918,
+        "python_peak_range_bytes": [
+          2662918,
+          2662918
+        ]
+      },
+      "denied_scope": {
+        "median_ms": 0.141,
+        "p95_ms": 0.165,
+        "python_peak_median_bytes": 9892,
+        "python_peak_range_bytes": [
+          9892,
+          9892
+        ]
+      },
+      "duplicate": {
+        "median_ms": 0.348,
+        "p95_ms": 0.76,
+        "python_peak_median_bytes": 404509,
+        "python_peak_range_bytes": [
+          404509,
+          404509
+        ]
+      },
+      "exact_search": {
+        "median_ms": 0.724,
+        "p95_ms": 0.801,
+        "python_peak_median_bytes": 416368,
+        "python_peak_range_bytes": [
+          416368,
+          416368
+        ]
+      },
+      "initialize_ms": 0.699,
+      "insert_ms": 216.126,
+      "insert_records_per_second": 4626.94,
+      "interpreter": {
+        "median_ms": 14.388,
+        "p95_ms": 15.695
+      },
+      "rebuild_ms": 90.591,
+      "scope_hits": {
+        "authorized": 10,
+        "denied": 0
+      },
+      "selected_titles": [
+        "Fixture purchase approval sample00900",
+        "Fixture purchase approval sample00800",
+        "Fixture purchase approval sample00700",
+        "Fixture purchase approval sample00600",
+        "Fixture purchase approval sample00500",
+        "Fixture purchase approval sample00400",
+        "Fixture purchase approval sample00300",
+        "Fixture purchase approval sample00200",
+        "Fixture purchase approval sample00100",
+        "Fixture purchase approval sample00000"
+      ],
+      "startup_delta_ms": 33.516,
+      "startup_with_stats": {
+        "median_ms": 47.904,
+        "p95_ms": 48.626
+      },
+      "storage": {
+        "lexical_index_bytes": 3514368,
+        "sqlite_bytes": 16621568
+      },
+      "topic_search": {
+        "median_ms": 1.124,
+        "p95_ms": 1.159,
+        "python_peak_median_bytes": 416460,
+        "python_peak_range_bytes": [
+          416460,
+          416460
+        ]
+      }
+    },
+    {
+      "active": 10000,
+      "authorized_scope": {
+        "median_ms": 4.476,
+        "p95_ms": 4.71,
+        "python_peak_median_bytes": 839882,
+        "python_peak_range_bytes": [
+          839882,
+          839882
+        ]
+      },
+      "backend": "fts5",
+      "batched_fixture_lifecycle_ms": 4674.782,
+      "conflict_detection": {
+        "median_ms": 0.183,
+        "p95_ms": 0.209,
+        "python_peak_median_bytes": 29479,
+        "python_peak_range_bytes": [
+          29479,
+          29479
+        ]
+      },
+      "context_units": {
+        "memory": 493,
+        "with_recall": 8712,
+        "without_recall": 8219
+      },
+      "context_with_recall": {
+        "median_ms": 58.103,
+        "p95_ms": 62.231,
+        "python_peak_median_bytes": 3028588,
+        "python_peak_range_bytes": [
+          3028588,
+          3028588
+        ]
+      },
+      "context_without_recall": {
+        "median_ms": 51.809,
+        "p95_ms": 53.932,
+        "python_peak_median_bytes": 2664036,
+        "python_peak_range_bytes": [
+          2664036,
+          2664036
+        ]
+      },
+      "denied_scope": {
+        "median_ms": 0.223,
+        "p95_ms": 0.237,
+        "python_peak_median_bytes": 10419,
+        "python_peak_range_bytes": [
+          10419,
+          10419
+        ]
+      },
+      "duplicate": {
+        "median_ms": 0.352,
+        "p95_ms": 0.804,
+        "python_peak_median_bytes": 404509,
+        "python_peak_range_bytes": [
+          404509,
+          404509
+        ]
+      },
+      "exact_search": {
+        "median_ms": 7.706,
+        "p95_ms": 9.18,
+        "python_peak_median_bytes": 416689,
+        "python_peak_range_bytes": [
+          416689,
+          416689
+        ]
+      },
+      "initialize_ms": 0.742,
+      "insert_ms": 2871.213,
+      "insert_records_per_second": 3482.85,
+      "interpreter": {
+        "median_ms": 14.705,
+        "p95_ms": 18.581
+      },
+      "rebuild_ms": 1380.156,
+      "scope_hits": {
+        "authorized": 100,
+        "denied": 0
+      },
+      "selected_titles": [
+        "Fixture purchase approval sample09900",
+        "Fixture purchase approval sample09800",
+        "Fixture purchase approval sample09700",
+        "Fixture purchase approval sample09600",
+        "Fixture purchase approval sample09500",
+        "Fixture purchase approval sample09400",
+        "Fixture purchase approval sample09300",
+        "Fixture purchase approval sample09200",
+        "Fixture purchase approval sample09100",
+        "Fixture purchase approval sample09000"
+      ],
+      "startup_delta_ms": 34.555,
+      "startup_with_stats": {
+        "median_ms": 49.26,
+        "p95_ms": 50.732
+      },
+      "storage": {
+        "lexical_index_bytes": 44867584,
+        "sqlite_bytes": 175636480
+      },
+      "topic_search": {
+        "median_ms": 12.506,
+        "p95_ms": 13.122,
+        "python_peak_median_bytes": 901061,
+        "python_peak_range_bytes": [
+          901061,
+          901061
+        ]
+      }
+    },
+    {
+      "active": 10000,
+      "authorized_scope": {
+        "median_ms": 4.307,
+        "p95_ms": 4.494,
+        "python_peak_median_bytes": 839910,
+        "python_peak_range_bytes": [
+          839910,
+          839910
+        ]
+      },
+      "backend": "fallback",
+      "batched_fixture_lifecycle_ms": 4565.251,
+      "conflict_detection": {
+        "median_ms": 0.178,
+        "p95_ms": 0.205,
+        "python_peak_median_bytes": 29479,
+        "python_peak_range_bytes": [
+          29479,
+          29479
+        ]
+      },
+      "context_units": {
+        "memory": 493,
+        "with_recall": 8712,
+        "without_recall": 8219
+      },
+      "context_with_recall": {
+        "median_ms": 57.427,
+        "p95_ms": 58.895,
+        "python_peak_median_bytes": 3029921,
+        "python_peak_range_bytes": [
+          3029921,
+          3029921
+        ]
+      },
+      "context_without_recall": {
+        "median_ms": 51.54,
+        "p95_ms": 54.044,
+        "python_peak_median_bytes": 2664941,
+        "python_peak_range_bytes": [
+          2664941,
+          2664941
+        ]
+      },
+      "denied_scope": {
+        "median_ms": 0.21,
+        "p95_ms": 0.221,
+        "python_peak_median_bytes": 9892,
+        "python_peak_range_bytes": [
+          9892,
+          9892
+        ]
+      },
+      "duplicate": {
+        "median_ms": 0.339,
+        "p95_ms": 0.775,
+        "python_peak_median_bytes": 404509,
+        "python_peak_range_bytes": [
+          404509,
+          404509
+        ]
+      },
+      "exact_search": {
+        "median_ms": 5.884,
+        "p95_ms": 6.186,
+        "python_peak_median_bytes": 416368,
+        "python_peak_range_bytes": [
+          416368,
+          416368
+        ]
+      },
+      "initialize_ms": 0.687,
+      "insert_ms": 2752.948,
+      "insert_records_per_second": 3632.47,
+      "interpreter": {
+        "median_ms": 14.588,
+        "p95_ms": 19.573
+      },
+      "rebuild_ms": 1231.078,
+      "scope_hits": {
+        "authorized": 100,
+        "denied": 0
+      },
+      "selected_titles": [
+        "Fixture purchase approval sample09900",
+        "Fixture purchase approval sample09800",
+        "Fixture purchase approval sample09700",
+        "Fixture purchase approval sample09600",
+        "Fixture purchase approval sample09500",
+        "Fixture purchase approval sample09400",
+        "Fixture purchase approval sample09300",
+        "Fixture purchase approval sample09200",
+        "Fixture purchase approval sample09100",
+        "Fixture purchase approval sample09000"
+      ],
+      "startup_delta_ms": 34.597,
+      "startup_with_stats": {
+        "median_ms": 49.185,
+        "p95_ms": 51.714
+      },
+      "storage": {
+        "lexical_index_bytes": 34983936,
+        "sqlite_bytes": 165781504
+      },
+      "topic_search": {
+        "median_ms": 10.555,
+        "p95_ms": 11.013,
+        "python_peak_median_bytes": 900815,
+        "python_peak_range_bytes": [
+          900815,
+          900815
+        ]
+      }
+    }
+  ],
+  "search_scope_conflict_trials": 100,
+  "separate_traced_runs": 1,
+  "setup_and_rebuild_runs": 1,
+  "sqlite": "3.53.4",
+  "target": {
+    "edition": "community",
+    "version": "20.0"
+  }
+}

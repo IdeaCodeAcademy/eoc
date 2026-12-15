@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "agents": [
+    "agent-project/demo-approval-reviewer/agent.yaml"
+  ]
+}

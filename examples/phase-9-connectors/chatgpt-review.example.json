@@ -1,0 +1,10 @@
+{
+  "purpose": "Operator review worksheet only. No server or registration exists.",
+  "name": "EOC reviewed knowledge",
+  "description": "Read approved Odoo engineering references for one assigned project.",
+  "proposed_server_url": "https://eoc.example.invalid/mcp",
+  "proposed_transport": "streamable-http",
+  "authentication_review": "Per-user OAuth with project authorization required before use",
+  "expected_tools": ["eoc_project_status", "eoc_knowledge_search"],
+  "publication": "BLOCKED"
+}

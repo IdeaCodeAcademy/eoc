@@ -1,0 +1,36 @@
+{
+  "id": "multi-company",
+  "name": "Multi-company review",
+  "description": "Review company modeling and scope of company isolation evidence.",
+  "events": [
+    "after_security_edit",
+    "after_design",
+    "before_merge",
+    "before_release"
+  ],
+  "priority": 40,
+  "conditions": {},
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-08",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-FUNC-001"
+  ],
+  "related_gates": [
+    "QG-08"
+  ],
+  "profiles": [
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

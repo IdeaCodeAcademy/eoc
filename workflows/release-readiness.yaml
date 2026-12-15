@@ -1,0 +1,74 @@
+{
+  "id": "release-readiness",
+  "version": "1.0",
+  "title": "Release readiness",
+  "purpose": "Evaluate supplied review, test, approval and rollback evidence without authorizing deployment.",
+  "selection": {
+    "triggers": [
+      "review release readiness",
+      "assess release readiness",
+      "prepare release checklist",
+      "release readiness"
+    ],
+    "tasks": [
+      "release"
+    ],
+    "agents": [
+      "odoo-release-manager"
+    ]
+  },
+  "stages": [
+    {
+      "id": "release-readiness",
+      "title": "Assess acceptance evidence and unresolved release blockers",
+      "type": "agent",
+      "agent": "odoo-release-manager",
+      "depends_on": [],
+      "required_outputs": [
+        "release_readiness"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "readiness-checkpoint",
+      "title": "Acknowledge the readiness assessment without authorizing deployment",
+      "type": "approval",
+      "action": "acknowledge-readiness-assessment",
+      "depends_on": [
+        "release-readiness"
+      ],
+      "required_outputs": [],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "readiness-checkpoint"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

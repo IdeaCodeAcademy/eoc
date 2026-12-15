@@ -1,0 +1,281 @@
+{
+  "scope": "Static declaration comparison. No user permissions or addon installation were exercised in this check.",
+  "current": {
+    "edition": "community",
+    "version": "20.0",
+    "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "path": "addons/purchase/security/ir.access.csv",
+    "sha256": "4e2ec7ac5cd0326e20259e13726a5896e15ab4e3937aff2fd07cf012c6a4a12c",
+    "header": [
+      "id",
+      "name",
+      "model_id",
+      "group_id/id",
+      "operation",
+      "domain"
+    ],
+    "rows_compared": 35,
+    "parser_diagnostics": []
+  },
+  "legacy": {
+    "edition": "community",
+    "version": "19.0",
+    "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+    "path": "addons/purchase/security/ir.model.access.csv",
+    "sha256": "9ca7087ca7c8f298d53d671f79459ddb426dac6175d3826feef09cea4789a758",
+    "header": [
+      "id",
+      "name",
+      "model_id:id",
+      "group_id:id",
+      "perm_read",
+      "perm_write",
+      "perm_create",
+      "perm_unlink"
+    ],
+    "rows_compared": 35,
+    "parser_diagnostics": []
+  },
+  "index_counts": {
+    "by_kind": {
+      "access": 690,
+      "action": 663,
+      "asset": 282,
+      "class": 1179,
+      "component": 217,
+      "constraint": 316,
+      "decorator": 4127,
+      "field": 5026,
+      "group": 80,
+      "js_module": 637,
+      "menu": 278,
+      "method": 8391,
+      "model": 549,
+      "module": 11,
+      "patch": 55,
+      "registry": 317,
+      "service": 3,
+      "template": 577,
+      "test": 5038,
+      "view": 979,
+      "xmlid": 2131
+    },
+    "diagnostics": 34,
+    "entities": 31546,
+    "files": 2315,
+    "modules": 11,
+    "sources": 1
+  },
+  "index_status": "CURRENT",
+  "selected_index_rows": [
+    {
+      "declaration_name": "Purchase Order multi-company",
+      "domain": {
+        "clauses": [
+          {
+            "field": "company_id",
+            "operator": "in"
+          }
+        ],
+        "company_variables": [
+          "company_ids"
+        ],
+        "kind": "declaration"
+      },
+      "evidence": {
+        "confidence": "static-declaration",
+        "dirty": false,
+        "fingerprint": "4e2ec7ac5cd0326e20259e13726a5896e15ab4e3937aff2fd07cf012c6a4a12c",
+        "freshness": "CURRENT",
+        "line_end": 6,
+        "line_start": 6,
+        "module": "purchase",
+        "origin": "community",
+        "parser": "security-csv",
+        "path": "addons/purchase/security/ir.access.csv",
+        "project": "727973ad414d06b2bf8dd7d061cbca925402acadcdc79618435c749fa5cf6b7b",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "source": "community",
+        "symbol": "purchase.purchase_order_comp_rule"
+      },
+      "groups": [],
+      "kind": "access",
+      "model": "purchase.order",
+      "model_binding": "declared",
+      "module": "purchase",
+      "name": "purchase.purchase_order_comp_rule",
+      "operation": "crud",
+      "operations": [
+        "read",
+        "write",
+        "create",
+        "unlink"
+      ],
+      "permissions": {
+        "create": true,
+        "read": true,
+        "unlink": true,
+        "write": true
+      },
+      "record_model": "ir.access",
+      "restriction": true,
+      "source": "community",
+      "unresolved_refs": [],
+      "xml_id": "purchase.purchase_order_comp_rule"
+    },
+    {
+      "declaration_name": "Purchase User Purchase Orders",
+      "evidence": {
+        "confidence": "static-declaration",
+        "dirty": false,
+        "fingerprint": "4e2ec7ac5cd0326e20259e13726a5896e15ab4e3937aff2fd07cf012c6a4a12c",
+        "freshness": "CURRENT",
+        "line_end": 2,
+        "line_start": 2,
+        "module": "purchase",
+        "origin": "community",
+        "parser": "security-csv",
+        "path": "addons/purchase/security/ir.access.csv",
+        "project": "727973ad414d06b2bf8dd7d061cbca925402acadcdc79618435c749fa5cf6b7b",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "source": "community",
+        "symbol": "purchase.purchase_order_user_rule"
+      },
+      "groups": [
+        "purchase.group_purchase_user"
+      ],
+      "kind": "access",
+      "model": "purchase.order",
+      "model_binding": "declared",
+      "module": "purchase",
+      "name": "purchase.purchase_order_user_rule",
+      "operation": "crud",
+      "operations": [
+        "read",
+        "write",
+        "create",
+        "unlink"
+      ],
+      "permissions": {
+        "create": true,
+        "read": true,
+        "unlink": true,
+        "write": true
+      },
+      "record_model": "ir.access",
+      "restriction": false,
+      "source": "community",
+      "unresolved_refs": [],
+      "xml_id": "purchase.purchase_order_user_rule"
+    },
+    {
+      "declaration_name": "Purchase Order Line multi-company",
+      "domain": {
+        "clauses": [
+          {
+            "field": "company_id",
+            "operator": "in"
+          }
+        ],
+        "company_variables": [
+          "company_ids"
+        ],
+        "kind": "declaration"
+      },
+      "evidence": {
+        "confidence": "static-declaration",
+        "dirty": false,
+        "fingerprint": "4e2ec7ac5cd0326e20259e13726a5896e15ab4e3937aff2fd07cf012c6a4a12c",
+        "freshness": "CURRENT",
+        "line_end": 11,
+        "line_start": 11,
+        "module": "purchase",
+        "origin": "community",
+        "parser": "security-csv",
+        "path": "addons/purchase/security/ir.access.csv",
+        "project": "727973ad414d06b2bf8dd7d061cbca925402acadcdc79618435c749fa5cf6b7b",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "source": "community",
+        "symbol": "purchase.purchase_order_line_comp_rule"
+      },
+      "groups": [],
+      "kind": "access",
+      "model": "purchase.order.line",
+      "model_binding": "declared",
+      "module": "purchase",
+      "name": "purchase.purchase_order_line_comp_rule",
+      "operation": "crud",
+      "operations": [
+        "read",
+        "write",
+        "create",
+        "unlink"
+      ],
+      "permissions": {
+        "create": true,
+        "read": true,
+        "unlink": true,
+        "write": true
+      },
+      "record_model": "ir.access",
+      "restriction": true,
+      "source": "community",
+      "unresolved_refs": [],
+      "xml_id": "purchase.purchase_order_line_comp_rule"
+    },
+    {
+      "declaration_name": "Purchase Order Lines",
+      "domain": {
+        "clauses": [
+          {
+            "field": "order_id",
+            "operator": "access"
+          }
+        ],
+        "kind": "declaration"
+      },
+      "evidence": {
+        "confidence": "static-declaration",
+        "dirty": false,
+        "fingerprint": "4e2ec7ac5cd0326e20259e13726a5896e15ab4e3937aff2fd07cf012c6a4a12c",
+        "freshness": "CURRENT",
+        "line_end": 10,
+        "line_start": 10,
+        "module": "purchase",
+        "origin": "community",
+        "parser": "security-csv",
+        "path": "addons/purchase/security/ir.access.csv",
+        "project": "727973ad414d06b2bf8dd7d061cbca925402acadcdc79618435c749fa5cf6b7b",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "source": "community",
+        "symbol": "purchase.purchase_order_line_rule"
+      },
+      "groups": [
+        "base.group_portal"
+      ],
+      "kind": "access",
+      "model": "purchase.order.line",
+      "model_binding": "declared",
+      "module": "purchase",
+      "name": "purchase.purchase_order_line_rule",
+      "operation": "r",
+      "operations": [
+        "read"
+      ],
+      "permissions": {
+        "create": false,
+        "read": true,
+        "unlink": false,
+        "write": false
+      },
+      "record_model": "ir.access",
+      "restriction": false,
+      "source": "community",
+      "unresolved_refs": [],
+      "xml_id": "purchase.purchase_order_line_rule"
+    }
+  ],
+  "unresolved_group_declarations": [],
+  "effective_permissions": "UNKNOWN",
+  "runtime_verified": false
+}

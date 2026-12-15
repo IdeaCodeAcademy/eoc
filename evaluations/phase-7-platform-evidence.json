@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "host": "codex-cli 0.166.0",
+  "surface": "isolated local app-server hooks/list",
+  "discovery": "PASS",
+  "events": [
+    {
+      "eventName": "sessionStart",
+      "source": "project",
+      "enabled": true,
+      "trustStatus": "untrusted",
+      "timeoutSec": 15
+    },
+    {
+      "eventName": "sessionEnd",
+      "source": "project",
+      "enabled": true,
+      "trustStatus": "untrusted",
+      "timeoutSec": 3
+    },
+    {
+      "eventName": "stop",
+      "source": "project",
+      "enabled": true,
+      "trustStatus": "untrusted",
+      "timeoutSec": 15
+    }
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "native_trusted_firing": "NOT RUN",
+  "callback_protocol": "PASS",
+  "callback_test": "test_phase7_platform.CodexHookEnvelopeTests.test_generated_codex_callback_records_only_supported_events"
+}

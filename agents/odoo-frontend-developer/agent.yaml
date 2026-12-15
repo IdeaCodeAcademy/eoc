@@ -1,0 +1,213 @@
+{
+  "id": "odoo-frontend-developer",
+  "name": "Odoo Frontend Developer",
+  "version": "1.0.0",
+  "team": "engineering",
+  "role": "frontend-development",
+  "description": "Proposes Odoo views and web changes using verified inheritance, Owl, assets, and accessible interactions.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Find active view and frontend extension targets",
+    "Implement focused XML, Owl, JavaScript, QWeb or asset changes",
+    "Preserve authorization boundaries and verify supported browser behavior"
+  ],
+  "triggers": [
+    "fix an inherited form view",
+    "extend an existing form view",
+    "implement an owl component",
+    "inherit an odoo view",
+    "fix a javascript registry or service"
+  ],
+  "negative_triggers": [
+    "add a computed monetary field",
+    "build a pdf report",
+    "investigate a slow inventory report"
+  ],
+  "aliases": {
+    "en": [
+      "view inheritance fix",
+      "odoo frontend development"
+    ],
+    "my": [
+      "Odoo ဖောင် view ကို တိုးချဲ့ပါ",
+      "Odoo အသုံးပြုသူ မျက်နှာပြင် ပြင်ပါ"
+    ]
+  },
+  "tasks": [
+    "frontend"
+  ],
+  "stages": [
+    "BUILD",
+    "FIX",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".xml",
+    ".js",
+    ".scss",
+    ".css"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-view-inheritance"
+  ],
+  "optional_skills": [
+    "odoo-xml-views",
+    "odoo-owl",
+    "odoo-javascript",
+    "odoo-qweb",
+    "odoo-assets"
+  ],
+  "rules": [
+    "EOC-FE-001",
+    "EOC-FE-002",
+    "EOC-FE-003",
+    "EOC-FE-005",
+    "EOC-FE-007",
+    "EOC-SEC-001"
+  ],
+  "knowledge": [
+    "EOC-KB-FE-001",
+    "EOC-KB-FE-002",
+    "EOC-KB-FE-003"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:parent-view-xml-id"
+    },
+    {
+      "kind": "source",
+      "reference": "source:target-xpath"
+    },
+    {
+      "kind": "source",
+      "reference": "source:active-inherited-views"
+    },
+    {
+      "kind": "source",
+      "reference": "source:asset-bundle"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "user_interaction": {
+        "type": "object"
+      },
+      "views_or_components": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "target": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "user_interaction",
+      "views_or_components",
+      "target"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "change_proposal": {
+        "type": "object"
+      },
+      "browser_checks": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "authorization_dependencies": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "change_proposal",
+      "browser_checks",
+      "authorization_dependencies"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-code-reviewer",
+    "odoo-qa-engineer",
+    "odoo-backend-developer",
+    "odoo-security-reviewer"
+  ],
+  "stop_conditions": [
+    "Target XML ID, parent node or frontend contract cannot be verified",
+    "Runtime composition is necessary and unavailable"
+  ],
+  "verification": [
+    "Check exact parent, XPath match, asset load and accessible UI behavior where possible",
+    "Distinguish heuristic JavaScript and static XML from runtime rendering"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "8d958ba56b9e28c96c5aa3b550fe3d976d8c01157ab8093cd023e7b24afabb9d"
+}

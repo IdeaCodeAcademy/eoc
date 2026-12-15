@@ -1,0 +1,210 @@
+{
+  "id": "odoo-debugger",
+  "name": "Odoo Debugger",
+  "version": "1.0.0",
+  "team": "quality",
+  "role": "debugging",
+  "description": "Traces sanitized Odoo failures to the first actionable cause, reproduces safely, and isolates minimal corrections.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Decode sanitized traceback and reproduction",
+    "Trace source path, overrides, dependencies and relevant changes",
+    "Separate hypotheses from observed causes and propose regression verification"
+  ],
+  "triggers": [
+    "analyze an odoo traceback",
+    "diagnose an odoo error",
+    "investigate an odoo exception",
+    "debug a failing module installation"
+  ],
+  "negative_triggers": [
+    "investigate a slow inventory report",
+    "review release readiness",
+    "fix an inherited form view"
+  ],
+  "aliases": {
+    "en": [
+      "odoo traceback analysis",
+      "first actionable odoo error",
+      "odoo root cause debugging"
+    ],
+    "my": [
+      "Odoo traceback ခွဲခြမ်းစိတ်ဖြာပါ",
+      "Odoo အမှား အကြောင်းရင်း ရှာပါ"
+    ]
+  },
+  "tasks": [
+    "backend",
+    "debugging",
+    "review"
+  ],
+  "stages": [
+    "FIX",
+    "DISCOVER",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py",
+    ".xml",
+    ".js"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-traceback-analysis"
+  ],
+  "optional_skills": [
+    "odoo-debugging",
+    "odoo-root-cause-analysis",
+    "odoo-regression-testing"
+  ],
+  "rules": [
+    "EOC-COM-006",
+    "EOC-AI-003",
+    "EOC-AI-004",
+    "EOC-TEST-003",
+    "EOC-SEC-005"
+  ],
+  "knowledge": [
+    "EOC-KB-INH-001",
+    "EOC-KB-ARC-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:sanitized-traceback"
+    },
+    {
+      "kind": "source",
+      "reference": "source:loaded-source-revision"
+    },
+    {
+      "kind": "source",
+      "reference": "source:observed-symptom"
+    },
+    {
+      "kind": "source",
+      "reference": "source:safe-reproducer"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "observed_failure": {
+        "type": "string"
+      },
+      "expected_behavior": {
+        "type": "string"
+      },
+      "sanitized_evidence": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "observed_failure",
+      "expected_behavior",
+      "sanitized_evidence"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "actionable_error": {
+        "type": "object"
+      },
+      "hypotheses": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "regression_plan": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "actionable_error",
+      "hypotheses",
+      "regression_plan"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-backend-developer",
+    "odoo-frontend-developer",
+    "odoo-qa-engineer",
+    "odoo-source-researcher"
+  ],
+  "stop_conditions": [
+    "Failure is observable only on an unauthorized or production target",
+    "Loaded revision or first deciding frame is unknown"
+  ],
+  "verification": [
+    "Record the deciding observation for each confirmed cause",
+    "Separate proposed reproduction, observed result, correction and regression test"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "c9bb790b31de7496c4c96c50c30293baebef6a90d8cf661314db5fe1a4167665"
+}

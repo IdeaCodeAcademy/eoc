@@ -1,0 +1,69 @@
+{
+  "browser_container_removed": true,
+  "chrome_checks": {
+    "browser": "Google Chrome Headless",
+    "checks": {
+      "active": {
+        "reference": "EocUi95725b4c4c-ref-A",
+        "state": "active",
+        "visible_lifecycle_buttons": [
+          "Retire"
+        ]
+      },
+      "authorized_menu": true,
+      "draft": {
+        "reference": "EocUi95725b4c4c-ref-D",
+        "state": "draft",
+        "visible_lifecycle_buttons": [
+          "Activate"
+        ]
+      },
+      "retired": {
+        "reference": "EocUi95725b4c4c-ref-R",
+        "state": "retired",
+        "visible_lifecycle_buttons": []
+      },
+      "search_by_name": true,
+      "search_by_reference": true,
+      "unassigned_menu_hidden": {
+        "inMenuBootstrap": false,
+        "loaded": true,
+        "visible": false
+      }
+    },
+    "database": "eoc_p61f_asset_hvvhdi_cc82dac6af54",
+    "isolated_profiles": true,
+    "login_ui_tested": false,
+    "loopback_host_port": 63850,
+    "session_setup": "authenticated synthetic session using the pinned Odoo JSON-RPC route",
+    "status": "PASS"
+  },
+  "compose_project": "eoc_p61f_native_hvvhdi",
+  "container_published_ports": [],
+  "database": "eoc_p61f_asset_hvvhdi_cc82dac6af54",
+  "loopback_relay_closed": true,
+  "main_qa_had_no_host_ports": true,
+  "module_sha256": "bca1d628f7fc4199849daceb1e15aae8d676479011862876dd24a73676536d1c",
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "status": "PASS",
+  "synthetic_assets": {
+    "active": {
+      "id": 45,
+      "name": "EocUi95725b4c4c name-A",
+      "reference": "EocUi95725b4c4c-ref-A"
+    },
+    "draft": {
+      "id": 44,
+      "name": "EocUi95725b4c4c name-D",
+      "reference": "EocUi95725b4c4c-ref-D"
+    },
+    "retired": {
+      "id": 46,
+      "name": "EocUi95725b4c4c name-R",
+      "reference": "EocUi95725b4c4c-ref-R"
+    }
+  },
+  "transport": "temporary host loopback TCP relay over docker exec to container loopback",
+  "verified_port_bind": "127.0.0.1:63850",
+  "workspace_native_module_writes": false
+}

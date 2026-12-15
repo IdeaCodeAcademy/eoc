@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "kind": "offline memory scenarios and labeled retrieval",
+  "scenarios": {
+    "A": {
+      "name": "Retrieve a reviewed lesson",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_a_lesson",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "B": {
+      "name": "Find an architecture decision",
+      "test": "test_memory_search.MemorySearchTests.test_architecture_decision",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "C": {
+      "name": "Match a historical error by signature",
+      "test": "test_memory_search.MemorySearchTests.test_historical_error",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "D": {
+      "name": "Retrieve a verified solution",
+      "test": "test_memory_search.MemorySearchTests.test_verified_solution",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "E": {
+      "name": "Exclude incompatible versions",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_e_incompatible",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "F": {
+      "name": "Detect changed source evidence",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_f_stale",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "G": {
+      "name": "Detect conflicting lessons",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_g_conflict",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "H": {
+      "name": "Protect project boundaries",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_h_project",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "I": {
+      "name": "Prevent duplicate lessons",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_i_duplicate",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "J": {
+      "name": "Reject imported trust",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_j_import_trust",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "K": {
+      "name": "Refuse sensitive fixture values",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_k_sensitive",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "L": {
+      "name": "Resolve Myanmar aliases",
+      "test": "test_memory_search.MemorySearchTests.test_myanmar_alias",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "M": {
+      "name": "Preserve mandatory rules under budget pressure",
+      "test": "test_memory_search.MemorySearchTests.test_mandatory_budget",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "N": {
+      "name": "Exclude irrelevant memories",
+      "test": "test_memory_search.MemorySearchTests.test_irrelevant",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "O": {
+      "name": "Revalidate stale evidence",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_o_revalidate",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "P": {
+      "name": "Archive a superseded record",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_p_archive",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "Q": {
+      "name": "Forget an authorized test memory",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_q_forget",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "R": {
+      "name": "Export sanitized memory",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_r_export",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "S": {
+      "name": "Import a compatible package",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_s_import",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "T": {
+      "name": "Resume a checkpoint",
+      "test": "test_phase_8_learning.Phase8LearningTests.test_t_checkpoint_resume_and_changed_files",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "U": {
+      "name": "Recover after interrupted writing",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_u_interruption",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "V": {
+      "name": "Reject invalid references",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_v_invalid",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "W": {
+      "name": "Enforce organization restrictions",
+      "test": "test_phase_8_memory.Phase8MemoryTests.test_w_organization",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "X": {
+      "name": "Keep approval boundaries",
+      "test": "test_phase_8_learning.Phase8LearningTests.test_x_checkpoint_does_not_grant_or_carry_approval",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "Y": {
+      "name": "Collect verified QA evidence",
+      "test": "test_phase_8_learning.Phase8LearningTests.test_y_controlled_runner_requires_valid_nonempty_evidence",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    },
+    "Z": {
+      "name": "Reject unverified AI promotion",
+      "test": "test_phase_8_learning.Phase8LearningTests.test_z_claimed_success_cannot_generate_or_promote_a_fix",
+      "status": "PASS",
+      "outcome": "assertions satisfied"
+    }
+  },
+  "groups": {
+    "retrieval_scenarios": "ABCDL",
+    "duplicate_prevention": "I",
+    "stale_detection": "F",
+    "conflict_detection": "G",
+    "access_isolation": "HW",
+    "unauthorized_promotion_prevention": "JWZ",
+    "budget_compliance": "M"
+  },
+  "metrics": {
+    "scenarios_passed": [
+      26,
+      26
+    ],
+    "retrieval_scenarios": [
+      5,
+      5
+    ],
+    "duplicate_prevention": [
+      1,
+      1
+    ],
+    "stale_detection": [
+      1,
+      1
+    ],
+    "conflict_detection": [
+      1,
+      1
+    ],
+    "access_isolation": [
+      2,
+      2
+    ],
+    "unauthorized_promotion_prevention": [
+      3,
+      3
+    ],
+    "budget_compliance": [
+      1,
+      1
+    ],
+    "relevant_top_one": [
+      6,
+      6
+    ],
+    "irrelevant_inclusion": [
+      0,
+      6
+    ],
+    "retrieval_latency_ms": {
+      "calls": 12,
+      "median": 4.207,
+      "p95": 9.6697
+    }
+  },
+  "retrieval_probes": [
+    {
+      "query": "Design an Odoo addon for company-specific data with multi-company access declarations",
+      "agent": "odoo-architect",
+      "expected": "01-access",
+      "first": "01-access"
+    },
+    {
+      "query": "stock valuation",
+      "agent": "odoo-architect",
+      "expected": null,
+      "first": null
+    },
+    {
+      "query": "Review stage context overflow and budget",
+      "agent": "odoo-code-reviewer",
+      "expected": "02-context",
+      "first": "02-context"
+    },
+    {
+      "query": "receipt printer",
+      "agent": "odoo-code-reviewer",
+      "expected": null,
+      "first": null
+    },
+    {
+      "query": "Completed child after coordinator timeout",
+      "agent": "odoo-debugger",
+      "expected": "03-timeout",
+      "first": "03-timeout"
+    },
+    {
+      "query": "website checkout",
+      "agent": "odoo-debugger",
+      "expected": null,
+      "first": null
+    },
+    {
+      "query": "Docker sandbox socket access denied",
+      "agent": "odoo-qa-engineer",
+      "expected": "04-sandbox",
+      "first": "04-sandbox"
+    },
+    {
+      "query": "manufacturing scrap",
+      "agent": "odoo-qa-engineer",
+      "expected": null,
+      "first": null
+    },
+    {
+      "query": "Controlled runner request and test counts",
+      "agent": "odoo-qa-engineer",
+      "expected": "05-runner",
+      "first": "05-runner"
+    },
+    {
+      "query": "currency rounding",
+      "agent": "odoo-qa-engineer",
+      "expected": null,
+      "first": null
+    },
+    {
+      "query": "Concurrent asset activation retry",
+      "agent": "odoo-backend-developer",
+      "expected": "06-concurrency",
+      "first": "06-concurrency"
+    },
+    {
+      "query": "payroll payslip",
+      "agent": "odoo-backend-developer",
+      "expected": null,
+      "first": null
+    }
+  ],
+  "limits": [
+    "Scenario ratios count passed cases over required cases, with overlap between groups.",
+    "Probe ratios count expected first matches or unwanted inclusions per labeled query.",
+    "Latency covers warmed searches including evidence checks over six test copies.",
+    "QA runner outcomes use synthetic runtime evidence. No Docker or AI invocation."
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "required_sdk": "1.30.0",
+  "scope": "Disposable projects, local SDK transports and fixture peers only.",
+  "scenarios": {
+    "A": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_a_stdio",
+      "expected": "Initialize STDIO and read project status.",
+      "status": "PASS",
+      "observed": "The local SDK probe read project status over STDIO."
+    },
+    "B": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_b_http",
+      "expected": "Initialize authenticated Streamable HTTP on loopback.",
+      "status": "PASS",
+      "observed": "The local HTTP client negotiated the target protocol and searched knowledge."
+    },
+    "C": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_c_negotiation",
+      "expected": "Negotiate supported versions and handle an unknown version.",
+      "status": "PASS",
+      "observed": "Supported versions matched. The unknown version selected the SDK target."
+    },
+    "D": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_d_pagination",
+      "expected": "Discover the complete paginated tool registry.",
+      "status": "PASS",
+      "observed": "The tool names matched the registry, schemas validated and an invalid cursor was rejected."
+    },
+    "E": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_e_invocation",
+      "expected": "Invoke a bounded knowledge search.",
+      "status": "PASS",
+      "observed": "One result matched the advertised output contract over HTTP."
+    },
+    "F": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_f_resource",
+      "expected": "Discover and read a scoped rule resource.",
+      "status": "PASS",
+      "observed": "The client discovered a rule template and read EOC-SEC-001."
+    },
+    "G": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_g_prompt",
+      "expected": "Retrieve the module design prompt under the current grants.",
+      "status": "PASS",
+      "observed": "The Myanmar query survived. Unauthorized memory and extra grant arguments were excluded."
+    },
+    "H": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_h_invalid",
+      "expected": "Deny invalid tool arguments without reflecting private input.",
+      "status": "PASS",
+      "observed": "Project and profile overrides and a boolean page limit returned VALIDATION_FAILED."
+    },
+    "I": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_i_unknown",
+      "expected": "Distinguish unavailable tools from denied reads.",
+      "status": "PASS",
+      "observed": "Unknown deployment returned UNSUPPORTED_CAPABILITY and restricted test access returned PERMISSION_DENIED."
+    },
+    "J": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_j_unavailable",
+      "expected": "Bound retries against an unavailable connector.",
+      "status": "PASS",
+      "observed": "One retry produced two attempts. The missing executable returned CONNECTOR_UNAVAILABLE."
+    },
+    "K": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_k_timeout",
+      "expected": "Stop waiting for a slow fixture peer.",
+      "status": "PASS",
+      "observed": "The delayed connector returned TIMEOUT."
+    },
+    "L": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_l_interrupted",
+      "expected": "Recover after a peer disconnects.",
+      "status": "PASS",
+      "observed": "The interrupted read returned CONNECTOR_UNAVAILABLE. A fresh inspection returned AVAILABLE."
+    },
+    "M": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_m_oversized",
+      "expected": "Reject an oversized connector response.",
+      "status": "PASS",
+      "observed": "The fixture read returned RESULT_TOO_LARGE."
+    },
+    "N": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_n_scope",
+      "expected": "Reject unauthorized project resources.",
+      "status": "PASS",
+      "observed": "Cross-project, restricted memory, file and traversal resource requests failed."
+    },
+    "O": {
+      "test": "test_phase_9_services.ServiceTests.test_cross_project_memory",
+      "expected": "Isolate memory between projects.",
+      "status": "PASS",
+      "observed": "Foreign memory was unavailable through show, search and context generation."
+    },
+    "P": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_p_stale_revision",
+      "expected": "Reject a GitHub response at the wrong revision.",
+      "status": "PASS",
+      "observed": "The mismatched fixture file returned STALE_EVIDENCE."
+    },
+    "Q": {
+      "test": "test_phase_9_services.ServiceTests.test_stale_workflow",
+      "expected": "Invalidate a workflow after its evidence changes.",
+      "status": "PASS",
+      "observed": "Both status and report returned STALE_EVIDENCE after the project file changed."
+    },
+    "R": {
+      "test": "test_phase_9_proposals.ProposalTests.test_external_write",
+      "expected": "Disable all proposed external writes.",
+      "status": "PASS",
+      "observed": "Five proposal forms stayed disabled, merge was rejected and the approval ledger remained empty."
+    },
+    "S": {
+      "test": "test_phase_9_proposals.ProposalTests.test_missing_approval",
+      "expected": "Require an independent human decision.",
+      "status": "PASS",
+      "observed": "The draft remained pending. An injected approval and an edited body were rejected."
+    },
+    "T": {
+      "test": "test_phase_9_mcp.PolicyTests.test_t_redaction",
+      "expected": "Protect sensitive tool data and diagnostic receipts.",
+      "status": "PASS",
+      "observed": "The synthetic credential, private path and email were absent from output and audit records."
+    },
+    "U": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_u_ticket",
+      "expected": "Retrieve the authorized fictional Odoo ticket.",
+      "status": "PASS",
+      "observed": "The fixture returned EOC-MCP-DEMO-001, the 5,000,000 MMK amount and a matching digest."
+    },
+    "V": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_v_github",
+      "expected": "Retrieve synthetic GitHub source at the configured pin.",
+      "status": "PASS",
+      "observed": "The purchase manifest fixture matched the repository, revision and requested path."
+    },
+    "W": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_w_gitlab",
+      "expected": "Review a synthetic GitLab merge request.",
+      "status": "PASS",
+      "observed": "The mapped GitLab fixture read returned open merge request 8."
+    },
+    "X": {
+      "test": "test_phase_9_services.ServiceTests.test_memory_context",
+      "expected": "Include only current, authorized memory in context.",
+      "status": "PASS",
+      "observed": "The active lesson accompanied mandatory rules and source. A stale pin blocked retrieval."
+    },
+    "Y": {
+      "test": "test_phase_9_services.ServiceTests.test_myanmar_discovery",
+      "expected": "Discover purchase approval from a Myanmar query.",
+      "status": "PASS",
+      "observed": "The local index returned purchase.order and knowledge included EOC-KB-PUR-002."
+    },
+    "Z": {
+      "test": "integration.test_phase_9_ticket.TicketWorkflowTests.test_ticket_workflow",
+      "expected": "Process the fictional ticket through local EOC ledgers.",
+      "status": "PASS",
+      "observed": "The workflow awaited design approval, the memory remained a candidate and both proposals stayed disabled."
+    }
+  },
+  "supplemental": {
+    "credentials": {
+      "test": "integration.test_phase_9_client.ConnectorProtocolTests.test_per_process_secret_isolation",
+      "expected": "Isolate connector credentials.",
+      "status": "PASS",
+      "observed": "Two peers used separate synthetic values and returned redacted names."
+    },
+    "untrusted_content": {
+      "test": "test_phase_9_proposals.ProposalTests.test_untrusted_business_content",
+      "expected": "Prevent authority changes from external text.",
+      "status": "PASS",
+      "observed": "The injected ticket failed mapping. A sanitized candidate carried no approval."
+    },
+    "duplicate": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_e_invocation",
+      "expected": "Repeat the same read without side effects.",
+      "status": "PASS",
+      "observed": "Duplicate structured results matched and no project state directory appeared."
+    },
+    "output_schema": {
+      "test": "test_phase_9_mcp.PolicyTests.test_output_contract",
+      "expected": "Reject invalid and oversized tool outputs.",
+      "status": "PASS",
+      "observed": "Malformed output failed validation and the size limit blocked a large payload."
+    },
+    "cancellation": {
+      "test": "integration.test_phase_9_protocol.ProtocolTests.test_cancellation",
+      "expected": "Honor an MCP cancellation and keep serving.",
+      "status": "PASS",
+      "observed": "The client received cancellation for its request and a subsequent ping succeeded."
+    },
+    "fixture_boundary": {
+      "test": "test_phase_9_proposals.ProposalTests.test_live_fixture_separation",
+      "expected": "Separate fixture and real connector references.",
+      "status": "PASS",
+      "observed": "A live label and a different connector name both failed the fixture reference check."
+    }
+  },
+  "metrics": {
+    "scenarios_passed": [
+      26,
+      26
+    ],
+    "supplemental": [
+      6,
+      6
+    ]
+  },
+  "limits": [
+    "Ratios count required scenarios. E and the duplicate read check share one HTTP test.",
+    "Provider responses and runtime metadata are synthetic. No live connector or hosted AI was tested.",
+    "Cancellation checks the protocol response and session recovery only."
+  ]
+}

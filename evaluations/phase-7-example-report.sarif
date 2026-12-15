@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Everything Odoo Code",
+          "rules": [
+            {
+              "id": "QG-03-python-syntax",
+              "name": "python-syntax",
+              "properties": {
+                "gateId": "QG-03"
+              }
+            },
+            {
+              "id": "QG-06-manifest-dependency",
+              "name": "manifest-dependency",
+              "properties": {
+                "gateId": "QG-06"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "QG-03-python-syntax",
+          "level": "error",
+          "message": {
+            "text": "Python compiler rejected selected content."
+          },
+          "properties": {
+            "status": "FAIL",
+            "sourceRevision": null,
+            "contentFingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "validation_demo/__init__.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QG-06-manifest-dependency",
+          "level": "warning",
+          "message": {
+            "text": "Dependency availability is outside the inspected sources."
+          },
+          "properties": {
+            "status": "WARNING",
+            "sourceRevision": null,
+            "contentFingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "validation_demo/__manifest__.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

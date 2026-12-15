@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "type": "regression_case",
+  "title": "Concurrent asset activation under overlapping transactions",
+  "summary": "The initial lifecycle path called an unavailable lock method. After source verification, ordered row locks and refreshed state checks protected the observed asset transition against a competing activation.",
+  "problem": "The first lifecycle test failed with AttributeError before concurrent activation could be verified.",
+  "root_cause": "The initial brief named _lock_for_update(), which was unavailable at the tested revision.",
+  "resolution": "The reviewed implementation checked access, called lock_for_update() in ascending order, refreshed and validated state. Independent PostgreSQL sessions observed one committed activation and a rejected competing activation.",
+  "regression_test": "Use independent transactions and record the contention, final committed state and rejection of a subsequent duplicate activation.",
+  "limitations": "Observed behavior applies to the tested synthetic addon and transaction schedule. Other lock paths, source revisions and retry policies require separate verification.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "modules": ["eoc_demo_asset_register"],
+  "methods": ["lock_for_update"],
+  "rules": ["EOC-DB-003", "EOC-ODO-013"],
+  "knowledge": ["EOC-KB-TX-001", "EOC-KB-BE-001"],
+  "skills": ["odoo-orm", "odoo-business-logic", "odoo-regression-testing"],
+  "agents": ["odoo-backend-developer", "odoo-code-reviewer", "odoo-qa-engineer"],
+  "evidence": [
+    {"origin": "catalog", "path": "docs/phase-6-1-native-completion.md"},
+    {"origin": "catalog", "path": "docs/phase-6-1-final-runtime.md"},
+    {"origin": "catalog", "path": "evaluations/phase-6-1-final-runtime/runtime-report.json"}
+  ]
+}

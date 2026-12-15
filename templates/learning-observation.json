@@ -1,0 +1,12 @@
+{
+  "event": "preference",
+  "memory": {
+    "type": "developer_preference",
+    "title": "Explain delivery results in Burmese",
+    "summary": "Use Burmese for project updates while keeping technical identifiers in English.",
+    "rationale": "The project team confirmed this communication preference.",
+    "versions": ["20.0"],
+    "editions": ["community"],
+    "evidence": [{"origin": "project", "path": "docs/reviewed-team-conventions.md"}]
+  }
+}

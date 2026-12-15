@@ -1,0 +1,157 @@
+{
+  "metrics": {
+    "access_declarations": {
+      "correct": 10,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "inconclusive": 0
+    },
+    "conflicts": [
+      3,
+      3
+    ],
+    "context_units": {
+      "16.0": 7188,
+      "17.0": 7201,
+      "18.0": 7201,
+      "19.0": 7201,
+      "20.0": 7984
+    },
+    "failed_leakage_scenarios": 0,
+    "isolation": [
+      5,
+      5
+    ],
+    "missing_evidence": [
+      4,
+      4
+    ],
+    "projects": 5,
+    "receipt_match": true,
+    "scenarios_passed": [
+      26,
+      26
+    ],
+    "selection": [
+      6,
+      6
+    ],
+    "source_detection": [
+      6,
+      6
+    ],
+    "within_8000": [
+      5,
+      5
+    ]
+  },
+  "runtime": "NOT RUN",
+  "scenarios": {
+    "A": {
+      "status": "PASS",
+      "test": "VersionTests.test_a_source_20"
+    },
+    "B": {
+      "status": "PASS",
+      "test": "VersionTests.test_b_source_19"
+    },
+    "C": {
+      "status": "PASS",
+      "test": "VersionTests.test_c_source_18"
+    },
+    "D": {
+      "status": "PASS",
+      "test": "VersionTests.test_d_source_17"
+    },
+    "E": {
+      "status": "PASS",
+      "test": "VersionTests.test_e_source_16"
+    },
+    "F": {
+      "status": "PASS",
+      "test": "VersionTests.test_f_legacy"
+    },
+    "G": {
+      "status": "PASS",
+      "test": "VersionTests.test_g_unknown"
+    },
+    "H": {
+      "status": "PASS",
+      "test": "VersionTests.test_h_branch_conflict"
+    },
+    "I": {
+      "status": "PASS",
+      "test": "VersionTests.test_i_docker_conflict"
+    },
+    "J": {
+      "status": "PASS",
+      "test": "VersionTests.test_j_enterprise_missing"
+    },
+    "K": {
+      "status": "PASS",
+      "test": "VersionTests.test_k_enterprise_dependency"
+    },
+    "L": {
+      "status": "PASS",
+      "test": "VersionQualityTests.test_l_security_access_matrix"
+    },
+    "M": {
+      "status": "PASS",
+      "test": "VersionQualityTests.test_m_view_conventions_and_action_modes"
+    },
+    "N": {
+      "status": "PASS",
+      "test": "VersionQualityTests.test_n_orm_signatures_and_known_field_declarations"
+    },
+    "O": {
+      "status": "PASS",
+      "test": "SelectionTests.test_unknown_or_incompatible_knowledge_and_stale_references"
+    },
+    "P": {
+      "status": "PASS",
+      "test": "SelectionTests.test_every_selected_body_and_metadata_excludes_native_procedures"
+    },
+    "Q": {
+      "status": "PASS",
+      "test": "IsolationTests.test_q_memory"
+    },
+    "R": {
+      "status": "PASS",
+      "test": "IsolationTests.test_r_indexes"
+    },
+    "S": {
+      "status": "PASS",
+      "test": "IsolationTests.test_s_branch"
+    },
+    "T": {
+      "status": "PASS",
+      "test": "IsolationTests.test_t_revision"
+    },
+    "U": {
+      "status": "PASS",
+      "test": "VersionQualityTests.test_u_unverified_api_claim_and_local_override"
+    },
+    "V": {
+      "status": "PASS",
+      "test": "VersionQualityTests.test_v_gate_and_cache_isolation"
+    },
+    "W": {
+      "status": "PASS",
+      "test": "VersionTests.test_w_addon_only"
+    },
+    "X": {
+      "status": "PASS",
+      "test": "SelectionTests.test_selection_checks_dependencies_and_never_grants_execution"
+    },
+    "Y": {
+      "status": "PASS",
+      "test": "VersionTests.test_y_mcp"
+    },
+    "Z": {
+      "status": "PASS",
+      "test": "VersionTests.test_z_clean_installer"
+    }
+  },
+  "scope": "Fixed synthetic tests. Positive classification denotes an incompatible access declaration.",
+  "status": "PASS"
+}

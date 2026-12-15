@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "connector_scope": "Fictional local STDIO peers only",
+  "initialized": {
+    "name": "odoo",
+    "status": "AVAILABLE",
+    "protocol": "2025-11-25",
+    "operations": [
+      "criteria",
+      "fields",
+      "model",
+      "modules",
+      "project",
+      "server",
+      "stages",
+      "ticket",
+      "version"
+    ],
+    "fixture": true
+  },
+  "references": [
+    {
+      "origin": "external_mcp",
+      "connector": "odoo",
+      "operation": "ticket",
+      "fixture": true,
+      "content_sha256": "fc4645f0eedb0a6c83270719df6eeca8d791b39519dcb303f43d8df458d61038"
+    },
+    {
+      "origin": "external_mcp",
+      "connector": "odoo",
+      "operation": "model",
+      "fixture": true,
+      "content_sha256": "614ce1dc6250a59eb652efaee02f145772e1f89e476a1dc5e47500aaa403d71a"
+    },
+    {
+      "origin": "external_mcp",
+      "connector": "gitlab",
+      "operation": "project",
+      "fixture": true,
+      "content_sha256": "59215a03ec61848ceff0d9ea460410a1592028514eca33ee396ea6b5a255bbc0"
+    }
+  ],
+  "ticket": {
+    "acceptance_criteria": [
+      "Company A requires manager approval for purchase orders of 5,000,000 MMK or more.",
+      "Company B must retain its existing behavior."
+    ],
+    "description": "Company A requires manager approval for purchase orders of 5,000,000 MMK or more. Company B must retain its existing behavior.",
+    "stage": "Analysis",
+    "ticket_id": "EOC-MCP-DEMO-001",
+    "title": "Purchase approval based on company threshold"
+  },
+  "criteria": [
+    {
+      "id": "PO-A-LOW",
+      "text": "Confirm expected buyer behavior below the threshold before acceptance."
+    },
+    {
+      "id": "PO-A-EQ",
+      "text": "Company A orders at exactly 5,000,000 MMK require manager approval."
+    },
+    {
+      "id": "PO-A-HIGH",
+      "text": "Company A orders above 5,000,000 MMK require manager approval."
+    },
+    {
+      "id": "PO-B-KEEP",
+      "text": "Company B retains its existing purchase approval behavior."
+    }
+  ],
+  "discovery": {
+    "kind": "PUBLIC_COMMUNITY_STATIC",
+    "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "index": "CURRENT",
+    "declarations": [
+      {
+        "source": "community",
+        "path": "addons/purchase/models/res_config_settings.py",
+        "symbol": "po_double_validation_amount",
+        "line_start": 14,
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+      },
+      {
+        "source": "community",
+        "path": "addons/purchase/models/purchase_order.py",
+        "symbol": "_approval_allowed",
+        "line_start": 1339,
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+      }
+    ],
+    "inventory": {
+      "files": 2315,
+      "modules": 11,
+      "entities": 31546,
+      "diagnostics": 34
+    }
+  },
+  "runtime_metadata_comparison": {
+    "index": "CURRENT",
+    "source_model": true,
+    "runtime_model": "purchase.order",
+    "runtime_version": "20.0",
+    "static_version": "20.0",
+    "installed": true,
+    "permissions": "UNKNOWN",
+    "company_configuration": "UNKNOWN",
+    "fixture": true,
+    "scope": "Partial metadata only. Absence does not establish removal.",
+    "both": [
+      "amount_total",
+      "company_id",
+      "state"
+    ],
+    "runtime_not_seen_in_source": [],
+    "static_fields_outside_sample": 55
+  },
+  "workflow": {
+    "mode": "MANUAL",
+    "states": {
+      "analyze": "COMPLETED",
+      "discover": "COMPLETED",
+      "gap": "COMPLETED",
+      "impact": "COMPLETED",
+      "design": "COMPLETED",
+      "design-approval": "WAITING_APPROVAL",
+      "implementation": "SKIPPED"
+    },
+    "duplicate_intake_reused": true,
+    "artifacts_verified": 7,
+    "model_invocation": "NOT RUN",
+    "analyst": "odoo-business-analyst",
+    "skill": "odoo-requirement-analysis",
+    "architect": "odoo-architect",
+    "rule_ids": [
+      "EOC-AI-001",
+      "EOC-AI-003",
+      "EOC-AI-004",
+      "EOC-AI-005",
+      "EOC-AI-007",
+      "EOC-ODO-009",
+      "EOC-ODO-013",
+      "EOC-ODO-016",
+      "EOC-SEC-006",
+      "EOC-V20-001",
+      "EOC-ODO-001",
+      "EOC-ODO-002",
+      "EOC-ODO-003",
+      "EOC-ODO-004",
+      "EOC-ODO-005",
+      "EOC-ODO-006",
+      "EOC-ODO-007",
+      "EOC-ODO-008",
+      "EOC-ODO-010",
+      "EOC-ODO-011",
+      "EOC-ODO-012",
+      "EOC-ODO-014",
+      "EOC-ODO-015",
+      "EOC-AI-002",
+      "EOC-AI-006",
+      "EOC-COM-001",
+      "EOC-COM-002",
+      "EOC-COM-003",
+      "EOC-COM-004",
+      "EOC-COM-005",
+      "EOC-COM-006"
+    ],
+    "knowledge_ids": [
+      "EOC-KB-PUR-002",
+      "EOC-KB-PUR-001"
+    ],
+    "source_candidates": 15,
+    "gap": [
+      {
+        "criterion": "PO-A-LOW",
+        "classification": "UNVERIFIED",
+        "matched_references": 2
+      },
+      {
+        "criterion": "PO-A-EQ",
+        "classification": "UNVERIFIED",
+        "matched_references": 2
+      },
+      {
+        "criterion": "PO-A-HIGH",
+        "classification": "UNVERIFIED",
+        "matched_references": 2
+      },
+      {
+        "criterion": "PO-B-KEEP",
+        "classification": "UNVERIFIED",
+        "matched_references": 0
+      }
+    ],
+    "design_units": 10444,
+    "design_memory_units": 212,
+    "historical_lesson": {
+      "title": "Purchase approval at the exact threshold",
+      "summary": "Exercise the equality case for each applicable company in the approved example.",
+      "scope": "project",
+      "freshness": "CURRENT"
+    },
+    "recommendation": "Evaluate standard two-step approval for Company A and leave Company B unchanged. Verify currency, effective rights, current settings and any separation-of-duties rule first.",
+    "source_support": "Pinned standard option identified. Business fit and runtime remain unverified."
+  },
+  "quality": {
+    "QG-01": {
+      "fingerprint": "22f48c699bfed7a18be8b9d3320fd647e0f6e7935e4a5ab2b39ee4dc052dde3d",
+      "observations": [
+        {
+          "check": "source-freshness",
+          "status": "PASS"
+        }
+      ]
+    },
+    "QG-02": {
+      "fingerprint": "9b4c6a8a8ed8b60595ba99f10d63c6d7716b63dbcbd1888c3ebb5bc2b98a044b",
+      "observations": [
+        {
+          "check": "discovery",
+          "status": "WARNING"
+        }
+      ]
+    }
+  },
+  "learning_candidate": {
+    "reference": {
+      "origin": "external_mcp",
+      "connector": "odoo",
+      "operation": "ticket",
+      "fixture": true,
+      "content_sha256": "fc4645f0eedb0a6c83270719df6eeca8d791b39519dcb303f43d8df458d61038"
+    },
+    "id": "mem-e7fe776760b84535944c37947c99d0a7",
+    "status": "CANDIDATE",
+    "duplicate": false
+  },
+  "implementation_proposal": [
+    "Verify Company A's effective purchase policy, currency and user roles before making changes.",
+    "Evaluate two-step approval with a company-currency minimum of 5,000,000 if the currency is MMK.",
+    "Preserve Company B settings. Compare its matched pre-change and post-change cases.",
+    "Reassess any extension only if verified requirements cannot be met by standard behavior."
+  ],
+  "verification_plan": [
+    "Obtain baseline behavior and applicable exchange rate and rounding rules.",
+    "Use ordinary buyers and managers at 4,999,999, 5,000,000 and 5,000,001 MMK.",
+    "Check denied direct approval, manager self-approval and alternate entry points.",
+    "Check Company B alone, both companies selected and switching the active company."
+  ],
+  "proposals": [
+    {
+      "draft": {
+        "schema_version": 1,
+        "classification": "EXTERNAL_WRITE",
+        "execution": "DISABLED",
+        "project_id": "1fabb8fe5458d1e3f7f15d0f952494a9034c9986a480e8ce5c90a3bb96709aa1",
+        "run_id": "run-43d14037216a47bdbbd19b28fd534e58",
+        "stage_id": "design-approval",
+        "connector": "gitlab",
+        "target": "demo/approval",
+        "operation": "draft_merge_request",
+        "changes": {
+          "title": "Draft purchase approval verification plan",
+          "target_branch": "20.0",
+          "source_branch": "proposal/eoc-mcp-demo-001",
+          "summary": "Review boundary cases and Company B baseline. No branch or change exists. Consider a documentation or test change only after design approval."
+        },
+        "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "evidence": [
+          "22f48c699bfed7a18be8b9d3320fd647e0f6e7935e4a5ab2b39ee4dc052dde3d",
+          "59215a03ec61848ceff0d9ea460410a1592028514eca33ee396ea6b5a255bbc0",
+          "614ce1dc6250a59eb652efaee02f145772e1f89e476a1dc5e47500aaa403d71a",
+          "9b4c6a8a8ed8b60595ba99f10d63c6d7716b63dbcbd1888c3ebb5bc2b98a044b",
+          "fc4645f0eedb0a6c83270719df6eeca8d791b39519dcb303f43d8df458d61038"
+        ],
+        "required_approval": "HUMAN",
+        "created_at": "2026-12-15T05:11:33.201258+00:00",
+        "expires_at": "2026-12-15T05:41:33.201258+00:00",
+        "content_sha256": "39bbe8904e3368d442ac7d7c6083ac8234581a14baae8028de6c49f315cde4c0",
+        "binding": {
+          "schema_version": 1,
+          "project_id": "1fabb8fe5458d1e3f7f15d0f952494a9034c9986a480e8ce5c90a3bb96709aa1",
+          "run_id": "run-43d14037216a47bdbbd19b28fd534e58",
+          "stage_id": "design-approval",
+          "action": "external-draft_merge_request",
+          "requirements_hash": "cfe41d3d9e8573b45ce3e796541234d5e2437d49b0a816795fa2e53035cb6545",
+          "plan_hash": "0aa87575a652f3a7c20d8b08b3b819a7d85341f1f68a51ebdfdf187f32bf000b",
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "tree_fingerprint": "sha256:702aafdd41ed22f2dfd9bfd85827bb3f516e8d10c76b763ac52ce6c553280d80",
+          "artifact_hashes": [
+            "sha256:22f48c699bfed7a18be8b9d3320fd647e0f6e7935e4a5ab2b39ee4dc052dde3d",
+            "sha256:59215a03ec61848ceff0d9ea460410a1592028514eca33ee396ea6b5a255bbc0",
+            "sha256:614ce1dc6250a59eb652efaee02f145772e1f89e476a1dc5e47500aaa403d71a",
+            "sha256:9b4c6a8a8ed8b60595ba99f10d63c6d7716b63dbcbd1888c3ebb5bc2b98a044b",
+            "sha256:fc4645f0eedb0a6c83270719df6eeca8d791b39519dcb303f43d8df458d61038"
+          ],
+          "scope": {
+            "proposal_sha256": "39bbe8904e3368d442ac7d7c6083ac8234581a14baae8028de6c49f315cde4c0",
+            "connector": "gitlab",
+            "target": "demo/approval"
+          },
+          "scope_hash": "a1943d4fff3682146711a01bd09e2daf31ef1420526ac7fa01afcd46050c4755",
+          "digest": "3a0afcbb8628ca6e6fcce42ab65d32b906e690651cb3547af26e46889680a91b"
+        }
+      },
+      "assessment": {
+        "approval": "PENDING",
+        "execution": "DISABLED",
+        "allowed": false,
+        "reason": "APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "draft": {
+        "schema_version": 1,
+        "classification": "EXTERNAL_WRITE",
+        "execution": "DISABLED",
+        "project_id": "1fabb8fe5458d1e3f7f15d0f952494a9034c9986a480e8ce5c90a3bb96709aa1",
+        "run_id": "run-43d14037216a47bdbbd19b28fd534e58",
+        "stage_id": "design-approval",
+        "connector": "odoo",
+        "target": "EOC-MCP-DEMO-001",
+        "operation": "ticket_update",
+        "changes": {
+          "status": "Review",
+          "summary": "Evaluate existing company configuration. Confirm manager self-approval, currency treatment and Company B baseline before any action."
+        },
+        "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "evidence": [
+          "22f48c699bfed7a18be8b9d3320fd647e0f6e7935e4a5ab2b39ee4dc052dde3d",
+          "59215a03ec61848ceff0d9ea460410a1592028514eca33ee396ea6b5a255bbc0",
+          "614ce1dc6250a59eb652efaee02f145772e1f89e476a1dc5e47500aaa403d71a",
+          "9b4c6a8a8ed8b60595ba99f10d63c6d7716b63dbcbd1888c3ebb5bc2b98a044b",
+          "fc4645f0eedb0a6c83270719df6eeca8d791b39519dcb303f43d8df458d61038"
+        ],
+        "required_approval": "HUMAN",
+        "created_at": "2026-12-15T05:11:33.202126+00:00",
+        "expires_at": "2026-12-15T05:41:33.202126+00:00",
+        "content_sha256": "cae2949265031cfadb7a195ac70902b1cba953187e478c47d2e1183e79d3d7c0",
+        "binding": {
+          "schema_version": 1,
+          "project_id": "1fabb8fe5458d1e3f7f15d0f952494a9034c9986a480e8ce5c90a3bb96709aa1",
+          "run_id": "run-43d14037216a47bdbbd19b28fd534e58",
+          "stage_id": "design-approval",
+          "action": "external-ticket_update",
+          "requirements_hash": "cfe41d3d9e8573b45ce3e796541234d5e2437d49b0a816795fa2e53035cb6545",
+          "plan_hash": "0aa87575a652f3a7c20d8b08b3b819a7d85341f1f68a51ebdfdf187f32bf000b",
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "tree_fingerprint": "sha256:702aafdd41ed22f2dfd9bfd85827bb3f516e8d10c76b763ac52ce6c553280d80",
+          "artifact_hashes": [
+            "sha256:22f48c699bfed7a18be8b9d3320fd647e0f6e7935e4a5ab2b39ee4dc052dde3d",
+            "sha256:59215a03ec61848ceff0d9ea460410a1592028514eca33ee396ea6b5a255bbc0",
+            "sha256:614ce1dc6250a59eb652efaee02f145772e1f89e476a1dc5e47500aaa403d71a",
+            "sha256:9b4c6a8a8ed8b60595ba99f10d63c6d7716b63dbcbd1888c3ebb5bc2b98a044b",
+            "sha256:fc4645f0eedb0a6c83270719df6eeca8d791b39519dcb303f43d8df458d61038"
+          ],
+          "scope": {
+            "proposal_sha256": "cae2949265031cfadb7a195ac70902b1cba953187e478c47d2e1183e79d3d7c0",
+            "connector": "odoo",
+            "target": "EOC-MCP-DEMO-001"
+          },
+          "scope_hash": "7e96bd002b716fc97c2e348e11c7e5bbae5fcca83372d6a143bead7930e4cf99",
+          "digest": "3f03bc7b23a85a0235af09bb6c1867e21c13ccd919adc0c80c0a3989d3f078e1"
+        }
+      },
+      "assessment": {
+        "approval": "PENDING",
+        "execution": "DISABLED",
+        "allowed": false,
+        "reason": "APPROVAL_REQUIRED"
+      }
+    }
+  ],
+  "live_connectors": "NOT RUN",
+  "runtime_tests": "NOT RUN",
+  "external_writes": 0,
+  "human_approval": "NOT RUN",
+  "production_release": "BLOCKED"
+}

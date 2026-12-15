@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "wheel_sha256": "b7c54a45a4d5b8f6afbf74b39cf8d3c3a22e56798eb39991bb2f5510db535a04",
+  "tests": "fresh isolated venv, offline pip, console and module version, doctor and inventory",
+  "interpreters": {
+    "3.11.15": {
+      "status": "PASS",
+      "identity": {
+        "architecture": "arm64",
+        "executable": "eoc",
+        "name": "everything-odoo-code",
+        "odoo_target": "20.0",
+        "platform": "darwin",
+        "production_release": "BLOCKED",
+        "python": "3.11.15",
+        "schemas": {
+          "configuration": 1,
+          "installation": 1,
+          "memory": 2,
+          "project": 1,
+          "source": 1,
+          "workflow": 1
+        },
+        "version": "0.1.0"
+      },
+      "catalogs": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "resources": {
+        "verification": "sha256",
+        "verified": 356
+      }
+    },
+    "3.12.13": {
+      "status": "PASS",
+      "identity": {
+        "architecture": "arm64",
+        "executable": "eoc",
+        "name": "everything-odoo-code",
+        "odoo_target": "20.0",
+        "platform": "darwin",
+        "production_release": "BLOCKED",
+        "python": "3.12.13",
+        "schemas": {
+          "configuration": 1,
+          "installation": 1,
+          "memory": 2,
+          "project": 1,
+          "source": 1,
+          "workflow": 1
+        },
+        "version": "0.1.0"
+      },
+      "catalogs": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "resources": {
+        "verification": "sha256",
+        "verified": 356
+      }
+    },
+    "3.13.16": {
+      "status": "PASS",
+      "identity": {
+        "architecture": "arm64",
+        "executable": "eoc",
+        "name": "everything-odoo-code",
+        "odoo_target": "20.0",
+        "platform": "darwin",
+        "production_release": "BLOCKED",
+        "python": "3.13.16",
+        "schemas": {
+          "configuration": 1,
+          "installation": 1,
+          "memory": 2,
+          "project": 1,
+          "source": 1,
+          "workflow": 1
+        },
+        "version": "0.1.0"
+      },
+      "catalogs": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "resources": {
+        "verification": "sha256",
+        "verified": 356
+      }
+    },
+    "3.14.6": {
+      "status": "PASS",
+      "identity": {
+        "architecture": "arm64",
+        "executable": "eoc",
+        "name": "everything-odoo-code",
+        "odoo_target": "20.0",
+        "platform": "darwin",
+        "production_release": "BLOCKED",
+        "python": "3.14.6",
+        "schemas": {
+          "configuration": 1,
+          "installation": 1,
+          "memory": 2,
+          "project": 1,
+          "source": 1,
+          "workflow": 1
+        },
+        "version": "0.1.0"
+      },
+      "catalogs": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "resources": {
+        "verification": "sha256",
+        "verified": 356
+      }
+    },
+    "3.14.8": {
+      "status": "PASS",
+      "identity": {
+        "architecture": "arm64",
+        "executable": "eoc",
+        "name": "everything-odoo-code",
+        "odoo_target": "20.0",
+        "platform": "darwin",
+        "production_release": "BLOCKED",
+        "python": "3.14.8",
+        "schemas": {
+          "configuration": 1,
+          "installation": 1,
+          "memory": 2,
+          "project": 1,
+          "source": 1,
+          "workflow": 1
+        },
+        "version": "0.1.0"
+      },
+      "catalogs": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "resources": {
+        "verification": "sha256",
+        "verified": 356
+      }
+    },
+    "3.14.10": {
+      "status": "PASS",
+      "identity": {
+        "architecture": "arm64",
+        "executable": "eoc",
+        "name": "everything-odoo-code",
+        "odoo_target": "20.0",
+        "platform": "darwin",
+        "production_release": "BLOCKED",
+        "python": "3.14.10",
+        "schemas": {
+          "configuration": 1,
+          "installation": 1,
+          "memory": 2,
+          "project": 1,
+          "source": 1,
+          "workflow": 1
+        },
+        "version": "0.1.0"
+      },
+      "catalogs": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "resources": {
+        "verification": "sha256",
+        "verified": 356
+      }
+    }
+  }
+}

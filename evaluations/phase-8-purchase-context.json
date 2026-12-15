@@ -1,0 +1,68 @@
+{
+  "baseline": {
+    "budget": 8000,
+    "context_bytes": 31934,
+    "context_ms": 3436.27,
+    "estimated_units": 7984,
+    "excluded": 0,
+    "memory_status": "disabled",
+    "memory_units": 0,
+    "remaining": 16,
+    "selected": 0,
+    "sha256": "e09684573629410edc884c160fc146e8626592c9f946460d735cbaf67796f5e6",
+    "status": "OK"
+  },
+  "fixture": "Temporary project, isolated approval lifecycle, Community static index, no native invocation.",
+  "index": "CURRENT",
+  "method": "Single offline builds. Timings include context construction and rendering, exclude scan and fixture creation.",
+  "module_count": 11,
+  "profile": "minimal",
+  "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "same_packet_at_8000": true,
+  "stage": "feature-development/design",
+  "with_recall": [
+    {
+      "budget": 7983,
+      "required_units": 7984,
+      "status": "CONTEXT_OVERFLOW"
+    },
+    {
+      "budget": 7984,
+      "context_bytes": 31934,
+      "context_ms": 3675.64,
+      "estimated_units": 7984,
+      "excluded": 1,
+      "memory_status": "OMITTED_BUDGET",
+      "memory_units": 0,
+      "remaining": 0,
+      "selected": 0,
+      "sha256": "e344fc5502c1e754bee5e4201af2244e25fb12483e5b2960fd339f1d9ef5b47a",
+      "status": "OK"
+    },
+    {
+      "budget": 8000,
+      "context_bytes": 31934,
+      "context_ms": 3933.71,
+      "estimated_units": 7984,
+      "excluded": 1,
+      "memory_status": "OMITTED_BUDGET",
+      "memory_units": 0,
+      "remaining": 16,
+      "selected": 0,
+      "sha256": "e09684573629410edc884c160fc146e8626592c9f946460d735cbaf67796f5e6",
+      "status": "OK"
+    },
+    {
+      "budget": 16000,
+      "context_bytes": 41751,
+      "context_ms": 3479.09,
+      "estimated_units": 10438,
+      "excluded": 0,
+      "memory_status": "OK",
+      "memory_units": 181,
+      "remaining": 5562,
+      "selected": 1,
+      "status": "OK"
+    }
+  ]
+}

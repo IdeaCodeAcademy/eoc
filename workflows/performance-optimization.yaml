@@ -1,0 +1,138 @@
+{
+  "id": "performance-optimization",
+  "version": "1.0",
+  "title": "Performance optimization",
+  "purpose": "Establish comparable workload evidence, scope a safe optimization, and propose before-and-after verification.",
+  "selection": {
+    "triggers": [
+      "optimize performance",
+      "investigate a slow inventory report",
+      "review a slow computed field",
+      "profile latency"
+    ],
+    "tasks": [
+      "performance"
+    ],
+    "agents": [
+      "odoo-performance-engineer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "baseline",
+      "title": "Document the workload and reproducible baseline",
+      "type": "agent",
+      "agent": "odoo-performance-engineer",
+      "depends_on": [],
+      "required_outputs": [
+        "performance_baseline"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "performance"
+    },
+    {
+      "id": "impact",
+      "title": "Trace the indexed hotspot and dependencies when evidence is sufficient",
+      "type": "local",
+      "operation": "impact_analysis",
+      "depends_on": [
+        "baseline"
+      ],
+      "required_outputs": [
+        "impact_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1,
+      "when": {
+        "source_evidence_complete": true
+      }
+    },
+    {
+      "id": "optimization-approval",
+      "title": "Review the proposed measurement and optimization scope",
+      "type": "approval",
+      "action": "approve-optimization-scope",
+      "depends_on": [
+        "baseline",
+        "impact"
+      ],
+      "required_outputs": [],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    },
+    {
+      "id": "optimization-plan",
+      "title": "Propose a bounded change and measurement comparison",
+      "type": "agent",
+      "agent": "odoo-performance-engineer",
+      "depends_on": [
+        "optimization-approval"
+      ],
+      "required_outputs": [
+        "optimization_plan"
+      ],
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "performance"
+    },
+    {
+      "id": "verification-plan",
+      "title": "Plan result-equivalence and regression checks",
+      "type": "agent",
+      "agent": "odoo-qa-engineer",
+      "depends_on": [
+        "optimization-plan"
+      ],
+      "required_outputs": [
+        "verification_plan"
+      ],
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "verification-plan"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 1
+}

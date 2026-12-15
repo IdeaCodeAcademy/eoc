@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC knowledge document metadata v1",
+  "description": "The root validates JSON Markdown front matter. Use #/$defs/registry for knowledge/registry.yaml. The offline validator also checks cross-references, source scope, privacy and lifecycle constraints.",
+  "$ref": "#/$defs/document",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+    },
+    "knowledgeId": {
+      "type": "string",
+      "pattern": "^EOC-KB-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$"
+    },
+    "ruleId": {
+      "type": "string",
+      "pattern": "^EOC-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$"
+    },
+    "topic": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*(?:/[a-z0-9][a-z0-9_.-]*)*$"
+    },
+    "series": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*\\.(?:0|[1-9][0-9]*)$"
+    },
+    "edition": {
+      "enum": [
+        "community",
+        "enterprise"
+      ]
+    },
+    "status": {
+      "enum": [
+        "DEPRECATED",
+        "NOT_APPLICABLE",
+        "PARTIALLY_VERIFIED",
+        "UNVERIFIED",
+        "VERIFIED"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(?:[A-Fa-f0-9]{7,64}|sha256:[A-Fa-f0-9]{64})$"
+    },
+    "portableUrl": {
+      "type": "string",
+      "pattern": "^https?://(?:\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9.-]+)(?::[0-9]{1,5})?(?:[/#][^?\\s]*)?$"
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*\\/$)[^:\\\\\\u0000-\\u001f*?\\[\\]]+$"
+    },
+    "seriesList": {
+      "oneOf": [
+        {
+          "const": [
+            "*"
+          ]
+        },
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/series"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "version",
+        "edition"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/portableUrl"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/series"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "edition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/edition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source": {
+          "$ref": "#/$defs/identifier"
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "symbol": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/portableUrl"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "version": {
+          "$ref": "#/$defs/series"
+        },
+        "edition": {
+          "$ref": "#/$defs/edition"
+        },
+        "verified_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "method": {
+          "$ref": "#/$defs/text"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^(?:sha256:)?[A-Fa-f0-9]{64}$"
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "lines": [
+          "path"
+        ]
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "status",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "PARTIALLY_VERIFIED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "applicable_to",
+            "depends_on",
+            "documented_by",
+            "extends",
+            "governed_by",
+            "implements",
+            "related_to",
+            "supersedes"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "coverageRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "documents",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "blocked",
+            "covered",
+            "partial",
+            "planned"
+          ]
+        },
+        "documents": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/knowledgeId"
+          }
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "sources",
+        "documents",
+        "coverage"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "sources": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/relativePath"
+              },
+              {
+                "pattern": "^knowledge/.+\\.md$"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "coverage": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/topic"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/coverageRecord"
+          }
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "category",
+        "topic",
+        "versions",
+        "editions",
+        "verification_status",
+        "knowledge_type",
+        "modules",
+        "models",
+        "fields",
+        "methods",
+        "related_rules",
+        "related_knowledge",
+        "source_references",
+        "keywords",
+        "aliases",
+        "claims",
+        "relationships"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/knowledgeId"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "enum": [
+            "anti-patterns",
+            "backend",
+            "core",
+            "deployment",
+            "editions",
+            "frontend",
+            "functional",
+            "integration",
+            "migration",
+            "patterns",
+            "performance",
+            "references",
+            "security",
+            "testing",
+            "troubleshooting",
+            "versions"
+          ]
+        },
+        "topic": {
+          "$ref": "#/$defs/topic"
+        },
+        "versions": {
+          "$ref": "#/$defs/seriesList"
+        },
+        "editions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/edition"
+          },
+          "minItems": 1
+        },
+        "verification_status": {
+          "$ref": "#/$defs/status"
+        },
+        "knowledge_type": {
+          "enum": [
+            "functional",
+            "pattern",
+            "reference",
+            "technical",
+            "troubleshooting"
+          ]
+        },
+        "modules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "models": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "related_rules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ruleId"
+          }
+        },
+        "related_knowledge": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/knowledgeId"
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/claim"
+          },
+          "minItems": 1
+        },
+        "relationships": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "missing_evidence": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  }
+}

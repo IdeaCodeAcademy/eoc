@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "Example Orchard Cooperative",
+  "allowed_profiles": ["organization", "developer", "qa"],
+  "default_profile": "organization",
+  "allowed_versions": ["20.0"],
+  "default_odoo_version": "20.0",
+  "minimum_quality_profile": "STANDARD",
+  "preferred_quality_profile": "STRICT",
+  "standards": [
+    "Review multi-company behavior for each purchase change.",
+    "Document tests for ordinary users and managers."
+  ],
+  "required_rules": ["EOC-AI-001", "EOC-AI-004"],
+  "approved_skills": ["odoo-source-discovery", "odoo-access-rights"],
+  "approved_agents": ["odoo-business-analyst", "odoo-source-researcher"],
+  "approved_agent_extensions": ["orchard.purchase-reviewer"],
+  "git_conventions": ["Use a ticket reference for every proposed change."],
+  "templates": ["Purchase review | Requirement | Source | Boundary tests | Human decision"],
+  "connectors": {
+    "catalog": {
+      "type": "generic_mcp",
+      "enabled": false,
+      "transport": "streamable-http",
+      "url": "https://catalog.example.invalid/mcp",
+      "mappings": {},
+      "allowlist": []
+    }
+  }
+}

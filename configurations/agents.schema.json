@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC agent declaration schema v1",
+  "description": "Use this root for agent.yaml, #/$defs/registry for registries, and #/$defs/extensionConfig for project-local extensions. The offline validator additionally checks policy declarations, paths, fingerprints and references.",
+  "$ref": "#/$defs/agent",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "stage": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$"
+    },
+    "edition": {
+      "enum": [
+        "community",
+        "enterprise"
+      ]
+    },
+    "odooVersion": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*\\.(?:0|[1-9][0-9]*)$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$"
+    },
+    "extension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "scope",
+        "path"
+      ],
+      "properties": {
+        "namespace": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "enum": [
+            "organization",
+            "project"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        }
+      }
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^(?:sha256:)?[a-f0-9]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*\\/$)[^:\\\\\\u0000-\\u001f*?\\[\\]]+$"
+    },
+    "capability": {
+      "enum": [
+        "knowledge_read",
+        "source_read",
+        "source_discovery",
+        "code_proposal",
+        "workspace_edit",
+        "test_generation",
+        "test_execution",
+        "database_read",
+        "database_write",
+        "git_read",
+        "git_write",
+        "external_communication",
+        "deployment"
+      ]
+    },
+    "state": {
+      "enum": [
+        true,
+        false,
+        "ALLOWED",
+        "CONDITIONAL",
+        "DENIED",
+        "allowed",
+        "conditional",
+        "denied"
+      ]
+    },
+    "evidence": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/tag"
+            },
+            "reference": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "artifactSchema": {
+      "type": "object",
+      "required": [
+        "type",
+        "properties",
+        "required"
+      ],
+      "properties": {
+        "type": {
+          "const": "object"
+        },
+        "properties": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "version",
+        "team",
+        "role",
+        "description",
+        "supported_versions",
+        "supported_editions",
+        "responsibilities",
+        "triggers",
+        "negative_triggers",
+        "aliases",
+        "tasks",
+        "stages",
+        "extensions",
+        "models",
+        "modules",
+        "required_skills",
+        "optional_skills",
+        "rules",
+        "knowledge",
+        "evidence",
+        "required_capabilities",
+        "capabilities",
+        "allowed_operations",
+        "restricted_operations",
+        "input_schema",
+        "output_schema",
+        "handoff_targets",
+        "stop_conditions",
+        "verification",
+        "context_profile",
+        "fingerprint"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "team": {
+          "$ref": "#/$defs/tag"
+        },
+        "role": {
+          "$ref": "#/$defs/tag"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "supported_versions": {
+          "oneOf": [
+            {
+              "const": [
+                "*"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/odooVersion"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          ]
+        },
+        "supported_editions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edition"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "responsibilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "negative_triggers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "en": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            },
+            "my": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tag"
+          },
+          "uniqueItems": true
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stage"
+          },
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extension"
+          },
+          "uniqueItems": true
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "required_skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "optional_skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "uniqueItems": true
+        },
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capability"
+          },
+          "uniqueItems": true
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "knowledge_read": {
+              "$ref": "#/$defs/state"
+            },
+            "source_read": {
+              "$ref": "#/$defs/state"
+            },
+            "source_discovery": {
+              "$ref": "#/$defs/state"
+            },
+            "code_proposal": {
+              "$ref": "#/$defs/state"
+            },
+            "workspace_edit": {
+              "$ref": "#/$defs/state"
+            },
+            "test_generation": {
+              "$ref": "#/$defs/state"
+            },
+            "test_execution": {
+              "$ref": "#/$defs/state"
+            },
+            "database_read": {
+              "$ref": "#/$defs/state"
+            },
+            "database_write": {
+              "$ref": "#/$defs/state"
+            },
+            "git_read": {
+              "$ref": "#/$defs/state"
+            },
+            "git_write": {
+              "$ref": "#/$defs/state"
+            },
+            "external_communication": {
+              "$ref": "#/$defs/state"
+            },
+            "deployment": {
+              "$ref": "#/$defs/state"
+            }
+          }
+        },
+        "allowed_operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capability"
+          },
+          "uniqueItems": true
+        },
+        "restricted_operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capability"
+          },
+          "uniqueItems": true
+        },
+        "input_schema": {
+          "$ref": "#/$defs/artifactSchema"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/artifactSchema"
+        },
+        "handoff_targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "verification": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "context_profile": {
+          "enum": [
+            "minimal",
+            "balanced",
+            "comprehensive"
+          ]
+        },
+        "model_preference": {
+          "enum": [
+            "economical",
+            "balanced",
+            "advanced"
+          ]
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/fingerprint"
+        }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "agents"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/relativePath"
+              },
+              {
+                "pattern": "/agent\\.yaml$"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    },
+    "extensionConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "registries"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "registries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extension"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

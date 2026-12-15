@@ -1,0 +1,12 @@
+{
+  "objective": "Implement purchase approval by amount in a fictional training scenario.",
+  "task": "discovery",
+  "version": "20.0",
+  "edition": "community",
+  "synthetic": true,
+  "gap_classification": "CONFIGURATION",
+  "criteria": [
+    {"id": "AC-01", "description": "A fictional buyer at the cutoff requires manager review."},
+    {"id": "AC-02", "description": "A second fictional company retains its stated baseline."}
+  ]
+}

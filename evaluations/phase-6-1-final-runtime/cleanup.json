@@ -1,0 +1,26 @@
+{
+  "command": "docker --context desktop-linux compose --env-file <throwaway-env> -f compose.yaml -p eoc_p61f_native_hvvhdi down --volumes --remove-orphans",
+  "context": "desktop-linux",
+  "exit_code": 0,
+  "log": " Container eoc_p61f_native_hvvhdi-db-1 Stopping \n Container eoc_p61f_native_hvvhdi-db-1 Stopped \n Container eoc_p61f_native_hvvhdi-db-1 Removing \n Container eoc_p61f_native_hvvhdi-db-1 Removed \n Network eoc_p61f_native_hvvhdi_native_test Removing \n Volume eoc_p61f_native_hvvhdi_filestore Removing \n Volume eoc_p61f_native_hvvhdi_database Removing \n Volume eoc_p61f_native_hvvhdi_filestore Removed \n Volume eoc_p61f_native_hvvhdi_database Removed \n Network eoc_p61f_native_hvvhdi_native_test Removed \n",
+  "project": "eoc_p61f_native_hvvhdi",
+  "scoped_resources_after": {
+    "containers": [],
+    "networks": [],
+    "volumes": []
+  },
+  "scoped_resources_before": {
+    "containers": [
+      "eoc_p61f_native_hvvhdi-db-1"
+    ],
+    "networks": [
+      "eoc_p61f_native_hvvhdi_native_test"
+    ],
+    "volumes": [
+      "eoc_p61f_native_hvvhdi_database",
+      "eoc_p61f_native_hvvhdi_filestore"
+    ]
+  },
+  "status": "PASS",
+  "timestamp_utc": "2026-12-15T04:03:33.782344+00:00"
+}

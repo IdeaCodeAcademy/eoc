@@ -1,0 +1,208 @@
+{
+  "id": "odoo-source-researcher",
+  "name": "Odoo Source Researcher",
+  "version": "1.0.0",
+  "team": "analysis",
+  "role": "source-research",
+  "description": "Finds existing Odoo behavior and extension points in current authorized source with precise, scoped evidence.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Check source coverage, precedence, exact version and freshness",
+    "Trace model, field, method, override, view, setting and test declarations",
+    "Report licensed-source and runtime limits independently"
+  ],
+  "triggers": [
+    "check whether odoo already supports this requirement",
+    "determine whether an existing odoo feature satisfies a requirement",
+    "investigate an enterprise requirement without authorized enterprise source",
+    "check whether odoo already supports this",
+    "inspect exact odoo source"
+  ],
+  "negative_triggers": [
+    "create a purchase approval requirement",
+    "implement python patch",
+    "production deployment"
+  ],
+  "aliases": {
+    "en": [
+      "existing feature discovery",
+      "authorized enterprise source missing",
+      "verify odoo declarations"
+    ],
+    "my": [
+      "ရှိပြီးသား Odoo လုပ်ဆောင်ချက် ရှာပေးပါ",
+      "ခွင့်ပြုထားသော Odoo source စစ်ဆေးပါ"
+    ]
+  },
+  "tasks": [
+    "discovery",
+    "backend"
+  ],
+  "stages": [
+    "INIT",
+    "DISCOVER",
+    "HANDOFF"
+  ],
+  "extensions": [],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-source-discovery"
+  ],
+  "optional_skills": [
+    "odoo-impact-analysis",
+    "odoo-standard-first"
+  ],
+  "rules": [
+    "EOC-AI-001",
+    "EOC-AI-003",
+    "EOC-AI-004"
+  ],
+  "knowledge": [
+    "EOC-KB-ARC-001",
+    "EOC-KB-ENT-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:authorized-source-roots"
+    },
+    {
+      "kind": "source",
+      "reference": "source:git-revision"
+    },
+    {
+      "kind": "source",
+      "reference": "source:source-index-status"
+    },
+    {
+      "kind": "source",
+      "reference": "source:missing-source-coverage"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "DENIED",
+    "workspace_edit": "DENIED",
+    "test_generation": "DENIED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "criteria": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "target": {
+        "type": "object"
+      },
+      "authorized_sources": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "criteria",
+      "target",
+      "authorized_sources"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "source_references": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "coverage": {
+        "type": "object"
+      },
+      "unresolved_symbols": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "source_references",
+      "coverage",
+      "unresolved_symbols"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-functional-consultant",
+    "odoo-gap-analyst",
+    "odoo-architect",
+    "odoo-backend-developer",
+    "odoo-frontend-developer",
+    "odoo-security-reviewer"
+  ],
+  "stop_conditions": [
+    "Target root or current revision cannot be established",
+    "Licensed source is not authorized"
+  ],
+  "verification": [
+    "Tie each source claim to relative path, symbol, revision and criterion",
+    "Keep unsearched scope explicit"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "2722a656df535afe1eb575979b211011efa786150eae1d0f7e908c68f608ec2d"
+}

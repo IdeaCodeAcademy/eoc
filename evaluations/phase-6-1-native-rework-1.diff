@@ -1,0 +1,90 @@
+--- a/eoc_demo_asset_register/README.md
++++ b/eoc_demo_asset_register/README.md
+@@ -16,15 +16,26 @@
+ 
+ ## Lifecycle concurrency
+ 
+-Lifecycle writes check access, lock asset rows in ascending ID order, and invalidate cached state before validating the whole batch. With PostgreSQL repeatable read, a row changed by a concurrent transaction can result in a serialization failure when the writer acquires the lock. Odoo can retry that transaction at its service boundary. A retried transition is evaluated against the state visible in the new transaction.
++Lifecycle writes check access, acquire row locks in ascending asset ID order through Odoo's `lock_for_update()`, and invalidate cached state before validating the whole batch. The pinned ORM uses PostgreSQL `SKIP LOCKED`. A concurrent update can cause a serialization failure under repeatable read. Odoo can retry at its service boundary, where the transition is evaluated against the state visible in the new transaction.
+ 
+ ## Testing
+ 
+-From the pinned Odoo checkout, run the module's post-install suite on a fresh disposable database, adjusting the addons paths for the checkout and this addon:
++From the pinned Odoo checkout, run the module's post-install suite on a fresh disposable database. Adjust the addons paths for the checkout and this addon.
+ 
+ ```sh
+ ./odoo-bin -d eoc_asset_test --addons-path=/path/to/odoo/addons,/path/to/addon-parent \
+   -i eoc_demo_asset_register --test-enable --test-tags /eoc_demo_asset_register --stop-after-init
+ ```
+ 
+-The suite covers ordinary-user access, selected-company scope, create defaults, lifecycle changes, reference uniqueness, amount validation, company-compatible relations and view configuration. Independent QA can exercise concurrent lifecycle writes from separate transactions. For upgrade verification, capture the installed records and XML IDs before running a same-version module upgrade in a disposable database, then compare the records, XML IDs, SQL constraints and effective access.
++The suite covers direct reads and writes under both single-company selections for a dual-company user, create defaults, direct and button lifecycle changes, valid and mixed-state batches, reference uniqueness, amount validation, company-compatible relations and view configuration.
++
++For concurrency verification, attempt to activate the same saved draft from two independent PostgreSQL transactions. Hold the first transaction open while the second attempts activation, then commit the first. Verify that exactly one activation succeeds. If the second transaction fails to serialize or acquire the lock, retry in a fresh transaction and verify that it rejects activation of the now-active asset.
++
++For upgrade verification, capture a pre-upgrade snapshot and record the installed records and XML IDs before running a same-version addon upgrade on a populated disposable database. Compare the records, XML IDs, SQL constraints and effective access after the upgrade.
++
++### Browser acceptance
++
++1. In a disposable database, use an internal user with **Asset Register User** and a second internal user without that group. Give both access to the test company.
++2. As the user with the group, open **Asset Register**. Search for the same saved draft asset by name and then by reference, clearing the search between attempts. Open the asset form from the results list.
++3. Verify that **Activate** is visible and **Retire** is hidden on the draft. Click **Activate** and verify that the asset is active, **Retire** is visible and **Activate** is hidden. Click **Retire** and verify that the asset is retired and both buttons are hidden.
++4. Sign in as the user without the group and confirm that **Asset Register** is hidden from the app menu.
+--- a/eoc_demo_asset_register/models/asset.py
++++ b/eoc_demo_asset_register/models/asset.py
+@@ -69,11 +69,9 @@
+         return super().write(vals)
+ 
+     def _check_state_transition(self, target):
+-        # Keep row-lock order stable across batches. Under PostgreSQL's repeatable
+-        # read isolation, a conflicting update can raise a serialization failure
+-        # for Odoo to retry at the transaction boundary.
++        # Acquire every lock before reading the states so validation covers the entire batch.
+         for asset in self.sorted("id"):
+-            asset._lock_for_update()
++            asset.lock_for_update()
+         self.invalidate_recordset(["state"])
+         allowed = {"draft": "active", "active": "retired"}
+         if target not in allowed.values() or any(
+--- a/eoc_demo_asset_register/tests/test_asset_register.py
++++ b/eoc_demo_asset_register/tests/test_asset_register.py
+@@ -113,6 +113,11 @@
+         self.assertEqual(asset_a.state, "draft")
+         self.assertEqual(asset_b.state, "active")
+ 
++        asset_a.action_activate()
++        (asset_b | asset_a).write({"state": "retired"})
++        self.assertEqual(asset_a.state, "retired")
++        self.assertEqual(asset_b.state, "retired")
++
+     def test_reference_unique_per_company(self):
+         with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
+             duplicate = self.assets_a.create({"name": "Duplicate", "reference": self.asset_a.reference})
+@@ -200,9 +205,24 @@
+             both_companies = self.company_a | self.company_b
+             multi_company_model = self._model_as(model_a._name, self.user_ab, both_companies)
+             self.assertEqual(set(multi_company_model.search(domain).ids), {id_a, id_b})
+-            for company, visible_id in ((self.company_a, id_a), (self.company_b, id_b)):
+-                selected_model = self._model_as(model_a._name, self.user_ab, company)
+-                self.assertEqual(selected_model.search(domain).ids, [visible_id])
++            for company, selected_id, unselected_id in (
++                (self.company_a, id_a, id_b),
++                (self.company_b, id_b, id_a),
++            ):
++                with self.subTest(model=model_a._name, company=company.id):
++                    selected_model = self._model_as(model_a._name, self.user_ab, company)
++                    self.assertEqual(selected_model.search(domain).ids, [selected_id])
++                    selected_record = selected_model.browse(selected_id)
++                    unselected_record = selected_model.browse(unselected_id)
++                    self.env.invalidate_all()
++                    name = selected_record.read(["name"])[0]["name"]
++                    updated_name = f"{name} Updated"
++                    selected_record.write({"name": updated_name})
++                    self.assertEqual(selected_record.read(["name"])[0]["name"], updated_name)
++                    with self.assertRaises(AccessError):
++                        unselected_record.read(["name"])
++                    with self.assertRaises(AccessError):
++                        unselected_record.write({"name": "Unselected company"})
+ 
+     def test_company_creation_and_immutability(self):
+         vals = {"name": "Other company", "reference": "EOC-OTHER", "company_id": self.company_b.id}

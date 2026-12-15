@@ -1,0 +1,49 @@
+2026-12-15 03:41:47,502 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: Module base_report_wkhtmltox loaded in 0.02s, 45 queries (+45 other)
+2026-12-15 03:41:47,502 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: Loading module eoc_demo_asset_register (3/17)
+2026-12-15 03:41:47,505 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.registry: module eoc_demo_asset_register: creating or updating database tables
+eoc_demo_asset_register:27: (ERROR/3) Unexpected indentation.
+eoc_demo_asset_register:25: (WARNING/2) Inline literal start-string without end-string.
+eoc_demo_asset_register:25: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.
+eoc_demo_asset_register:28: (WARNING/2) Block quote ends without a blank line; unexpected unindent.
+eoc_demo_asset_register:28: (WARNING/2) Inline literal start-string without end-string.
+eoc_demo_asset_register:28: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.
+2026-12-15 03:41:47,533 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: loading eoc_demo_asset_register/security/asset_register_groups.xml
+2026-12-15 03:41:47,543 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: loading eoc_demo_asset_register/security/ir.access.csv
+2026-12-15 03:41:47,549 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: loading eoc_demo_asset_register/views/asset_views.xml
+[Remaining unrelated module loading omitted]
+2026-12-15 03:41:48,845 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml
+2026-12-15 03:41:48,856 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:41:48,857 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: Module web_unsplash loaded in 0.03s, 99 queries (+99 other)
+2026-12-15 03:41:48,858 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: 17 modules loaded in 1.38s, 5604 queries (+5604 extra)
+2026-12-15 03:41:48,894 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:41:48,932 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.modules.loading: Modules loaded.
+2026-12-15 03:41:48,934 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.registry: Registry loaded in 4.566s
+2026-12-15 03:41:48,934 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.service.server: Starting post tests
+2026-12-15 03:41:48,953 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 1 who belonged to [10, 9, 5, 16] with changes [(<Command.LINK: 4>, 6, 0)]
+2026-12-15 03:41:49,008 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 7 who belonged to [1, 15] with changes [(<Command.LINK: 4>, 6, 0)]
+2026-12-15 03:41:49,021 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_lifecycle_direct_and_buttons ...
+2026-12-15 03:41:49,024 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: ======================================================================
+2026-12-15 03:41:49,024 1 ERROR eoc_p61f_diagnostic_51eedea84b24 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: ERROR: TestAssetRegister.test_lifecycle_direct_and_buttons
+Traceback (most recent call last):
+  File "/mnt/native-addons/eoc_demo_asset_register/tests/test_asset_register.py", line 88, in test_lifecycle_direct_and_buttons
+    self.asset_a.action_retire()
+  File "/mnt/native-addons/eoc_demo_asset_register/models/asset.py", line 88, in action_retire
+    return self.write({"state": "retired"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/native-addons/eoc_demo_asset_register/models/asset.py", line 68, in write
+    self._check_state_transition(vals["state"])
+  File "/mnt/native-addons/eoc_demo_asset_register/models/asset.py", line 76, in _check_state_transition
+    asset._lock_for_update()
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'eoc.demo.asset' object has no attribute '_lock_for_update'
+
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.addons.base.models.ir_attachment: filestore gc 15 checked, 4 removed
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.service.server: 1 post-tests in 0.09s, 167 queries
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.tests.stats: eoc_demo_asset_register: 3 tests 0.09s 167 queries
+2026-12-15 03:41:49,026 1 ERROR eoc_p61f_diagnostic_51eedea84b24 odoo.tests.result: 0 failed, 1 error(s) of 1 tests when loading database 'eoc_p61f_diagnostic_51eedea84b24'
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.service.server.ThreadedServer: Error: odoo.addons.eoc_demo_asset_register.tests.test_asset_register.TestAssetRegister.test_lifecycle_direct_and_buttons - 'eoc.demo.asset' object has no attribute [...]
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.service.server.ThreadedServer: Initiating shutdown
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.service.server.ThreadedServer: Hit CTRL-C again or send a second signal to force the shutdown.
+2026-12-15 03:41:49,026 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.addons.bus.websocket: Disconnecting 0 websockets
+2026-12-15 03:41:49,132 1 INFO eoc_p61f_diagnostic_51eedea84b24 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections 
+

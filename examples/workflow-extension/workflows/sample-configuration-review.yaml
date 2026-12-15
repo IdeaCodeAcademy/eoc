@@ -1,0 +1,14 @@
+{
+  "id": "sample-configuration-review",
+  "version": "1.0",
+  "title": "Sample configuration review",
+  "purpose": "Review a fictional Odoo setting and carry its evidence into an operator-reviewed report.",
+  "selection": {"triggers": ["review the fictional configuration decision"], "tasks": ["discovery"], "agents": ["odoo-functional-consultant"]},
+  "stages": [
+    {"id": "compare", "title": "Compare the proposed sample setting", "type": "agent", "agent": "odoo-functional-consultant", "task": "discovery", "depends_on": [], "required_outputs": ["configuration_assessment"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "approve-assessment", "title": "Review the sample assessment", "type": "approval", "action": "approve-assessment", "depends_on": ["compare"], "required_outputs": [], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "report", "title": "Summarize admitted evidence", "type": "local", "operation": "report_generation", "depends_on": ["approve-assessment", "compare"], "required_outputs": ["workflow_report"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0}
+  ],
+  "terminal_states": ["COMPLETED", "FAILED", "CANCELLED", "REJECTED"],
+  "max_rework_attempts": 1
+}

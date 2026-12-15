@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "community": {
+    "20.0": {
+      "series": "20.0",
+      "edition": "community",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "python_min": "3.12",
+      "postgres_min": 16,
+      "no_demo": "--without-demo",
+      "references": {
+        "content/administration/on_premise/source.rst": "823f72a5613c6a21e694ffd3b0ceccb682f6f6324e8551417dd3e46993bc95fb",
+        "content/developer/reference/backend/testing.rst": "10ab6e586ce93a7a9b41c7f28016355ae5162f03e862449f50c3826e8840e52f",
+        "content/developer/reference/cli.rst": "a68e0b1434bdcfcf6aca350aea351190aecafab423dac92b652f96125ef156c5",
+        "debian/control": "4393b54b7fafa25accd59be94b48df58f6c9ae950a6cb653bca8b3d224ce5998",
+        "odoo/cli/server.py": "879ee37dfc4f19e773772776fe147cfaf3f68d5694f60379578c7a90280c3e87",
+        "odoo/cli/shell.py": "e6e4f28f4462aac87e43c70ec62329a588e7b1a54297f5bc95b1242c8bc08e0b",
+        "odoo/release.py": "35c63174c5ffefa2693d4e6b6fd018d651179031d432513074ed06d6d6d494bb",
+        "odoo/tools/config.py": "d7e76af29395f4b6d7ad07ac6870cc91620054d8f93efac576c5f205028bba96",
+        "requirements.txt": "ccda41a05218bb913c4e5053e1a58ae08155c1abd7cc5c719c924251836204a2"
+      },
+      "documentation_revision": "3e36c432c5f4ffe86e1d6be3219f6ad0ede7dd57",
+      "archive_sha256": "a0d63077eeaea9f734156587530147335fba631361a268f71978128c9a8d7c1b",
+      "image": "odoo@sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b",
+      "dependency_image_series": "20.0",
+      "wheels": {}
+    },
+    "19.0": {
+      "series": "19.0",
+      "edition": "community",
+      "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "python_min": "3.10",
+      "postgres_min": 13,
+      "no_demo": "--without-demo",
+      "references": {
+        "content/administration/on_premise/source.rst": "f56eec27cc3046a727edcea555e52de564ad5282be9a9a96051c3494d8d00da5",
+        "content/developer/reference/backend/testing.rst": "5165628f1b5e1e4b086c682710d69a754bc1618f5724a6467e92d55eca6f9c86",
+        "content/developer/reference/cli.rst": "2c4b896046cc99d7d4a0f270abe325ea61255b95e40903d76a6c61391afb57ec",
+        "debian/control": "eadb3376315219f3967c8ef916599eed8a0f3f321a295f5d3375c1ab5d98c977",
+        "odoo/cli/server.py": "d8379c69994f8c9175ea8efa799178d89420e8fb199eff7d6b1eb90eb9ce3cfb",
+        "odoo/cli/shell.py": "3a21f3742b7cdf11eeef27d1d812bc181ceff85d7427ff1052fa27dfc691b51f",
+        "odoo/release.py": "7c8cb8bed3ecf2bb3c2420d59c003b721998ad90d4c67cc30bb202163d5590c9",
+        "odoo/tools/config.py": "5b73759219600f12ee96e15a1629779c45293985f1af5ca41d1d3768ba31febe",
+        "requirements.txt": "f788198a2368e4f38e6a2bdaee2f35af096bcc23943b6c753a9f0192a2dda9f8"
+      },
+      "documentation_revision": "c73b5eec2fb08c08e717a7894904eb383adb2e27",
+      "image": "odoo@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0",
+      "dependency_image_series": "19.0",
+      "wheels": {},
+      "archive_sha256": "0afc172acb6c3b2b8758cbdc52afe6fc752d023958c5528b7faa5aa30f89c0c1"
+    },
+    "18.0": {
+      "series": "18.0",
+      "edition": "community",
+      "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "python_min": "3.10",
+      "postgres_min": 12,
+      "no_demo": "--without-demo=all",
+      "references": {
+        "content/administration/on_premise/source.rst": "372a018df3eab3c9411ef3b77a6cd87f2da06d0f73a66d95f137dfd14ebb3120",
+        "content/developer/reference/backend/testing.rst": "5165628f1b5e1e4b086c682710d69a754bc1618f5724a6467e92d55eca6f9c86",
+        "content/developer/reference/cli.rst": "a2de23ad7b624291d61b0c5d9050bcb303a96921fdcb02dac3e60aa4ebae09af",
+        "debian/control": "72e48ac55e59bd3223d6bc198b208b725aa7ad0fd56983b9be501e3638ce37df",
+        "odoo/__init__.py": "c7264cd23d158293d580cddf5a0bb7cc9be3eb99151dd29419a00b938e5393b7",
+        "odoo/cli/server.py": "cdc574c46cc2a5494d4032b40aa6e106feedf820c8b51852511a0244f022f3f2",
+        "odoo/cli/shell.py": "e080e73937f7885bba598b6ced89664d9ee6e9226ff31ca1a14bb9574cccd3ab",
+        "odoo/release.py": "0ddf0f4b10cf1268c91ddb3348dddabfa9473a9406b8b3cd7dff60aaf05daace",
+        "odoo/tools/config.py": "4b751846c9ba0a3e2aeb1708cea25e2151a20469baf6d11613f7a48ba54f4bf1",
+        "requirements.txt": "413e25f1d894e0e8676ae2ef3dcfbd59d924c9dfc989fbe9af1fb3eff6820b33"
+      },
+      "documentation_revision": "e5907f140835a081568eaf09e432d5ac4da7cae1",
+      "image": "odoo@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0",
+      "dependency_image_series": "19.0",
+      "wheels": {
+        "decorator-5.1.1-py3-none-any.whl": "b8c3f85900b9dc423225913c5aace94729fe1fa9763b38939a95226f02d37186"
+      },
+      "archive_sha256": "6ace5b403697add20e026d47ceae5e6ad4f9faa9aa1de547a600e871adc9a9f6"
+    },
+    "17.0": {
+      "series": "17.0",
+      "edition": "community",
+      "revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "python_min": "3.10",
+      "postgres_min": 12,
+      "no_demo": "--without-demo=all",
+      "references": {
+        "content/administration/on_premise/source.rst": "8d56e0e4b439994a59b898ad2d744f2a2093ab353beb5bbb33b50c9248bcc4d0",
+        "content/developer/reference/backend/testing.rst": "8bca7fa749bfb035b4c0d3c59a11470c8ad3ed080fcee777a5bbe993538e1736",
+        "content/developer/reference/cli.rst": "92ad5822057869de062554dc7af04b1325a3694f29717529d5e13d441bcb8a6a",
+        "debian/control": "878051cba560a460b21b1d5be737cba00145ab9673c8dbbbce83c4a39e39cf5a",
+        "odoo/__init__.py": "d119317a0898793d0ab4bd21d9c4ded296b8bc63174ec21de34cda9278d542e7",
+        "odoo/cli/server.py": "e280fde0d18911c1e463852de4adb61d3cdfa1f2cd576795d2af413a5722b647",
+        "odoo/cli/shell.py": "29cf26ab8d2e3fac57b67cde8485b15c87c4b2de46ed91b392163885b9bfc4c6",
+        "odoo/release.py": "8a7f2e147d05b9f375b694e7a164c9e6130ca718004ce95b3b6a453b62db999f",
+        "odoo/tools/config.py": "f18f4c17c73a5638e01ca7c40793e70c5e1b7380dc5df494e0f6cd55a669fd53",
+        "requirements.txt": "e60dfccaa4deb3cdc735b58daef32d7fc686db9f099dedd2a6b0317f405a7e8a"
+      },
+      "documentation_revision": "3ab4c7ec7e6fba31b508ec69c5959156f7b1db89",
+      "image": "odoo@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0",
+      "dependency_image_series": "19.0",
+      "wheels": {
+        "decorator-5.1.1-py3-none-any.whl": "b8c3f85900b9dc423225913c5aace94729fe1fa9763b38939a95226f02d37186"
+      },
+      "archive_sha256": "99089eac88e26b4d32d83ede904cdc2b77113920a7de8d2ef4af50f3b4d62a56"
+    },
+    "16.0": {
+      "series": "16.0",
+      "edition": "community",
+      "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "python_min": "3.7",
+      "postgres_min": 12,
+      "no_demo": "--without-demo=all",
+      "references": {
+        "content/administration/on_premise/source.rst": "0c45d819a5bbf3df246c617e434ac66b6432faa20d74cd162869f3da3e434c13",
+        "content/developer/reference/backend/testing.rst": "8d1beb0e2adde3bf80450df1ea9aed54bf657fae94462de09b19b549fde0fb4e",
+        "content/developer/reference/cli.rst": "92f27036ce2d15e53cfb779d401342a61cbda03e3fd48760c02b6249e0fb5453",
+        "debian/control": "bfdc0d5c2f0148baf020b58c55ba38306c949eb565fde846f47fbd2a0ed30b37",
+        "odoo/__init__.py": "6410aff4282cd2f45e267d0d2d48ebff709a1dc4bef063a65b67b6b8a091473b",
+        "odoo/cli/server.py": "2a52e49808ac4486dddcb07b3e3109f6adfabae86fda0b45a10a12fc55bd12d5",
+        "odoo/cli/shell.py": "c6024f6839adbc06e32f6cfec21671801f247a8639f3dae3a348111b601f4d2a",
+        "odoo/release.py": "004e0c13756b55b39aab39f533f4319cf8b1793bfa9b947fd78d32e8d63e8a38",
+        "odoo/tools/config.py": "0caf64058e1e6a7728d11813bf6938e32ef2b86510a0dbdee2c5e0977b2521e3",
+        "requirements.txt": "0518beb0ad6b384a7eaf79690ecb4ab623def990c207434a30a1e11bf23dbf84"
+      },
+      "documentation_revision": "867512f555c3390e395be085207075a757ff2b3e",
+      "image": "odoo@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0",
+      "dependency_image_series": "19.0",
+      "archive_sha256": "c59dc4202da401a6d18fb12c657e66c286638b0eb79e5da0ea2642488deab322",
+      "wheels": {
+        "decorator-4.4.2-py2.py3-none-any.whl": "41fa54c2a0cc4ba648be4fd43cff00aedf5b9465c9bf18d64325bc225f08f760",
+        "Werkzeug-2.0.2-py3-none-any.whl": "63d3dc1cf60e7b7e35e97fa9861f7397283b75d765afcaefd993d6046899de8f"
+      }
+    }
+  }
+}

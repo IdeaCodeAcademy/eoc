@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "profile": "FAST",
+  "status": "FAIL",
+  "blocking": true,
+  "summary": {
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "WARNING": 1,
+    "NOT_RUN": 0,
+    "PASS": 2,
+    "NOT_APPLICABLE": 2
+  },
+  "fingerprint": "334f6c0400b946548c10176aec945f32e7ada1eedcc141f15c797f4034c5e3c1",
+  "scope": {
+    "project_id": "c811df778b8dbbaba6564c04c82d8b3e627419bdcd1bfb9144ed9511d5c95b00",
+    "paths": [
+      "validation_demo/__init__.py",
+      "validation_demo/__manifest__.py"
+    ],
+    "modules": {
+      "validation_demo": "validation_demo"
+    },
+    "module_digests": {
+      "validation_demo": "1a7dce0e5a8b515beed3166897d8abc0e338070cd94c775374c87030a7d38926"
+    },
+    "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+    "version": "20.0",
+    "edition": "community",
+    "source_revision": null,
+    "staged": false,
+    "mode": "module",
+    "purpose": "release",
+    "workflow_run_id": null,
+    "stage_id": null,
+    "impact": null
+  },
+  "results": [
+    {
+      "check_id": "python-syntax",
+      "status": "FAIL",
+      "explanation": "Python compiler rejected selected content.",
+      "path": "validation_demo/__init__.py",
+      "symbol": null,
+      "line": 1,
+      "recommended_correction": "Correct the syntax for the target Python environment.",
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "error",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": null,
+      "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+      "timestamp": "2026-12-15T04:30:36.645506Z",
+      "duration_ms": 0.107
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "validation_demo/__manifest__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": null,
+      "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+      "timestamp": "2026-12-15T04:30:36.645644Z",
+      "duration_ms": 0.107
+    },
+    {
+      "check_id": "xml",
+      "status": "NOT_APPLICABLE",
+      "explanation": "No applicable declaration in the selected scope.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-05",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-FE-005",
+      "related_rules": [
+        "EOC-FE-005"
+      ],
+      "source_revision": null,
+      "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+      "timestamp": "2026-12-15T04:30:36.645867Z",
+      "duration_ms": 0.208
+    },
+    {
+      "check_id": "manifest",
+      "status": "PASS",
+      "explanation": "Manifest dictionary and recognized metadata fields parsed.",
+      "path": "validation_demo/__manifest__.py",
+      "symbol": "validation_demo",
+      "line": 1,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-06",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-002",
+      "related_rules": [
+        "EOC-ODO-002"
+      ],
+      "source_revision": null,
+      "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+      "timestamp": "2026-12-15T04:30:36.646177Z",
+      "duration_ms": 0.297
+    },
+    {
+      "check_id": "manifest-dependency",
+      "status": "WARNING",
+      "explanation": "Dependency availability is outside the inspected sources.",
+      "path": "validation_demo/__manifest__.py",
+      "symbol": "validation_demo",
+      "line": 1,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [
+        {
+          "module": "base"
+        }
+      ],
+      "gate_id": "QG-06",
+      "hook_id": null,
+      "required": true,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-002",
+      "related_rules": [
+        "EOC-ODO-002"
+      ],
+      "source_revision": null,
+      "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+      "timestamp": "2026-12-15T04:30:36.646198Z",
+      "duration_ms": 0.297
+    },
+    {
+      "check_id": "access-schema",
+      "status": "NOT_APPLICABLE",
+      "explanation": "No applicable declaration in the selected scope.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-07",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-SEC-001",
+      "related_rules": [
+        "EOC-SEC-001",
+        "EOC-V20-001"
+      ],
+      "source_revision": null,
+      "content_fingerprint": "4c92308915ca4be010aec2b12264a764c9e116f1a6ea93422bbbd1e627578ff4",
+      "timestamp": "2026-12-15T04:30:36.646515Z",
+      "duration_ms": 0.302
+    }
+  ],
+  "timestamp": "2026-12-15T04:30:36.646538Z",
+  "metrics": {
+    "selected_files": 2,
+    "read_files": 2,
+    "cache_hits": 0,
+    "executed_gates": 4,
+    "gate_duration_ms": {
+      "QG-03": 0.258,
+      "QG-05": 0.22,
+      "QG-06": 0.332,
+      "QG-07": 0.315
+    },
+    "duration_ms": 23.313
+  }
+}

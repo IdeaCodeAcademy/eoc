@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "synthetic project and isolated Codex discovery",
+  "installation": "wheel",
+  "codex": "codex-cli 0.166.0",
+  "skills": 48,
+  "agents": 18,
+  "mcp_registration": "PASS",
+  "hooks_automatic_execution": "NOT RUN",
+  "agent_invocation": "NOT RUN",
+  "sdk": {
+    "protocol": "2025-11-25",
+    "tools": [
+      "eoc_context_build",
+      "eoc_discover",
+      "eoc_knowledge_search",
+      "eoc_project_status"
+    ],
+    "sdk_call": "PASS"
+  },
+  "native": {
+    "status": "NOT RUN"
+  },
+  "preservation": "PASS",
+  "repeat": "PASS",
+  "removal": "PASS"
+}

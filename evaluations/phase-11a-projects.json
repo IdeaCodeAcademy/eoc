@@ -1,0 +1,596 @@
+{
+  "context_budget": 8000,
+  "isolated_projects": 5,
+  "projects": [
+    {
+      "basis": "release",
+      "checks": 14,
+      "compatibility": "VERIFIED_COMPATIBILITY",
+      "context": {
+        "estimated_units": 7984,
+        "facts": [],
+        "knowledge": [
+          "EOC-KB-ARC-001"
+        ],
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-ODO-002",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "sources": [
+          "access:example_asset.company",
+          "method:example.asset.create",
+          "field:example.asset.company_id",
+          "view:example_asset.asset_form",
+          "view:example_asset.assets",
+          "source-impact",
+          "source-inheritance"
+        ],
+        "status": "OK"
+      },
+      "discovery": {
+        "counts": {
+          "access": 2,
+          "action": 1,
+          "class": 1,
+          "decorator": 1,
+          "field": 3,
+          "group": 1,
+          "method": 2,
+          "model": 1,
+          "module": 2,
+          "view": 2
+        },
+        "functional_fit": "UNVERIFIED",
+        "index": "CURRENT",
+        "matches": [
+          "example_asset",
+          "example_asset.company",
+          "example_asset.assets",
+          "odoo.api.model_create_multi",
+          "state",
+          "company_id",
+          "create",
+          "example_asset.asset_user"
+        ]
+      },
+      "edition": "community",
+      "edition_basis": "configured Community and synthetic source layout",
+      "evidence_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-ORM-002"
+      ],
+      "observed_revision": null,
+      "quality_fast": "PASS",
+      "recommendations": {
+        "security.access.20": "Use ir.access.csv with a technical model name, qualified group XML ID, ordered CRUD subset and optional domain.",
+        "security.company.20": "Purchase limits company_id to active company_ids through an ungrouped CRUD restriction in ir.access.csv.",
+        "security.group.20": "The Purchase user group uses privilege_id. Check the role hierarchy before selecting a group XML ID.",
+        "views.action.20": "The window action defaults to list,form. Review explicit view bindings and their order.",
+        "views.list.20": "Use <list> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.20": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "status": "GUIDE_ONLY"
+        },
+        "agents": {
+          "primary": "odoo-architect",
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "status": "GUIDE_ONLY"
+        },
+        "skills": {
+          "primary": "odoo-module-architecture",
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": {
+        "count": 51,
+        "relevant": [
+          "EOC-SEC-004",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-V20-001",
+          "EOC-FE-001",
+          "EOC-ODO-005",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-003"
+        ]
+      },
+      "runtime_verification": "NOT RUN",
+      "status": "RESOLVED",
+      "version": "20.0"
+    },
+    {
+      "basis": "release",
+      "checks": 14,
+      "compatibility": "VERIFIED_COMPATIBILITY",
+      "context": {
+        "estimated_units": 7201,
+        "facts": [
+          "security.access.19",
+          "security.company.19",
+          "views.list.19"
+        ],
+        "knowledge": [
+          "EOC-KB-ARC-001",
+          "EOC-KB-INH-001"
+        ],
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "sources": [
+          "method:example.asset.create",
+          "field:example.asset.company_id",
+          "view:example_asset.asset_form",
+          "view:example_asset.assets",
+          "access:example_asset.asset_user",
+          "source-impact",
+          "source-inheritance"
+        ],
+        "status": "OK"
+      },
+      "discovery": {
+        "counts": {
+          "access": 1,
+          "action": 1,
+          "class": 1,
+          "decorator": 1,
+          "field": 3,
+          "group": 1,
+          "method": 2,
+          "model": 1,
+          "module": 2,
+          "rule": 1,
+          "view": 2
+        },
+        "functional_fit": "UNVERIFIED",
+        "index": "CURRENT",
+        "matches": [
+          "example_asset",
+          "example_asset.assets",
+          "odoo.api.model_create_multi",
+          "state",
+          "company_id",
+          "create",
+          "write",
+          "example_asset.open_assets"
+        ]
+      },
+      "edition": "community",
+      "edition_basis": "configured Community and synthetic source layout",
+      "evidence_revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-ORM-002"
+      ],
+      "observed_revision": null,
+      "quality_fast": "PASS",
+      "recommendations": {
+        "security.access.19": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.19": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.group.19": "The Purchase user group uses privilege_id. Check the role hierarchy before selecting a group XML ID.",
+        "views.action.19": "The window action defaults to list,form. Review explicit view bindings and their order.",
+        "views.list.19": "Use <list> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.19": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "status": "GUIDE_ONLY"
+        },
+        "agents": {
+          "primary": "odoo-architect",
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "status": "GUIDE_ONLY"
+        },
+        "skills": {
+          "primary": "odoo-module-architecture",
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": {
+        "count": 50,
+        "relevant": [
+          "EOC-SEC-004",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-FE-001",
+          "EOC-ODO-005",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-003"
+        ]
+      },
+      "runtime_verification": "NOT RUN",
+      "status": "RESOLVED",
+      "version": "19.0"
+    },
+    {
+      "basis": "release",
+      "checks": 14,
+      "compatibility": "VERIFIED_COMPATIBILITY",
+      "context": {
+        "estimated_units": 7201,
+        "facts": [
+          "security.access.18",
+          "security.company.18",
+          "views.list.18"
+        ],
+        "knowledge": [
+          "EOC-KB-ARC-001",
+          "EOC-KB-INH-001"
+        ],
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "sources": [
+          "method:example.asset.create",
+          "field:example.asset.company_id",
+          "view:example_asset.asset_form",
+          "view:example_asset.assets",
+          "access:example_asset.asset_user",
+          "source-impact",
+          "source-inheritance"
+        ],
+        "status": "OK"
+      },
+      "discovery": {
+        "counts": {
+          "access": 1,
+          "action": 1,
+          "class": 1,
+          "decorator": 1,
+          "field": 3,
+          "group": 1,
+          "method": 2,
+          "model": 1,
+          "module": 2,
+          "rule": 1,
+          "view": 2
+        },
+        "functional_fit": "UNVERIFIED",
+        "index": "CURRENT",
+        "matches": [
+          "example_asset",
+          "example_asset.assets",
+          "odoo.api.model_create_multi",
+          "state",
+          "company_id",
+          "create",
+          "write",
+          "example_asset.open_assets"
+        ]
+      },
+      "edition": "community",
+      "edition_basis": "configured Community and synthetic source layout",
+      "evidence_revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-ORM-002"
+      ],
+      "observed_revision": null,
+      "quality_fast": "PASS",
+      "recommendations": {
+        "security.access.18": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.18": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.group.18": "The Purchase user group uses category_id. Check the role hierarchy before selecting a group XML ID.",
+        "views.action.18": "The window action defaults to list,form. Review explicit view bindings and their order.",
+        "views.list.18": "Use <list> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.18": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "status": "GUIDE_ONLY"
+        },
+        "agents": {
+          "primary": "odoo-architect",
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "status": "GUIDE_ONLY"
+        },
+        "skills": {
+          "primary": "odoo-module-architecture",
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": {
+        "count": 50,
+        "relevant": [
+          "EOC-SEC-004",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-FE-001",
+          "EOC-ODO-005",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-003"
+        ]
+      },
+      "runtime_verification": "NOT RUN",
+      "status": "RESOLVED",
+      "version": "18.0"
+    },
+    {
+      "basis": "release",
+      "checks": 14,
+      "compatibility": "VERIFIED_COMPATIBILITY",
+      "context": {
+        "estimated_units": 7201,
+        "facts": [
+          "security.access.17",
+          "security.company.17",
+          "views.list.17"
+        ],
+        "knowledge": [
+          "EOC-KB-ARC-001",
+          "EOC-KB-INH-001"
+        ],
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "sources": [
+          "method:example.asset.create",
+          "field:example.asset.company_id",
+          "view:example_asset.asset_form",
+          "view:example_asset.assets",
+          "access:example_asset.asset_user",
+          "source-impact",
+          "source-inheritance"
+        ],
+        "status": "OK"
+      },
+      "discovery": {
+        "counts": {
+          "access": 1,
+          "action": 1,
+          "class": 1,
+          "decorator": 1,
+          "field": 3,
+          "group": 1,
+          "method": 2,
+          "model": 1,
+          "module": 2,
+          "rule": 1,
+          "view": 2
+        },
+        "functional_fit": "UNVERIFIED",
+        "index": "CURRENT",
+        "matches": [
+          "example_asset",
+          "example_asset.assets",
+          "odoo.api.model_create_multi",
+          "state",
+          "company_id",
+          "create",
+          "write",
+          "example_asset.open_assets"
+        ]
+      },
+      "edition": "community",
+      "edition_basis": "configured Community and synthetic source layout",
+      "evidence_revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-ORM-002"
+      ],
+      "observed_revision": null,
+      "quality_fast": "PASS",
+      "recommendations": {
+        "security.access.17": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.17": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.group.17": "The Purchase user group uses category_id. Check the role hierarchy before selecting a group XML ID.",
+        "views.action.17": "The window action defaults to tree,form. Review explicit view bindings and their order.",
+        "views.list.17": "Use <tree> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.17": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "status": "GUIDE_ONLY"
+        },
+        "agents": {
+          "primary": "odoo-architect",
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "status": "GUIDE_ONLY"
+        },
+        "skills": {
+          "primary": "odoo-module-architecture",
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": {
+        "count": 50,
+        "relevant": [
+          "EOC-SEC-004",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-FE-001",
+          "EOC-ODO-005",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-003"
+        ]
+      },
+      "runtime_verification": "NOT RUN",
+      "status": "RESOLVED",
+      "version": "17.0"
+    },
+    {
+      "basis": "release",
+      "checks": 15,
+      "compatibility": "VERIFIED_COMPATIBILITY",
+      "context": {
+        "estimated_units": 7188,
+        "facts": [
+          "security.access.16",
+          "security.company.16",
+          "views.list.16"
+        ],
+        "knowledge": [
+          "EOC-KB-ARC-001",
+          "EOC-KB-INH-001"
+        ],
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "sources": [
+          "method:example.asset.create",
+          "field:example.asset.company_id",
+          "view:example_asset.asset_form",
+          "view:example_asset.assets",
+          "access:example_asset.asset_user",
+          "source-impact",
+          "source-inheritance"
+        ],
+        "status": "OK"
+      },
+      "discovery": {
+        "counts": {
+          "access": 1,
+          "action": 1,
+          "class": 1,
+          "decorator": 1,
+          "field": 3,
+          "group": 1,
+          "method": 2,
+          "model": 1,
+          "module": 2,
+          "rule": 1,
+          "view": 2
+        },
+        "functional_fit": "UNVERIFIED",
+        "index": "CURRENT",
+        "matches": [
+          "example_asset",
+          "example_asset.assets",
+          "odoo.api.model_create_multi",
+          "state",
+          "company_id",
+          "create",
+          "write",
+          "example_asset.open_assets"
+        ]
+      },
+      "edition": "community",
+      "edition_basis": "configured Community and synthetic source layout",
+      "evidence_revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-ORM-002",
+        "EOC-KB-ORM-001"
+      ],
+      "observed_revision": null,
+      "quality_fast": "PASS",
+      "recommendations": {
+        "security.access.16": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.16": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.group.16": "The Purchase user group uses category_id. Check the role hierarchy before selecting a group XML ID.",
+        "views.action.16": "The window action defaults to tree,form. Review explicit view bindings and their order.",
+        "views.list.16": "Use <tree> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.16": "The modifier parser consumes attrs and states. Check the original conditions and their combination."
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "status": "GUIDE_ONLY"
+        },
+        "agents": {
+          "primary": "odoo-architect",
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "status": "GUIDE_ONLY"
+        },
+        "skills": {
+          "primary": "odoo-module-architecture",
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": {
+        "count": 50,
+        "relevant": [
+          "EOC-SEC-004",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-FE-001",
+          "EOC-ODO-005",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-003"
+        ]
+      },
+      "runtime_verification": "NOT RUN",
+      "status": "RESOLVED",
+      "version": "16.0"
+    }
+  ],
+  "requirement": "Create a company-specific asset register with access control and lifecycle validation.",
+  "routing": "Automatic design selection and explicit access-rights skill and security-reviewer requests.",
+  "runtime_verification": "NOT RUN",
+  "schema_version": 1,
+  "scope": "Synthetic release metadata, base manifest and addon. Comparison uses reviewed Community facts."
+}

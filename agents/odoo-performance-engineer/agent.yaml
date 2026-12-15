@@ -1,0 +1,210 @@
+{
+  "id": "odoo-performance-engineer",
+  "name": "Odoo Performance Engineer",
+  "version": "1.0.0",
+  "team": "engineering",
+  "role": "performance-engineering",
+  "description": "Investigates Odoo latency, query counts, recomputation, memory, and workloads using repeatable measurements.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Build equivalent workload baselines and isolate bottlenecks",
+    "Inspect ORM queries, batches, recomputation and memory",
+    "Propose targeted optimizations and report measured changes only"
+  ],
+  "triggers": [
+    "investigate a slow inventory report",
+    "why is this report slow",
+    "review a slow computed field",
+    "investigate a performance issue",
+    "measure odoo query regression"
+  ],
+  "negative_triggers": [
+    "create a technical user manual",
+    "add a computed monetary field",
+    "write report layout only"
+  ],
+  "aliases": {
+    "en": [
+      "odoo performance analysis",
+      "profile inventory report",
+      "slow report investigation"
+    ],
+    "my": [
+      "Odoo အစီရင်ခံစာ နှေးကွေးမှု စစ်ဆေးပါ",
+      "Odoo စွမ်းဆောင်ရည် တိုင်းတာပါ"
+    ]
+  },
+  "tasks": [
+    "performance",
+    "review"
+  ],
+  "stages": [
+    "DISCOVER",
+    "PLAN",
+    "REVIEW",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py",
+    ".sql"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-performance-analysis"
+  ],
+  "optional_skills": [
+    "odoo-query-optimization",
+    "odoo-batch-operations",
+    "odoo-computed-fields"
+  ],
+  "rules": [
+    "EOC-PERF-001",
+    "EOC-PERF-002",
+    "EOC-PERF-003",
+    "EOC-PERF-004",
+    "EOC-PERF-005"
+  ],
+  "knowledge": [
+    "EOC-KB-CACHE-001",
+    "EOC-KB-FIELD-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:dataset-cardinality"
+    },
+    {
+      "kind": "source",
+      "reference": "source:baseline-measurement"
+    },
+    {
+      "kind": "source",
+      "reference": "source:hotspot-source"
+    },
+    {
+      "kind": "source",
+      "reference": "source:equivalent-after-measurement"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "DENIED",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "test_generation",
+    "test_execution",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "workspace_edit",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "workload": {
+        "type": "object"
+      },
+      "target": {
+        "type": "object"
+      },
+      "baseline_observations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "workload",
+      "target",
+      "baseline_observations"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "bottleneck_assessment": {
+        "type": "object"
+      },
+      "measurements": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "equivalence_checks": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "bottleneck_assessment",
+      "measurements",
+      "equivalence_checks"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-backend-developer",
+    "odoo-qa-engineer",
+    "odoo-architect",
+    "odoo-report-developer"
+  ],
+  "stop_conditions": [
+    "No authorized representative baseline for a quantitative claim",
+    "Optimization may broaden access or change outcome without validation"
+  ],
+  "verification": [
+    "Report median or distribution and equivalent before/after conditions when observed",
+    "Require functional parity and company/access scope checks"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "0eca8d8e17f49e8249a8febd117336394b2b2204344da4e664a887c7fd2eaf75"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "hooks": [
+    "hooks/environment/source-version.yaml",
+    "hooks/source/existing-feature.yaml",
+    "hooks/python/python-quality.yaml",
+    "hooks/orm/model-review.yaml",
+    "hooks/xml/xml-and-csv.yaml",
+    "hooks/frontend/frontend-review.yaml",
+    "hooks/manifest/manifest-dependencies.yaml",
+    "hooks/security/access-control.yaml",
+    "hooks/security/multi-company.yaml",
+    "hooks/performance/performance-review.yaml",
+    "hooks/testing/runtime-tests.yaml",
+    "hooks/environment/install-upgrade.yaml",
+    "hooks/git/git-review.yaml",
+    "hooks/completion/observe-completion.yaml",
+    "hooks/completion/release-readiness.yaml"
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "odoo-migration-engineer",
+  "name": "Odoo Migration Engineer",
+  "version": "1.0.0",
+  "team": "operations",
+  "role": "migration-engineering",
+  "description": "Plans Odoo version ports and data upgrades against exact baselines, with compatibility checks and a recovery strategy.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Compare source and target behavior and deprecated interfaces",
+    "Plan code, data and dependency migration",
+    "Set rehearsal, rollback and change-risk evidence requirements"
+  ],
+  "triggers": [
+    "prepare migration from odoo 19 to 20",
+    "prepare an odoo version migration plan",
+    "port an odoo module",
+    "plan odoo data migration"
+  ],
+  "negative_triggers": [
+    "perform production upgrade",
+    "approve release now",
+    "copy unverified enterprise implementation"
+  ],
+  "aliases": {
+    "en": [
+      "odoo migration planning",
+      "module port and upgrade risk"
+    ],
+    "my": [
+      "Odoo ဗားရှင်း ပြောင်းရွှေ့မှု စီစဉ်ပါ",
+      "Odoo 19 မှ 20 သို့ ပြောင်းရွှေ့ပါ"
+    ]
+  },
+  "tasks": [
+    "migration"
+  ],
+  "stages": [
+    "PLAN",
+    "BUILD",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py",
+    ".xml",
+    ".js",
+    ".csv"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-version-migration"
+  ],
+  "optional_skills": [
+    "odoo-deprecated-api",
+    "odoo-upgrade-analysis",
+    "odoo-module-validation"
+  ],
+  "rules": [
+    "EOC-MIG-001",
+    "EOC-MIG-002",
+    "EOC-MIG-003",
+    "EOC-DB-001",
+    "EOC-V20-001"
+  ],
+  "knowledge": [
+    "EOC-KB-ARC-001",
+    "EOC-KB-SEC-001",
+    "EOC-KB-TEST-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:before-and-after-revisions"
+    },
+    {
+      "kind": "source",
+      "reference": "source:migration-baseline"
+    },
+    {
+      "kind": "source",
+      "reference": "source:disposable-test-target"
+    },
+    {
+      "kind": "source",
+      "reference": "source:backup-and-restore-check"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "ALLOWED",
+    "workspace_edit": "CONDITIONAL",
+    "test_generation": "ALLOWED",
+    "test_execution": "CONDITIONAL",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "from_target": {
+        "type": "object"
+      },
+      "to_target": {
+        "type": "object"
+      },
+      "scope": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "data_baseline": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "from_target",
+      "to_target",
+      "scope",
+      "data_baseline"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "compatibility_matrix": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "migration_steps": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "rehearsal_and_rollback": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "compatibility_matrix",
+      "migration_steps",
+      "rehearsal_and_rollback"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-architect",
+    "odoo-backend-developer",
+    "odoo-frontend-developer",
+    "odoo-devops-engineer",
+    "odoo-qa-engineer",
+    "odoo-release-manager"
+  ],
+  "stop_conditions": [
+    "A required target edition or dependency cannot be verified",
+    "No separately authorized disposable rehearsal target",
+    "Required restore or recovery proof is unavailable"
+  ],
+  "verification": [
+    "Separate clean install from upgrade of existing data and checks",
+    "Keep deprecated-interface, migration and rollback conclusions target-specific"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "advanced",
+  "fingerprint": "bfa97732a112f55d647608657870b0279d709de9b5fcc34386d52f7ae424fdb0"
+}

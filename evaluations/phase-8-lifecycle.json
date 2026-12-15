@@ -1,0 +1,47 @@
+{
+  "fixture": "Isolated lifecycle rehearsal. No user approval asserted.",
+  "steps": [
+    "CANDIDATE",
+    "PENDING_REVIEW",
+    "APPROVED",
+    "ACTIVE"
+  ],
+  "transfer": {
+    "round_trip": true,
+    "dry_run": [
+      {
+        "title": "Purchase approval at the exact threshold",
+        "action": "CANDIDATE"
+      }
+    ],
+    "dry_run_created_database": false,
+    "created": 1,
+    "duplicates_on_repeat": 1,
+    "receiver": {
+      "CANDIDATE": 1
+    }
+  },
+  "conflict": {
+    "observed": {
+      "CONFLICTED": 2
+    },
+    "relation": "conflicting resolution",
+    "selected": 0,
+    "superseded": "SUPERSEDED",
+    "after_decision": "ACTIVE",
+    "after_review_selected": 1
+  },
+  "stale": {
+    "observed": "STALE",
+    "selected": 0,
+    "changed": 1,
+    "revalidate": "PENDING_REVIEW",
+    "pending_selected": 0,
+    "reviewed": "ACTIVE",
+    "selected_after_review": 1
+  },
+  "integrity": [
+    "PASS",
+    "PASS"
+  ]
+}

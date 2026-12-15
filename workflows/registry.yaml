@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "workflows": [
+    "workflows/feature-development.yaml",
+    "workflows/requirement-analysis.yaml",
+    "workflows/existing-feature-discovery.yaml",
+    "workflows/gap-analysis.yaml",
+    "workflows/module-development.yaml",
+    "workflows/bug-fixing.yaml",
+    "workflows/code-review.yaml",
+    "workflows/security-review.yaml",
+    "workflows/performance-optimization.yaml",
+    "workflows/test-generation.yaml",
+    "workflows/migration-analysis.yaml",
+    "workflows/module-audit.yaml",
+    "workflows/documentation.yaml",
+    "workflows/release-readiness.yaml"
+  ]
+}

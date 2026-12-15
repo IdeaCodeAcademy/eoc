@@ -1,0 +1,62 @@
+{
+  "id": "test-generation",
+  "version": "1.0",
+  "title": "Test generation",
+  "purpose": "Map requirements to synthetic acceptance, regression, and boundary tests without executing runtime checks.",
+  "selection": {
+    "triggers": [
+      "create uat test cases",
+      "prepare test cases",
+      "generate regression tests",
+      "test generation"
+    ],
+    "tasks": [
+      "testing"
+    ],
+    "agents": [
+      "odoo-qa-engineer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "qa-plan",
+      "title": "Design criterion-mapped tests",
+      "type": "agent",
+      "agent": "odoo-qa-engineer",
+      "depends_on": [],
+      "required_outputs": [
+        "test_plan"
+      ],
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "qa-plan"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Everything Odoo Code Phase 0 configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "target", "languages", "policy", "paths"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "phase"],
+      "properties": {
+        "name": {"type": "string", "const": "Everything Odoo Code"},
+        "version": {"type": "string", "const": "0.2.0a4"},
+        "phase": {"type": "integer", "const": 0}
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["framework", "series", "editions", "deployment"],
+      "properties": {
+        "framework": {"type": "string", "const": "Odoo"},
+        "series": {"type": "string", "const": "20.0"},
+        "editions": {"type": "array", "const": ["community", "enterprise"]},
+        "deployment": {"type": "string", "const": "docker"}
+      }
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conversation", "artifacts"],
+      "properties": {
+        "conversation": {"type": "string", "const": "my"},
+        "artifacts": {"type": "string", "const": "en"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_access", "production_operations", "runtime_integrations"],
+      "properties": {
+        "source_access": {"type": "string", "const": "explicitly_authorized"},
+        "production_operations": {"type": "boolean", "const": false},
+        "runtime_integrations": {"type": "boolean", "const": false}
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["architecture", "source_discovery", "phase_acceptance"],
+      "properties": {
+        "architecture": {"type": "string", "minLength": 1},
+        "source_discovery": {"type": "string", "minLength": 1},
+        "phase_acceptance": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

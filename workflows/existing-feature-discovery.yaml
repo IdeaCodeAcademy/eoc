@@ -1,0 +1,105 @@
+{
+  "id": "existing-feature-discovery",
+  "version": "1.0",
+  "title": "Existing feature discovery",
+  "purpose": "Inspect authorized and current source for applicable Odoo behavior and separate source observations from runtime fit.",
+  "selection": {
+    "triggers": [
+      "existing feature discovery",
+      "check whether odoo already supports",
+      "find existing approval",
+      "discover odoo feature"
+    ],
+    "tasks": [
+      "discovery"
+    ],
+    "agents": [
+      "odoo-source-researcher",
+      "odoo-functional-consultant"
+    ]
+  },
+  "stages": [
+    {
+      "id": "scan",
+      "title": "Incrementally index explicitly authorized source roots",
+      "type": "local",
+      "operation": "source_scan",
+      "depends_on": [],
+      "required_outputs": ["index_inventory"],
+      "required_capabilities": ["source_read", "source_discovery"],
+      "max_attempts": 2,
+      "retryable_errors": ["TRANSIENT_IO", "TEMPORARY_UNAVAILABLE", "INDEX_BUSY"],
+      "backoff_seconds": 1,
+      "when": {"scan_requested": true}
+    },
+    {
+      "id": "discover",
+      "title": "Read available source and candidate declarations",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": ["scan"],
+      "required_outputs": [
+        "discovery_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "trace",
+      "title": "Trace the exact source symbol when supplied",
+      "type": "local",
+      "operation": "source_analysis",
+      "depends_on": [
+        "discover"
+      ],
+      "required_outputs": [
+        "symbol_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1,
+      "when": {
+        "source_evidence_complete": true
+      }
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "discover",
+        "trace"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

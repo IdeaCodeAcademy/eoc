@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "type": "engineering_lesson",
+  "title": "Native QA sandbox could not access Docker",
+  "summary": "Direct Docker execution failed in hosted QA. Separate the agent's proposal from independently authorized operator execution and bind the runtime proof to the reviewed module bytes.",
+  "problem": "A native QA attempt against the isolated V2 addon could not reach the Docker daemon.",
+  "root_cause": "The hosted QA sandbox lacked Docker socket access. Later QA also lacked sufficient evidence of execution authority.",
+  "resolution": "An authorized local operator ran the fixed suite on the reviewed V3 digest. Native QA reviewed the returned evidence independently.",
+  "limitations": "This proves a scoped fallback on one host. A sandbox denial supplies no test result and does not authorize broader access.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "rules": ["EOC-AI-007", "EOC-TEST-004", "EOC-AI-003"],
+  "knowledge": ["EOC-KB-TEST-001"],
+  "skills": ["odoo-module-validation", "odoo-integration-testing"],
+  "agents": ["odoo-qa-engineer", "odoo-devops-engineer"],
+  "evidence": [
+    {"origin": "catalog", "path": "docs/phase-6-1-native-completion.md"},
+    {"origin": "catalog", "path": "docs/phase-6-1-final-runtime.md"}
+  ]
+}

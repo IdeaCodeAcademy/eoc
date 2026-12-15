@@ -1,0 +1,198 @@
+{
+  "environment": {
+    "chip": "Apple M5",
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8"
+  },
+  "methodology": {
+    "allocations": "Python tracemalloc measures parent-process allocations separately from latency. It excludes Python child and Docker process memory.",
+    "fixture": "Static checks and request generation use an isolated synthetic addon and workflow.",
+    "latency_samples_per_operation": 20,
+    "percentile": "p95 uses the nearest rank in sorted latency measurements.",
+    "python_allocation_samples_per_operation": 3,
+    "runtime": "Elapsed time uses a single existing trusted runner result. Dedicated runtime was not repeated.",
+    "startup": "Interpreter launch is measured separately and excluded from in-process timings."
+  },
+  "operations": {
+    "aggregation": {
+      "median_ms": 0.001,
+      "p95_ms": 0.002,
+      "python_peak_median_bytes": 864,
+      "python_peak_range_bytes": [
+        864,
+        864
+      ]
+    },
+    "full_module_validation": {
+      "files_read": 5,
+      "files_selected": 5,
+      "median_ms": 10.68,
+      "p95_ms": 11.02,
+      "python_peak_median_bytes": 573806,
+      "python_peak_range_bytes": [
+        573034,
+        574064
+      ],
+      "quality_status": "WARNING"
+    },
+    "hook_selection": {
+      "median_ms": 0.01,
+      "p95_ms": 0.018,
+      "python_peak_median_bytes": 3754,
+      "python_peak_range_bytes": [
+        3754,
+        3754
+      ]
+    },
+    "incremental_validation": {
+      "files_read": 5,
+      "files_selected": 1,
+      "median_ms": 10.827,
+      "p95_ms": 11.13,
+      "python_peak_median_bytes": 575733,
+      "python_peak_range_bytes": [
+        574860,
+        575949
+      ],
+      "quality_status": "WARNING"
+    },
+    "no_change_validation": {
+      "files_read": 0,
+      "files_selected": 0,
+      "median_ms": 10.278,
+      "p95_ms": 11.765,
+      "python_peak_median_bytes": 574382,
+      "python_peak_range_bytes": [
+        572924,
+        574826
+      ],
+      "quality_status": "NOT_APPLICABLE"
+    },
+    "python_startup": {
+      "median_ms": 14.91,
+      "p95_ms": 17.89,
+      "python_peak_median_bytes": 316710,
+      "python_peak_range_bytes": [
+        316710,
+        316710
+      ]
+    },
+    "registry_initialization": {
+      "median_ms": 8.541,
+      "p95_ms": 9.999,
+      "python_peak_median_bytes": 895588,
+      "python_peak_range_bytes": [
+        895169,
+        897108
+      ]
+    },
+    "runner_request_generation": {
+      "authority_state": "REQUESTED",
+      "median_ms": 18.79,
+      "p95_ms": 19.52,
+      "python_peak_median_bytes": 4370755,
+      "python_peak_range_bytes": [
+        4370440,
+        4370784
+      ]
+    },
+    "single_csv": {
+      "executed_gates": 4,
+      "median_ms": 11.754,
+      "p95_ms": 12.981,
+      "python_peak_median_bytes": 574805,
+      "python_peak_range_bytes": [
+        573969,
+        575679
+      ],
+      "quality_status": "WARNING"
+    },
+    "single_python": {
+      "executed_gates": 4,
+      "median_ms": 10.534,
+      "p95_ms": 12.52,
+      "python_peak_median_bytes": 574278,
+      "python_peak_range_bytes": [
+        573951,
+        574788
+      ],
+      "quality_status": "WARNING"
+    },
+    "single_xml": {
+      "executed_gates": 4,
+      "median_ms": 10.651,
+      "p95_ms": 11.198,
+      "python_peak_median_bytes": 574097,
+      "python_peak_range_bytes": [
+        573797,
+        574330
+      ],
+      "quality_status": "WARNING"
+    },
+    "trusted_result_verification": {
+      "median_ms": 9.922,
+      "p95_ms": 10.902,
+      "python_peak_median_bytes": 4432607,
+      "python_peak_range_bytes": [
+        4431616,
+        4432608
+      ],
+      "verified_status": "PASS"
+    },
+    "warm_cache_validation": {
+      "cache_hits": 4,
+      "cold_executed_gates": 4,
+      "median_ms": 10.452,
+      "p95_ms": 10.83,
+      "python_peak_median_bytes": 574143,
+      "python_peak_range_bytes": [
+        573082,
+        574310
+      ],
+      "warm_executed_gates": 0
+    }
+  },
+  "runtime_execution": {
+    "checks": {
+      "clean_install": "PASS",
+      "concurrency": "PASS",
+      "data_persistence": "PASS",
+      "environment_preflight": "PASS",
+      "module_upgrade": "PASS",
+      "module_validation": "PASS",
+      "multi_company": "PASS",
+      "run_module_tests": "PASS"
+    },
+    "duration_ms": 34988.182,
+    "samples": 1,
+    "status": "PASS",
+    "step_duration_ms": {
+      "assert-empty-database": 129.0,
+      "business-direct-orm": 1505.0,
+      "clean-install": 12193.0,
+      "concurrency": 1225.0,
+      "database-service": 1770.0,
+      "database-version": 122.0,
+      "module-upgrade": 2100.0,
+      "snapshot-after-upgrade": 1113.0,
+      "snapshot-before-upgrade": 1540.0
+    },
+    "test_counts": {
+      "install": {
+        "errors": 0,
+        "failures": 0,
+        "native_methods": 9,
+        "total": 11
+      },
+      "upgrade": {
+        "errors": 0,
+        "failures": 0,
+        "native_methods": 9,
+        "total": 9
+      }
+    }
+  },
+  "schema_version": 1
+}

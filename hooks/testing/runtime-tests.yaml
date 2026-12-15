@@ -1,0 +1,36 @@
+{
+  "id": "runtime-tests",
+  "name": "Runtime test evidence",
+  "description": "Check attributable test execution and failed or zero-test results.",
+  "events": [
+    "before_test",
+    "after_test",
+    "before_release",
+    "task_completion"
+  ],
+  "priority": 30,
+  "conditions": {},
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-10",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-TEST-001",
+    "EOC-TEST-003"
+  ],
+  "related_gates": [
+    "QG-10"
+  ],
+  "profiles": [
+    "STRICT"
+  ],
+  "cache": false
+}

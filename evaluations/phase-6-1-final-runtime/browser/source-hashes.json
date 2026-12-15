@@ -1,0 +1,14 @@
+[
+  {
+    "path": "examples/phase-6-1-native-qa/browser/browser_runtime.py",
+    "sha256": "083c3255b3a73584126f013cf165a7e321aca5d48e5f7e544fff3ba87c2872ba"
+  },
+  {
+    "path": "examples/phase-6-1-native-qa/browser/seed.py",
+    "sha256": "81b717481835e9ff66cccba7fbbdc2affe141b4823a81a578b01798e13a9966c"
+  },
+  {
+    "path": "examples/phase-6-1-native-qa/browser/smoke.mjs",
+    "sha256": "9f5dce39962020f14b6bf9f2b9327e7745813785cea7a8ae70d123dbcd13cb91"
+  }
+]

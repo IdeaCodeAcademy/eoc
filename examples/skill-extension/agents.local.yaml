@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "registries": [
+    {
+      "namespace": "sample",
+      "scope": "organization",
+      "path": "agent-organization/registry.yaml"
+    },
+    {
+      "namespace": "demo",
+      "scope": "project",
+      "path": "agent-project/registry.yaml"
+    }
+  ]
+}

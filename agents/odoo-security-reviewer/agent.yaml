@@ -1,0 +1,213 @@
+{
+  "id": "odoo-security-reviewer",
+  "name": "Odoo Security Reviewer",
+  "version": "1.0.0",
+  "team": "quality",
+  "role": "security-review",
+  "description": "Performs defensive Odoo authorization, privacy, and company-isolation review using authorized sources and synthetic fixtures.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Review declared groups, ACLs, record rules and server operations",
+    "Identify company/data isolation and privacy requirements",
+    "Plan defensive allow/deny tests without exposing customer data"
+  ],
+  "triggers": [
+    "investigate a multi-company visibility issue",
+    "perform defensive security review",
+    "review company isolation",
+    "evaluate odoo record rule access"
+  ],
+  "negative_triggers": [
+    "reproduce an exploit",
+    "perform an intrusion",
+    "grant production privileges"
+  ],
+  "aliases": {
+    "en": [
+      "multi-company visibility",
+      "defensive access review",
+      "odoo security review"
+    ],
+    "my": [
+      "ကုမ္ပဏီစုံ မြင်နိုင်ခွင့် စစ်ဆေးပါ",
+      "Odoo လုံခြုံရေး စစ်ဆေးပါ"
+    ]
+  },
+  "tasks": [
+    "review",
+    "security"
+  ],
+  "stages": [
+    "DISCOVER",
+    "REVIEW",
+    "HANDOFF"
+  ],
+  "extensions": [
+    ".py",
+    ".xml",
+    ".csv"
+  ],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-security-review"
+  ],
+  "optional_skills": [
+    "odoo-multi-company",
+    "odoo-access-rights",
+    "odoo-record-rules"
+  ],
+  "rules": [
+    "EOC-SEC-001",
+    "EOC-SEC-002",
+    "EOC-SEC-003",
+    "EOC-SEC-004",
+    "EOC-SEC-005",
+    "EOC-FUNC-001"
+  ],
+  "knowledge": [
+    "EOC-KB-SEC-001",
+    "EOC-KB-SEC-002"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:role-matrix"
+    },
+    {
+      "kind": "source",
+      "reference": "source:allowed-company-set"
+    },
+    {
+      "kind": "source",
+      "reference": "source:record-restriction"
+    },
+    {
+      "kind": "source",
+      "reference": "source:server-authorization"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "DENIED",
+    "workspace_edit": "DENIED",
+    "test_generation": "ALLOWED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "ALLOWED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery",
+    "test_generation",
+    "git_read"
+  ],
+  "restricted_operations": [
+    "code_proposal",
+    "workspace_edit",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "operation": {
+        "type": "object"
+      },
+      "actors": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "company_scope": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "operation",
+      "actors",
+      "company_scope"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "defensive_findings": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "permission_matrix": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "synthetic_cases": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "defensive_findings",
+      "permission_matrix",
+      "synthetic_cases"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-qa-engineer",
+    "odoo-code-reviewer",
+    "odoo-architect",
+    "odoo-backend-developer"
+  ],
+  "stop_conditions": [
+    "Would need access to restricted customer data or production privileges",
+    "Cannot determine effective access from available runtime evidence"
+  ],
+  "verification": [
+    "Separate declared, potential and observed effective permissions",
+    "Use synthetic users and data; disclose limitations of static analysis"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "advanced",
+  "fingerprint": "278727e7c910347d5ad3c043c86058a27b7531b1be96d6da5d8a25042f640f16"
+}

@@ -1,0 +1,19 @@
+{
+  "objective": "Evaluate native agent handoffs on the synthetic asset register for Odoo 20.0 Community.",
+  "query": "Odoo addon model multi company isolation state constraints access rights and TransactionCase",
+  "task": "discovery",
+  "version": "20.0",
+  "edition": "community",
+  "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+  "budget": 8000,
+  "profile": "minimal",
+  "acceptance_criteria": [
+    {"id": "ASSET-FIELDS", "text": "Store name, company-scoped reference, category, responsible user, purchase date, purchase amount, currency, company and state."},
+    {"id": "ASSET-LIFECYCLE", "text": "New assets start in draft. Only draft assets activate, only active assets retire, and retired assets cannot reactivate."},
+    {"id": "ASSET-AMOUNT", "text": "Reject negative purchase amounts."},
+    {"id": "ASSET-REFERENCE", "text": "Reject duplicates within one company and allow the same reference in a different company."},
+    {"id": "ASSET-ACCESS", "text": "Enforce access rights and company isolation, including direct ORM calls."},
+    {"id": "ASSET-UI", "text": "Provide list, form and search views, a menu, a window action and state transition buttons."},
+    {"id": "ASSET-DELIVERY", "text": "Use verified Odoo 20.0 conventions, translation-ready labels, automated tests and README documentation without core edits."}
+  ]
+}

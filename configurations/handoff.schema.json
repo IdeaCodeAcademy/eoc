@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC agent handoff schema v1",
+  "description": "Portable untrusted statements. The Python validator also checks the agent catalog, comparisons supplied by the caller, line ranges and redaction.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*\\/$)[^:\\\\\\x00-\\x1f*?\\[\\]]+$"
+    },
+    "taskStatus": {
+      "enum": [
+        "ANALYZING",
+        "BLOCKED",
+        "CHANGES_REQUESTED",
+        "COMPLETED",
+        "IMPLEMENTING",
+        "NEEDS_INFORMATION",
+        "NEW",
+        "READY_FOR_APPROVAL",
+        "READY_FOR_DESIGN",
+        "READY_FOR_IMPLEMENTATION",
+        "READY_FOR_REVIEW",
+        "READY_FOR_TESTING",
+        "TESTING"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "analysis",
+        "documentation",
+        "engineering"
+      ]
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "fingerprint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(?:sha256:)?[a-f0-9]{64}$"
+    },
+    "agent": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "MET",
+            "NOT_APPLICABLE",
+            "NOT_MET",
+            "UNRESOLVED"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "status",
+        "required"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "MET"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "testEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "check": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "BLOCKED",
+            "FAIL",
+            "NOT RUN",
+            "PASS"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "executed": {
+          "type": "boolean"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "check",
+        "status",
+        "required",
+        "executed"
+      ],
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "executed": {
+            "const": true
+          }
+        },
+        "required": [
+          "evidence_ref"
+        ]
+      },
+      "else": {
+        "properties": {
+          "executed": {
+            "const": false
+          }
+        }
+      }
+    },
+    "requiredEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "MISSING",
+            "UNVERIFIED"
+          ]
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "AVAILABLE"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "reviewFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "informational",
+            "low",
+            "medium"
+          ]
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "RESOLVED"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "status"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "APPROVED",
+            "NOT_REQUIRED",
+            "PENDING",
+            "REJECTED"
+          ]
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "required",
+        "status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "APPROVED",
+                  "REJECTED"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "NOT_REQUIRED"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visibility": {
+          "enum": [
+            "public",
+            "redacted"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 600,
+          "pattern": "^https://"
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.:/-]{0,199}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "visibility"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "line_end": [
+          "line_start"
+        ]
+      },
+      "if": {
+        "properties": {
+          "visibility": {
+            "const": "redacted"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "url"
+          ]
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "from_agent": {
+      "$ref": "#/$defs/agent"
+    },
+    "to_agent": {
+      "$ref": "#/$defs/agent"
+    },
+    "task_id": {
+      "$ref": "#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "#/$defs/id"
+    },
+    "objective": {
+      "$ref": "#/$defs/text"
+    },
+    "status": {
+      "$ref": "#/$defs/taskStatus"
+    },
+    "source_revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "tree_fingerprint": {
+      "$ref": "#/$defs/fingerprint"
+    },
+    "target_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[1-9][0-9]*\\.(?:0|[1-9][0-9]*)$"
+    },
+    "target_edition": {
+      "enum": [
+        "community",
+        "enterprise",
+        null
+      ]
+    },
+    "recommended_next_action": {
+      "$ref": "#/$defs/text"
+    },
+    "requirements": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "completed_work": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "source_references": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/sourceReference"
+      }
+    },
+    "related_rules": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EOC-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$"
+      }
+    },
+    "selected_skills": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/agent"
+          },
+          {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]*-SKILL-[0-9]{3,}$"
+          }
+        ]
+      }
+    },
+    "changed_files": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "knowledge_read",
+          "source_read",
+          "source_discovery",
+          "code_proposal",
+          "workspace_edit",
+          "test_generation",
+          "test_execution",
+          "database_read",
+          "database_write",
+          "git_read",
+          "git_write",
+          "external_communication",
+          "deployment"
+        ]
+      }
+    },
+    "completion_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/criterion"
+      }
+    },
+    "test_evidence": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/testEvidence"
+      }
+    },
+    "required_evidence": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/requiredEvidence"
+      }
+    },
+    "review_findings": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/reviewFinding"
+      }
+    },
+    "approval_status": {
+      "$ref": "#/$defs/approval"
+    },
+    "review_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "evidence"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "same_ai_session",
+            "separate_ai_session",
+            "separate_model",
+            "human",
+            "deterministic_validator"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "from_agent",
+    "to_agent",
+    "task_id",
+    "project_id",
+    "objective",
+    "status",
+    "source_revision",
+    "tree_fingerprint",
+    "target_version",
+    "target_edition",
+    "recommended_next_action",
+    "requirements",
+    "completed_work",
+    "decisions",
+    "assumptions",
+    "open_questions",
+    "risks",
+    "source_references",
+    "related_rules",
+    "selected_skills",
+    "changed_files",
+    "required_capabilities",
+    "completion_scope",
+    "acceptance_criteria",
+    "test_evidence",
+    "required_evidence",
+    "review_findings",
+    "approval_status"
+  ]
+}

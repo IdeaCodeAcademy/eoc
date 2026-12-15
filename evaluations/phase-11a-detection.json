@@ -1,0 +1,85 @@
+{
+  "scope": "Official Community file samples, no Git metadata, static detector only.",
+  "results": [
+    {
+      "series": "20.0",
+      "detected": "20.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "release_sha256": "35c63174c5ffefa2693d4e6b6fd018d651179031d432513074ed06d6d6d494bb"
+    },
+    {
+      "series": "19.0",
+      "detected": "19.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "release_sha256": "7c8cb8bed3ecf2bb3c2420d59c003b721998ad90d4c67cc30bb202163d5590c9"
+    },
+    {
+      "series": "18.0",
+      "detected": "18.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "release_sha256": "0ddf0f4b10cf1268c91ddb3348dddabfa9473a9406b8b3cd7dff60aaf05daace"
+    },
+    {
+      "series": "17.0",
+      "detected": "17.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "release_sha256": "8a7f2e147d05b9f375b694e7a164c9e6130ca718004ce95b3b6a453b62db999f"
+    },
+    {
+      "series": "16.0",
+      "detected": "16.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "release_sha256": "004e0c13756b55b39aab39f533f4319cf8b1793bfa9b947fd78d32e8d63e8a38"
+    },
+    {
+      "series": "15.0",
+      "detected": "15.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+      "release_sha256": "3ea66335024cc2ecc04ab87759af306375da5483c4c9cdf80b918b51244a954d"
+    },
+    {
+      "series": "14.0",
+      "detected": "14.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "cc0060e889603eb2e47fa44a8a22a70d7d784185",
+      "release_sha256": "3256ad26ec3eeb5d7406a6f2585d313861874f94c0d0e5f6a8f1cdd99c23e35f"
+    },
+    {
+      "series": "13.0",
+      "detected": "13.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "4cc086d330b73514fbc64a7fcf22d8a7a9f1b691",
+      "release_sha256": "99326a1e9680ce303651a8cbe550a689727cf0cdae5bfbdf943aff7d8b2019c2"
+    },
+    {
+      "series": "12.0",
+      "detected": "12.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "ba1ba88874e2ae9716e59ec199eb739d58c3f771",
+      "release_sha256": "f1f3ffa00b29ce451ebc66b148341de3bb5d8129147ff4a1f64589fd151a2ad9"
+    },
+    {
+      "series": "11.0",
+      "detected": "11.0",
+      "basis": "release",
+      "status": "RESOLVED",
+      "revision": "d07ffce41df433e51d1239be855cd52867b905e0",
+      "release_sha256": "585a34c3153bee91ca9cab2128bce70082814a3f0168478ca409cb57f77d5d0c"
+    }
+  ]
+}

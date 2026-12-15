@@ -1,0 +1,203 @@
+{
+  "id": "odoo-functional-consultant",
+  "name": "Odoo Functional Consultant",
+  "version": "1.0.0",
+  "team": "analysis",
+  "role": "functional-consulting",
+  "description": "Maps business processes to verified standard Odoo behavior and applicable configuration options.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Trace standard process and setting alternatives",
+    "Assess module and edition applicability and user impact",
+    "Define configuration evidence and functional validation"
+  ],
+  "triggers": [
+    "explain standard odoo workflow",
+    "evaluate configuration alternatives",
+    "map a business process to odoo",
+    "compare standard settings"
+  ],
+  "negative_triggers": [
+    "implement api endpoint",
+    "write migration script",
+    "create technical user manual"
+  ],
+  "aliases": {
+    "en": [
+      "odoo functional fit",
+      "standard configuration consulting"
+    ],
+    "my": [
+      "Odoo စံလုပ်ငန်းစဉ် သုံးသပ်ပါ",
+      "Odoo သတ်မှတ်ချက် ရွေးချယ်မှုများ စစ်ဆေးပါ"
+    ]
+  },
+  "tasks": [
+    "functional",
+    "discovery"
+  ],
+  "stages": [
+    "DISCOVER",
+    "PLAN",
+    "HANDOFF"
+  ],
+  "extensions": [],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-functional-analysis"
+  ],
+  "optional_skills": [
+    "odoo-configuration-analysis",
+    "odoo-business-workflow"
+  ],
+  "rules": [
+    "EOC-AI-002",
+    "EOC-FUNC-001",
+    "EOC-FUNC-002"
+  ],
+  "knowledge": [
+    "EOC-KB-PUR-002",
+    "EOC-KB-ENT-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:settings-view"
+    },
+    {
+      "kind": "source",
+      "reference": "source:durable-setting"
+    },
+    {
+      "kind": "source",
+      "reference": "source:business-transition"
+    },
+    {
+      "kind": "source",
+      "reference": "source:installed-module"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "DENIED",
+    "workspace_edit": "DENIED",
+    "test_generation": "DENIED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "DENIED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery"
+  ],
+  "restricted_operations": [
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_read",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "criteria": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "target": {
+        "type": "object"
+      },
+      "source_scope": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "criteria",
+      "target",
+      "source_scope"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "configuration_options": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "user_impacts": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "validation_cases": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "configuration_options",
+      "user_impacts",
+      "validation_cases"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-gap-analyst",
+    "odoo-architect",
+    "odoo-qa-engineer",
+    "odoo-documentation-writer"
+  ],
+  "stop_conditions": [
+    "Target settings, edition or installed coverage needed to decide behavior are unavailable"
+  ],
+  "verification": [
+    "Cite the exact setting declaration and the transition that reads it",
+    "Treat runtime behavior as pending unless observed"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "d88925c489685f6a83f6dd75c0367e626460f61cd4358bec05cac89fece49c35"
+}

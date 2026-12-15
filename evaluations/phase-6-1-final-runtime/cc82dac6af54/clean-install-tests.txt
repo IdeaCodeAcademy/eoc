@@ -1,0 +1,334 @@
+ Container eoc_p61f_native_hvvhdi-odoo-run-fefc05b33aa6 Creating 
+ Container eoc_p61f_native_hvvhdi-odoo-run-fefc05b33aa6 Created 
+2026-12-15 03:59:39,615 1 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped
+2026-12-15 03:59:39,615 1 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped
+2026-12-15 03:59:39,615 1 INFO ? odoo: Odoo version 20.0
+2026-12-15 03:59:39,615 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf
+2026-12-15 03:59:39,615 1 INFO ? odoo: addons paths: _NamespacePath(['/opt/community/odoo/addons', '/var/lib/odoo/addons/20.0', '/opt/community/addons', '/mnt/native-addons'])
+2026-12-15 03:59:39,615 1 INFO ? odoo: database: eoc_qa@db:5432
+2026-12-15 03:59:39,615 1 INFO ? odoo: replica database: eoc_qa@default:default
+2026-12-15 03:59:39,955 1 INFO ? odoo.service.server: HTTP service running on 127.0.0.1:8069
+2026-12-15 03:59:39,972 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.common: Importing test framework
+2026-12-15 03:59:39,988 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Initializing database eoc_p61f_asset_hvvhdi_cc82dac6af54
+2026-12-15 03:59:40,181 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.module: Missing `author` key in manifest for 'eoc_demo_asset_register', defaulting to ''
+2026-12-15 03:59:40,182 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.module: Missing `author` key in manifest for 'eoc_demo_asset_register', defaulting to ''
+2026-12-15 03:59:40,474 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading 1 modules...
+2026-12-15 03:59:40,474 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module base (1/1)
+2026-12-15 03:59:40,485 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module base: creating or updating database tables
+2026-12-15 03:59:40,608 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of ir.module.module.menus_by_module in 672 records
+2026-12-15 03:59:40,608 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of ir.module.module.reports_by_module in 672 records
+2026-12-15 03:59:40,609 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of ir.module.module.views_by_module in 672 records
+2026-12-15 03:59:40,648 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.user_id in 1 records
+2026-12-15 03:59:40,649 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.commercial_partner_id in 1 records
+2026-12-15 03:59:40,649 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.complete_name in 1 records
+2026-12-15 03:59:40,649 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.lang in 1 records
+2026-12-15 03:59:40,650 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.commercial_company_name in 1 records
+2026-12-15 03:59:40,651 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.properties in 1 records
+2026-12-15 03:59:40,652 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.partner.partner_share in 1 records
+2026-12-15 03:59:40,662 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.currency.decimal_places in 1 records
+2026-12-15 03:59:40,672 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.company.company_details in 1 records
+2026-12-15 03:59:40,673 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.company.uses_default_logo in 1 records
+2026-12-15 03:59:40,674 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.models: Computing parent_path for table res_company...
+2026-12-15 03:59:40,684 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.users.signature in 1 records
+2026-12-15 03:59:40,684 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.users.share in 1 records
+2026-12-15 03:59:41,229 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res.lang.csv
+2026-12-15 03:59:41,244 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res_lang_data.xml
+2026-12-15 03:59:41,257 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res_partner_data.xml
+2026-12-15 03:59:41,299 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res_currency_data.xml
+2026-12-15 03:59:41,425 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res_company_data.xml
+2026-12-15 03:59:41,437 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res_users_data.xml
+2026-12-15 03:59:41,744 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/report_paperformat_data.xml
+2026-12-15 03:59:41,749 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res_country_data.xml
+2026-12-15 03:59:41,883 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/clearing_label_data.xml
+2026-12-15 03:59:41,889 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_demo_data.xml
+2026-12-15 03:59:41,892 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/security/base_groups.xml
+2026-12-15 03:59:41,958 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 3 who belonged to [] with changes [(<Command.LINK: 4>, 12, 0)]
+2026-12-15 03:59:41,973 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/wizard_ir_model_menu_create_views.xml
+2026-12-15 03:59:41,979 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/decimal_precision_views.xml
+2026-12-15 03:59:41,983 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_config_views.xml
+2026-12-15 03:59:41,985 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/res.country.state.csv
+2026-12-15 03:59:42,140 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_actions_views.xml
+2026-12-15 03:59:42,182 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_asset_views.xml
+2026-12-15 03:59:42,187 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_config_parameter_views.xml
+2026-12-15 03:59:42,191 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_cron_views.xml
+2026-12-15 03:59:42,199 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml
+2026-12-15 03:59:42,203 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_filters_views.xml
+2026-12-15 03:59:42,209 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_mail_server_views.xml
+2026-12-15 03:59:42,214 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_model_views.xml
+2026-12-15 03:59:42,239 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_attachment_views.xml
+2026-12-15 03:59:42,244 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_access_views.xml
+2026-12-15 03:59:42,251 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_sequence_views.xml
+2026-12-15 03:59:42,256 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_ui_menu_views.xml
+2026-12-15 03:59:42,260 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_ui_view_views.xml
+2026-12-15 03:59:42,271 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_default_views.xml
+2026-12-15 03:59:42,276 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_config_parameter_data.xml
+2026-12-15 03:59:42,277 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_cron_data.xml
+2026-12-15 03:59:42,282 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/report/ir_model_report.xml
+2026-12-15 03:59:42,284 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/report/ir_model_templates.xml
+2026-12-15 03:59:42,286 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_logging_views.xml
+2026-12-15 03:59:42,291 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml
+2026-12-15 03:59:42,295 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_module_views.xml
+2026-12-15 03:59:42,305 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_module_category_data.xml
+2026-12-15 03:59:42,316 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_module_module.xml
+2026-12-15 03:59:42,333 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/report/ir_module_reports.xml
+2026-12-15 03:59:42,335 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/report/ir_module_report_templates.xml
+2026-12-15 03:59:42,337 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_module_update_views.xml
+2026-12-15 03:59:42,340 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_language_install_views.xml
+2026-12-15 03:59:42,343 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_import_language_views.xml
+2026-12-15 03:59:42,346 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml
+2026-12-15 03:59:42,350 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml
+2026-12-15 03:59:42,353 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_export_language_views.xml
+2026-12-15 03:59:42,356 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml
+2026-12-15 03:59:42,360 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_demo_failure_data.xml
+2026-12-15 03:59:42,365 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/ir_profile_views.xml
+2026-12-15 03:59:42,376 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_company_views.xml
+2026-12-15 03:59:42,381 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_lang_views.xml
+2026-12-15 03:59:42,386 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_partner_views.xml
+2026-12-15 03:59:42,411 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/clearing_label_views.xml
+2026-12-15 03:59:42,412 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_partner_bank_views.xml
+2026-12-15 03:59:42,418 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_country_views.xml
+2026-12-15 03:59:42,422 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_country_group_views.xml
+2026-12-15 03:59:42,426 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_country_state_views.xml
+2026-12-15 03:59:42,430 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_currency_views.xml
+2026-12-15 03:59:42,441 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_groups_views.xml
+2026-12-15 03:59:42,452 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_users_views.xml
+2026-12-15 03:59:42,475 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_users_apikeys_views.xml
+2026-12-15 03:59:42,477 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_device_views.xml
+2026-12-15 03:59:42,484 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml
+2026-12-15 03:59:42,487 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/res_config_settings_views.xml
+2026-12-15 03:59:42,489 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/report_paperformat_views.xml
+2026-12-15 03:59:42,494 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/ir_action_data.xml
+2026-12-15 03:59:42,496 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/data/website.xml
+2026-12-15 03:59:42,498 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/views/base_menus.xml
+2026-12-15 03:59:42,544 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base/security/ir.access.csv
+2026-12-15 03:59:42,629 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:42,719 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module base loaded in 2.24s, 8654 queries (+8654 other)
+2026-12-15 03:59:42,719 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: 1 modules loaded in 2.24s, 8654 queries (+8654 extra)
+2026-12-15 03:59:42,720 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: updating modules list
+2026-12-15 03:59:42,721 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a
+2026-12-15 03:59:42,817 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.module: Missing `author` key in manifest for 'eoc_demo_asset_register', defaulting to ''
+2026-12-15 03:59:42,952 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['EOC Demo Asset Register'] to user __system__ #1 via n/a
+2026-12-15 03:59:42,972 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading 17 modules...
+2026-12-15 03:59:42,972 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module base_report_wkhtmltox (2/17)
+2026-12-15 03:59:42,979 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module base_report_wkhtmltox: creating or updating database tables
+2026-12-15 03:59:42,991 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:42,993 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module base_report_wkhtmltox loaded in 0.02s, 45 queries (+45 other)
+2026-12-15 03:59:42,993 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module eoc_demo_asset_register (3/17)
+2026-12-15 03:59:42,996 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module eoc_demo_asset_register: creating or updating database tables
+eoc_demo_asset_register:27: (ERROR/3) Unexpected indentation.
+eoc_demo_asset_register:25: (WARNING/2) Inline literal start-string without end-string.
+eoc_demo_asset_register:25: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.
+eoc_demo_asset_register:28: (WARNING/2) Block quote ends without a blank line; unexpected unindent.
+eoc_demo_asset_register:28: (WARNING/2) Inline literal start-string without end-string.
+eoc_demo_asset_register:28: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.
+2026-12-15 03:59:43,025 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading eoc_demo_asset_register/security/asset_register_groups.xml
+2026-12-15 03:59:43,034 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading eoc_demo_asset_register/security/ir.access.csv
+2026-12-15 03:59:43,039 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading eoc_demo_asset_register/views/asset_views.xml
+2026-12-15 03:59:43,051 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,053 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module eoc_demo_asset_register loaded in 0.06s, 203 queries (+203 other)
+2026-12-15 03:59:43,053 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module rpc (4/17)
+2026-12-15 03:59:43,059 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-15 03:59:43,061 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module rpc loaded in 0.01s, 13 queries (+13 other)
+2026-12-15 03:59:43,061 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module web (5/17)
+2026-12-15 03:59:43,072 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module web: creating or updating database tables
+2026-12-15 03:59:43,194 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/webclient_templates.xml
+2026-12-15 03:59:43,210 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/report_templates.xml
+2026-12-15 03:59:43,240 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/base_document_layout_views.xml
+2026-12-15 03:59:43,246 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/partner_view.xml
+2026-12-15 03:59:43,251 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/speedscope_template.xml
+2026-12-15 03:59:43,252 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/memory_template.xml
+2026-12-15 03:59:43,255 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/speedscope_config_wizard.xml
+2026-12-15 03:59:43,257 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/neutralize_views.xml
+2026-12-15 03:59:43,260 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/views/ir_ui_view_views.xml
+2026-12-15 03:59:43,263 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/data/ir_attachment.xml
+2026-12-15 03:59:43,265 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/data/report_layout.xml
+2026-12-15 03:59:43,277 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web/security/ir.access.csv
+2026-12-15 03:59:43,301 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,336 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module web loaded in 0.27s, 1403 queries (+1403 other)
+2026-12-15 03:59:43,336 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module api_doc (6/17)
+2026-12-15 03:59:43,341 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module api_doc: creating or updating database tables
+2026-12-15 03:59:43,348 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading api_doc/security/res_groups.xml
+2026-12-15 03:59:43,359 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading api_doc/views/docclient.xml
+2026-12-15 03:59:43,364 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,367 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module api_doc loaded in 0.03s, 91 queries (+91 other)
+2026-12-15 03:59:43,367 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module auth_totp (7/17)
+2026-12-15 03:59:43,378 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module auth_totp: creating or updating database tables
+2026-12-15 03:59:43,402 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_totp/data/ir_action_data.xml
+2026-12-15 03:59:43,408 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_totp/views/res_users_views.xml
+2026-12-15 03:59:43,419 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_totp/views/templates.xml
+2026-12-15 03:59:43,421 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml
+2026-12-15 03:59:43,423 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_totp/security/ir.access.csv
+2026-12-15 03:59:43,434 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,437 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module auth_totp loaded in 0.07s, 209 queries (+209 other)
+2026-12-15 03:59:43,438 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module base_import (8/17)
+2026-12-15 03:59:43,455 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module base_import: creating or updating database tables
+2026-12-15 03:59:43,577 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_import/security/ir.access.csv
+2026-12-15 03:59:43,599 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,599 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module base_import loaded in 0.16s, 1142 queries (+1142 other)
+2026-12-15 03:59:43,599 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module base_import_module (9/17)
+2026-12-15 03:59:43,607 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module base_import_module: creating or updating database tables
+2026-12-15 03:59:43,626 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml
+2026-12-15 03:59:43,634 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_import_module/views/ir_module_views.xml
+2026-12-15 03:59:43,644 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_import_module/security/ir.access.csv
+2026-12-15 03:59:43,652 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,657 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module base_import_module loaded in 0.06s, 173 queries (+173 other)
+2026-12-15 03:59:43,657 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module base_setup (10/17)
+2026-12-15 03:59:43,664 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module base_setup: creating or updating database tables
+2026-12-15 03:59:43,677 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_setup/data/base_setup_data.xml
+2026-12-15 03:59:43,679 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml
+2026-12-15 03:59:43,691 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading base_setup/views/res_partner_views.xml
+2026-12-15 03:59:43,699 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,703 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module base_setup loaded in 0.05s, 155 queries (+155 other)
+2026-12-15 03:59:43,703 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module bus (11/17)
+2026-12-15 03:59:43,722 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module bus: creating or updating database tables
+2026-12-15 03:59:43,749 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,761 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module bus loaded in 0.06s, 129 queries (+129 other)
+2026-12-15 03:59:43,761 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module mysubscription (12/17)
+2026-12-15 03:59:43,764 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module mysubscription: creating or updating database tables
+2026-12-15 03:59:43,769 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading mysubscription/data/ir_config_parameter_data.xml
+2026-12-15 03:59:43,770 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading mysubscription/views/menus.xml
+2026-12-15 03:59:43,774 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,775 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module mysubscription loaded in 0.01s, 37 queries (+37 other)
+2026-12-15 03:59:43,776 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module web_tour (13/17)
+2026-12-15 03:59:43,781 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module web_tour: creating or updating database tables
+2026-12-15 03:59:43,782 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.fields: Prepare computation of res.users.tour_enabled in 4 records
+2026-12-15 03:59:43,810 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web_tour/views/tour_views.xml
+2026-12-15 03:59:43,822 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web_tour/security/ir.access.csv
+2026-12-15 03:59:43,833 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,836 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module web_tour loaded in 0.06s, 207 queries (+207 other)
+2026-12-15 03:59:43,836 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module auth_passkey (14/17)
+2026-12-15 03:59:43,871 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module auth_passkey: creating or updating database tables
+2026-12-15 03:59:43,891 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml
+2026-12-15 03:59:43,899 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml
+2026-12-15 03:59:43,904 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml
+2026-12-15 03:59:43,907 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_passkey/views/res_users_views.xml
+2026-12-15 03:59:43,914 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading auth_passkey/security/ir.access.csv
+2026-12-15 03:59:43,927 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:43,931 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module auth_passkey loaded in 0.09s, 215 queries (+215 other)
+2026-12-15 03:59:43,931 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module html_editor (15/17)
+2026-12-15 03:59:44,082 1 WARNING eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2026-12-15 03:59:44,110 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module html_editor: creating or updating database tables
+2026-12-15 03:59:44,242 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading html_editor/security/ir.access.csv
+2026-12-15 03:59:44,264 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:44,271 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module html_editor loaded in 0.34s, 1239 queries (+1239 other)
+2026-12-15 03:59:44,271 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module iap (16/17)
+2026-12-15 03:59:44,273 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module iap: creating or updating database tables
+2026-12-15 03:59:44,305 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading iap/data/services.xml
+2026-12-15 03:59:44,307 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading iap/views/iap_views.xml
+2026-12-15 03:59:44,318 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading iap/views/res_config_settings.xml
+2026-12-15 03:59:44,322 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading iap/views/res_users_views.xml
+2026-12-15 03:59:44,325 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading iap/security/ir.access.csv
+2026-12-15 03:59:44,335 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:44,338 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module iap loaded in 0.07s, 244 queries (+244 other)
+2026-12-15 03:59:44,338 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Loading module web_unsplash (17/17)
+2026-12-15 03:59:44,344 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: module web_unsplash: creating or updating database tables
+2026-12-15 03:59:44,356 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml
+2026-12-15 03:59:44,367 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:44,369 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Module web_unsplash loaded in 0.03s, 99 queries (+99 other)
+2026-12-15 03:59:44,369 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: 17 modules loaded in 1.40s, 5604 queries (+5604 extra)
+2026-12-15 03:59:44,406 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry changed, signaling through the database
+2026-12-15 03:59:44,444 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Modules loaded.
+2026-12-15 03:59:44,446 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry loaded in 4.486s
+2026-12-15 03:59:44,446 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server: Starting post tests
+2026-12-15 03:59:44,452 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Reloading the model registry after database signaling.
+2026-12-15 03:59:44,459 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading 1 modules...
+2026-12-15 03:59:44,460 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra)
+2026-12-15 03:59:44,461 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: loading 17 modules...
+2026-12-15 03:59:44,463 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: 17 modules loaded in 0.00s, 0 queries (+0 extra)
+2026-12-15 03:59:44,473 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.modules.loading: Modules loaded.
+2026-12-15 03:59:44,475 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.registry: Registry loaded in 0.023s
+2026-12-15 03:59:44,475 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_qweb: Pregenerating assets bundles
+2026-12-15 03:59:45,011 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/8beeb16/api_doc.assets.min.js (id:15)
+2026-12-15 03:59:45,016 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/24a7fbc/bus.websocket_worker_assets.min.js (id:16)
+2026-12-15 03:59:45,018 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/908cdf4/html_editor.assets_history_diff.min.js (id:17)
+2026-12-15 03:59:45,020 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/450ea72/html_editor.assets_image_cropper.min.js (id:18)
+2026-12-15 03:59:45,056 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/8cedab4/web.__assets_tests_call__.min.js (id:19)
+2026-12-15 03:59:45,064 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/0033138/web.ace_lib.min.js (id:20)
+2026-12-15 03:59:45,070 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/2152c63/web.assets_clickbot.min.js (id:21)
+2026-12-15 03:59:45,117 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/6aa22a2/web.assets_emoji.min.js (id:22)
+2026-12-15 03:59:45,267 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/549545e/web.assets_frontend_lazy.min.js (id:23)
+2026-12-15 03:59:45,270 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/3337f92/web.assets_frontend_minimal.min.js (id:24)
+2026-12-15 03:59:45,273 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/5dd09fb/web.assets_tests.min.js (id:25)
+2026-12-15 03:59:46,551 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/45a3fdb/web.assets_unit_tests.min.js (id:26)
+2026-12-15 03:59:47,306 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/2d5ac87/web.assets_unit_tests_setup.min.js (id:27)
+2026-12-15 03:59:47,495 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/8cdbe3a/web.assets_web.min.js (id:28)
+2026-12-15 03:59:47,499 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/97ab2a3/web.chartjs_lib.min.js (id:29)
+2026-12-15 03:59:47,504 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/e3c0946/web.fullcalendar_lib.min.js (id:30)
+2026-12-15 03:59:47,504 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.material_symbols_outlined.min.js (id:31)
+2026-12-15 03:59:47,505 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.odoo_ui_icons.min.js (id:32)
+2026-12-15 03:59:47,576 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/f8a6655/web.report_assets_common.min.js (id:33)
+2026-12-15 03:59:47,577 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.report_assets_pdf.min.js (id:34)
+2026-12-15 03:59:47,579 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/f2db0f8/web_tour.interactive.min.js (id:35)
+2026-12-15 03:59:47,582 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/a2b19d0/web_tour.recorder.min.js (id:36)
+2026-12-15 03:59:47,582 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_qweb: JS Assets bundles generated in 2.805231809616089 seconds
+2026-12-15 03:59:47,583 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/c37cd6d/web.material_symbols_outlined.min.woff2 (id:37)
+2026-12-15 03:59:47,584 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/8520b40/web.odoo_ui_icons.min.woff2 (id:38)
+2026-12-15 03:59:47,584 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_qweb: Binary Assets bundles generated in 0.0020465850830078125 seconds
+2026-12-15 03:59:47,783 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/39836d0/api_doc.assets.min.css (id:39)
+2026-12-15 03:59:47,784 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/bus.websocket_worker_assets.min.css (id:40)
+2026-12-15 03:59:47,786 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/055085c/html_editor.assets_history_diff.min.css (id:41)
+2026-12-15 03:59:47,787 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/f100488/html_editor.assets_image_cropper.min.css (id:42)
+2026-12-15 03:59:47,788 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.__assets_tests_call__.min.css (id:43)
+2026-12-15 03:59:47,788 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.ace_lib.min.css (id:44)
+2026-12-15 03:59:47,789 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_clickbot.min.css (id:45)
+2026-12-15 03:59:47,789 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_emoji.min.css (id:46)
+2026-12-15 03:59:48,127 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/9660745/web.assets_frontend.min.css (id:47)
+2026-12-15 03:59:48,405 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/9660745/web.assets_frontend_lazy.min.css (id:48)
+2026-12-15 03:59:48,406 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_frontend_minimal.min.css (id:49)
+2026-12-15 03:59:48,407 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_tests.min.css (id:50)
+2026-12-15 03:59:48,408 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/bcfbf92/web.assets_unit_tests.min.css (id:51)
+2026-12-15 03:59:48,884 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/01994da/web.assets_unit_tests_setup.min.css (id:52)
+2026-12-15 03:59:49,333 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/1d4bced/web.assets_web.min.css (id:53)
+2026-12-15 03:59:50,020 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/233aea1/web.assets_web_dark.min.css (id:54)
+2026-12-15 03:59:50,636 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/95d5b53/web.assets_web_print.min.css (id:55)
+2026-12-15 03:59:50,637 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.chartjs_lib.min.css (id:56)
+2026-12-15 03:59:50,638 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.fullcalendar_lib.min.css (id:57)
+2026-12-15 03:59:50,639 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/e7460ff/web.material_symbols_outlined.min.css (id:58)
+2026-12-15 03:59:50,640 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/2fc1d7a/web.odoo_ui_icons.min.css (id:59)
+2026-12-15 03:59:50,880 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/1c30cae/web.report_assets_common.min.css (id:60)
+2026-12-15 03:59:50,882 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/fe3b1b9/web.report_assets_pdf.min.css (id:61)
+2026-12-15 03:59:50,882 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web_tour.interactive.min.css (id:62)
+2026-12-15 03:59:50,883 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web_tour.recorder.min.css (id:63)
+2026-12-15 03:59:50,883 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_qweb: CSS Assets bundles generated in 3.2988808155059814 seconds
+2026-12-15 03:59:50,903 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 1 who belonged to [10, 9, 5, 16] with changes [(<Command.LINK: 4>, 6, 0)]
+2026-12-15 03:59:50,962 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 7 who belonged to [1, 15] with changes [(<Command.LINK: 4>, 6, 0)]
+2026-12-15 03:59:50,976 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_action_and_views ...
+2026-12-15 03:59:50,983 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_company_creation_and_immutability ...
+2026-12-15 03:59:50,998 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_company_relations ...
+2026-12-15 03:59:51,008 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_currency_precision_and_negative_amount ...
+2026-12-15 03:59:51,015 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_fields_and_draft_defaults ...
+2026-12-15 03:59:51,022 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_lifecycle_direct_and_buttons ...
+2026-12-15 03:59:51,031 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_mixed_lifecycle_batch_is_rejected ...
+2026-12-15 03:59:51,036 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_ordinary_users_and_selected_companies ...
+2026-12-15 03:59:51,048 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [2], uid: 5, model: eoc.demo.asset
+2026-12-15 03:59:51,050 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [2], uid: 5, model: eoc.demo.asset
+2026-12-15 03:59:51,052 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [1], uid: 6, model: eoc.demo.asset
+2026-12-15 03:59:51,054 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [1], uid: 6, model: eoc.demo.asset
+2026-12-15 03:59:51,058 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [2], uid: 7, model: eoc.demo.asset
+2026-12-15 03:59:51,060 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [2], uid: 7, model: eoc.demo.asset
+2026-12-15 03:59:51,064 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [1], uid: 7, model: eoc.demo.asset
+2026-12-15 03:59:51,066 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [1], uid: 7, model: eoc.demo.asset
+2026-12-15 03:59:51,069 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [2], uid: 5, model: eoc.demo.asset.category
+2026-12-15 03:59:51,071 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [2], uid: 5, model: eoc.demo.asset.category
+2026-12-15 03:59:51,073 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [1], uid: 6, model: eoc.demo.asset.category
+2026-12-15 03:59:51,075 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [1], uid: 6, model: eoc.demo.asset.category
+2026-12-15 03:59:51,078 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [2], uid: 7, model: eoc.demo.asset.category
+2026-12-15 03:59:51,080 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [2], uid: 7, model: eoc.demo.asset.category
+2026-12-15 03:59:51,083 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: read on record ids: [1], uid: 7, model: eoc.demo.asset.category
+2026-12-15 03:59:51,085 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_access: Access Denied for operation: write on record ids: [1], uid: 7, model: eoc.demo.asset.category
+2026-12-15 03:59:51,087 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_reference_unique_per_company ...
+2026-12-15 03:59:51,091 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_attachment: filestore gc 47 checked, 2 removed
+2026-12-15 03:59:51,092 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.suite: Auto retry disabled for test_unit_desktop (odoo.addons.web.tests.test_js.WebSuite.test_unit_desktop)
+2026-12-15 03:59:51,093 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.web.tests.test_js: Starting WebSuite.test_unit_desktop ...
+2026-12-15 03:59:51,093 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed
+2026-12-15 03:59:51,094 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.suite: Auto retry disabled for test_unit_mobile (odoo.addons.web.tests.test_js.MobileWebSuite.test_unit_mobile)
+2026-12-15 03:59:51,094 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.web.tests.test_js: Starting MobileWebSuite.test_unit_mobile ...
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server: 11 post-tests in 6.65s, 1248 queries
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.stats: eoc_demo_asset_register: 11 tests 0.20s 830 queries
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.stats: web: 6 tests 0.00s 12 queries
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.tests.result: 0 failed, 0 error(s) of 11 tests when loading database 'eoc_p61f_asset_hvvhdi_cc82dac6af54'
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server.ThreadedServer: Initiating shutdown
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.service.server.ThreadedServer: Hit CTRL-C again or send a second signal to force the shutdown.
+2026-12-15 03:59:51,095 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.addons.bus.websocket: Disconnecting 0 websockets
+2026-12-15 03:59:51,201 1 INFO eoc_p61f_asset_hvvhdi_cc82dac6af54 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 2 connections 

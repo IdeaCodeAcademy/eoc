@@ -1,0 +1,187 @@
+{
+  "id": "module-development",
+  "version": "1.0",
+  "title": "Module development",
+  "purpose": "Confirm addon reuse and design before proposing a new or extended module, with install and upgrade validation plans.",
+  "selection": {
+    "triggers": [
+      "develop a module",
+      "create an addon",
+      "build odoo addon",
+      "create custom module"
+    ],
+    "tasks": [
+      "module"
+    ],
+    "agents": [
+      "odoo-architect",
+      "odoo-backend-developer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "discover",
+      "title": "Find addon, model and dependency overlap",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [],
+      "required_outputs": [
+        "discovery_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "gap",
+      "title": "Check whether an addon is justified",
+      "type": "local",
+      "operation": "gap_analysis",
+      "depends_on": [
+        "discover"
+      ],
+      "required_outputs": [
+        "gap_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "module-design",
+      "title": "Design addon boundaries, dependencies and upgrade approach",
+      "type": "agent",
+      "agent": "odoo-architect",
+      "depends_on": [
+        "gap"
+      ],
+      "required_outputs": [
+        "module_design"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "backend",
+      "required_skills": [
+        "odoo-module-architecture"
+      ]
+    },
+    {
+      "id": "design-approval",
+      "title": "Review module scope before preparing changes",
+      "type": "approval",
+      "action": "approve-module-design",
+      "depends_on": [
+        "module-design"
+      ],
+      "required_outputs": [],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    },
+    {
+      "id": "implementation",
+      "title": "Propose manifests, model and security changes",
+      "type": "agent",
+      "agent": "odoo-backend-developer",
+      "depends_on": [
+        "design-approval"
+      ],
+      "required_outputs": [
+        "module_proposal"
+      ],
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "backend",
+      "when": {
+        "implementation_required": true
+      }
+    },
+    {
+      "id": "review",
+      "title": "Review the addon proposal",
+      "type": "agent",
+      "agent": "odoo-code-reviewer",
+      "depends_on": [
+        "implementation"
+      ],
+      "required_outputs": [
+        "review_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review",
+      "when": {
+        "implementation_required": true
+      }
+    },
+    {
+      "id": "module-tests",
+      "title": "Plan clean installation and supported update checks",
+      "type": "agent",
+      "agent": "odoo-qa-engineer",
+      "depends_on": [
+        "design-approval",
+        "review"
+      ],
+      "required_outputs": [
+        "module_test_plan"
+      ],
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review",
+      "required_skills": [
+        "odoo-module-validation"
+      ]
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "module-tests"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 2
+}

@@ -1,0 +1,19 @@
+{
+  "id": "frontend-review",
+  "name": "Frontend source checks",
+  "description": "Inspect changed JavaScript and TypeScript and record compatibility evidence where available.",
+  "events": ["after_javascript_edit", "after_file_edit", "before_commit"],
+  "priority": 31,
+  "conditions": {"suffixes": [".js", ".mjs", ".ts", ".jsx", ".tsx"]},
+  "versions": ["*"],
+  "editions": ["community", "enterprise"],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "advisory",
+  "operation": "quality:QG-05",
+  "output_contract": "quality-result/v1",
+  "related_rules": ["EOC-FE-001", "EOC-FE-003"],
+  "related_gates": ["QG-05"],
+  "profiles": ["FAST", "STANDARD", "STRICT"],
+  "cache": false
+}

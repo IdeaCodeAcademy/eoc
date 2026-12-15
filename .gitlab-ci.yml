@@ -1,0 +1,73 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: never
+stages: [offline, package, runtime]
+
+offline:
+  stage: offline
+  tags: [eoc-python-docker]
+  image: python:${PYTHON_VERSION}
+  timeout: 30m
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.11", "3.12", "3.13", "3.14"]
+  script:
+    - python -B scripts/validate_repository.py
+    - |
+      set -eu
+      for catalog in versions rules knowledge skills agents commands workflows hooks; do
+        python -B -m eoc "$catalog" validate
+      done
+    - python -B -m unittest discover -s tests -q
+    - python -B scripts/evaluate_phase_11c.py
+
+package:
+  stage: package
+  tags: ["$EOC_PLATFORM"]
+  timeout: 15m
+  parallel:
+    matrix:
+      - EOC_PLATFORM: [eoc-linux-amd64, eoc-linux-arm64, eoc-macos, eoc-windows]
+  script:
+    - python -B scripts/evaluate_phase_11c.py --ci-package
+
+runtime:
+  stage: runtime
+  resource_group: eoc-disposable
+  tags: [eoc-disposable, linux-arm64]
+  environment:
+    name: eoc-disposable
+    action: verify
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $EOC_RUNTIME == "true"'
+      when: manual
+      allow_failure: false
+  timeout: 120m
+  script:
+    - |
+      set -eu
+      : "${EOC_SOURCES:?Set the local approved Community source root}"
+      project="$(mktemp -d "${TMPDIR:-/tmp}/eoc.XXXXXXXX")"
+      python3 -B -m eoc runtime doctor --sources "$EOC_SOURCES" > "$project/doctor.json"
+      python3 -B -m eoc runtime validate --versions 16.0,17.0,18.0,19.0,20.0 --concurrency 1 --project "$project" --sources "$EOC_SOURCES" --browser --authorize-disposable > "$project/matrix.json"
+
+browser_stability:
+  stage: runtime
+  resource_group: eoc-disposable
+  tags: [eoc-disposable, linux-arm64]
+  environment:
+    name: eoc-disposable
+    action: verify
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $EOC_BROWSER_STABILITY == "true"'
+      when: manual
+      allow_failure: false
+  timeout: 180m
+  script:
+    - |
+      set -eu
+      : "${EOC_SOURCES:?Set the local approved Community source root}"
+      project="$(mktemp -d "${TMPDIR:-/tmp}/eoc.XXXXXXXX")"
+      python3 -B -m eoc runtime doctor --sources "$EOC_SOURCES" > "$project/doctor.json"
+      python3 -B -m eoc runtime validate --versions 16.0,17.0,18.0,19.0,20.0 --concurrency 1 --project "$project" --sources "$EOC_SOURCES" --browser --stability --authorize-disposable > "$project/stability.json"

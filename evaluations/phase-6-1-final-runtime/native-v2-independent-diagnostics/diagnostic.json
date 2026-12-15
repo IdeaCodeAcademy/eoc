@@ -1,0 +1,400 @@
+{
+  "commands": [
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T -e EOC_QA_OPER=business odoo shell --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_c0c4b135b19a < staged-fixed-QA-script",
+      "duration_seconds": 1.586,
+      "exit_code": 0,
+      "log": "v2-independent-business.log",
+      "log_sha256": "72dc7179d4da2f3df9c540ce2296c7628dff98cd0eb689cc8856e9c14994df62",
+      "name": "v2-independent-business",
+      "published_log": "v2-independent-business.txt",
+      "started_at_utc": "2026-12-15T03:54:13.436920+00:00"
+    },
+    {
+      "command": "/usr/local/bin/docker --context desktop-linux compose --env-file /private/tmp/eoc-p61f-docker.hVVhDi/throwaway.env -f /private/tmp/eoc-p61f-docker.hVVhDi/compose.yaml -p eoc_p61f_native_hvvhdi run --rm --no-deps -T -e EOC_QA_OPER=concurrency odoo shell --no-http --http-interface=127.0.0.1 --max-cron-threads=0 --without-demo --db_host=db --db_user=eoc_qa --db_password=<throwaway-db-password> --db_port=5432 --addons-path=/opt/community/odoo/addons,/opt/community/addons,/mnt/native-addons -d eoc_p61f_asset_hvvhdi_c0c4b135b19a < staged-fixed-QA-script",
+      "duration_seconds": 1.187,
+      "exit_code": 0,
+      "log": "v2-concurrency.log",
+      "log_sha256": "d7bbad27b1370c078134d0d13629e59adada312cbf10bad70756ccc6ddcdd4be",
+      "name": "v2-concurrency",
+      "published_log": "v2-concurrency.txt",
+      "started_at_utc": "2026-12-15T03:54:15.023575+00:00"
+    }
+  ],
+  "compose_project": "eoc_p61f_native_hvvhdi",
+  "database_name": "eoc_p61f_asset_hvvhdi_c0c4b135b19a",
+  "execution_actor": "authorized local Docker operator",
+  "latest_delivery_claim": "Supplemental V2 per-oracle passes; the V2 clean-install test suite overall failed. Final QA must use the next exact addon revision.",
+  "module_inventory": {
+    "files": {
+      "README.md": "d2bddf7ba75f68b66cc11b6dc7f0e19789d4375811c28054c521237ceb9e5574",
+      "__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+      "__manifest__.py": "0281492795e7c06e60f944ec49cda2c9849f17ed7c2301056a01d25948426330",
+      "models/__init__.py": "750c89a153279b98a817de69b73ee659aec90a8211c5d218a85db70458bb14fe",
+      "models/asset.py": "7813091617ef79acf31dd88e974fc8db1a09c60ba981889ea8ae1ed75cbeae4a",
+      "models/asset_category.py": "48a23af389c2aa37f59529a94e39856631b8144df64a48f9372ee69703cbad75",
+      "security/asset_register_groups.xml": "358524a87260ff3a0f073407af84a83bcc738a849ce387018e717b7b58e4d590",
+      "security/ir.access.csv": "cc34d5b177f2f12d1548929c59ae31efef802295abdd2711a951c1e437891708",
+      "tests/__init__.py": "f6ad578399f8271e95bf10e3ccaee86262a33b977a69e9956c225cbf3eb07410",
+      "tests/test_asset_register.py": "ea7858f099bfe4f9a8caa7b76b01defb546144a619dcca80b97eaa944e797a36",
+      "views/asset_views.xml": "c5dafed6c0efe04b952745a1fc243ea20c3625c9e6ba72354dcc3806e7f43bf1"
+    },
+    "module": "eoc_demo_asset_register",
+    "sha256": "ba5acbadc9e9d29dbbdc13099b4510d3a6e46ea6f6b649738471af1c11cd65ad"
+  },
+  "oracles": {
+    "v2-concurrency": {
+      "authorized_actor": {
+        "company_ids": [
+          6,
+          7
+        ],
+        "superuser": false,
+        "user_id": 11
+      },
+      "database": "eoc_p61f_asset_hvvhdi_c0c4b135b19a",
+      "fixture_namespace": "EOC-RACE-8ebf29988309",
+      "scenario_count": 4,
+      "scenarios": [
+        {
+          "contender_connection": {
+            "backend_pid": 7227,
+            "isolation": "repeatable read",
+            "snapshot": {
+              "company_id": 6,
+              "name": "Race asset simultaneous_activation",
+              "purchase_amount": 125.5,
+              "reference": "EOC-RACE-8ebf29988309-simultaneous_activation",
+              "state": "draft"
+            },
+            "xid": 1266
+          },
+          "contender_finished_before_first_commit": true,
+          "contender_result": {
+            "business_error": false,
+            "constraint": null,
+            "error_type": "LockError",
+            "framework_lock_conflict": true,
+            "message": "Cannot grab a lock on records",
+            "sqlstate": null,
+            "status": "REJECTED"
+          },
+          "final": {
+            "company_id": 6,
+            "name": "Race asset simultaneous_activation",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-8ebf29988309-simultaneous_activation",
+            "state": "active"
+          },
+          "fresh_duplicate_replay": {
+            "business_error": true,
+            "constraint": null,
+            "error_type": "ValidationError",
+            "framework_lock_conflict": false,
+            "message": "Assets can only move from Draft to Active to Retired.",
+            "sqlstate": null,
+            "status": "REJECTED"
+          },
+          "id": "simultaneous_activation",
+          "incumbent_connection": {
+            "backend_pid": 7226,
+            "isolation": "repeatable read",
+            "snapshot": {
+              "company_id": 6,
+              "name": "Race asset simultaneous_activation",
+              "purchase_amount": 125.5,
+              "reference": "EOC-RACE-8ebf29988309-simultaneous_activation",
+              "state": "draft"
+            },
+            "xid": 1265
+          },
+          "incumbent_result": {
+            "result": "active",
+            "status": "COMMITTED"
+          },
+          "observed_postgresql_blocker": false,
+          "status": "PASS"
+        },
+        {
+          "contender_connection": {
+            "backend_pid": 7228,
+            "isolation": "repeatable read",
+            "snapshot": 0,
+            "xid": 1269
+          },
+          "contender_finished_before_first_commit": false,
+          "contender_result": {
+            "business_error": false,
+            "constraint": "eoc_demo_asset_company_reference_unique",
+            "error_type": "UniqueViolation",
+            "framework_lock_conflict": false,
+            "message": "duplicate key value violates unique constraint \"eoc_demo_asset_company_reference_unique\"",
+            "sqlstate": "23505",
+            "status": "REJECTED"
+          },
+          "final": {
+            "company_a_reference_count": 1,
+            "company_b_record_id": 15,
+            "company_b_reference_count": 1
+          },
+          "id": "simultaneous_reference_create",
+          "incumbent_connection": {
+            "backend_pid": 7226,
+            "isolation": "repeatable read",
+            "snapshot": 0,
+            "xid": 1268
+          },
+          "incumbent_result": {
+            "result": 13,
+            "status": "COMMITTED"
+          },
+          "observed_postgresql_blocker": true,
+          "status": "PASS"
+        },
+        {
+          "after_race": {
+            "company_id": 6,
+            "name": "Race asset activation_then_retirement",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-8ebf29988309-activation_then_retirement",
+            "state": "active"
+          },
+          "contender_connection": {
+            "backend_pid": 7226,
+            "isolation": "repeatable read",
+            "snapshot": {
+              "company_id": 6,
+              "name": "Race asset activation_then_retirement",
+              "purchase_amount": 125.5,
+              "reference": "EOC-RACE-8ebf29988309-activation_then_retirement",
+              "state": "draft"
+            },
+            "xid": 1273
+          },
+          "contender_finished_before_first_commit": true,
+          "contender_result": {
+            "business_error": false,
+            "constraint": null,
+            "error_type": "LockError",
+            "framework_lock_conflict": true,
+            "message": "Cannot grab a lock on records",
+            "sqlstate": null,
+            "status": "REJECTED"
+          },
+          "explicit_retry_after_serialized_race": "retired",
+          "final": {
+            "company_id": 6,
+            "name": "Race asset activation_then_retirement",
+            "purchase_amount": 125.5,
+            "reference": "EOC-RACE-8ebf29988309-activation_then_retirement",
+            "state": "retired"
+          },
+          "forbidden_reactivation": {
+            "business_error": true,
+            "constraint": null,
+            "error_type": "ValidationError",
+            "framework_lock_conflict": false,
+            "message": "Assets can only move from Draft to Active to Retired.",
+            "sqlstate": null,
+            "status": "REJECTED"
+          },
+          "id": "activation_then_retirement",
+          "incumbent_connection": {
+            "backend_pid": 7228,
+            "isolation": "repeatable read",
+            "snapshot": {
+              "company_id": 6,
+              "name": "Race asset activation_then_retirement",
+              "purchase_amount": 125.5,
+              "reference": "EOC-RACE-8ebf29988309-activation_then_retirement",
+              "state": "draft"
+            },
+            "xid": 1272
+          },
+          "incumbent_result": {
+            "result": "active",
+            "status": "COMMITTED"
+          },
+          "observed_postgresql_blocker": false,
+          "status": "PASS"
+        },
+        {
+          "contender_connection": {
+            "backend_pid": 7227,
+            "isolation": "repeatable read",
+            "snapshot": {
+              "company_id": 6,
+              "name": "Race asset concurrent_disjoint_update",
+              "purchase_amount": 125.5,
+              "reference": "EOC-RACE-8ebf29988309-concurrent_disjoint_update",
+              "state": "draft"
+            },
+            "xid": 1278
+          },
+          "contender_finished_before_first_commit": false,
+          "contender_result": {
+            "business_error": false,
+            "constraint": null,
+            "error_type": "SerializationFailure",
+            "framework_lock_conflict": false,
+            "message": "could not serialize access due to concurrent update",
+            "sqlstate": "40001",
+            "status": "REJECTED"
+          },
+          "explicit_retry_after_serialization": 876.5,
+          "final": {
+            "company_id": 6,
+            "name": "Concurrent updated name",
+            "purchase_amount": 876.5,
+            "reference": "EOC-RACE-8ebf29988309-concurrent_disjoint_update",
+            "state": "draft"
+          },
+          "id": "concurrent_disjoint_update",
+          "incumbent_connection": {
+            "backend_pid": 7228,
+            "isolation": "repeatable read",
+            "snapshot": {
+              "company_id": 6,
+              "name": "Race asset concurrent_disjoint_update",
+              "purchase_amount": 125.5,
+              "reference": "EOC-RACE-8ebf29988309-concurrent_disjoint_update",
+              "state": "draft"
+            },
+            "xid": 1277
+          },
+          "incumbent_result": {
+            "result": "Concurrent updated name",
+            "status": "COMMITTED"
+          },
+          "observed_postgresql_blocker": true,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    "v2-independent-business": {
+      "allowed": [
+        "create_draft",
+        "read_same_company",
+        "write_name_and_amount",
+        "activate",
+        "retire",
+        "same_reference_in_different_companies",
+        "company_isolated_search"
+      ],
+      "business": "direct ORM through authorized ordinary users",
+      "installed_module": {
+        "latest_version": "20.0.1.0.0",
+        "name": "eoc_demo_asset_register",
+        "state": "installed"
+      },
+      "rejections": [
+        {
+          "assertion": "duplicate_reference_create",
+          "exception": "UniqueViolation"
+        },
+        {
+          "assertion": "negative_amount_create",
+          "exception": "ValidationError"
+        },
+        {
+          "assertion": "negative_amount_write",
+          "exception": "ValidationError"
+        },
+        {
+          "assertion": "draft_to_retired",
+          "exception": "ValidationError"
+        },
+        {
+          "assertion": "foreign_direct_read",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "foreign_direct_write",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "foreign_direct_create",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "unassigned_read",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "operator_unlink",
+          "exception": "AccessError"
+        },
+        {
+          "assertion": "operator_reassignment",
+          "exception": "ValidationError"
+        },
+        {
+          "assertion": "foreign_company_from_stored_default:eoc.demo.asset",
+          "exception": "AccessError",
+          "forbidden_rows_found": 0,
+          "resolved_default_company": 5,
+          "selected_company": 4
+        },
+        {
+          "assertion": "foreign_company_from_stored_default:eoc.demo.asset.category",
+          "exception": "AccessError",
+          "forbidden_rows_found": 0,
+          "resolved_default_company": 5,
+          "selected_company": 4
+        },
+        {
+          "assertion": "active_to_draft",
+          "exception": "ValidationError"
+        },
+        {
+          "assertion": "retired_to_active",
+          "exception": "ValidationError"
+        },
+        {
+          "assertion": "duplicate_reference_write",
+          "exception": "UniqueViolation"
+        }
+      ],
+      "status": "PASS",
+      "ui": {
+        "actions": [
+          {
+            "id": 79,
+            "xml_id": "eoc_demo_asset_register.action_asset_register"
+          }
+        ],
+        "authorized_operator_menu_ids": [
+          67
+        ],
+        "menus": [
+          {
+            "id": 67,
+            "xml_id": "eoc_demo_asset_register.menu_asset_register"
+          }
+        ],
+        "scope": "server-side compiled views, action references, and effective ordinary-user menu visibility",
+        "ungrouped_operator_menu_ids": [],
+        "views": [
+          {
+            "id": 187,
+            "type": "form",
+            "xml_id": "eoc_demo_asset_register.view_asset_form"
+          },
+          {
+            "id": 186,
+            "type": "list",
+            "xml_id": "eoc_demo_asset_register.view_asset_list"
+          },
+          {
+            "id": 188,
+            "type": "search",
+            "xml_id": "eoc_demo_asset_register.view_asset_search"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Authorized local operator diagnostic on the already disposable, rejected V2 clean-install test database. This is not the final suite.",
+  "status": "PASS"
+}

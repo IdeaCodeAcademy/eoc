@@ -1,0 +1,206 @@
+{
+  "id": "odoo-gap-analyst",
+  "name": "Odoo Gap Analyst",
+  "version": "1.0.0",
+  "team": "analysis",
+  "role": "gap-analysis",
+  "description": "Classifies each Odoo criterion by evidence strength, reuse potential, configuration fit, and remaining development gap.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Map existing functionality to criterion-level fit",
+    "Identify reuse, duplicate implementations and needed extension",
+    "Explain evidence limits and justify the smallest proposed gaps"
+  ],
+  "triggers": [
+    "classify the odoo gap",
+    "perform fit gap analysis",
+    "compare custom and standard functionality against criteria",
+    "identify duplicate development"
+  ],
+  "negative_triggers": [
+    "write user story only",
+    "perform upgrade",
+    "implement now"
+  ],
+  "aliases": {
+    "en": [
+      "odoo gap analysis",
+      "criterion-level fit gap"
+    ],
+    "my": [
+      "Odoo လိုအပ်ချက် ကွာဟချက် ခွဲခြားပါ",
+      "စံနှင့် စိတ်ကြိုက် လုပ်ဆောင်ချက် နှိုင်းယှဉ်ပါ"
+    ]
+  },
+  "tasks": [
+    "functional",
+    "discovery"
+  ],
+  "stages": [
+    "DISCOVER",
+    "PLAN",
+    "HANDOFF"
+  ],
+  "extensions": [],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "odoo-gap-analysis"
+  ],
+  "optional_skills": [
+    "odoo-standard-first",
+    "odoo-impact-analysis"
+  ],
+  "rules": [
+    "EOC-AI-001",
+    "EOC-AI-002",
+    "EOC-AI-003"
+  ],
+  "knowledge": [
+    "EOC-KB-ENT-001",
+    "EOC-KB-ARC-001"
+  ],
+  "evidence": [
+    {
+      "kind": "source",
+      "reference": "source:criterion-id"
+    },
+    {
+      "kind": "source",
+      "reference": "source:source-coverage"
+    },
+    {
+      "kind": "source",
+      "reference": "source:source-revision"
+    },
+    {
+      "kind": "source",
+      "reference": "source:configuration-observation"
+    }
+  ],
+  "required_capabilities": [
+    "source_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED",
+    "source_read": "ALLOWED",
+    "source_discovery": "CONDITIONAL",
+    "code_proposal": "DENIED",
+    "workspace_edit": "DENIED",
+    "test_generation": "DENIED",
+    "test_execution": "DENIED",
+    "database_read": "DENIED",
+    "database_write": "DENIED",
+    "git_read": "DENIED",
+    "git_write": "DENIED",
+    "external_communication": "DENIED",
+    "deployment": "DENIED"
+  },
+  "allowed_operations": [
+    "knowledge_read",
+    "source_read",
+    "source_discovery"
+  ],
+  "restricted_operations": [
+    "code_proposal",
+    "workspace_edit",
+    "test_generation",
+    "test_execution",
+    "database_read",
+    "database_write",
+    "git_read",
+    "git_write",
+    "external_communication",
+    "deployment"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "acceptance_criteria": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "research_findings": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "target": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "objective",
+      "acceptance_criteria",
+      "research_findings",
+      "target"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "criterion_assessments": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "reuse_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "missing_evidence": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "criterion_assessments",
+      "reuse_candidates",
+      "missing_evidence"
+    ]
+  },
+  "handoff_targets": [
+    "odoo-architect",
+    "odoo-functional-consultant",
+    "odoo-qa-engineer"
+  ],
+  "stop_conditions": [
+    "Coverage cannot distinguish candidate retrieval from criterion fit",
+    "Alternatives depend on unverified source or license"
+  ],
+  "verification": [
+    "Keep criterion-level classifications and precise coverage limits",
+    "Avoid a custom conclusion based on missing evidence"
+  ],
+  "context_profile": "balanced",
+  "model_preference": "balanced",
+  "fingerprint": "68f6d1c03290ca764f4eed2c93326486c9ecbd27425dfe14f295ba6e38e55235"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "type": "architecture_decision",
+  "decision_id": "ADR-SAMPLE-001",
+  "title": "Keep approval thresholds company-specific",
+  "summary": "Check the standard company configuration before extending the purchase flow.",
+  "business_context": "Companies in this example have distinct approval thresholds.",
+  "technical_context": "The request targets the Community purchase workflow.",
+  "alternatives": ["One shared threshold", "An independent approval model"],
+  "resolution": "Evaluate standard per-company configuration first.",
+  "rationale": "A shared threshold can hide differences between company policies.",
+  "tradeoffs": "Configuration and test coverage are required for each company.",
+  "consequences": "A later change to the approval boundary requires another design review.",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "agents": ["odoo-architect", "odoo-functional-consultant"],
+  "evidence": [{"origin": "catalog", "path": "examples/phase-6-purchase-workflow/task.json"}]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "manifest-dependencies",
+  "name": "Manifest and dependency checks",
+  "description": "Inspect changed manifests, addon initialization and declared data paths.",
+  "events": [
+    "after_manifest_edit",
+    "after_file_edit",
+    "before_commit"
+  ],
+  "priority": 15,
+  "conditions": {
+    "paths": [
+      "**/__manifest__.py",
+      "**/__init__.py"
+    ]
+  },
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-06",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-ODO-001",
+    "EOC-ODO-002"
+  ],
+  "related_gates": [
+    "QG-06"
+  ],
+  "profiles": [
+    "FAST",
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

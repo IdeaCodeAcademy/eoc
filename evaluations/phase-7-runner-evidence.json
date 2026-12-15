@@ -1,0 +1,200 @@
+{
+  "independent_operator_started_baseline": {
+    "duration_seconds": 34.988,
+    "native_test_methods_install": 9,
+    "native_test_methods_upgrade": 9,
+    "resources_remaining": 0,
+    "result_sha256": "2b09f2b481c2a64f20714c793ea84cb4b4ed29f41de06ea8af7f29fe9845e5ff",
+    "status": "PASS"
+  },
+  "provenance": {
+    "authorization_method": "EXPLICIT_LOCAL_OPERATOR",
+    "execution_method": "TRUSTED_LOCAL_RUNNER",
+    "operator_authorization_sha256": "175c6c667ce8aae751a11cad32a225230abf6020799d832b64b56cf95571d8a0",
+    "qa_proposal_artifact_id": "art-7f98423af25b4f678a66fa46f6fd5b1c",
+    "qa_proposal_artifact_sha256": "fd114c02be3e455288191d320e361684e8ead914efdd6bc8a3f7fcef52f8de6e",
+    "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+    "request_sha256": "f285266d068e6ef94c8bffd94a771e679165580ffc359f7c14d73bc6894a6dab",
+    "result_sha256": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6",
+    "run_id": "run-74c0f88d7c234d039420c32a1e21515e",
+    "stage_id": "qa",
+    "stage_input_sha256": "bc70534692b2b94ead7244663ae06d171040e319537d1f01a6bdf7d5c2772f3a",
+    "workflow_request_artifact_id": "art-55d9a2e97e2c48ffa8c0b6b9a6da2008",
+    "workflow_request_artifact_sha256": "4af92992db9b772ba1ad4b5e02cdd40b457efaffe09bbc68cf150f91e47c8619"
+  },
+  "purpose": "Redacted historical observation of the native-proposal-bound isolated Phase 7 runtime",
+  "runtime": {
+    "business_status": "PASS",
+    "checks": {
+      "clean_install": "PASS",
+      "concurrency": "PASS",
+      "data_persistence": "PASS",
+      "environment_preflight": "PASS",
+      "module_upgrade": "PASS",
+      "module_validation": "PASS",
+      "multi_company": "PASS",
+      "run_module_tests": "PASS"
+    },
+    "cleanup": {
+      "before": {
+        "containers": 1,
+        "networks": 1,
+        "volumes": 2
+      },
+      "resources_remaining": 0,
+      "status": "PASS"
+    },
+    "concurrency_cases": 4,
+    "concurrency_status": "PASS",
+    "duration_seconds": 41.021,
+    "ended_at": "2026-12-15T04:25:30.411330Z",
+    "environment": {
+      "compose_project": "eoc7_db8dddcff2a349c6bcd6716fc8ee1258",
+      "database": "eoc7_db8dddcff2a349c6bcd6716fc8ee1258_db",
+      "docker_compose": "5.1.4",
+      "docker_server": "29.5.3",
+      "edition": "community",
+      "host_ports": [],
+      "network": "isolated-internal",
+      "odoo_image": "odoo@sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b",
+      "postgres_image": "postgres@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+      "postgres_version": "16.16",
+      "runner_id": "local-docker-v1",
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "transport": "local-unix",
+      "version": "20.0"
+    },
+    "persistence": {
+      "asset_count": 6,
+      "snapshot_sha256": "b1292fa921c4db8e09c9c64009274d93c2e2183500c8ecc107ccb85c13c26189"
+    },
+    "source_verification": {
+      "git_blobs_and_modes": 51140,
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "status": "PASS",
+      "tree_inventory_sha256": "4ba1604a19705fc9c283d6a42d45ab30e12cfbffdecece1d3b54b258eca76dc1",
+      "tree_roots": [
+        "addons",
+        "odoo",
+        "odoo-bin"
+      ]
+    },
+    "started_at": "2026-12-15T04:24:49.389903Z",
+    "status": "PASS",
+    "steps": [
+      {
+        "duration_seconds": 1.787,
+        "exit_code": 0,
+        "log_sha256": "9dd67c597ce04d0e22f7b3451ff6c53200e799fdc2ab7c5c56d8d2ab45076abd",
+        "operation": "database-service",
+        "started_at": "2026-12-15T04:25:03.143200Z"
+      },
+      {
+        "duration_seconds": 0.127,
+        "exit_code": 0,
+        "log_sha256": "b19faade358f8458c4d7fa851b692e4faacf868c2febf664f3d9e8a685622d54",
+        "operation": "database-version",
+        "started_at": "2026-12-15T04:25:04.930709Z"
+      },
+      {
+        "duration_seconds": 0.128,
+        "exit_code": 0,
+        "log_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "operation": "assert-empty-database",
+        "started_at": "2026-12-15T04:25:05.058064Z"
+      },
+      {
+        "duration_seconds": 14.268,
+        "exit_code": 0,
+        "log_sha256": "b4d7dbe6c4662bec614a0cf5ced5c0e7a726e8a5d079a701fc2df5e8c277012f",
+        "operation": "clean-install",
+        "started_at": "2026-12-15T04:25:05.185682Z"
+      },
+      {
+        "duration_seconds": 1.592,
+        "exit_code": 0,
+        "log_sha256": "5a3c85f6cc5567a78b02abc443cb36225978d250d4b79ae32894e35610ecaa21",
+        "operation": "business-direct-orm",
+        "started_at": "2026-12-15T04:25:19.456765Z"
+      },
+      {
+        "duration_seconds": 1.327,
+        "exit_code": 0,
+        "log_sha256": "f6327e9eaecb3c78364f87c184a612d8cf3c2ddf7f12e18cc67c3ecc1871d6e5",
+        "operation": "concurrency",
+        "started_at": "2026-12-15T04:25:21.049063Z"
+      },
+      {
+        "duration_seconds": 1.619,
+        "exit_code": 0,
+        "log_sha256": "6bd7a8885fd741903bb5567780f1fa8e353a8fb530fed918eece1a073b8198c6",
+        "operation": "snapshot-before-upgrade",
+        "started_at": "2026-12-15T04:25:22.376618Z"
+      },
+      {
+        "duration_seconds": 2.301,
+        "exit_code": 0,
+        "log_sha256": "23233f1a4bfd0c0214ac06a20f18c7e64a10cba196ec4b6b7a8f663034689fa6",
+        "operation": "module-upgrade",
+        "started_at": "2026-12-15T04:25:23.995721Z"
+      },
+      {
+        "duration_seconds": 1.233,
+        "exit_code": 0,
+        "log_sha256": "6baa231e2e231d80e03e3665b03935aa6297d0ff583eb7bf245b4740e05febc0",
+        "operation": "snapshot-after-upgrade",
+        "started_at": "2026-12-15T04:25:26.297890Z"
+      }
+    ],
+    "test_counts": {
+      "install": {
+        "errors": 0,
+        "failed_methods": [],
+        "failures": 0,
+        "named_methods": [
+          "TestAssetRegister.test_action_and_views",
+          "TestAssetRegister.test_company_creation_and_immutability",
+          "TestAssetRegister.test_company_relations",
+          "TestAssetRegister.test_currency_precision_and_negative_amount",
+          "TestAssetRegister.test_fields_and_draft_defaults",
+          "TestAssetRegister.test_lifecycle_direct_and_buttons",
+          "TestAssetRegister.test_mixed_lifecycle_batch_is_rejected",
+          "TestAssetRegister.test_ordinary_users_and_selected_companies",
+          "TestAssetRegister.test_reference_unique_per_company"
+        ],
+        "native_methods": 9,
+        "summary_observed": true,
+        "total": 11
+      },
+      "upgrade": {
+        "errors": 0,
+        "failed_methods": [],
+        "failures": 0,
+        "named_methods": [
+          "TestAssetRegister.test_action_and_views",
+          "TestAssetRegister.test_company_creation_and_immutability",
+          "TestAssetRegister.test_company_relations",
+          "TestAssetRegister.test_currency_precision_and_negative_amount",
+          "TestAssetRegister.test_fields_and_draft_defaults",
+          "TestAssetRegister.test_lifecycle_direct_and_buttons",
+          "TestAssetRegister.test_mixed_lifecycle_batch_is_rejected",
+          "TestAssetRegister.test_ordinary_users_and_selected_companies",
+          "TestAssetRegister.test_reference_unique_per_company"
+        ],
+        "native_methods": 9,
+        "summary_observed": true,
+        "total": 9
+      }
+    }
+  },
+  "schema_version": 1,
+  "target": {
+    "edition": "community",
+    "module": "eoc_demo_asset_register",
+    "module_sha256": "bca1d628f7fc4199849daceb1e15aae8d676479011862876dd24a73676536d1c",
+    "operation": "verify_data_persistence",
+    "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "test_profile": "strict",
+    "version": "20.0"
+  }
+}

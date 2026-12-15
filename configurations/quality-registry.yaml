@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "gates": [
+    {"id":"QG-01","name":"Source and Version Compatibility","operation":"source-version","scope":"Authorized Phase 3 freshness, exact source compatibility and verified API evidence.","rules":["EOC-AI-004","EOC-V20-001"],"checks":["source-freshness","source-compatibility"]},
+    {"id":"QG-02","name":"Existing Feature Discovery","operation":"discovery","scope":"Current Phase 3 module, field, model, method and configuration candidates for the supplied feature query.","rules":["EOC-AI-002"],"checks":["discovery"]},
+    {"id":"QG-03","name":"Python Quality","operation":"python","scope":"Selected Python AST, optional fixed installed linters and static catalog applicability.","rules":["EOC-ODO-005"],"checks":["python-syntax","python-style","python-imports","tool"]},
+    {"id":"QG-04","name":"Odoo ORM Quality","operation":"orm","scope":"Model, inheritance, field, compute and batch declarations; unresolved semantics remain observable limits.","rules":["EOC-ODO-005"],"checks":["orm","orm-depends","orm-transaction"]},
+    {"id":"QG-05","name":"XML and Frontend","operation":"xml-frontend","scope":"Static XML, CSV and local XML ID/view links, with optional fixed JavaScript linting.","rules":["EOC-FE-005"],"checks":["xml","csv","xml-reference","view-reference","tool"]},
+    {"id":"QG-06","name":"Manifest and Dependencies","operation":"manifest","scope":"Addon metadata, initializer, files, ordering and dependencies in the selected source scope.","rules":["EOC-ODO-002"],"checks":["manifest","manifest-file","manifest-order","manifest-dependency","manifest-asset"]},
+    {"id":"QG-07","name":"Access Control","operation":"access-control","scope":"Exact pinned ACL CSV dialect, model, ID, group and operation declarations and static company restrictions.","rules":["EOC-SEC-001","EOC-V20-001"],"checks":["access-filename","access-schema","access-model","access-group","access-operation","access-domain","access-loading","security-leak"]},
+    {"id":"QG-08","name":"Multi-Company Compatibility","operation":"multi-company","scope":"Company-related model and ACL declarations; observed isolation only through trusted runtime evidence.","rules":["EOC-SEC-002"],"checks":["company-restriction","company-consistency","multi-company-runtime"]},
+    {"id":"QG-09","name":"Performance","operation":"performance","scope":"Local heuristic observations and traceable runtime limits; no inferred query measurement.","rules":["EOC-ODO-006"],"checks":["performance"]},
+    {"id":"QG-10","name":"Automated Tests","operation":"automated-tests","scope":"Scoped test inventory and runner-validated non-zero test counts, including concurrency.","rules":["EOC-TEST-004"],"checks":["test-selection","module-tests","concurrency"]},
+    {"id":"QG-11","name":"Installation and Upgrade","operation":"install-upgrade","scope":"Bound runner results for clean installation, same-version upgrade and persistence assertions.","rules":["EOC-ODO-002"],"checks":["clean-install","module-upgrade","data-persistence"]},
+    {"id":"QG-12","name":"Acceptance and Release Readiness","operation":"readiness","scope":"Current workflow approval and hash-verified review, rollback and criterion evidence.","rules":["EOC-AI-004"],"checks":["readiness"]}
+  ],
+  "profiles": {
+    "FAST":{"extends":null,"gates":["QG-03","QG-05","QG-06","QG-07"],"required_gates":["QG-03","QG-05","QG-06","QG-07"],"tools":[]},
+    "STANDARD":{"extends":"FAST","gates":["QG-01","QG-02","QG-04","QG-08","QG-09","QG-10"],"required_gates":["QG-04"],"tools":["ruff","git"]},
+    "STRICT":{"extends":"STANDARD","gates":["QG-11","QG-12"],"required_gates":["QG-01","QG-02","QG-08","QG-10","QG-11","QG-12"],"tools":["pylint","pylint-odoo","eslint"]}
+  }
+}

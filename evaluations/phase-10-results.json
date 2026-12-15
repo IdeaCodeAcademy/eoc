@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "metrics": {
+    "scenarios_passed": [
+      26,
+      26
+    ],
+    "unique_tests": 25,
+    "tests_run": 25,
+    "tests_passed": 25,
+    "skips": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "scenarios": {
+    "A": {
+      "expected": "Fresh installation",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle"
+      ],
+      "status": "PASS",
+      "observed": "A local wheel created an executable launcher and a populated resource inventory."
+    },
+    "B": {
+      "expected": "Existing installation",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle",
+        "test_phase_10_installer.InstallerTests.test_conflict"
+      ],
+      "status": "PASS",
+      "observed": "An owned root was reused. An unrelated launcher and a PATH conflict were refused."
+    },
+    "C": {
+      "expected": "Repeated installation",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle",
+        "test_phase_10_adapters.AdapterTests.test_codex_setup"
+      ],
+      "status": "PASS",
+      "observed": "The same release retained its manifest and a second Codex setup added no files."
+    },
+    "D": {
+      "expected": "Unsupported Python version",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_unsupported_python"
+      ],
+      "status": "PASS",
+      "observed": "A simulated Python 3.10 interpreter was rejected before root creation."
+    },
+    "E": {
+      "expected": "Missing optional dependency",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_missing_wheelhouse",
+        "test_phase_10_adapters.AdapterTests.test_optional_mcp"
+      ],
+      "status": "PASS",
+      "observed": "The full profile required a wheelhouse and missing SDK setup made no edits."
+    },
+    "F": {
+      "expected": "Invalid configuration",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_f_invalid_configuration"
+      ],
+      "status": "PASS",
+      "observed": "Unsafe discovery settings and invalid version constraints were refused."
+    },
+    "G": {
+      "expected": "Existing AGENTS.md",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_g_existing_instructions",
+        "test_phase_10_adapters.AdapterTests.test_existing_instructions"
+      ],
+      "status": "PASS",
+      "observed": "A managed section was idempotent. Removal restored the exact original bytes."
+    },
+    "H": {
+      "expected": "Existing Codex configuration",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_h_codex_configuration",
+        "test_phase_10_adapters.AdapterTests.test_existing_codex",
+        "test_phase_10_adapters.AdapterTests.test_conflicting_config"
+      ],
+      "status": "PASS",
+      "observed": "A separate TOML entry survived setup and removal. Conflicts produced patches."
+    },
+    "I": {
+      "expected": "Existing Git hook",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_i_existing_hook"
+      ],
+      "status": "PASS",
+      "observed": "Initialization detected a Git hook and detachment preserved its original content."
+    },
+    "J": {
+      "expected": "Path containing spaces",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_j_space_path",
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle"
+      ],
+      "status": "PASS",
+      "observed": "A spaced project and addon path resolved correctly. The spaced launcher ran."
+    },
+    "K": {
+      "expected": "Unicode project directory",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_k_unicode_path"
+      ],
+      "status": "PASS",
+      "observed": "A Myanmar project retained its language choice and kept local paths private."
+    },
+    "L": {
+      "expected": "Read-only destination",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_read_only_root"
+      ],
+      "status": "PASS",
+      "observed": "A read-only directory was rejected and stayed empty."
+    },
+    "M": {
+      "expected": "Interrupted installation",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_interrupted_install"
+      ],
+      "status": "PASS",
+      "observed": "An injected staging interrupt left no active receipt, launcher or generation."
+    },
+    "N": {
+      "expected": "Interrupted update",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_update_recovery"
+      ],
+      "status": "PASS",
+      "observed": "A simulated staging interrupt preserved the active receipt byte for byte."
+    },
+    "O": {
+      "expected": "Modified release artifact",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_release_integrity"
+      ],
+      "status": "PASS",
+      "observed": "Changed wheel bytes and an incorrect independent manifest pin were rejected."
+    },
+    "P": {
+      "expected": "Missing packaged resource",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_release_integrity"
+      ],
+      "status": "PASS",
+      "observed": "A rebuilt wheel missing one rule failed its internal resource inventory."
+    },
+    "Q": {
+      "expected": "Failed update health check",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_update_recovery"
+      ],
+      "status": "PASS",
+      "observed": "Injected health failure removed the candidate and kept the active receipt."
+    },
+    "R": {
+      "expected": "Successful rollback",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle"
+      ],
+      "status": "PASS",
+      "observed": "The 0.1.1 fixture reverted to the original product version with a stable identity."
+    },
+    "S": {
+      "expected": "Incompatible rollback",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle"
+      ],
+      "status": "PASS",
+      "observed": "A simulated incompatible memory schema blocked reactivation."
+    },
+    "T": {
+      "expected": "Modified user configuration",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_t_modified_configuration"
+      ],
+      "status": "PASS",
+      "observed": "A manual ignore-file edit blocked reinitialization and detachment."
+    },
+    "U": {
+      "expected": "Project detachment",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_u_detach"
+      ],
+      "status": "PASS",
+      "observed": "Detachment restored ignore rules and retained four synthetic private state files."
+    },
+    "V": {
+      "expected": "Safe uninstall",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle",
+        "test_phase_10_installer.InstallerTests.test_direct_python_scope_and_cache"
+      ],
+      "status": "PASS",
+      "observed": "Edited or unowned files blocked removal. A clean uninstall retained unrelated preferences."
+    },
+    "W": {
+      "expected": "Offline installation",
+      "tests": [
+        "test_phase_10_installer.InstallerTests.test_offline_lifecycle"
+      ],
+      "status": "PASS",
+      "observed": "An isolated core install used a local wheel and ran rule validation outside EOC."
+    },
+    "X": {
+      "expected": "Multiple project isolation",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_x_project_isolation"
+      ],
+      "status": "PASS",
+      "observed": "20.0 and 17.0 fixture identities differed. Moved and copied roots were denied."
+    },
+    "Y": {
+      "expected": "Organization profile initialization",
+      "tests": [
+        "test_phase_10_projects.ProjectTests.test_y_organization"
+      ],
+      "status": "PASS",
+      "observed": "The fictional policy retained required rules and denied weaker settings."
+    },
+    "Z": {
+      "expected": "Codex project integration",
+      "tests": [
+        "test_phase_10_adapters.AdapterTests.test_codex_setup",
+        "test_phase_10_adapters.AdapterTests.test_preserve_native_hook"
+      ],
+      "status": "PASS",
+      "observed": "Setup wrote 48 skill entries and 18 role files. Repeated setup and removal passed."
+    }
+  },
+  "scope": "Isolated local Python installations, synthetic Odoo projects and local adapter file checks.",
+  "limits": [
+    "Scenario methods are shared with the automated suite. Reused methods run once per evaluation.",
+    "Interruption, Python rejection, incompatible schemas, failed health and missing SDK checks use injection.",
+    "Core installation uses local files with pip indexes disabled. This suite does not disable OS networking.",
+    "Codex file tests do not invoke a model. The TOML merge test substitutes the optional SDK prerequisite.",
+    "The 17.0 fixture checks project identity only. No live Odoo, hosted ChatGPT or production action is tested."
+  ]
+}

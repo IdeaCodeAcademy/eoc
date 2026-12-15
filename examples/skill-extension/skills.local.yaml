@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "registries": [
+    {"namespace": "sample", "scope": "organization", "path": "organization/registry.yaml", "overrides": {}},
+    {"namespace": "demo", "scope": "project", "path": "project/registry.yaml", "overrides": {}}
+  ]
+}

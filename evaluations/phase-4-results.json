@@ -1,0 +1,537 @@
+{
+  "actual": [
+    {
+      "actual_order": [
+        "odoo-computed-fields"
+      ],
+      "clarification": null,
+      "context": {
+        "budget": 12000,
+        "budget_ok": true,
+        "estimated_units": 6309,
+        "execution": "NOT RUN",
+        "index_state": null,
+        "knowledge": [
+          "EOC-KB-FIELD-001"
+        ],
+        "mandatory_ok": true,
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts."
+        ],
+        "primary_ok": true,
+        "procedures": [
+          "odoo-computed-fields"
+        ],
+        "rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-SEC-006",
+          "EOC-TEST-003"
+        ],
+        "status": "OK"
+      },
+      "dependency_ok": true,
+      "id": "A",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-fields",
+        "odoo-source-discovery"
+      ],
+      "primary": "odoo-computed-fields",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-computed-fields"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-source-discovery",
+        "odoo-functional-analysis"
+      ],
+      "clarification": null,
+      "context": {
+        "budget": 12000,
+        "budget_ok": true,
+        "estimated_units": 7656,
+        "execution": "NOT RUN",
+        "index_state": null,
+        "knowledge": [
+          "EOC-KB-PUR-002"
+        ],
+        "mandatory_ok": true,
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts."
+        ],
+        "primary_ok": true,
+        "procedures": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis"
+        ],
+        "rules": [
+          "EOC-AI-001",
+          "EOC-AI-002",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-006",
+          "EOC-TEST-003"
+        ],
+        "status": "OK"
+      },
+      "dependency_ok": true,
+      "id": "B",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [],
+      "primary": "odoo-functional-analysis",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-functional-analysis"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-view-inheritance"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "C",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-xml-views"
+      ],
+      "primary": "odoo-view-inheritance",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-view-inheritance"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-standard-first"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "D",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-gap-analysis",
+        "odoo-source-discovery"
+      ],
+      "primary": "odoo-standard-first",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-standard-first"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-multi-company"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "E",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-record-rules"
+      ],
+      "primary": "odoo-multi-company",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-multi-company"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-traceback-analysis"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "F",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [],
+      "primary": "odoo-traceback-analysis",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-traceback-analysis"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-performance-analysis",
+        "odoo-computed-fields"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "G",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [],
+      "primary": "odoo-performance-analysis",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-performance-analysis"
+      ],
+      "status": "PASS",
+      "supporting": [
+        "odoo-computed-fields"
+      ]
+    },
+    {
+      "actual_order": [
+        "odoo-source-discovery"
+      ],
+      "clarification": null,
+      "context": {
+        "budget": 12000,
+        "budget_ok": true,
+        "estimated_units": 3928,
+        "execution": "NOT RUN",
+        "index_state": null,
+        "knowledge": [
+          "EOC-KB-ENT-001"
+        ],
+        "mandatory_ok": true,
+        "missing": [
+          "Enterprise-specific behavior needs authorized target source and project evidence.",
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts."
+        ],
+        "primary_ok": true,
+        "procedures": [
+          "odoo-source-discovery"
+        ],
+        "rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-005",
+          "EOC-SEC-006"
+        ],
+        "status": "OK"
+      },
+      "dependency_ok": true,
+      "id": "H",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [],
+      "primary": "odoo-source-discovery",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-source-discovery"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-source-discovery",
+        "odoo-version-migration"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "I",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-deprecated-api"
+      ],
+      "primary": "odoo-version-migration",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-version-migration"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-technical-documentation"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "J",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [],
+      "optional_recommendations": [],
+      "primary": "odoo-technical-documentation",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-technical-documentation"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [],
+      "clarification": "Which procedure fits the task: odoo-access-rights, odoo-api-integration, odoo-batch-operations? Provide the intended result or a specific Odoo symbol.",
+      "dependency_ok": true,
+      "id": "K",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [],
+      "optional_recommendations": [],
+      "primary": null,
+      "primary_ok": true,
+      "required_count": 0,
+      "required_covered": [],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-computed-fields"
+      ],
+      "clarification": null,
+      "context": {
+        "budget": 30,
+        "budget_ok": true,
+        "estimated_units": 514,
+        "execution": "NOT RUN",
+        "index_state": null,
+        "knowledge": [],
+        "mandatory_ok": true,
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "The budget cannot contain mandatory rules, critical warnings and the essential skill procedures. Context was not emitted.",
+          "Required skill procedures: odoo-computed-fields"
+        ],
+        "primary_ok": true,
+        "procedures": [],
+        "rules": [],
+        "status": "OVERFLOW"
+      },
+      "dependency_ok": true,
+      "id": "L",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-fields",
+        "odoo-source-discovery"
+      ],
+      "primary": "odoo-computed-fields",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-computed-fields"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "actual_order": [
+        "odoo-computed-fields"
+      ],
+      "clarification": null,
+      "dependency_ok": true,
+      "id": "M",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [
+        "odoo-fields",
+        "odoo-source-discovery"
+      ],
+      "primary": "odoo-computed-fields",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-computed-fields"
+      ],
+      "status": "PASS",
+      "supporting": []
+    },
+    {
+      "dependency_ok": true,
+      "diagnostics": [
+        "skills/odoo-source-discovery/SKILL.md: invalid depends_on target 'odoo-fictional-missing-prerequisite'"
+      ],
+      "id": "N",
+      "status": "PASS"
+    },
+    {
+      "actual_order": [
+        "odoo-source-discovery"
+      ],
+      "clarification": null,
+      "context": {
+        "budget": 12000,
+        "budget_ok": true,
+        "estimated_units": 7221,
+        "execution": "NOT RUN",
+        "index_state": "STALE",
+        "knowledge": [
+          "EOC-KB-PUR-002"
+        ],
+        "mandatory_ok": true,
+        "missing": [
+          "A current, authorized source index is needed for the selected procedure.",
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read"
+        ],
+        "primary_ok": true,
+        "procedures": [
+          "odoo-source-discovery"
+        ],
+        "rules": [
+          "EOC-AI-001",
+          "EOC-AI-002",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-SEC-006",
+          "EOC-TEST-003"
+        ],
+        "status": "OK"
+      },
+      "dependency_ok": true,
+      "id": "O",
+      "irrelevant": [],
+      "linked_evidence_ok": true,
+      "linked_rules_ok": true,
+      "missing_capabilities": [
+        "source-read"
+      ],
+      "optional_recommendations": [],
+      "primary": "odoo-source-discovery",
+      "primary_ok": true,
+      "required_count": 1,
+      "required_covered": [
+        "odoo-source-discovery"
+      ],
+      "status": "PASS",
+      "supporting": []
+    }
+  ],
+  "dataset": "evaluations/phase-4-scenarios.json",
+  "hosted_model_evaluation": "NOT RUN",
+  "metrics": {
+    "context_budget": [
+      5,
+      5
+    ],
+    "dependency_resolution": [
+      15,
+      15
+    ],
+    "irrelevant_skill_scenarios": [
+      0,
+      14
+    ],
+    "mandatory_rule_preservation": [
+      5,
+      5
+    ],
+    "primary_match": [
+      14,
+      14
+    ],
+    "required_skill_coverage": [
+      13,
+      13
+    ],
+    "scenarios_passed": [
+      15,
+      15
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "type": "engineering_lesson",
+  "title": "Purchase approval at the exact threshold",
+  "summary": "Exercise the equality case for each applicable company in the approved example.",
+  "scope": "project",
+  "versions": ["20.0"],
+  "editions": ["community"],
+  "modules": ["purchase"],
+  "models": ["purchase.order"],
+  "fields": ["amount_total"],
+  "topic": "purchase-threshold-equality",
+  "problem": "A boundary can be lost when tests cover only smaller and larger amounts.",
+  "resolution": "Check below, at and above the company threshold.",
+  "limitations": "Fictional policy example. Confirm currency, rounding and current requirements.",
+  "evidence": [{"origin": "catalog", "path": "examples/phase-6-purchase-workflow/task.json"}]
+}

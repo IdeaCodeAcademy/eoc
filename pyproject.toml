@@ -1,0 +1,23 @@
+[build-system]
+requires = []
+build-backend = "eoc_build"
+backend-path = ["."]
+
+[project]
+name = "everything-odoo-code"
+version = "0.2.0a4"
+description = "Source-first Odoo engineering tools with project-local evidence and optional MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.scripts]
+eoc = "eoc.__main__:main"
+
+[project.optional-dependencies]
+mcp = [
+    "mcp==1.30.0", "httpx==0.29.0", "jsonschema==4.26.0", "uvicorn==0.57.0",
+    "anyio==4.16.0", "pydantic==2.14.4", "referencing==0.37.0", "starlette==1.10.0",
+]

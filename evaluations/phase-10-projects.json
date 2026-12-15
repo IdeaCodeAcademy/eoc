@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "all_databases_preserved": true,
+    "detached": "B",
+    "unchanged_on_update": true,
+    "unchanged_sources": true,
+    "uninstalled": true,
+    "unrelated_project_files_preserved": true
+  },
+  "controlled_update": "0.1.1",
+  "initial_version": "0.1.0",
+  "invocations": 56,
+  "projects": {
+    "A": {
+      "edition": "community",
+      "foreign_access": "DENIED",
+      "hashes": {
+        "installation.json": "63ff800f88bf25d858a9adbef3e1916e76620bd045dc93a1c0559b1681b37786",
+        "local.yaml": "9417f649df7e05f9fce23a02aa83dc1bf66b50ea23cd744a4058067891d4551d",
+        "memory.sqlite3": "2ae5f15ec876b7fee41c3635828ed9c4048f210a133767f4cbea951acc162686",
+        "project-files.json": "8d34424b732391a5ad84e0ef6e0f273e63b4af92778ed737fbbc20b8995538b6",
+        "project.yaml": "e2eaf7c02a948b355404749363240dda09088853254950d2995e5b93781a6013",
+        "source.sqlite3": "b8cdebd1ca6e78fc3fbb7de3cdd61ca2c76fdd27ba77529869e819a375cf3e87",
+        "workflows.sqlite3": "d947ab27552678e8ece7fb3a7c5be912c4abb0b6acb8e0bb39d0d1a8c2f52c6a"
+      },
+      "memory_events": 4,
+      "memory_id": "mem-c7455cb050b840c0bbe3c5c87f95c1b4",
+      "modules": 1,
+      "project_id": "5bbe665abc04c4bcfabd19c6c17c22ccac9ec96f7754c7566bc12cd809913ffc",
+      "run_id": "run-84d498d196cb4fe99eace708eeff8de0",
+      "separate_community_source": false,
+      "source_types": [
+        "community",
+        "custom"
+      ],
+      "version": "20.0",
+      "workflow": "PLANNED",
+      "workflow_events": 1,
+      "wrong_version": "DENIED"
+    },
+    "B": {
+      "edition": "community",
+      "foreign_access": "DENIED",
+      "hashes": {
+        "installation.json": "588de3a4a117881a97b429c1a68eb21efc4b4a4d0b1bef28b55a660f41e21e4f",
+        "local.yaml": "00d739f4a2fbaaf10a90ad1bb581fcb5fa481b8720f4a2c399f99a8471f807d7",
+        "memory.sqlite3": "8bb6653a0a47fcadcdaeb4ce989907b6f0f26f33807c368eb9a9e533755382b3",
+        "project-files.json": "49a02c7f6aececf6f1ad88a317b86bc6fae6764adaf114a0eb60726fa79633ec",
+        "project.yaml": "e2eaf7c02a948b355404749363240dda09088853254950d2995e5b93781a6013",
+        "source.sqlite3": "267875e308ce3367a74089e0c79cb3f6559fbdcc8dd71be8d125906d73094d55",
+        "workflows.sqlite3": "47d09e8a9e930adfc7a53ea84cd6254007cad0ab295541f4ebe7ef2036e01609"
+      },
+      "memory_events": 4,
+      "memory_id": "mem-53e8b58857dc4e0fb376df16f3aed359",
+      "modules": 1,
+      "project_id": "4ec37729cd8f1fb7c5149416c9f25a5853e7098154bca875fedd1908d802bbc9",
+      "run_id": "run-3300b600d5ee4ddbb5a53aec9ee7ce6e",
+      "separate_community_source": true,
+      "source_types": [
+        "community"
+      ],
+      "version": "20.0",
+      "workflow": "PLANNED",
+      "workflow_events": 1,
+      "wrong_version": "DENIED"
+    },
+    "C": {
+      "edition": "community",
+      "foreign_access": "DENIED",
+      "hashes": {
+        "installation.json": "04e73b77000d0ace447e98bda12e1e76b0d8d015707dfdb5a6235fb5f2ee222b",
+        "local.yaml": "d83ff6c53d39aa4675f92c10663bc50da0bfea131b07970eae7be773b3ddadca",
+        "memory.sqlite3": "62a54a85f3aed9b6018178ec7519a1f626d838aa4bb70df91e90f229bbe8ee31",
+        "project-files.json": "e701531735bcccc36297ddbd7d30e4eb101736f0268159f4c831c6030409a255",
+        "project.yaml": "da8692346898e4af8deedff40dd88fcc591cba7968b38f2805e7317d646e8e8f",
+        "source.sqlite3": "2ccdecb5fdf06df9c660a766e906e92773c9bbc573edf741aa929f6a78b8b2dc",
+        "workflows.sqlite3": "cdb42242a4329917d537922aff74209f7367640045c4a99dd09dc2edfa13226c"
+      },
+      "memory_events": 4,
+      "memory_id": "mem-40f4dc450e9d4f4aae6abdee9aaec252",
+      "modules": 1,
+      "project_id": "aed102949e8b77d9b7ab9374a798d1274c8a0c4851faf0dc6049975dd09c620a",
+      "run_id": "run-27fd11c67aa44b4997811df60e821ede",
+      "separate_community_source": false,
+      "source_types": [
+        "community"
+      ],
+      "version": "19.0",
+      "workflow": "PLANNED",
+      "workflow_events": 1,
+      "wrong_version": "DENIED"
+    }
+  },
+  "scope": "Synthetic projects only. Static parser declarations and persisted planning history do not certify an older Odoo runtime. No live review or external operations.",
+  "sharing": "One managed developer installation.",
+  "status": "PASS"
+}

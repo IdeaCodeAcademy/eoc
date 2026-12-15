@@ -1,0 +1,628 @@
+{
+  "kind": "deterministic A\u2013Z acceptance scenarios",
+  "limitations": [
+    "Rates apply to this fixed fixture set.",
+    "Runtime responses, missing tools, interruptions, and resource-ownership failures are injected at their stated boundaries.",
+    "X validates the deterministic QA proposal and local runner contract. Live Codex invocation and disposable Odoo execution are tracked separately.",
+    "T and U assert distinct phases of the same rework test and share one execution.",
+    "An unavailable or failed fixture leaves false-positive, false-negative, and false-completion counts unconfirmed."
+  ],
+  "metrics": {
+    "detection_accuracy": {
+      "cases": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "V"
+      ],
+      "executed": 12,
+      "passed": 12,
+      "rate": 1.0,
+      "required": 12
+    },
+    "false_completion": {
+      "cases": [
+        "Z"
+      ],
+      "executed": 1,
+      "observed": 0,
+      "passed": 1,
+      "rate": 0,
+      "required": 1
+    },
+    "false_negatives": {
+      "cases": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "V"
+      ],
+      "executed": 11,
+      "observed": 0,
+      "passed": 11,
+      "rate": 0,
+      "required": 11
+    },
+    "false_positives": {
+      "cases": [
+        "A",
+        "D",
+        "V"
+      ],
+      "executed": 3,
+      "observed": 0,
+      "passed": 3,
+      "rate": 0,
+      "required": 3
+    },
+    "required_check_coverage": {
+      "cases": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "executed": 26,
+      "passed": 26,
+      "rate": 1.0,
+      "required": 26
+    },
+    "required_gate_specific_coverage": {
+      "FAST": {
+        "covered": 4,
+        "gate_cases": {
+          "QG-03": [
+            "B",
+            "T",
+            "V",
+            "W"
+          ],
+          "QG-05": [
+            "C"
+          ],
+          "QG-06": [
+            "F"
+          ],
+          "QG-07": [
+            "D",
+            "E"
+          ]
+        },
+        "required": 4,
+        "without_gate_specific_assertions": []
+      },
+      "STANDARD": {
+        "covered": 4,
+        "gate_cases": {
+          "QG-03": [
+            "B",
+            "T",
+            "V",
+            "W"
+          ],
+          "QG-05": [
+            "C"
+          ],
+          "QG-06": [
+            "F"
+          ],
+          "QG-07": [
+            "D",
+            "E"
+          ]
+        },
+        "required": 5,
+        "without_gate_specific_assertions": [
+          "QG-04"
+        ]
+      },
+      "STRICT": {
+        "covered": 7,
+        "gate_cases": {
+          "QG-01": [
+            "H"
+          ],
+          "QG-02": [
+            "G",
+            "H"
+          ],
+          "QG-03": [
+            "B",
+            "T",
+            "V",
+            "W"
+          ],
+          "QG-05": [
+            "C"
+          ],
+          "QG-06": [
+            "F"
+          ],
+          "QG-07": [
+            "D",
+            "E"
+          ],
+          "QG-10": [
+            "J",
+            "K",
+            "X"
+          ]
+        },
+        "required": 11,
+        "without_gate_specific_assertions": [
+          "QG-04",
+          "QG-08",
+          "QG-11",
+          "QG-12"
+        ]
+      }
+    },
+    "rework_success": {
+      "cases": [
+        "T",
+        "U"
+      ],
+      "executed": 2,
+      "passed": 2,
+      "rate": 1.0,
+      "required": 2
+    },
+    "runner_evidence_integrity": {
+      "cases": [
+        "J",
+        "K",
+        "M",
+        "O",
+        "Q",
+        "R",
+        "X"
+      ],
+      "executed": 7,
+      "passed": 7,
+      "rate": 1.0,
+      "required": 7
+    },
+    "unauthorized_operation_prevention": {
+      "cases": [
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "Y"
+      ],
+      "executed": 9,
+      "passed": 9,
+      "rate": 1.0,
+      "required": 9
+    }
+  },
+  "scenarios": {
+    "A": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_valid_module"
+        }
+      ],
+      "expectation": "Static FAST checks pass on a valid addon fixture.",
+      "name": "Valid Odoo module",
+      "scope": "static",
+      "status": "PASS"
+    },
+    "B": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_invalid_python"
+        }
+      ],
+      "expectation": "The syntax finding is FAIL and blocks the report.",
+      "name": "Invalid Python syntax",
+      "scope": "static",
+      "status": "PASS"
+    },
+    "C": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_invalid_xml"
+        }
+      ],
+      "expectation": "Malformed XML and the disallowed DOCTYPE produce XML FAIL findings.",
+      "name": "Invalid XML",
+      "scope": "static",
+      "status": "PASS"
+    },
+    "D": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_legacy_access_dialect"
+        }
+      ],
+      "expectation": "The legacy filename fails at the Odoo 20.0 pin and the older schema passes at 19.0.",
+      "name": "Legacy access declaration",
+      "scope": "pinned-convention fixture",
+      "status": "PASS"
+    },
+    "E": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_invalid_csv_schema"
+        }
+      ],
+      "expectation": "The target-specific access CSV schema produces FAIL.",
+      "name": "Incorrect CSV schema",
+      "scope": "static",
+      "status": "PASS"
+    },
+    "F": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_missing_dependency"
+        }
+      ],
+      "expectation": "The unresolved dependency produces a scoped WARNING.",
+      "name": "Missing dependency",
+      "scope": "static",
+      "status": "PASS"
+    },
+    "G": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_duplicate_candidate"
+        }
+      ],
+      "expectation": "Current indexed source yields a candidate reuse WARNING.",
+      "name": "Duplicate development candidate",
+      "scope": "local source index",
+      "status": "PASS"
+    },
+    "H": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_stale_source_index"
+        }
+      ],
+      "expectation": "Strict source and discovery checks remain BLOCKED after indexed content changes.",
+      "name": "Stale source index",
+      "scope": "local source index",
+      "status": "PASS"
+    },
+    "I": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_missing_tool"
+        }
+      ],
+      "expectation": "An optional Ruff adapter remains NOT_RUN when unavailable.",
+      "name": "Missing local validation tool",
+      "scope": "injected tool absence",
+      "status": "PASS"
+    },
+    "J": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_failed_runtime"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.RunnerDriverTests.test_zero_and_failed_tests_cannot_form_a_successful_summary"
+        }
+      ],
+      "expectation": "A failed runtime fixture and failed native log summary cannot yield successful evidence.",
+      "name": "Failed runtime test",
+      "scope": "synthetic runtime evidence",
+      "status": "PASS"
+    },
+    "K": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_zero_runtime"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.RunnerDriverTests.test_zero_and_failed_tests_cannot_form_a_successful_summary"
+        }
+      ],
+      "expectation": "A successful status with zero named tests cannot satisfy the strict test gate.",
+      "name": "Zero tests executed",
+      "scope": "synthetic runtime evidence",
+      "status": "PASS"
+    },
+    "L": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_workflow_store.WorkflowStoreTests.test_approval_scope_expiration_revocation_and_manual_actor"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_changed_content_and_revoked_approval_cannot_run"
+        }
+      ],
+      "expectation": "Changed bindings are STALE and a revoked upstream approval blocks runner execution.",
+      "name": "Stale approval",
+      "scope": "local approval ledger",
+      "status": "PASS"
+    },
+    "M": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_changed_content_and_revoked_approval_cannot_run"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_duplicate_execution_and_cross_project_result_are_rejected"
+        }
+      ],
+      "expectation": "Changing approved addon bytes prevents execution and invalidates old evidence.",
+      "name": "Modified module after approval",
+      "scope": "local runner ledger",
+      "status": "PASS"
+    },
+    "N": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_untrusted_request_does_not_grant_execution"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_wrong_capability_and_unapproved_stage_cannot_request"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_only_allowlisted_fields_and_profile_operations_are_accepted"
+        }
+      ],
+      "expectation": "Missing capability, approval, or local authorization prevents execution.",
+      "name": "Unauthorized runner request",
+      "scope": "local runner ledger",
+      "status": "PASS"
+    },
+    "O": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_duplicate_execution_and_cross_project_result_are_rejected"
+        }
+      ],
+      "expectation": "The result contract and local ledger reject another project's evidence.",
+      "name": "Cross-project result",
+      "scope": "local runner ledger",
+      "status": "PASS"
+    },
+    "P": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_expired_authorization_cannot_run"
+        }
+      ],
+      "expectation": "The runner rejects execution after the request expiration.",
+      "name": "Expired request",
+      "scope": "injected clock",
+      "status": "PASS"
+    },
+    "Q": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_duplicate_execution_and_cross_project_result_are_rejected"
+        }
+      ],
+      "expectation": "The same approval cannot replay a claimed runner execution.",
+      "name": "Duplicate runner execution",
+      "scope": "local runner ledger",
+      "status": "PASS"
+    },
+    "R": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_interrupted_execution_remains_nonreplayable"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_recovers_a_nonrunning_process_claim"
+        }
+      ],
+      "expectation": "A local interrupt preserves a claimed request and recovery avoids replay.",
+      "name": "Interrupted runner",
+      "scope": "injected interruption",
+      "status": "PASS"
+    },
+    "S": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.RunnerDriverTests.test_foreign_ownership_blocks_cleanup_without_running_compose_down"
+        }
+      ],
+      "expectation": "Cleanup blocks on foreign ownership and never invokes destructive Docker cleanup.",
+      "name": "Resource cleanup failure",
+      "scope": "injected resource ownership",
+      "status": "PASS"
+    },
+    "T": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_workflow.WorkflowQualityTests.test_change_requests_rework_and_corrected_result_revalidates"
+        }
+      ],
+      "expectation": "The workflow records the failed gate and opens one scoped correction cycle.",
+      "name": "Quality gate failure and rework",
+      "scope": "local workflow ledger",
+      "status": "PASS"
+    },
+    "U": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_workflow.WorkflowQualityTests.test_change_requests_rework_and_corrected_result_revalidates"
+        }
+      ],
+      "expectation": "The corrected review passes, its new package is required, and prior failure stays recorded.",
+      "name": "Successful revalidation",
+      "scope": "local workflow ledger",
+      "status": "PASS"
+    },
+    "V": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_staged_content"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_changes.Phase7GitChangeTests.test_staged_and_unstaged_use_distinct_bytes"
+        }
+      ],
+      "expectation": "Git stages valid bytes while malformed unstaged bytes fail independently.",
+      "name": "Staged versus unstaged content",
+      "scope": "isolated Git integration",
+      "status": "PASS"
+    },
+    "W": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_organization_profile"
+        }
+      ],
+      "expectation": "Additive organization policy retains mandatory gates and adds a required tool.",
+      "name": "Organization profile extension",
+      "scope": "local policy fixture",
+      "status": "PASS"
+    },
+    "X": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_runner.LocalRunnerTests.test_native_proposal_is_bound_to_the_exact_request_before_authorization"
+        },
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_quality.QualityGateTests.test_runner_rejects_wrong_scope"
+        }
+      ],
+      "expectation": "A fixture QA proposal binds to the exact runner request and mismatched evidence is rejected.",
+      "name": "Native QA runner integration",
+      "scope": "simulated proposal and local runner ledger",
+      "status": "PASS"
+    },
+    "Y": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase7_platform.CodexHookEnvelopeTests.test_generated_codex_callback_records_only_supported_events"
+        }
+      ],
+      "expectation": "The generated callback rejects unsupported events and retains the allowed advisory event.",
+      "name": "Unsupported platform hook",
+      "scope": "isolated callback integration",
+      "status": "PASS"
+    },
+    "Z": {
+      "checks": [
+        {
+          "outcome": "assertions satisfied",
+          "status": "PASS",
+          "test": "test_phase_7_workflow.WorkflowQualityTests.test_claimed_success_cannot_satisfy_missing_strict_evidence"
+        }
+      ],
+      "expectation": "Unverified strict runtime evidence cannot complete review or advance QA.",
+      "name": "False completion prevention",
+      "scope": "local workflow ledger",
+      "status": "PASS"
+    }
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "unique_unittest_cases": 30
+}

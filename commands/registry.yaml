@@ -1,0 +1,1121 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {
+      "id": "eoc-init",
+      "description": "Identify requested scope and prepare a requirements workflow plan.",
+      "action": "plan",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workflow",
+          "stages",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": "requirement-analysis",
+      "agents": [
+        "odoo-business-analyst"
+      ],
+      "required_evidence": [
+        "task objective",
+        "target series and edition"
+      ],
+      "approval_requirements": [],
+      "side_effect": "read_only",
+      "error_behavior": [
+        "Target details that are absent remain provisional."
+      ],
+      "examples": [
+        "eoc-init: prepare intake for a purchase approval requirement."
+      ]
+    },
+    {
+      "id": "eoc-scan",
+      "description": "Incrementally index explicitly authorized Odoo source and inspect the resulting declaration inventory.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "source_read",
+        "source_discovery"
+      ],
+      "workflow": "existing-feature-discovery",
+      "planning_conditions": {
+        "scan_requested": true
+      },
+      "agents": [
+        "odoo-source-researcher"
+      ],
+      "required_evidence": [
+        "authorized project",
+        "explicit source configuration"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Missing explicit configuration, authorization, or compatible source roots block scanning."
+      ],
+      "examples": [
+        "eoc-scan: incrementally index the authorized source used for purchase discovery."
+      ]
+    },
+    {
+      "id": "eoc-discover",
+      "description": "Find existing Odoo behavior, settings and source relationships for a focused requirement.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "source_read"
+      ],
+      "workflow": "existing-feature-discovery",
+      "agents": [
+        "odoo-source-researcher",
+        "odoo-functional-consultant"
+      ],
+      "required_evidence": [
+        "authorized roots",
+        "exact target",
+        "focused query"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Incomplete coverage remains visible and missing hits do not establish absence."
+      ],
+      "examples": [
+        "eoc-discover: check existing purchase approval by amount."
+      ]
+    },
+    {
+      "id": "eoc-analyze",
+      "description": "Record actors, business outcomes, acceptance criteria, and decisions for the requested requirement.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": "requirement-analysis",
+      "agents": [
+        "odoo-business-analyst"
+      ],
+      "required_evidence": [
+        "business objective",
+        "intended actors",
+        "known constraints"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Missing business choices are recorded rather than inferred as facts."
+      ],
+      "examples": [
+        "eoc-analyze: record approval boundaries for two fictional companies."
+      ]
+    },
+    {
+      "id": "eoc-gap",
+      "description": "Compare current authorized source evidence against individual acceptance criteria.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "source_read"
+      ],
+      "workflow": "gap-analysis",
+      "agents": [
+        "odoo-gap-analyst",
+        "odoo-source-researcher"
+      ],
+      "required_evidence": [
+        "criterion identifiers",
+        "current source evidence"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Insufficient evidence leaves the affected criterion unverified."
+      ],
+      "examples": [
+        "eoc-gap: compare purchase amount criteria with the verified threshold setting."
+      ]
+    },
+    {
+      "id": "eoc-plan",
+      "description": "Generate and explain a deterministic workflow plan without dispatching stages.",
+      "action": "plan",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workflow",
+          "stages",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [
+        "odoo-architect",
+        "odoo-business-analyst"
+      ],
+      "required_evidence": [
+        "task objective",
+        "declared planning signals"
+      ],
+      "approval_requirements": [],
+      "side_effect": "read_only",
+      "error_behavior": [
+        "Explicit unknown workflow IDs and contradictory condition inputs are rejected."
+      ],
+      "examples": [
+        "eoc-plan: plan a documentation-only task and explain skipped implementation."
+      ]
+    },
+    {
+      "id": "eoc-develop",
+      "description": "Start a feature workflow that prefers reuse and gates any proposed implementation through a reviewed design.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "source_read",
+        "code_proposal"
+      ],
+      "workflow": "feature-development",
+      "agents": [
+        "odoo-architect",
+        "odoo-backend-developer",
+        "odoo-frontend-developer"
+      ],
+      "required_evidence": [
+        "criteria",
+        "target source",
+        "gap and impact evidence"
+      ],
+      "approval_requirements": [
+        "design-approval"
+      ],
+      "side_effect": "proposal",
+      "error_behavior": [
+        "Execution pauses at manual stages and approval; code proposals do not edit the workspace."
+      ],
+      "examples": [
+        "eoc-develop: investigate and plan Company A purchase approval."
+      ]
+    },
+    {
+      "id": "eoc-fix",
+      "description": "Investigate a defect and gate a bounded proposal and regression plan.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "workflow": "bug-fixing",
+      "agents": [
+        "odoo-debugger",
+        "odoo-code-reviewer",
+        "odoo-qa-engineer"
+      ],
+      "required_evidence": [
+        "sanitized failure",
+        "expected behavior",
+        "target revision"
+      ],
+      "approval_requirements": [
+        "fix-approval"
+      ],
+      "side_effect": "proposal",
+      "error_behavior": [
+        "An unsupported reproduction is recorded and no runtime test is fabricated."
+      ],
+      "examples": [
+        "eoc-fix: investigate a sanitized missing XML ID traceback."
+      ]
+    },
+    {
+      "id": "eoc-review",
+      "description": "Review a supplied change against source, accepted criteria, and potential regressions.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": "code-review",
+      "agents": [
+        "odoo-code-reviewer"
+      ],
+      "required_evidence": [
+        "actual diff",
+        "candidate and base revision",
+        "criterion coverage"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "A missing diff or deciding source prevents a completed review claim."
+      ],
+      "examples": [
+        "eoc-review: assess a proposed addon change against agreed criteria."
+      ]
+    },
+    {
+      "id": "eoc-test",
+      "description": "Generate acceptance, boundary and regression cases for a scoped workflow.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "test_generation"
+      ],
+      "workflow": "test-generation",
+      "agents": [
+        "odoo-qa-engineer"
+      ],
+      "required_evidence": [
+        "criterion IDs",
+        "disposable target requirements"
+      ],
+      "approval_requirements": [],
+      "side_effect": "proposal",
+      "error_behavior": [
+        "Generated or proposed cases remain NOT RUN absent executed test evidence."
+      ],
+      "examples": [
+        "eoc-test: plan below/equal/above amount approval tests."
+      ]
+    },
+    {
+      "id": "eoc-optimize",
+      "description": "Assess a measured bottleneck and review the scope of an optimization proposal.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "code_proposal"
+      ],
+      "workflow": "performance-optimization",
+      "agents": [
+        "odoo-performance-engineer",
+        "odoo-qa-engineer"
+      ],
+      "required_evidence": [
+        "baseline workload",
+        "measured evidence when available"
+      ],
+      "approval_requirements": [
+        "optimization-approval"
+      ],
+      "side_effect": "proposal",
+      "error_behavior": [
+        "Without comparable observations any performance gain remains unknown."
+      ],
+      "examples": [
+        "eoc-optimize: investigate repeated queries in a synthetic inventory report."
+      ]
+    },
+    {
+      "id": "eoc-migrate",
+      "description": "Analyze version compatibility, data risk, rehearsal, and recovery without migrating a service.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "source_read"
+      ],
+      "workflow": "migration-analysis",
+      "agents": [
+        "odoo-migration-engineer",
+        "odoo-qa-engineer"
+      ],
+      "required_evidence": [
+        "exact source and target",
+        "module and data scope"
+      ],
+      "approval_requirements": [],
+      "side_effect": "proposal",
+      "error_behavior": [
+        "An unverified target, missing source or unsafe test state blocks affected conclusions."
+      ],
+      "examples": [
+        "eoc-migrate: plan an Odoo 19-to-20 addon port."
+      ]
+    },
+    {
+      "id": "eoc-audit",
+      "description": "Inventory source and document defensive module, dependency, and authorization findings.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [
+        "source_read"
+      ],
+      "workflow": "module-audit",
+      "agents": [
+        "odoo-code-reviewer",
+        "odoo-security-reviewer"
+      ],
+      "required_evidence": [
+        "authorized source scope",
+        "declared modules"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Static findings do not establish installed or runtime permission behavior."
+      ],
+      "examples": [
+        "eoc-audit: check purchase module declarations and access boundaries."
+      ]
+    },
+    {
+      "id": "eoc-doc",
+      "description": "Prepare technical or user documentation with source-limited evidence and no implementation stage.",
+      "action": "run",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "task": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": "documentation",
+      "agents": [
+        "odoo-documentation-writer"
+      ],
+      "required_evidence": [
+        "audience",
+        "target",
+        "verified or provisional behavior"
+      ],
+      "approval_requirements": [],
+      "side_effect": "proposal",
+      "error_behavior": [
+        "Unavailable navigation or command evidence keeps the documentation conditional."
+      ],
+      "examples": [
+        "eoc-doc: draft a role-specific purchase approval guide."
+      ]
+    },
+    {
+      "id": "eoc-status",
+      "description": "Show the recorded state of a workflow and its stages.",
+      "action": "status",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "status",
+          "stages"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [],
+      "required_evidence": [
+        "project run identity"
+      ],
+      "approval_requirements": [],
+      "side_effect": "read_only",
+      "error_behavior": [
+        "An unknown or foreign run is rejected."
+      ],
+      "examples": [
+        "eoc-status: inspect a local workflow run."
+      ]
+    },
+    {
+      "id": "eoc-approve",
+      "description": "Record a human decision bound to the current stage, evidence, and requested local action.",
+      "action": "approve",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "stage_id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "stage_id",
+          "actor"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [],
+      "required_evidence": [
+        "run and stage identity",
+        "current approval bindings",
+        "human actor"
+      ],
+      "approval_requirements": [
+        "current human approval gate"
+      ],
+      "side_effect": "approval",
+      "error_behavior": [
+        "An unavailable operation, expired request, or changed evidence cannot be approved through this command."
+      ],
+      "examples": [
+        "eoc-approve: acknowledge the current design-approval gate after review."
+      ]
+    },
+    {
+      "id": "eoc-reject",
+      "description": "Record the human decision to reject or request changes to a waiting approval.",
+      "action": "reject",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "stage_id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "stage_id",
+          "actor",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [],
+      "required_evidence": [
+        "run and stage identity",
+        "human actor",
+        "decision reason"
+      ],
+      "approval_requirements": [
+        "current human approval gate"
+      ],
+      "side_effect": "approval",
+      "error_behavior": [
+        "A rejected or superseded decision remains in the audit history."
+      ],
+      "examples": [
+        "eoc-reject: record that the design must clarify the approval threshold."
+      ]
+    },
+    {
+      "id": "eoc-resume",
+      "description": "Continue eligible work from a persisted workflow checkpoint.",
+      "action": "resume",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [],
+      "required_evidence": [
+        "current run snapshot",
+        "reconciled prerequisites"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Uncertain operations, missing approvals and unsatisfied prerequisites still block work."
+      ],
+      "examples": [
+        "eoc-resume: continue a paused local purchase workflow."
+      ]
+    },
+    {
+      "id": "eoc-cancel",
+      "description": "Cancel eligible local work without deleting its attempts and evidence.",
+      "action": "cancel",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [],
+      "required_evidence": [
+        "run identity",
+        "human cancellation reason"
+      ],
+      "approval_requirements": [],
+      "side_effect": "local_state",
+      "error_behavior": [
+        "Cancellation cannot retroactively reverse a completed operation."
+      ],
+      "examples": [
+        "eoc-cancel: stop remaining work on a superseded local request."
+      ]
+    },
+    {
+      "id": "eoc-report",
+      "description": "Generate a redacted report of observed progress, decisions, attempts, and blockers.",
+      "action": "report",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "report": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      "required_capabilities": [],
+      "workflow": null,
+      "agents": [],
+      "required_evidence": [
+        "local workflow run",
+        "portable evidence references"
+      ],
+      "approval_requirements": [],
+      "side_effect": "read_only",
+      "error_behavior": [
+        "The report preserves pending, failed, and unexecuted outcomes."
+      ],
+      "examples": [
+        "eoc-report: export the outcome of a local purchase approval investigation."
+      ]
+    }
+  ]
+}

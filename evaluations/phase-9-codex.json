@@ -1,0 +1,34 @@
+{
+  "scope": "Disposable synthetic project, isolated config listing, independent SDK receipt",
+  "cli": "codex-cli 0.166.0",
+  "config_listing": "PASS",
+  "sdk": {
+    "protocol": "2025-11-25",
+    "tool_count": 7,
+    "calls": {
+      "eoc_knowledge_search": "PASS",
+      "eoc_source_model": "PASS",
+      "eoc_skills_select": "PASS",
+      "eoc_agents_select": "PASS",
+      "eoc_memory_search": "PASS",
+      "eoc_context_build": "PASS",
+      "eoc_quality_report": "PASS"
+    }
+  },
+  "native_discovery": "PASS",
+  "native_calls": "PASS",
+  "exit_code": 0,
+  "completed_native_tools": [
+    "eoc_agents_select",
+    "eoc_context_build",
+    "eoc_knowledge_search",
+    "eoc_memory_search",
+    "eoc_quality_report",
+    "eoc_skills_select",
+    "eoc_source_model"
+  ],
+  "audit_count": 7,
+  "native_event_count": 7,
+  "completed_turn": true,
+  "command_executions": 0
+}

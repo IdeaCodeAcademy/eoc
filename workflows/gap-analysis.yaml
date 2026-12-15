@@ -1,0 +1,87 @@
+{
+  "id": "gap-analysis",
+  "version": "1.0",
+  "title": "Gap analysis",
+  "purpose": "Compare existing source candidates to individual criteria and expose coverage gaps without inventing fit.",
+  "selection": {
+    "triggers": [
+      "gap analysis",
+      "compare existing functionality",
+      "classify feature gaps",
+      "criterion fit"
+    ],
+    "tasks": [
+      "gap"
+    ],
+    "agents": [
+      "odoo-gap-analyst"
+    ]
+  },
+  "stages": [
+    {
+      "id": "discover",
+      "title": "Gather source and setting candidates",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [],
+      "required_outputs": [
+        "discovery_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "gap",
+      "title": "Assess structured criteria against source scope",
+      "type": "local",
+      "operation": "gap_analysis",
+      "depends_on": [
+        "discover"
+      ],
+      "required_outputs": [
+        "gap_evidence"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "gap"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

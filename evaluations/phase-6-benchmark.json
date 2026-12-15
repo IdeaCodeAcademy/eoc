@@ -1,0 +1,278 @@
+{
+  "artifact_storage": {
+    "artifact_content_json_bytes": 5321,
+    "artifact_rows": 13,
+    "audit_event_rows": 112,
+    "audit_json_bytes": 37943,
+    "final_state": "COMPLETED",
+    "hosted_invocation": "NOT RUN",
+    "odoo_runtime": "NOT RUN",
+    "workflow_db_bytes_after_resume": 163840,
+    "workflow_db_bytes_before_resume": 114688
+  },
+  "context_reference": {
+    "historical_comparison": "The Phase 5 published figure uses pinned indexed source. This benchmark does not use source. The historical number is a reference, not a paired saving.",
+    "historical_phase5_pinned_source_units": 7777,
+    "phase5_format_same_local_task": {
+      "estimated_units": 7515,
+      "median_ms": 50.945,
+      "p95_ms": 53.605,
+      "python_peak_median_bytes": 2664646,
+      "python_peak_range_bytes": [
+        2664575,
+        2666094
+      ],
+      "status": "OK"
+    }
+  },
+  "environment": {
+    "chip": "Apple M5",
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8"
+  },
+  "methodology": {
+    "context": "Manual package generation with an isolated local fixture and no source index. References represent synthetic predecessor artifacts, whose bodies are never loaded into the context. No model is invoked.",
+    "latency": "In-process wall clock, nearest-rank p95. Fixture creation for measured operations is excluded unless the operation is expressly an initialization.",
+    "memory": "Separate tracemalloc runs after garbage collection and fixture setup. Reports Python allocation peaks, not process RSS, SQLite native allocations, or filesystem cache."
+  },
+  "operations": {
+    "approval_binding_read_and_validation": {
+      "median_ms": 0.315,
+      "p95_ms": 0.357,
+      "python_peak_median_bytes": 102349,
+      "python_peak_range_bytes": [
+        102349,
+        102349
+      ]
+    },
+    "audit_read_and_export": {
+      "median_ms": 0.442,
+      "p95_ms": 0.488,
+      "python_peak_median_bytes": 253881,
+      "python_peak_range_bytes": [
+        253881,
+        253881
+      ]
+    },
+    "catalog_initialization": {
+      "median_ms": 7.806,
+      "p95_ms": 8.774,
+      "python_peak_median_bytes": 1515372,
+      "python_peak_range_bytes": [
+        1515276,
+        1516075
+      ]
+    },
+    "handoff_generation": {
+      "median_ms": 0.044,
+      "p95_ms": 0.053,
+      "python_peak_median_bytes": 13896,
+      "python_peak_range_bytes": [
+        13896,
+        13896
+      ]
+    },
+    "handoff_validation": {
+      "median_ms": 0.036,
+      "p95_ms": 0.038,
+      "python_peak_median_bytes": 11152,
+      "python_peak_range_bytes": [
+        11152,
+        11152
+      ]
+    },
+    "human_approval_commit": {
+      "median_ms": 2.088,
+      "p95_ms": 2.173,
+      "python_peak_median_bytes": 107423,
+      "python_peak_range_bytes": [
+        107373,
+        107423
+      ]
+    },
+    "resume_after_approval": {
+      "median_ms": 40.207,
+      "p95_ms": 40.972,
+      "python_peak_median_bytes": 707008,
+      "python_peak_range_bytes": [
+        705873,
+        707153
+      ]
+    },
+    "sqlite_initialize_and_persist": {
+      "median_ms": 0.545,
+      "p95_ms": 0.59,
+      "python_peak_median_bytes": 14866,
+      "python_peak_range_bytes": [
+        14866,
+        14866
+      ]
+    },
+    "sqlite_snapshot_read": {
+      "median_ms": 0.072,
+      "p95_ms": 0.089,
+      "python_peak_median_bytes": 9439,
+      "python_peak_range_bytes": [
+        9439,
+        9439
+      ]
+    },
+    "stage_transition_and_audit_commit": {
+      "median_ms": 0.44,
+      "p95_ms": 0.515,
+      "python_peak_median_bytes": 14732,
+      "python_peak_range_bytes": [
+        14732,
+        14732
+      ]
+    },
+    "workflow_initialization_with_plan_and_sqlite": {
+      "median_ms": 1.856,
+      "p95_ms": 2.127,
+      "python_peak_median_bytes": 68933,
+      "python_peak_range_bytes": [
+        68933,
+        68933
+      ]
+    },
+    "workflow_planning": {
+      "median_ms": 0.457,
+      "p95_ms": 0.521,
+      "python_peak_median_bytes": 23272,
+      "python_peak_range_bytes": [
+        23272,
+        23272
+      ]
+    },
+    "workflow_report": {
+      "median_ms": 0.308,
+      "p95_ms": 0.347,
+      "python_peak_median_bytes": 132333,
+      "python_peak_range_bytes": [
+        132333,
+        132333
+      ]
+    }
+  },
+  "sample_counts": {
+    "latency_per_operation": 24,
+    "traced_runs_per_operation": 3
+  },
+  "stage_context": {
+    "analyze": {
+      "agent": "odoo-business-analyst",
+      "envelope_units": 31,
+      "error": null,
+      "estimated_units": 7909,
+      "execution": "NOT RUN",
+      "median_ms": 50.059,
+      "metadata_with_inline_predecessor_units": 38,
+      "p95_ms": 53.797,
+      "predecessor_refs": 0,
+      "python_peak_median_bytes": 2667449,
+      "python_peak_range_bytes": [
+        2667190,
+        2667865
+      ],
+      "required_units": null,
+      "result": "WAITING_INPUT"
+    },
+    "design": {
+      "agent": "odoo-architect",
+      "error": "CONTEXT_OVERFLOW",
+      "estimated_units": null,
+      "execution": "NOT RUN",
+      "median_ms": 50.741,
+      "p95_ms": 52.976,
+      "predecessor_refs": 2,
+      "python_peak_median_bytes": 2668665,
+      "python_peak_range_bytes": [
+        2667776,
+        2669304
+      ],
+      "required_units": 8803,
+      "result": "BLOCKED"
+    },
+    "implementation": {
+      "agent": "odoo-backend-developer",
+      "envelope_units": 32,
+      "error": null,
+      "estimated_units": 7547,
+      "execution": "NOT RUN",
+      "median_ms": 50.334,
+      "metadata_with_inline_predecessor_units": 39,
+      "p95_ms": 53.106,
+      "predecessor_refs": 0,
+      "python_peak_median_bytes": 2668682,
+      "python_peak_range_bytes": [
+        2667219,
+        2668785
+      ],
+      "required_units": null,
+      "result": "WAITING_INPUT"
+    },
+    "qa-plan": {
+      "agent": "odoo-qa-engineer",
+      "envelope_units": 60,
+      "error": null,
+      "estimated_units": 7908,
+      "execution": "NOT RUN",
+      "median_ms": 50.925,
+      "metadata_with_inline_predecessor_units": 2377,
+      "p95_ms": 53.025,
+      "predecessor_refs": 1,
+      "python_peak_median_bytes": 2667442,
+      "python_peak_range_bytes": [
+        2667275,
+        2669595
+      ],
+      "required_units": null,
+      "result": "WAITING_INPUT"
+    },
+    "release-readiness": {
+      "agent": "odoo-release-manager",
+      "envelope_units": 63,
+      "error": null,
+      "estimated_units": 7846,
+      "execution": "NOT RUN",
+      "median_ms": 51.153,
+      "metadata_with_inline_predecessor_units": 2413,
+      "p95_ms": 51.865,
+      "predecessor_refs": 1,
+      "python_peak_median_bytes": 2667854,
+      "python_peak_range_bytes": [
+        2667849,
+        2668175
+      ],
+      "required_units": null,
+      "result": "WAITING_INPUT"
+    },
+    "review": {
+      "agent": "odoo-code-reviewer",
+      "error": "CONTEXT_OVERFLOW",
+      "estimated_units": null,
+      "execution": "NOT RUN",
+      "median_ms": 50.978,
+      "p95_ms": 51.651,
+      "predecessor_refs": 1,
+      "python_peak_median_bytes": 2667315,
+      "python_peak_range_bytes": [
+        2666938,
+        2667342
+      ],
+      "required_units": 8490,
+      "result": "BLOCKED"
+    }
+  },
+  "workload": {
+    "context_budget": 8000,
+    "edition": "community",
+    "engine_resume_mode": "DRY_RUN",
+    "objective": "Add a computed monetary field to purchase.order",
+    "profile": "minimal",
+    "version": "20.0",
+    "workflow": "feature-development"
+  }
+}

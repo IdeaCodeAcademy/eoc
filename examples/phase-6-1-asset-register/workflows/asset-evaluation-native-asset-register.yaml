@@ -1,0 +1,22 @@
+{
+  "id": "asset-evaluation-native-asset-register",
+  "version": "1.0",
+  "title": "Asset register native-agent evaluation",
+  "purpose": "Carry checked synthetic work across distinct Odoo roles under a human design gate.",
+  "selection": {
+    "triggers": ["evaluate native agent handoffs on the synthetic asset register"],
+    "tasks": ["discovery"],
+    "agents": ["odoo-business-analyst"]
+  },
+  "stages": [
+    {"id": "analysis", "title": "Specify asset behavior", "type": "agent", "agent": "odoo-business-analyst", "task": "discovery", "depends_on": [], "required_outputs": ["requirements", "criteria", "rules", "scenarios"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "research", "title": "Check available asset behavior and source patterns", "type": "agent", "agent": "odoo-source-researcher", "task": "discovery", "depends_on": ["analysis"], "required_outputs": ["source_references", "existing_functionality", "applicable_patterns", "version_evidence", "missing_evidence"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "design", "title": "Design the synthetic addon", "type": "agent", "agent": "odoo-architect", "task": "discovery", "depends_on": ["research"], "required_outputs": ["module_structure", "data_model", "security_design", "dependencies", "test_strategy"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "approve-design", "title": "Approve this exact design before authorized workflow development", "type": "approval", "action": "approve-design", "depends_on": ["design"], "required_outputs": [], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "development", "title": "Propose evidence from approved development", "type": "agent", "agent": "odoo-backend-developer", "task": "backend", "depends_on": ["approve-design", "design"], "required_outputs": ["module_files"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "review", "title": "Review the generated module independently", "type": "agent", "agent": "odoo-code-reviewer", "task": "review", "depends_on": ["development"], "required_outputs": ["findings"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0},
+    {"id": "qa", "title": "Verify applicable acceptance criteria", "type": "agent", "agent": "odoo-qa-engineer", "task": "testing", "depends_on": ["review"], "required_outputs": ["verification"], "required_capabilities": [], "max_attempts": 1, "retryable_errors": [], "backoff_seconds": 0}
+  ],
+  "terminal_states": ["COMPLETED", "FAILED", "CANCELLED", "REJECTED"],
+  "max_rework_attempts": 3
+}

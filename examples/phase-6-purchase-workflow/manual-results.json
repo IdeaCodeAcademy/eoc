@@ -1,0 +1,94 @@
+{
+  "analyze": {
+    "schema_version": 1,
+    "outputs": {
+      "requirements": {
+        "objective": "Implement purchase approval by amount in Company A at 5,000,000 MMK and preserve Company B purchase approval behavior.",
+        "criterion_ids": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ],
+        "criteria": [
+          {
+            "id": "PO-A-LOW",
+            "text": "Company A buyers can confirm valid orders below the configured threshold without a manager."
+          },
+          {
+            "id": "PO-A-EQ",
+            "text": "Company A orders at exactly 5,000,000 MMK require manager approval."
+          },
+          {
+            "id": "PO-A-HIGH",
+            "text": "Company A orders above 5,000,000 MMK require manager approval."
+          },
+          {
+            "id": "PO-B-KEEP",
+            "text": "Company B retains its existing purchase approval behavior."
+          }
+        ],
+        "policy_decisions_needed": [
+          "Confirm tax-inclusive amount, order-date currency conversion and rounding.",
+          "Confirm eligible Company A approvers and current Company B settings and access.",
+          "Confirm environments, active-company combinations and installed addons before testing."
+        ],
+        "runtime_verification": "NOT RUN"
+      }
+    },
+    "evidence": [
+      {
+        "reference": "examples/phase-5-purchase-investigation/README.md",
+        "description": "Phase 5 analyst requirements and public source-based investigation."
+      }
+    ]
+  },
+  "design": {
+    "schema_version": 1,
+    "outputs": {
+      "architecture_design": {
+        "recommendation": "Evaluate Company A standard two-step Purchase approval and threshold in an approved disposable clone first. Retain Company B's settings and behavior. Defer any custom solution until a concrete gap is verified.",
+        "classification": "CONFIGURATION_CANDIDATE",
+        "functional_fit": "UNVERIFIED",
+        "criterion_ids": [
+          "PO-A-LOW",
+          "PO-A-EQ",
+          "PO-A-HIGH",
+          "PO-B-KEEP"
+        ],
+        "source_behavior": [
+          "The buyer approval predicate uses strict less-than against a converted cutoff and compares the tax-inclusive amount_total.",
+          "The cutoff and validation mode are company configuration; Purchase Manager is determined by group membership.",
+          "The currency conversion uses the active company's currency with the PO company's threshold and the PO date; review cross-company currency and rounding cases.",
+          "The purchase_stock approval override can affect receipt creation if installed."
+        ],
+        "decision_gates": [
+          "Confirm Company A currency and policy for tax, conversion date, rates, tolerance and manager role scope.",
+          "Capture Company B baseline, installed extensions and effective company access before any configuration attempt.",
+          "Verify boundary cases, B parity, mixed-company actors and stock effects in an authorized disposable runtime.",
+          "Obtain a separate scoped release decision after runtime and rollback evidence."
+        ],
+        "rollback_plan": "Record the current Company A Purchase approval setting and cutoff, restore both if the configuration change is rolled back, and rerun the baseline. Assess pending orders and receipts separately with the operator.",
+        "runtime_verification": "NOT RUN"
+      }
+    },
+    "evidence": [
+      {
+        "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/purchase_order.py#L1339-L1348",
+        "description": "Strict buyer cutoff, conversion and Manager group."
+      },
+      {
+        "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase/models/res_config_settings.py#L12-L15",
+        "description": "Company-owned related settings."
+      },
+      {
+        "reference": "https://github.com/odoo/odoo/blob/3cd2912ec1fd23193316157c1fa0001226b5cda0/addons/purchase_stock/models/purchase_order.py#L211-L215",
+        "description": "Conditional receipt side effect."
+      },
+      {
+        "reference": "examples/phase-5-purchase-investigation/README.md",
+        "description": "Phase 5 architect analysis, unresolved scope and test plan."
+      }
+    ]
+  }
+}

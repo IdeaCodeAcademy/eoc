@@ -1,0 +1,2370 @@
+{
+  "comparisons": [
+    {
+      "customizations": {
+        "observed": 0,
+        "scope": "No custom addon in this sample."
+      },
+      "dependencies": {
+        "blocked": [
+          "account",
+          "account_payment",
+          "analytic",
+          "auth_signup",
+          "barcodes_gs1_nomenclature",
+          "base",
+          "base_setup",
+          "digest",
+          "hr",
+          "mail",
+          "mrp",
+          "onboarding",
+          "phone_validation",
+          "portal",
+          "portal_rating",
+          "product",
+          "project",
+          "purchase",
+          "resource",
+          "resource_mail",
+          "sale",
+          "sales_team",
+          "stock",
+          "utm",
+          "web",
+          "web_hierarchy",
+          "web_tour"
+        ],
+        "direct": {
+          "account": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "onboarding",
+            "portal",
+            "product"
+          ],
+          "account_payment": [],
+          "analytic": [],
+          "auth_signup": [],
+          "barcodes_gs1_nomenclature": [],
+          "base": [],
+          "base_setup": [],
+          "digest": [],
+          "hr": [
+            "auth_signup",
+            "base_setup",
+            "digest",
+            "phone_validation",
+            "resource_mail",
+            "web_hierarchy"
+          ],
+          "mail": [],
+          "mrp": [
+            "product",
+            "resource",
+            "stock"
+          ],
+          "onboarding": [],
+          "phone_validation": [],
+          "portal": [],
+          "portal_rating": [],
+          "product": [],
+          "project": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "mail",
+            "portal_rating",
+            "resource",
+            "web",
+            "web_tour"
+          ],
+          "purchase": [
+            "account"
+          ],
+          "resource": [],
+          "resource_mail": [],
+          "sale": [
+            "account_payment",
+            "sales_team",
+            "utm"
+          ],
+          "sales_team": [],
+          "stock": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "utm": [],
+          "web": [
+            "base"
+          ],
+          "web_hierarchy": [],
+          "web_tour": []
+        },
+        "impact": {
+          "account": [
+            "purchase"
+          ],
+          "hr": [
+            "hr_holidays"
+          ],
+          "mrp": [],
+          "project": [],
+          "purchase": [],
+          "sale": [],
+          "stock": [
+            "mrp"
+          ]
+        },
+        "parallel": []
+      },
+      "examples": {
+        "field": {
+          "changes": [
+            "compute",
+            "readonly",
+            "store"
+          ],
+          "declaration": "field",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "RECOMPUTE_REVIEW"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "incoterm_id",
+          "source": {
+            "line_start": 154,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "incoterm_id"
+          },
+          "target": {
+            "line_start": 169,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "incoterm_id"
+          }
+        },
+        "method": {
+          "changes": [
+            "body",
+            "references"
+          ],
+          "declaration": "method",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "button_confirm",
+          "source": {
+            "line_start": 631,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "button_confirm"
+          },
+          "target": {
+            "line_start": 714,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "button_confirm"
+          }
+        },
+        "model": {
+          "changes": [
+            "inherits"
+          ],
+          "declaration": "model",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": "sale.order",
+          "module": "sale",
+          "name": "sale.order",
+          "source": {
+            "line_start": 34,
+            "path": "addons/sale/models/sale_order.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "sale.order"
+          },
+          "target": {
+            "line_start": 34,
+            "path": "addons/sale/models/sale_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "sale.order"
+          }
+        },
+        "module": {
+          "changes": [
+            "data"
+          ],
+          "declaration": "module",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase",
+          "source": {
+            "line_start": 4,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase"
+          },
+          "target": {
+            "line_start": 3,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase"
+          }
+        },
+        "security": {
+          "changes": [
+            "columns",
+            "declaration_file",
+            "domain_digest",
+            "model",
+            "model_hint",
+            "model_ref",
+            "operation",
+            "record_model"
+          ],
+          "declaration": "access",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase.access_account_journal",
+          "source": {
+            "line_start": 23,
+            "path": "addons/purchase/security/ir.model.access.csv",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase.access_account_journal"
+          },
+          "target": {
+            "line_start": 24,
+            "path": "addons/purchase/security/ir.access.csv",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.access_account_journal"
+          }
+        },
+        "xml": {
+          "changes": [
+            "buttons",
+            "definition",
+            "fields",
+            "modifiers"
+          ],
+          "declaration": "view",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.purchase_order_form",
+          "source": {
+            "line_start": 126,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase.purchase_order_form"
+          },
+          "target": {
+            "line_start": 107,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.purchase_order_form"
+          }
+        }
+      },
+      "modified": {
+        "account": {
+          "field": 12,
+          "method": 83,
+          "module": 1,
+          "security": 88,
+          "xml": 23
+        },
+        "hr": {
+          "field": 14,
+          "method": 50,
+          "model": 1,
+          "module": 1,
+          "security": 22,
+          "xml": 12
+        },
+        "mrp": {
+          "field": 8,
+          "method": 61,
+          "module": 1,
+          "security": 44,
+          "xml": 10
+        },
+        "project": {
+          "field": 6,
+          "method": 14,
+          "module": 1,
+          "security": 27,
+          "xml": 16
+        },
+        "purchase": {
+          "field": 2,
+          "method": 20,
+          "module": 1,
+          "security": 17,
+          "xml": 17
+        },
+        "sale": {
+          "field": 4,
+          "method": 56,
+          "model": 1,
+          "module": 1,
+          "security": 22,
+          "xml": 19
+        },
+        "stock": {
+          "field": 4,
+          "method": 35,
+          "module": 1,
+          "security": 64,
+          "xml": 4
+        }
+      },
+      "plan": [
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Source inventory"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Functional discovery"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Customization classification"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Dependency resolution"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Target environment preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Core compatibility changes"
+        },
+        {
+          "approval": true,
+          "module": "account",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "hr",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "mrp",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "project",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "purchase",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "sale",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "stock",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Data transformation planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Integration validation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Regression testing"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "UAT preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Cutover planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Rollback planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Post-migration verification"
+        }
+      ],
+      "production": "BLOCKED",
+      "risks": {
+        "account": "CRITICAL",
+        "hr": "CRITICAL",
+        "mrp": "CRITICAL",
+        "project": "CRITICAL",
+        "purchase": "CRITICAL",
+        "sale": "CRITICAL",
+        "stock": "CRITICAL"
+      },
+      "runtime": "NOT RUN",
+      "scope_counts": {
+        "MODIFIED": 763,
+        "RENAME_CANDIDATE": 2,
+        "UNCHANGED": 1547,
+        "UNVERIFIED": 1015
+      },
+      "source": "19.0",
+      "status": "PARTIAL",
+      "target": "20.0"
+    },
+    {
+      "customizations": {
+        "observed": 0,
+        "scope": "No custom addon in this sample."
+      },
+      "dependencies": {
+        "blocked": [
+          "account",
+          "account_payment",
+          "analytic",
+          "auth_signup",
+          "barcodes_gs1_nomenclature",
+          "base",
+          "base_setup",
+          "digest",
+          "hr",
+          "mail",
+          "mrp",
+          "onboarding",
+          "phone_validation",
+          "portal",
+          "portal_rating",
+          "product",
+          "project",
+          "purchase",
+          "resource",
+          "resource_mail",
+          "sale",
+          "sales_team",
+          "stock",
+          "utm",
+          "web",
+          "web_hierarchy",
+          "web_tour"
+        ],
+        "direct": {
+          "account": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "onboarding",
+            "portal",
+            "product"
+          ],
+          "account_payment": [],
+          "analytic": [],
+          "auth_signup": [],
+          "barcodes_gs1_nomenclature": [],
+          "base": [],
+          "base_setup": [],
+          "digest": [],
+          "hr": [
+            "auth_signup",
+            "base_setup",
+            "digest",
+            "phone_validation",
+            "resource_mail",
+            "web_hierarchy"
+          ],
+          "mail": [],
+          "mrp": [
+            "product",
+            "resource",
+            "stock"
+          ],
+          "onboarding": [],
+          "phone_validation": [],
+          "portal": [],
+          "portal_rating": [],
+          "product": [],
+          "project": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "mail",
+            "portal_rating",
+            "resource",
+            "web",
+            "web_tour"
+          ],
+          "purchase": [
+            "account"
+          ],
+          "resource": [],
+          "resource_mail": [],
+          "sale": [
+            "account_payment",
+            "sales_team",
+            "utm"
+          ],
+          "sales_team": [],
+          "stock": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "utm": [],
+          "web": [
+            "base"
+          ],
+          "web_hierarchy": [],
+          "web_tour": []
+        },
+        "impact": {
+          "account": [
+            "purchase"
+          ],
+          "hr": [
+            "hr_holidays"
+          ],
+          "mrp": [],
+          "project": [],
+          "purchase": [],
+          "sale": [],
+          "stock": [
+            "mrp"
+          ]
+        },
+        "parallel": []
+      },
+      "examples": {
+        "field": {
+          "changes": [
+            "compute",
+            "readonly",
+            "store"
+          ],
+          "declaration": "field",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "RECOMPUTE_REVIEW"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "incoterm_id",
+          "source": {
+            "line_start": 140,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+            "symbol": "incoterm_id"
+          },
+          "target": {
+            "line_start": 169,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "incoterm_id"
+          }
+        },
+        "method": {
+          "changes": [
+            "body",
+            "references"
+          ],
+          "declaration": "method",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "button_confirm",
+          "source": {
+            "line_start": 541,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+            "symbol": "button_confirm"
+          },
+          "target": {
+            "line_start": 714,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "button_confirm"
+          }
+        },
+        "model": {
+          "changes": [
+            "inherits"
+          ],
+          "declaration": "model",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.order",
+          "source": {
+            "line_start": 18,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+            "symbol": "purchase.order"
+          },
+          "target": {
+            "line_start": 21,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.order"
+          }
+        },
+        "module": {
+          "changes": [
+            "assets",
+            "data"
+          ],
+          "declaration": "module",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase",
+          "source": {
+            "line_start": 4,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+            "symbol": "purchase"
+          },
+          "target": {
+            "line_start": 3,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase"
+          }
+        },
+        "security": {
+          "changes": [
+            "columns",
+            "declaration_file",
+            "domain_digest",
+            "model",
+            "model_hint",
+            "model_ref",
+            "operation",
+            "record_model"
+          ],
+          "declaration": "access",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase.access_account_journal",
+          "source": {
+            "line_start": 24,
+            "path": "addons/purchase/security/ir.model.access.csv",
+            "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+            "symbol": "purchase.access_account_journal"
+          },
+          "target": {
+            "line_start": 24,
+            "path": "addons/purchase/security/ir.access.csv",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.access_account_journal"
+          }
+        },
+        "xml": {
+          "changes": [
+            "buttons",
+            "definition",
+            "fields",
+            "groups",
+            "modifiers"
+          ],
+          "declaration": "view",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.purchase_order_form",
+          "source": {
+            "line_start": 130,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+            "symbol": "purchase.purchase_order_form"
+          },
+          "target": {
+            "line_start": 107,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.purchase_order_form"
+          }
+        }
+      },
+      "modified": {
+        "account": {
+          "field": 17,
+          "method": 125,
+          "model": 1,
+          "module": 1,
+          "security": 88,
+          "xml": 41
+        },
+        "hr": {
+          "field": 7,
+          "method": 25,
+          "model": 1,
+          "module": 1,
+          "security": 15,
+          "xml": 9
+        },
+        "mrp": {
+          "field": 10,
+          "method": 79,
+          "model": 1,
+          "module": 1,
+          "security": 42,
+          "xml": 14
+        },
+        "project": {
+          "field": 10,
+          "method": 32,
+          "model": 1,
+          "module": 1,
+          "security": 20,
+          "xml": 21
+        },
+        "purchase": {
+          "field": 5,
+          "method": 33,
+          "model": 1,
+          "module": 1,
+          "security": 21,
+          "xml": 25
+        },
+        "sale": {
+          "field": 8,
+          "method": 70,
+          "model": 1,
+          "module": 1,
+          "security": 21,
+          "xml": 22
+        },
+        "stock": {
+          "field": 7,
+          "method": 53,
+          "model": 1,
+          "module": 1,
+          "security": 59,
+          "xml": 8
+        }
+      },
+      "plan": [
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Source inventory"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Functional discovery"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Customization classification"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Dependency resolution"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Target environment preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Core compatibility changes"
+        },
+        {
+          "approval": true,
+          "module": "account",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "hr",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "mrp",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "project",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "purchase",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "sale",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "stock",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Data transformation planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Integration validation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Regression testing"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "UAT preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Cutover planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Rollback planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Post-migration verification"
+        }
+      ],
+      "production": "BLOCKED",
+      "risks": {
+        "account": "CRITICAL",
+        "hr": "CRITICAL",
+        "mrp": "CRITICAL",
+        "project": "CRITICAL",
+        "purchase": "CRITICAL",
+        "sale": "CRITICAL",
+        "stock": "CRITICAL"
+      },
+      "runtime": "NOT RUN",
+      "scope_counts": {
+        "MODIFIED": 901,
+        "RENAME_CANDIDATE": 2,
+        "UNCHANGED": 1060,
+        "UNVERIFIED": 1539
+      },
+      "source": "18.0",
+      "status": "PARTIAL",
+      "target": "20.0"
+    },
+    {
+      "customizations": {
+        "observed": 0,
+        "scope": "No custom addon in this sample."
+      },
+      "dependencies": {
+        "blocked": [
+          "account",
+          "account_payment",
+          "analytic",
+          "auth_signup",
+          "barcodes_gs1_nomenclature",
+          "base",
+          "base_setup",
+          "digest",
+          "hr",
+          "mail",
+          "mrp",
+          "onboarding",
+          "phone_validation",
+          "portal",
+          "portal_rating",
+          "product",
+          "project",
+          "purchase",
+          "resource",
+          "resource_mail",
+          "sale",
+          "sales_team",
+          "stock",
+          "utm",
+          "web",
+          "web_hierarchy",
+          "web_tour"
+        ],
+        "direct": {
+          "account": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "onboarding",
+            "portal",
+            "product"
+          ],
+          "account_payment": [],
+          "analytic": [],
+          "auth_signup": [],
+          "barcodes_gs1_nomenclature": [],
+          "base": [],
+          "base_setup": [],
+          "digest": [],
+          "hr": [
+            "auth_signup",
+            "base_setup",
+            "digest",
+            "phone_validation",
+            "resource_mail",
+            "web_hierarchy"
+          ],
+          "mail": [],
+          "mrp": [
+            "product",
+            "resource",
+            "stock"
+          ],
+          "onboarding": [],
+          "phone_validation": [],
+          "portal": [],
+          "portal_rating": [],
+          "product": [],
+          "project": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "mail",
+            "portal_rating",
+            "resource",
+            "web",
+            "web_tour"
+          ],
+          "purchase": [
+            "account"
+          ],
+          "resource": [],
+          "resource_mail": [],
+          "sale": [
+            "account_payment",
+            "sales_team",
+            "utm"
+          ],
+          "sales_team": [],
+          "stock": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "utm": [],
+          "web": [
+            "base"
+          ],
+          "web_hierarchy": [],
+          "web_tour": []
+        },
+        "impact": {
+          "account": [
+            "purchase"
+          ],
+          "hr": [
+            "hr_holidays"
+          ],
+          "mrp": [],
+          "project": [],
+          "purchase": [],
+          "sale": [],
+          "stock": [
+            "mrp"
+          ]
+        },
+        "parallel": []
+      },
+      "examples": {
+        "field": {
+          "changes": [
+            "compute",
+            "readonly",
+            "store"
+          ],
+          "declaration": "field",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "RECOMPUTE_REVIEW"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "incoterm_id",
+          "source": {
+            "line_start": 138,
+            "path": "addons/purchase/models/purchase.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "incoterm_id"
+          },
+          "target": {
+            "line_start": 169,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "incoterm_id"
+          }
+        },
+        "method": {
+          "changes": [
+            "body",
+            "references"
+          ],
+          "declaration": "method",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "button_confirm",
+          "source": {
+            "line_start": 500,
+            "path": "addons/purchase/models/purchase.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "button_confirm"
+          },
+          "target": {
+            "line_start": 714,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "button_confirm"
+          }
+        },
+        "model": {
+          "changes": [
+            "inherits"
+          ],
+          "declaration": "model",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.order",
+          "source": {
+            "line_start": 17,
+            "path": "addons/purchase/models/purchase.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase.order"
+          },
+          "target": {
+            "line_start": 21,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.order"
+          }
+        },
+        "module": {
+          "changes": [
+            "assets",
+            "data"
+          ],
+          "declaration": "module",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase",
+          "source": {
+            "line_start": 4,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase"
+          },
+          "target": {
+            "line_start": 3,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase"
+          }
+        },
+        "security": {
+          "changes": [
+            "columns",
+            "declaration_file",
+            "domain_digest",
+            "model",
+            "model_hint",
+            "model_ref",
+            "operation",
+            "record_model"
+          ],
+          "declaration": "access",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase.access_account_journal",
+          "source": {
+            "line_start": 20,
+            "path": "addons/purchase/security/ir.model.access.csv",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase.access_account_journal"
+          },
+          "target": {
+            "line_start": 24,
+            "path": "addons/purchase/security/ir.access.csv",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.access_account_journal"
+          }
+        },
+        "xml": {
+          "changes": [
+            "buttons",
+            "definition",
+            "fields",
+            "groups",
+            "modifiers"
+          ],
+          "declaration": "view",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.purchase_order_form",
+          "source": {
+            "line_start": 131,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase.purchase_order_form"
+          },
+          "target": {
+            "line_start": 107,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+            "symbol": "purchase.purchase_order_form"
+          }
+        }
+      },
+      "modified": {
+        "account": {
+          "field": 23,
+          "method": 113,
+          "model": 1,
+          "module": 1,
+          "security": 73,
+          "xml": 37
+        },
+        "hr": {
+          "field": 15,
+          "method": 19,
+          "model": 1,
+          "module": 1,
+          "security": 13,
+          "xml": 7
+        },
+        "mrp": {
+          "field": 14,
+          "method": 77,
+          "model": 1,
+          "module": 1,
+          "security": 41,
+          "xml": 14
+        },
+        "project": {
+          "field": 22,
+          "frontend": 1,
+          "method": 27,
+          "model": 1,
+          "module": 1,
+          "security": 16,
+          "xml": 16
+        },
+        "purchase": {
+          "field": 10,
+          "method": 32,
+          "model": 1,
+          "module": 1,
+          "security": 17,
+          "xml": 24
+        },
+        "sale": {
+          "field": 17,
+          "method": 57,
+          "model": 1,
+          "module": 1,
+          "security": 17,
+          "xml": 18
+        },
+        "stock": {
+          "field": 8,
+          "method": 48,
+          "model": 1,
+          "module": 1,
+          "security": 53,
+          "xml": 16
+        }
+      },
+      "plan": [
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Source inventory"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Functional discovery"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Customization classification"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Dependency resolution"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Target environment preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Core compatibility changes"
+        },
+        {
+          "approval": true,
+          "module": "account",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "hr",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "mrp",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "project",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "purchase",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "sale",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "stock",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Data transformation planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Integration validation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Regression testing"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "UAT preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Cutover planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Rollback planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Post-migration verification"
+        }
+      ],
+      "production": "BLOCKED",
+      "risks": {
+        "account": "CRITICAL",
+        "hr": "CRITICAL",
+        "mrp": "CRITICAL",
+        "project": "CRITICAL",
+        "purchase": "CRITICAL",
+        "sale": "CRITICAL",
+        "stock": "CRITICAL"
+      },
+      "runtime": "NOT RUN",
+      "scope_counts": {
+        "MODIFIED": 859,
+        "RENAME_CANDIDATE": 1,
+        "UNCHANGED": 505,
+        "UNVERIFIED": 2632
+      },
+      "source": "16.0",
+      "status": "PARTIAL",
+      "target": "20.0"
+    },
+    {
+      "customizations": {
+        "observed": 0,
+        "scope": "No custom addon in this sample."
+      },
+      "dependencies": {
+        "blocked": [
+          "account",
+          "account_payment",
+          "analytic",
+          "barcodes_gs1_nomenclature",
+          "base",
+          "base_setup",
+          "digest",
+          "hr",
+          "mail",
+          "mrp",
+          "onboarding",
+          "phone_validation",
+          "portal",
+          "product",
+          "project",
+          "purchase",
+          "rating",
+          "resource",
+          "resource_mail",
+          "sale",
+          "sales_team",
+          "stock",
+          "utm",
+          "web",
+          "web_tour"
+        ],
+        "direct": {
+          "account": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "onboarding",
+            "portal",
+            "product"
+          ],
+          "account_payment": [],
+          "analytic": [],
+          "barcodes_gs1_nomenclature": [],
+          "base": [],
+          "base_setup": [],
+          "digest": [],
+          "hr": [
+            "base_setup",
+            "digest",
+            "phone_validation",
+            "resource_mail",
+            "web"
+          ],
+          "mail": [],
+          "mrp": [
+            "product",
+            "resource",
+            "stock"
+          ],
+          "onboarding": [],
+          "phone_validation": [],
+          "portal": [],
+          "product": [],
+          "project": [
+            "analytic",
+            "base_setup",
+            "digest",
+            "mail",
+            "portal",
+            "rating",
+            "resource",
+            "web",
+            "web_tour"
+          ],
+          "purchase": [
+            "account"
+          ],
+          "rating": [],
+          "resource": [],
+          "resource_mail": [],
+          "sale": [
+            "account_payment",
+            "sales_team",
+            "utm"
+          ],
+          "sales_team": [],
+          "stock": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "utm": [],
+          "web": [
+            "base"
+          ],
+          "web_tour": []
+        },
+        "impact": {
+          "account": [
+            "purchase"
+          ],
+          "hr": [
+            "hr_holidays"
+          ],
+          "mrp": [],
+          "project": [],
+          "purchase": [],
+          "sale": [],
+          "stock": [
+            "mrp"
+          ]
+        },
+        "parallel": []
+      },
+      "examples": {
+        "field": {
+          "changes": [
+            "compute",
+            "default",
+            "readonly",
+            "store"
+          ],
+          "declaration": "field",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "RECOMPUTE_REVIEW"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "currency_id",
+          "source": {
+            "line_start": 100,
+            "path": "addons/purchase/models/purchase.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "currency_id"
+          },
+          "target": {
+            "line_start": 98,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "currency_id"
+          }
+        },
+        "method": {
+          "changes": [
+            "body",
+            "references"
+          ],
+          "declaration": "method",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "button_confirm",
+          "source": {
+            "line_start": 500,
+            "path": "addons/purchase/models/purchase.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "button_confirm"
+          },
+          "target": {
+            "line_start": 631,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "button_confirm"
+          }
+        },
+        "model": {
+          "changes": [
+            "inherits"
+          ],
+          "declaration": "model",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.order",
+          "source": {
+            "line_start": 17,
+            "path": "addons/purchase/models/purchase.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase.order"
+          },
+          "target": {
+            "line_start": 21,
+            "path": "addons/purchase/models/purchase_order.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase.order"
+          }
+        },
+        "module": {
+          "changes": [
+            "assets",
+            "data"
+          ],
+          "declaration": "module",
+          "implications": [
+            "CODE_ADJUSTMENT"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase",
+          "source": {
+            "line_start": 4,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase"
+          },
+          "target": {
+            "line_start": 4,
+            "path": "addons/purchase/__manifest__.py",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase"
+          }
+        },
+        "security": {
+          "changes": [
+            "definition",
+            "xml_refs"
+          ],
+          "declaration": "group",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": null,
+          "module": "purchase",
+          "name": "purchase.group_purchase_manager",
+          "source": {
+            "line_start": 16,
+            "path": "addons/purchase/security/purchase_security.xml",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase.group_purchase_manager"
+          },
+          "target": {
+            "line_start": 18,
+            "path": "addons/purchase/security/purchase_security.xml",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase.group_purchase_manager"
+          }
+        },
+        "xml": {
+          "changes": [
+            "buttons",
+            "definition",
+            "fields",
+            "groups",
+            "modifiers"
+          ],
+          "declaration": "view",
+          "implications": [
+            "CODE_ADJUSTMENT",
+            "MANUAL_VERIFICATION"
+          ],
+          "model": "purchase.order",
+          "module": "purchase",
+          "name": "purchase.purchase_order_form",
+          "source": {
+            "line_start": 131,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+            "symbol": "purchase.purchase_order_form"
+          },
+          "target": {
+            "line_start": 126,
+            "path": "addons/purchase/views/purchase_views.xml",
+            "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+            "symbol": "purchase.purchase_order_form"
+          }
+        }
+      },
+      "modified": {
+        "account": {
+          "field": 15,
+          "method": 109,
+          "model": 1,
+          "module": 1,
+          "security": 5,
+          "xml": 37
+        },
+        "hr": {
+          "field": 12,
+          "method": 16,
+          "model": 1,
+          "module": 1,
+          "xml": 7
+        },
+        "mrp": {
+          "field": 14,
+          "method": 70,
+          "model": 1,
+          "module": 1,
+          "security": 1,
+          "xml": 14
+        },
+        "project": {
+          "field": 15,
+          "frontend": 1,
+          "method": 35,
+          "model": 1,
+          "module": 1,
+          "security": 2,
+          "xml": 17
+        },
+        "purchase": {
+          "field": 8,
+          "method": 34,
+          "model": 1,
+          "module": 1,
+          "security": 6,
+          "xml": 26
+        },
+        "sale": {
+          "field": 13,
+          "method": 57,
+          "model": 1,
+          "module": 1,
+          "xml": 20
+        },
+        "stock": {
+          "field": 13,
+          "method": 49,
+          "model": 2,
+          "module": 1,
+          "xml": 16
+        }
+      },
+      "plan": [
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Source inventory"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Functional discovery"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Customization classification"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Dependency resolution"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Target environment preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Core compatibility changes"
+        },
+        {
+          "approval": true,
+          "module": "account",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "hr",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "mrp",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "project",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "purchase",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "sale",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "stock",
+          "name": "Custom addon adaptation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Data transformation planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Integration validation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Regression testing"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "UAT preparation"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Cutover planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Rollback planning"
+        },
+        {
+          "approval": true,
+          "module": "*",
+          "name": "Post-migration verification"
+        }
+      ],
+      "production": "BLOCKED",
+      "risks": {
+        "account": "CRITICAL",
+        "hr": "CRITICAL",
+        "mrp": "CRITICAL",
+        "project": "CRITICAL",
+        "purchase": "CRITICAL",
+        "sale": "CRITICAL",
+        "stock": "CRITICAL"
+      },
+      "runtime": "NOT RUN",
+      "scope_counts": {
+        "MODIFIED": 627,
+        "UNCHANGED": 958,
+        "UNVERIFIED": 1952
+      },
+      "source": "16.0",
+      "status": "PARTIAL",
+      "target": "19.0"
+    }
+  ],
+  "inventory": {
+    "file": "community-inventory.json",
+    "sha256": "cb0a7f09e7c15ace10cec82aa5524d85603b8ccead3cd7cf82228d564362e7f7",
+    "symbol_columns": [
+      "kind",
+      "model",
+      "symbol",
+      "line_start"
+    ]
+  },
+  "roots": [
+    "purchase",
+    "sale",
+    "stock",
+    "account",
+    "mrp",
+    "hr",
+    "project"
+  ],
+  "scope": "Static Community declarations only. The seven roots scope the counts, graph and plan. Full reports also include supporting files and Phase 11A observations. No full repository, installed configuration or effective permissions assessed.",
+  "versions": {
+    "16.0": {
+      "coverage": {
+        "complete": false,
+        "diagnostics": 803,
+        "enterprise": false,
+        "indexed_files": 41,
+        "missing": [
+          "clean static diagnostics"
+        ],
+        "mode": "local",
+        "runtime": "NOT RUN"
+      },
+      "files": [
+        "addons/account/__manifest__.py",
+        "addons/account/models/account_move.py",
+        "addons/account/security/ir.model.access.csv",
+        "addons/account/views/account_move_views.xml",
+        "addons/hr/__manifest__.py",
+        "addons/hr/models/hr_employee.py",
+        "addons/hr/security/ir.model.access.csv",
+        "addons/hr/views/hr_employee_views.xml",
+        "addons/hr_holidays/__manifest__.py",
+        "addons/hr_holidays/models/hr_leave.py",
+        "addons/hr_holidays/security/ir.model.access.csv",
+        "addons/hr_holidays/views/hr_leave_views.xml",
+        "addons/mrp/__manifest__.py",
+        "addons/mrp/models/mrp_production.py",
+        "addons/mrp/security/ir.model.access.csv",
+        "addons/mrp/views/mrp_production_views.xml",
+        "addons/project/__manifest__.py",
+        "addons/project/models/project.py",
+        "addons/project/security/ir.model.access.csv",
+        "addons/project/views/project_views.xml",
+        "addons/purchase/__manifest__.py",
+        "addons/purchase/models/purchase.py",
+        "addons/purchase/models/res_company.py",
+        "addons/purchase/models/res_config_settings.py",
+        "addons/purchase/report/purchase_order_templates.xml",
+        "addons/purchase/security/ir.model.access.csv",
+        "addons/purchase/security/purchase_security.xml",
+        "addons/purchase/views/purchase_views.xml",
+        "addons/purchase/views/res_config_settings_views.xml",
+        "addons/sale/__manifest__.py",
+        "addons/sale/models/sale_order.py",
+        "addons/sale/security/ir.model.access.csv",
+        "addons/sale/views/sale_order_views.xml",
+        "addons/stock/__manifest__.py",
+        "addons/stock/models/stock_picking.py",
+        "addons/stock/security/ir.model.access.csv",
+        "addons/stock/views/stock_picking_views.xml",
+        "addons/web/__manifest__.py",
+        "addons/web/static/src/core/utils/patch.js",
+        "addons/web/static/src/views/list/list_controller.js",
+        "addons/web/static/src/views/list/list_controller.xml",
+        "odoo/release.py"
+      ],
+      "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "security_example": {
+        "columns": [
+          "id",
+          "name",
+          "model_id:id",
+          "group_id:id",
+          "perm_read",
+          "perm_write",
+          "perm_create",
+          "perm_unlink"
+        ],
+        "declaration_file": "ir.model.access.csv",
+        "group": "purchase.group_purchase_user",
+        "groups": [
+          "purchase.group_purchase_user"
+        ],
+        "model": null,
+        "model_hint": "purchase.order",
+        "model_ref": "purchase.model_purchase_order",
+        "operations": [
+          "read",
+          "write",
+          "create",
+          "unlink"
+        ],
+        "permissions": {
+          "create": true,
+          "read": true,
+          "unlink": true,
+          "write": true
+        },
+        "record_model": "ir.model.access",
+        "reference": {
+          "line_start": 2,
+          "path": "addons/purchase/security/ir.model.access.csv",
+          "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+          "symbol": "purchase.access_purchase_order"
+        },
+        "restriction": false,
+        "unresolved_refs": []
+      },
+      "symbols": 3576
+    },
+    "17.0": {
+      "coverage": {
+        "complete": false,
+        "diagnostics": 593,
+        "enterprise": false,
+        "indexed_files": 41,
+        "missing": [
+          "clean static diagnostics"
+        ],
+        "mode": "local",
+        "runtime": "NOT RUN"
+      },
+      "files": [
+        "addons/account/__manifest__.py",
+        "addons/account/models/account_move.py",
+        "addons/account/security/ir.model.access.csv",
+        "addons/account/views/account_move_views.xml",
+        "addons/hr/__manifest__.py",
+        "addons/hr/models/hr_employee.py",
+        "addons/hr/security/ir.model.access.csv",
+        "addons/hr/views/hr_employee_views.xml",
+        "addons/hr_holidays/__manifest__.py",
+        "addons/hr_holidays/models/hr_leave.py",
+        "addons/hr_holidays/security/ir.model.access.csv",
+        "addons/hr_holidays/views/hr_leave_views.xml",
+        "addons/mrp/__manifest__.py",
+        "addons/mrp/models/mrp_production.py",
+        "addons/mrp/security/ir.model.access.csv",
+        "addons/mrp/views/mrp_production_views.xml",
+        "addons/project/__manifest__.py",
+        "addons/project/models/project_project.py",
+        "addons/project/security/ir.model.access.csv",
+        "addons/project/views/project_project_views.xml",
+        "addons/purchase/__manifest__.py",
+        "addons/purchase/models/purchase_order.py",
+        "addons/purchase/models/res_company.py",
+        "addons/purchase/models/res_config_settings.py",
+        "addons/purchase/report/purchase_order_templates.xml",
+        "addons/purchase/security/ir.model.access.csv",
+        "addons/purchase/security/purchase_security.xml",
+        "addons/purchase/views/purchase_views.xml",
+        "addons/purchase/views/res_config_settings_views.xml",
+        "addons/sale/__manifest__.py",
+        "addons/sale/models/sale_order.py",
+        "addons/sale/security/ir.model.access.csv",
+        "addons/sale/views/sale_order_views.xml",
+        "addons/stock/__manifest__.py",
+        "addons/stock/models/stock_picking.py",
+        "addons/stock/security/ir.model.access.csv",
+        "addons/stock/views/stock_picking_views.xml",
+        "addons/web/__manifest__.py",
+        "addons/web/static/src/core/utils/patch.js",
+        "addons/web/static/src/views/list/list_controller.js",
+        "addons/web/static/src/views/list/list_controller.xml",
+        "odoo/release.py"
+      ],
+      "revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "security_example": {
+        "columns": [
+          "id",
+          "name",
+          "model_id:id",
+          "group_id:id",
+          "perm_read",
+          "perm_write",
+          "perm_create",
+          "perm_unlink"
+        ],
+        "declaration_file": "ir.model.access.csv",
+        "group": "purchase.group_purchase_user",
+        "groups": [
+          "purchase.group_purchase_user"
+        ],
+        "model": null,
+        "model_hint": "purchase.order",
+        "model_ref": "purchase.model_purchase_order",
+        "operations": [
+          "read",
+          "write",
+          "create",
+          "unlink"
+        ],
+        "permissions": {
+          "create": true,
+          "read": true,
+          "unlink": true,
+          "write": true
+        },
+        "record_model": "ir.model.access",
+        "reference": {
+          "line_start": 2,
+          "path": "addons/purchase/security/ir.model.access.csv",
+          "revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+          "symbol": "purchase.access_purchase_order"
+        },
+        "restriction": false,
+        "unresolved_refs": []
+      },
+      "symbols": 3043
+    },
+    "18.0": {
+      "coverage": {
+        "complete": false,
+        "diagnostics": 664,
+        "enterprise": false,
+        "indexed_files": 41,
+        "missing": [
+          "clean static diagnostics"
+        ],
+        "mode": "local",
+        "runtime": "NOT RUN"
+      },
+      "files": [
+        "addons/account/__manifest__.py",
+        "addons/account/models/account_move.py",
+        "addons/account/security/ir.model.access.csv",
+        "addons/account/views/account_move_views.xml",
+        "addons/hr/__manifest__.py",
+        "addons/hr/models/hr_employee.py",
+        "addons/hr/security/ir.model.access.csv",
+        "addons/hr/views/hr_employee_views.xml",
+        "addons/hr_holidays/__manifest__.py",
+        "addons/hr_holidays/models/hr_leave.py",
+        "addons/hr_holidays/security/ir.model.access.csv",
+        "addons/hr_holidays/views/hr_leave_views.xml",
+        "addons/mrp/__manifest__.py",
+        "addons/mrp/models/mrp_production.py",
+        "addons/mrp/security/ir.model.access.csv",
+        "addons/mrp/views/mrp_production_views.xml",
+        "addons/project/__manifest__.py",
+        "addons/project/models/project_project.py",
+        "addons/project/security/ir.model.access.csv",
+        "addons/project/views/project_project_views.xml",
+        "addons/purchase/__manifest__.py",
+        "addons/purchase/models/purchase_order.py",
+        "addons/purchase/models/res_company.py",
+        "addons/purchase/models/res_config_settings.py",
+        "addons/purchase/report/purchase_order_templates.xml",
+        "addons/purchase/security/ir.model.access.csv",
+        "addons/purchase/security/purchase_security.xml",
+        "addons/purchase/views/purchase_views.xml",
+        "addons/purchase/views/res_config_settings_views.xml",
+        "addons/sale/__manifest__.py",
+        "addons/sale/models/sale_order.py",
+        "addons/sale/security/ir.model.access.csv",
+        "addons/sale/views/sale_order_views.xml",
+        "addons/stock/__manifest__.py",
+        "addons/stock/models/stock_picking.py",
+        "addons/stock/security/ir.model.access.csv",
+        "addons/stock/views/stock_picking_views.xml",
+        "addons/web/__manifest__.py",
+        "addons/web/static/src/core/utils/patch.js",
+        "addons/web/static/src/views/list/list_controller.js",
+        "addons/web/static/src/views/list/list_controller.xml",
+        "odoo/release.py"
+      ],
+      "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "security_example": {
+        "columns": [
+          "id",
+          "name",
+          "model_id:id",
+          "group_id:id",
+          "perm_read",
+          "perm_write",
+          "perm_create",
+          "perm_unlink"
+        ],
+        "declaration_file": "ir.model.access.csv",
+        "group": "purchase.group_purchase_user",
+        "groups": [
+          "purchase.group_purchase_user"
+        ],
+        "model": null,
+        "model_hint": "purchase.order",
+        "model_ref": "purchase.model_purchase_order",
+        "operations": [
+          "read",
+          "write",
+          "create",
+          "unlink"
+        ],
+        "permissions": {
+          "create": true,
+          "read": true,
+          "unlink": true,
+          "write": true
+        },
+        "record_model": "ir.model.access",
+        "reference": {
+          "line_start": 2,
+          "path": "addons/purchase/security/ir.model.access.csv",
+          "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+          "symbol": "purchase.access_purchase_order"
+        },
+        "restriction": false,
+        "unresolved_refs": []
+      },
+      "symbols": 3482
+    },
+    "19.0": {
+      "coverage": {
+        "complete": false,
+        "diagnostics": 661,
+        "enterprise": false,
+        "indexed_files": 41,
+        "missing": [
+          "clean static diagnostics"
+        ],
+        "mode": "local",
+        "runtime": "NOT RUN"
+      },
+      "files": [
+        "addons/account/__manifest__.py",
+        "addons/account/models/account_move.py",
+        "addons/account/security/ir.model.access.csv",
+        "addons/account/views/account_move_views.xml",
+        "addons/hr/__manifest__.py",
+        "addons/hr/models/hr_employee.py",
+        "addons/hr/security/ir.model.access.csv",
+        "addons/hr/views/hr_employee_views.xml",
+        "addons/hr_holidays/__manifest__.py",
+        "addons/hr_holidays/models/hr_leave.py",
+        "addons/hr_holidays/security/ir.model.access.csv",
+        "addons/hr_holidays/views/hr_leave_views.xml",
+        "addons/mrp/__manifest__.py",
+        "addons/mrp/models/mrp_production.py",
+        "addons/mrp/security/ir.model.access.csv",
+        "addons/mrp/views/mrp_production_views.xml",
+        "addons/project/__manifest__.py",
+        "addons/project/models/project_project.py",
+        "addons/project/security/ir.model.access.csv",
+        "addons/project/views/project_project_views.xml",
+        "addons/purchase/__manifest__.py",
+        "addons/purchase/models/purchase_order.py",
+        "addons/purchase/models/res_company.py",
+        "addons/purchase/models/res_config_settings.py",
+        "addons/purchase/report/purchase_order_templates.xml",
+        "addons/purchase/security/ir.model.access.csv",
+        "addons/purchase/security/purchase_security.xml",
+        "addons/purchase/views/purchase_views.xml",
+        "addons/purchase/views/res_config_settings_views.xml",
+        "addons/sale/__manifest__.py",
+        "addons/sale/models/sale_order.py",
+        "addons/sale/security/ir.model.access.csv",
+        "addons/sale/views/sale_order_views.xml",
+        "addons/stock/__manifest__.py",
+        "addons/stock/models/stock_picking.py",
+        "addons/stock/security/ir.model.access.csv",
+        "addons/stock/views/stock_picking_views.xml",
+        "addons/web/__manifest__.py",
+        "addons/web/static/src/core/utils/patch.js",
+        "addons/web/static/src/views/list/list_controller.js",
+        "addons/web/static/src/views/list/list_controller.xml",
+        "odoo/release.py"
+      ],
+      "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "security_example": {
+        "columns": [
+          "id",
+          "name",
+          "model_id:id",
+          "group_id:id",
+          "perm_read",
+          "perm_write",
+          "perm_create",
+          "perm_unlink"
+        ],
+        "declaration_file": "ir.model.access.csv",
+        "group": "purchase.group_purchase_user",
+        "groups": [
+          "purchase.group_purchase_user"
+        ],
+        "model": null,
+        "model_hint": "purchase.order",
+        "model_ref": "purchase.model_purchase_order",
+        "operations": [
+          "read",
+          "write",
+          "create",
+          "unlink"
+        ],
+        "permissions": {
+          "create": true,
+          "read": true,
+          "unlink": true,
+          "write": true
+        },
+        "record_model": "ir.model.access",
+        "reference": {
+          "line_start": 2,
+          "path": "addons/purchase/security/ir.model.access.csv",
+          "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+          "symbol": "purchase.access_purchase_order"
+        },
+        "restriction": false,
+        "unresolved_refs": []
+      },
+      "symbols": 3742
+    },
+    "20.0": {
+      "coverage": {
+        "complete": false,
+        "diagnostics": 704,
+        "enterprise": false,
+        "indexed_files": 41,
+        "missing": [
+          "clean static diagnostics"
+        ],
+        "mode": "local",
+        "runtime": "NOT RUN"
+      },
+      "files": [
+        "addons/account/__manifest__.py",
+        "addons/account/models/account_move.py",
+        "addons/account/security/ir.access.csv",
+        "addons/account/views/account_move_views.xml",
+        "addons/hr/__manifest__.py",
+        "addons/hr/models/hr_employee.py",
+        "addons/hr/security/ir.access.csv",
+        "addons/hr/views/hr_employee_views.xml",
+        "addons/hr_holidays/__manifest__.py",
+        "addons/hr_holidays/models/hr_leave.py",
+        "addons/hr_holidays/security/ir.access.csv",
+        "addons/hr_holidays/views/hr_leave_views.xml",
+        "addons/mrp/__manifest__.py",
+        "addons/mrp/models/mrp_production.py",
+        "addons/mrp/security/ir.access.csv",
+        "addons/mrp/views/mrp_production_views.xml",
+        "addons/project/__manifest__.py",
+        "addons/project/models/project_project.py",
+        "addons/project/security/ir.access.csv",
+        "addons/project/views/project_project_views.xml",
+        "addons/purchase/__manifest__.py",
+        "addons/purchase/models/purchase_order.py",
+        "addons/purchase/models/res_company.py",
+        "addons/purchase/models/res_config_settings.py",
+        "addons/purchase/report/purchase_order_templates.xml",
+        "addons/purchase/security/ir.access.csv",
+        "addons/purchase/security/purchase_security.xml",
+        "addons/purchase/views/purchase_views.xml",
+        "addons/purchase/views/res_config_settings_views.xml",
+        "addons/sale/__manifest__.py",
+        "addons/sale/models/sale_order.py",
+        "addons/sale/security/ir.access.csv",
+        "addons/sale/views/sale_order_views.xml",
+        "addons/stock/__manifest__.py",
+        "addons/stock/models/stock_picking.py",
+        "addons/stock/security/ir.access.csv",
+        "addons/stock/views/stock_picking_views.xml",
+        "addons/web/__manifest__.py",
+        "addons/web/static/src/core/utils/patch.js",
+        "addons/web/static/src/views/list/list_controller.js",
+        "addons/web/static/src/views/list/list_controller.xml",
+        "odoo/release.py"
+      ],
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "security_example": {
+        "columns": [
+          "id",
+          "name",
+          "model_id",
+          "group_id/id",
+          "operation",
+          "domain"
+        ],
+        "declaration_file": "ir.access.csv",
+        "domain_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "group": "purchase.group_purchase_user",
+        "groups": [
+          "purchase.group_purchase_user"
+        ],
+        "model": "purchase.order",
+        "operation": "crud",
+        "operations": [
+          "read",
+          "write",
+          "create",
+          "unlink"
+        ],
+        "permissions": {
+          "create": true,
+          "read": true,
+          "unlink": true,
+          "write": true
+        },
+        "record_model": "ir.access",
+        "reference": {
+          "line_start": 2,
+          "path": "addons/purchase/security/ir.access.csv",
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "symbol": "purchase.purchase_order_user_rule"
+        },
+        "restriction": false,
+        "unresolved_refs": []
+      },
+      "symbols": 4126
+    }
+  }
+}

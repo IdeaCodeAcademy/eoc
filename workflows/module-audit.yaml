@@ -1,0 +1,101 @@
+{
+  "id": "module-audit",
+  "version": "1.0",
+  "title": "Module audit",
+  "purpose": "Inventory declared addons and evaluate code, compatibility, and defensive controls without changing the installed system.",
+  "selection": {
+    "triggers": [
+      "module audit",
+      "audit odoo addon",
+      "audit installed addon source",
+      "audit module dependencies"
+    ],
+    "tasks": [
+      "audit"
+    ],
+    "agents": [
+      "odoo-code-reviewer",
+      "odoo-security-reviewer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "inventory",
+      "title": "Establish source coverage and addon inventory",
+      "type": "local",
+      "operation": "source_discovery",
+      "depends_on": [],
+      "required_outputs": [
+        "module_inventory"
+      ],
+      "required_capabilities": [
+        "source_read"
+      ],
+      "max_attempts": 2,
+      "retryable_errors": [
+        "TRANSIENT_IO",
+        "TEMPORARY_UNAVAILABLE",
+        "INDEX_BUSY"
+      ],
+      "backoff_seconds": 1
+    },
+    {
+      "id": "code-audit",
+      "title": "Review module architecture and compatibility",
+      "type": "agent",
+      "agent": "odoo-code-reviewer",
+      "depends_on": [
+        "inventory"
+      ],
+      "required_outputs": [
+        "module_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "security-audit",
+      "title": "Review defensive access and record scope",
+      "type": "agent",
+      "agent": "odoo-security-reviewer",
+      "depends_on": [
+        "inventory"
+      ],
+      "required_outputs": [
+        "security_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "code-audit",
+        "security-audit"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

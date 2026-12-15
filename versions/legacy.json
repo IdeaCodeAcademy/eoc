@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "15.0": {
+      "repository": "https://github.com/odoo/odoo",
+      "revision": "3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+      "date": "2026-12-15",
+      "files": {
+        "odoo/release.py": "3ea66335024cc2ecc04ab87759af306375da5483c4c9cdf80b918b51244a954d",
+        "addons/purchase/__manifest__.py": "ffd058b937c2fed362098434e961924e2dfd0cdfeb5a47d5357059edade7abd0",
+        "addons/purchase/security/ir.model.access.csv": "391be07009ff15823924f9db2d43229701c6130aaedad9497956a9641c5552f1",
+        "addons/purchase/security/purchase_security.xml": "a2c1404747ee939b3f179f39a52f63ff4e33e3c61da51cdcf5da4c7ee6b133bb"
+      },
+      "modules": [
+        "purchase"
+      ],
+      "documentation": []
+    },
+    "14.0": {
+      "repository": "https://github.com/odoo/odoo",
+      "revision": "cc0060e889603eb2e47fa44a8a22a70d7d784185",
+      "date": "2026-12-15",
+      "files": {
+        "odoo/release.py": "3256ad26ec3eeb5d7406a6f2585d313861874f94c0d0e5f6a8f1cdd99c23e35f",
+        "addons/purchase/__manifest__.py": "ca4e0e15c18a724d42c060fcb0a38479357fceb4abae58f575eb69dbb3db35ee",
+        "addons/purchase/security/ir.model.access.csv": "391be07009ff15823924f9db2d43229701c6130aaedad9497956a9641c5552f1",
+        "addons/purchase/security/purchase_security.xml": "a2c1404747ee939b3f179f39a52f63ff4e33e3c61da51cdcf5da4c7ee6b133bb"
+      },
+      "modules": [
+        "purchase"
+      ],
+      "documentation": []
+    },
+    "13.0": {
+      "repository": "https://github.com/odoo/odoo",
+      "revision": "4cc086d330b73514fbc64a7fcf22d8a7a9f1b691",
+      "date": "2026-12-15",
+      "files": {
+        "odoo/release.py": "99326a1e9680ce303651a8cbe550a689727cf0cdae5bfbdf943aff7d8b2019c2",
+        "addons/purchase/__manifest__.py": "fb8eb532a0713fa3186f0fe024d65b3288043712a56328c086cb1a019a075165",
+        "addons/purchase/security/ir.model.access.csv": "7d5f22399512b355f5226dd46820dd05e7fd5543654689f5469a3d0c53e780e1",
+        "addons/purchase/security/purchase_security.xml": "a0e131ced43c9bc2e225345d992d48547a000328fa801180c6e1101ba50b252d"
+      },
+      "modules": [
+        "purchase"
+      ],
+      "documentation": []
+    },
+    "12.0": {
+      "repository": "https://github.com/odoo/odoo",
+      "revision": "ba1ba88874e2ae9716e59ec199eb739d58c3f771",
+      "date": "2026-12-15",
+      "files": {
+        "odoo/release.py": "f1f3ffa00b29ce451ebc66b148341de3bb5d8129147ff4a1f64589fd151a2ad9",
+        "addons/purchase/__manifest__.py": "aae4f1b0bed66a70e718e7691f4bfcd6f3a6ae3b5946ce71ae9605bee934b534",
+        "addons/purchase/security/ir.model.access.csv": "cda67db232c41748a4df4343cb7a9e78e17ec483dbea7c5eb6d3901e9b61042a",
+        "addons/purchase/security/purchase_security.xml": "ca309e2e335af5afe1d8dad54317928c51d33351d2ee60018c9cc3a48591a0e4"
+      },
+      "modules": [
+        "purchase"
+      ],
+      "documentation": []
+    },
+    "11.0": {
+      "repository": "https://github.com/odoo/odoo",
+      "revision": "d07ffce41df433e51d1239be855cd52867b905e0",
+      "date": "2026-12-15",
+      "files": {
+        "odoo/release.py": "585a34c3153bee91ca9cab2128bce70082814a3f0168478ca409cb57f77d5d0c",
+        "addons/purchase/__manifest__.py": "b0e3ff57bccb8d1d6637c637dbd301b37692a8c4232659bc4bf05f77ed1d70a4",
+        "addons/purchase/security/ir.model.access.csv": "4304cfb1e6aa0e4edbb99b01d843f10df5ecd05e053aded7cdb077180c7024b4",
+        "addons/purchase/security/purchase_security.xml": "746e9dee901f38c7b5ea998445db6a201c4b90a2bd8c822456bfe501dd3bb7a7"
+      },
+      "modules": [
+        "purchase"
+      ],
+      "documentation": []
+    }
+  }
+}

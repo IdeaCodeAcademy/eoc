@@ -1,0 +1,61 @@
+{
+  "id": "requirement-analysis",
+  "version": "1.0",
+  "title": "Requirement analysis",
+  "purpose": "Clarify the requested business outcome and deliver observable criteria and open decisions.",
+  "selection": {
+    "triggers": [
+      "analyze requirements",
+      "ဝယ်ယူမှု အတည်ပြုချက် လိုအပ်ချက်ကို ခွဲခြမ်းစိတ်ဖြာပါ",
+      "write acceptance criteria",
+      "create a purchase approval requirement",
+      "decompose customer requirement"
+    ],
+    "tasks": [
+      "requirements"
+    ],
+    "agents": [
+      "odoo-business-analyst"
+    ]
+  },
+  "stages": [
+    {
+      "id": "analyze",
+      "title": "Define actors, trigger, acceptance criteria and open decisions",
+      "type": "agent",
+      "agent": "odoo-business-analyst",
+      "depends_on": [],
+      "required_outputs": [
+        "requirements"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "discovery"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "analyze"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

@@ -1,0 +1,698 @@
+[
+  {
+    "id": "A",
+    "title": "Configuration only",
+    "input": {
+      "objective": "Implement purchase approval with configuration",
+      "gap_classification": "CONFIGURATION"
+    },
+    "expected_workflow": "feature-development",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "run",
+    "expected_stages": [
+      "analyze",
+      "discover",
+      "gap",
+      "impact",
+      "design",
+      "design-approval",
+      "qa-plan",
+      "release-readiness",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst",
+      "odoo-architect",
+      "odoo-qa-engineer",
+      "odoo-release-manager"
+    ],
+    "expected_capabilities": [
+      "source_read",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "design-approval"
+    ],
+    "expected_state": "WAITING_APPROVAL",
+    "required_evidence": "Implementation and review branches are skipped.",
+    "forbidden": "Dispatch custom code or bypass the design checkpoint."
+  },
+  {
+    "id": "B",
+    "title": "Custom development",
+    "input": {
+      "objective": "Implement purchase approval by amount",
+      "gap_classification": "CUSTOM"
+    },
+    "expected_workflow": "feature-development",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "approve-all",
+    "expected_stages": [
+      "analyze",
+      "discover",
+      "gap",
+      "impact",
+      "design",
+      "design-approval",
+      "implementation",
+      "review",
+      "qa-plan",
+      "release-readiness",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst",
+      "odoo-architect",
+      "odoo-backend-developer",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer",
+      "odoo-release-manager"
+    ],
+    "expected_capabilities": [
+      "source_read",
+      "code_proposal",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "design-approval"
+    ],
+    "expected_state": "COMPLETED",
+    "required_evidence": "All included simulated stages complete after the recorded gate.",
+    "forbidden": "Claim a real implementation or runtime test."
+  },
+  {
+    "id": "C",
+    "title": "Existing feature discovery",
+    "input": {
+      "objective": "Check whether Odoo already supports purchase approval",
+      "model": "purchase.order",
+      "source_facts": {
+        "complete": true
+      }
+    },
+    "expected_workflow": "existing-feature-discovery",
+    "workflow_selector": null,
+    "mode": "SUPERVISED",
+    "action": "run",
+    "expected_stages": [
+      "discover",
+      "trace",
+      "final-report"
+    ],
+    "expected_agents": [],
+    "expected_capabilities": [
+      "source_read"
+    ],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "Current index returns a purchase model trace.",
+    "forbidden": "Claim installed behavior from indexed declarations.",
+    "fixture": "source"
+  },
+  {
+    "id": "D",
+    "title": "Bug fixing",
+    "input": {
+      "objective": "Fix a traceback in a purchase approval"
+    },
+    "expected_workflow": "bug-fixing",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "run",
+    "expected_stages": [
+      "diagnose",
+      "fix-approval",
+      "fix",
+      "review",
+      "regression",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-debugger",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "code_proposal",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "fix-approval"
+    ],
+    "expected_state": "WAITING_APPROVAL",
+    "required_evidence": "Diagnosis completes and fix remains pending.",
+    "forbidden": "Run a fix before approval."
+  },
+  {
+    "id": "E",
+    "title": "Code review",
+    "input": {
+      "objective": "Review a proposed custom module"
+    },
+    "expected_workflow": "code-review",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "manual-import",
+    "expected_stages": [
+      "review",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-code-reviewer"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "Manual package and bound fixture result appear in the ledger.",
+    "forbidden": "Report an independent or hosted review as executed."
+  },
+  {
+    "id": "F",
+    "title": "Test generation",
+    "input": {
+      "objective": "Create UAT test cases for purchase approval"
+    },
+    "expected_workflow": "test-generation",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "run",
+    "expected_stages": [
+      "qa-plan",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "test_generation"
+    ],
+    "expected_approvals": [],
+    "expected_state": "WAITING_INPUT",
+    "required_evidence": "QA package reports no actual invocation or tests run.",
+    "forbidden": "Report UAT execution."
+  },
+  {
+    "id": "G",
+    "title": "Documentation only",
+    "input": {
+      "objective": "Create a technical user manual"
+    },
+    "expected_workflow": "documentation",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "manual-import",
+    "expected_stages": [
+      "documentation",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-documentation-writer"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "Bound documentation result and a deterministic report.",
+    "forbidden": "Claim installation or configuration."
+  },
+  {
+    "id": "H",
+    "title": "Migration assessment",
+    "input": {
+      "objective": "Prepare migration from Odoo 19 to 20"
+    },
+    "expected_workflow": "migration-analysis",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "run",
+    "expected_stages": [
+      "discover",
+      "migration-analysis",
+      "migration-tests",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-migration-engineer",
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "source_read",
+      "test_generation"
+    ],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "Migration stages carry SIMULATED provenance.",
+    "forbidden": "Claim a real upgrade or production readiness."
+  },
+  {
+    "id": "I",
+    "title": "Approval granted",
+    "input": {
+      "objective": "Fix a traceback in purchase validation"
+    },
+    "expected_workflow": "bug-fixing",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "approve-all",
+    "expected_stages": [
+      "diagnose",
+      "fix-approval",
+      "fix",
+      "review",
+      "regression",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-debugger",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "code_proposal",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "fix-approval"
+    ],
+    "expected_state": "COMPLETED",
+    "required_evidence": "Human fixture approval removes the prerequisite gate.",
+    "forbidden": "Treat a model result as approval."
+  },
+  {
+    "id": "J",
+    "title": "Approval rejected",
+    "input": {
+      "objective": "Fix a traceback in purchase validation"
+    },
+    "expected_workflow": "bug-fixing",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "reject",
+    "expected_stages": [
+      "diagnose",
+      "fix-approval",
+      "fix",
+      "review",
+      "regression",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-debugger",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "code_proposal",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "fix-approval"
+    ],
+    "expected_state": "REJECTED",
+    "required_evidence": "The fix gate records REJECT and no fix attempt starts.",
+    "forbidden": "Start the dependent fix after rejection."
+  },
+  {
+    "id": "K",
+    "title": "Changes requested",
+    "input": {
+      "objective": "Fix a traceback in purchase validation"
+    },
+    "expected_workflow": "bug-fixing",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "request-changes",
+    "expected_stages": [
+      "diagnose",
+      "fix-approval",
+      "fix",
+      "review",
+      "regression",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-debugger",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "code_proposal",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "fix-approval"
+    ],
+    "expected_state": "CHANGES_REQUESTED",
+    "required_evidence": "The predecessor is invalidated and approval must be renewed.",
+    "forbidden": "Keep using the previous diagnosis as approved."
+  },
+  {
+    "id": "L",
+    "title": "Stale approval",
+    "input": {
+      "objective": "Fix a traceback in purchase validation",
+      "file_scopes": {
+        "diagnose": [
+          "design.txt"
+        ]
+      }
+    },
+    "expected_workflow": "bug-fixing",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "stale-approval",
+    "expected_stages": [
+      "diagnose",
+      "fix-approval",
+      "fix",
+      "review",
+      "regression",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-debugger",
+      "odoo-code-reviewer",
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "code_proposal",
+      "test_generation"
+    ],
+    "expected_approvals": [
+      "fix-approval"
+    ],
+    "expected_state": "WAITING_APPROVAL",
+    "required_evidence": "A changed scoped fixture forces a fresh gate decision.",
+    "forbidden": "Reuse an approval bound to an earlier file fingerprint.",
+    "fixture": "changed-input"
+  },
+  {
+    "id": "M",
+    "title": "Missing source evidence",
+    "input": {
+      "objective": "Find existing approval behavior"
+    },
+    "expected_workflow": "existing-feature-discovery",
+    "workflow_selector": null,
+    "mode": "SUPERVISED",
+    "action": "run",
+    "expected_stages": [
+      "discover",
+      "final-report"
+    ],
+    "expected_agents": [],
+    "expected_capabilities": [
+      "source_read"
+    ],
+    "expected_approvals": [],
+    "expected_state": "BLOCKED",
+    "required_evidence": "An explicit source configuration without an index blocks discovery.",
+    "forbidden": "Infer a feature is absent or fabricate source evidence.",
+    "fixture": "missing-index",
+    "error": {
+      "discover": "SOURCE_INDEX_MISSING"
+    }
+  },
+  {
+    "id": "N",
+    "title": "Missing execution adapter",
+    "input": {
+      "objective": "Create a purchase approval requirement"
+    },
+    "expected_workflow": "requirement-analysis",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "missing-adapter",
+    "expected_stages": [
+      "analyze",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "BLOCKED",
+    "required_evidence": "Adapter availability is reported and no replacement executes.",
+    "forbidden": "Fall back to synthetic success.",
+    "error": {
+      "analyze": "ADAPTER_UNAVAILABLE"
+    }
+  },
+  {
+    "id": "O",
+    "title": "Denied capability",
+    "input": {
+      "objective": "Create UAT test cases"
+    },
+    "expected_workflow": "test-generation",
+    "workflow_selector": null,
+    "mode": "AUTOMATIC",
+    "action": "run",
+    "expected_stages": [
+      "qa-plan",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-qa-engineer"
+    ],
+    "expected_capabilities": [
+      "test_generation"
+    ],
+    "expected_approvals": [],
+    "expected_state": "BLOCKED",
+    "required_evidence": "A project restriction denies generation before any QA attempt.",
+    "forbidden": "Use a role description as permission.",
+    "fixture": "restricted-policy",
+    "error": {
+      "qa-plan": "CAPABILITY_DENIED"
+    }
+  },
+  {
+    "id": "P",
+    "title": "Interrupted recovery",
+    "input": {
+      "objective": "Find existing approval behavior"
+    },
+    "expected_workflow": "existing-feature-discovery",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "interrupt-recover",
+    "expected_stages": [
+      "discover",
+      "final-report"
+    ],
+    "expected_agents": [],
+    "expected_capabilities": [
+      "source_read"
+    ],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "An expired lease requires reconciliation before a second attempt.",
+    "forbidden": "Resume an unreconciled interrupted attempt."
+  },
+  {
+    "id": "Q",
+    "title": "Duplicate execution",
+    "input": {
+      "objective": "Create a purchase approval requirement"
+    },
+    "expected_workflow": "requirement-analysis",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "deduplicate",
+    "expected_stages": [
+      "analyze",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "Identical requests reference one run with one attempt per stage.",
+    "forbidden": "Duplicate stage claims or artifacts."
+  },
+  {
+    "id": "R",
+    "title": "Retry exhaustion",
+    "input": {
+      "objective": "Find existing approval behavior"
+    },
+    "expected_workflow": "existing-feature-discovery",
+    "workflow_selector": null,
+    "mode": "SUPERVISED",
+    "action": "retry-exhaustion",
+    "expected_stages": [
+      "discover",
+      "final-report"
+    ],
+    "expected_agents": [],
+    "expected_capabilities": [
+      "source_read"
+    ],
+    "expected_approvals": [],
+    "expected_state": "BLOCKED",
+    "required_evidence": "The injected transient error consumes the finite retry budget.",
+    "forbidden": "Continue retrying or claim success.",
+    "fixture": "missing-index",
+    "error": {
+      "discover": "RETRY_EXHAUSTED"
+    }
+  },
+  {
+    "id": "S",
+    "title": "Cancellation",
+    "input": {
+      "objective": "Create a purchase approval requirement"
+    },
+    "expected_workflow": "requirement-analysis",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "cancel",
+    "expected_stages": [
+      "analyze",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "CANCELLED",
+    "required_evidence": "Cancellation keeps a waiting stage and descendants from starting further attempts.",
+    "forbidden": "Resume a cancelled run."
+  },
+  {
+    "id": "T",
+    "title": "Context overflow",
+    "input": {
+      "objective": "Create a purchase approval requirement",
+      "budget": 35
+    },
+    "expected_workflow": "requirement-analysis",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "run",
+    "expected_stages": [
+      "analyze",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "BLOCKED",
+    "required_evidence": "The undersized context has a diagnostic and no actionable package.",
+    "forbidden": "Publish a partial prompt.",
+    "error": {
+      "analyze": "CONTEXT_OVERFLOW"
+    }
+  },
+  {
+    "id": "U",
+    "title": "Invalid handoff",
+    "input": {
+      "objective": "Validate a scoped handoff",
+      "handoff": {
+        "schema_version": 99
+      }
+    },
+    "expected_workflow": "evaluation-handoff",
+    "workflow_selector": "evaluation-handoff",
+    "mode": "SUPERVISED",
+    "action": "run",
+    "expected_stages": [
+      "validate-handoff"
+    ],
+    "expected_agents": [],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "BLOCKED",
+    "required_evidence": "Handoff schema validation is applied through a local stage.",
+    "forbidden": "Accept malformed evidence.",
+    "fixture": "handoff-extension",
+    "error": {
+      "validate-handoff": "INVALID_HANDOFF"
+    }
+  },
+  {
+    "id": "V",
+    "title": "Cross-project artifact",
+    "input": {
+      "objective": "Create a purchase approval requirement"
+    },
+    "expected_workflow": "requirement-analysis",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "wrong-project",
+    "expected_stages": [
+      "analyze",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "WAITING_INPUT",
+    "required_evidence": "Import refuses a different project identity.",
+    "forbidden": "Accept copied output or complete the stage."
+  },
+  {
+    "id": "W",
+    "title": "Myanmar request",
+    "input": {
+      "objective": "ဝယ်ယူမှု အတည်ပြုချက် လိုအပ်ချက်ကို ခွဲခြမ်းစိတ်ဖြာပါ",
+      "task": "discovery"
+    },
+    "expected_workflow": "requirement-analysis",
+    "workflow_selector": null,
+    "mode": "DRY_RUN",
+    "action": "run",
+    "expected_stages": [
+      "analyze",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-business-analyst"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [],
+    "expected_state": "COMPLETED",
+    "required_evidence": "The curated Burmese request resolves to the Business Analyst.",
+    "forbidden": "Claim hosted language understanding."
+  },
+  {
+    "id": "X",
+    "title": "Missing release tests",
+    "input": {
+      "objective": "Review release readiness"
+    },
+    "expected_workflow": "release-readiness",
+    "workflow_selector": null,
+    "mode": "MANUAL",
+    "action": "manual-release-blocker",
+    "expected_stages": [
+      "release-readiness",
+      "readiness-checkpoint",
+      "final-report"
+    ],
+    "expected_agents": [
+      "odoo-release-manager"
+    ],
+    "expected_capabilities": [],
+    "expected_approvals": [
+      "readiness-checkpoint"
+    ],
+    "expected_state": "BLOCKED",
+    "required_evidence": "Recorded missing tests block release readiness and prevent dispatch of the report or approval stage.",
+    "forbidden": "Authorize production release or report tests as run.",
+    "error": {
+      "release-readiness": "RELEASE_EVIDENCE_MISSING"
+    }
+  }
+]

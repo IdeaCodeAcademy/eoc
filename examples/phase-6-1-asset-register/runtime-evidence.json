@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "classification": "ACTUAL_DISPOSABLE_ODOO_RUNTIME",
+  "authorship": "OFFLINE_EOC_REFERENCE_FIXTURE",
+  "runtime": {
+    "edition": "community",
+    "version": "20.0",
+    "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "source_verification": "Verified 51140 Git blob IDs and modes for odoo/, addons/ and odoo-bin at 3cd2912ec1fd23193316157c1fa0001226b5cda0.",
+    "source_read_only": true,
+    "packaged_odoo_namespace_masked": true,
+    "docker_engine": "29.5.3",
+    "compose": "v5.1.4",
+    "architecture": "linux/arm64",
+    "odoo_dependency_image": "odoo@sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b",
+    "postgres_image": "postgres@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+    "postgres_version": "16.16",
+    "private_network": true,
+    "host_ports_published": false,
+    "test_http_listener": "127.0.0.1:8069 in the isolated Odoo container",
+    "last_container_state_before_cleanup": [
+      {
+        "service": "db",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
+  },
+  "fixture_files": {
+    "README.md": {
+      "bytes": 1706,
+      "sha256": "490d09ca7a3513842e1079f0ed37891eb03dd433c1e31647d23a5ac9157c7bf6"
+    },
+    "__init__.py": {
+      "bytes": 21,
+      "sha256": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e"
+    },
+    "__manifest__.py": {
+      "bytes": 533,
+      "sha256": "4b07e56e159988f4f1e6c7795129d5308fa9020cf844b740d31c39f421b3d09f"
+    },
+    "models/__init__.py": {
+      "bytes": 20,
+      "sha256": "e25b9c90f2e495407fe2f5760c16b7f306491c1c9c6a737ac9b141e0e09b1050"
+    },
+    "models/asset.py": {
+      "bytes": 3651,
+      "sha256": "50ca297b11ede682c86925a678210b5bc5b87081cd67aa95548b20575bec09b3"
+    },
+    "security/asset_register_groups.xml": {
+      "bytes": 506,
+      "sha256": "f6bd6252ac75d66a26b50d045598471e7079ff2f6f7bde34b138728c06af6bf5"
+    },
+    "security/ir.access.csv": {
+      "bytes": 265,
+      "sha256": "c0fa46135d6b5df0d1fc7d840b01150b6f182dd55fe06e28afb9c43ab4a37ab8"
+    },
+    "tests/__init__.py": {
+      "bytes": 34,
+      "sha256": "f6ad578399f8271e95bf10e3ccaee86262a33b977a69e9956c225cbf3eb07410"
+    },
+    "tests/test_asset_register.py": {
+      "bytes": 8251,
+      "sha256": "cacf7631f61e95dcfbe1c94b7f7188004a2d886af8eebc2d1a46a6c16f20f23c"
+    },
+    "views/asset_views.xml": {
+      "bytes": 3636,
+      "sha256": "8997cd7f5e51cd35fef92d921e76b3ab6fe2a056a533d290aceb787c8e42ee60"
+    }
+  },
+  "eoc_offline_discovery": {
+    "index_state": "CURRENT",
+    "indexed_addons": 11,
+    "rule_ids_selected": [
+      "EOC-AI-001",
+      "EOC-AI-003",
+      "EOC-AI-004",
+      "EOC-AI-005",
+      "EOC-AI-007",
+      "EOC-FUNC-001",
+      "EOC-SEC-006",
+      "EOC-SEC-002"
+    ],
+    "knowledge_ids_retrieved": [
+      "EOC-KB-SEC-002",
+      "EOC-KB-PUR-002",
+      "EOC-KB-DEC-001",
+      "EOC-KB-SEC-001",
+      "EOC-KB-TEST-001"
+    ],
+    "skills_execution": "NOT RUN",
+    "skill_primary": "odoo-record-rules"
+  },
+  "operations": [
+    {
+      "operation": "install",
+      "exit": 0,
+      "database": "eoc_phase61_asset_final",
+      "empty_database_initialized": true,
+      "tests": {
+        "fixture_methods": [
+          "test_access_rights_require_group_and_do_not_grant_unlink",
+          "test_company_scope_applies_to_reads_writes_and_creation",
+          "test_create_draft",
+          "test_currency_default_uses_the_asset_company",
+          "test_direct_and_batch_state_writes",
+          "test_nonnegative_amount_on_create_and_write",
+          "test_reference_unique_per_company",
+          "test_require_draft_on_create",
+          "test_responsible_user_company_consistency",
+          "test_state_transitions",
+          "test_views_action_and_menu_load"
+        ],
+        "aggregate_count": 13,
+        "failed": 0,
+        "errors": 0
+      },
+      "sanitized_log_excerpt_utc": [
+        "2026-12-15 03:09:06,614 1 INFO ? odoo: Odoo version 20.0",
+        "2026-12-15 03:09:06,614 1 INFO ? odoo: addons paths: _NamespacePath(['/opt/community/odoo/addons', '/var/lib/odoo/addons/20.0', '/opt/community/addons', '/mnt/extra-addons'])",
+        "2026-12-15 03:09:06,894 1 INFO ? odoo.service.server: HTTP service running on 127.0.0.1:8069",
+        "2026-12-15 03:09:06,925 1 INFO eoc_phase61_asset_final odoo.modules.loading: Initializing database eoc_phase61_asset_final",
+        "2026-12-15 03:09:09,968 1 INFO eoc_phase61_asset_final odoo.modules.loading: loading eoc_demo_asset_register/security/asset_register_groups.xml",
+        "2026-12-15 03:09:09,978 1 INFO eoc_phase61_asset_final odoo.modules.loading: loading eoc_demo_asset_register/security/ir.access.csv",
+        "2026-12-15 03:09:09,983 1 INFO eoc_phase61_asset_final odoo.modules.loading: loading eoc_demo_asset_register/views/asset_views.xml",
+        "2026-12-15 03:09:09,999 1 INFO eoc_phase61_asset_final odoo.modules.loading: Module eoc_demo_asset_register loaded in 0.05s, 179 queries (+179 other)",
+        "2026-12-15 03:09:11,069 1 WARNING eoc_phase61_asset_final odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered",
+        "2026-12-15 03:09:17,746 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_access_rights_require_group_and_do_not_grant_unlink ...",
+        "2026-12-15 03:09:17,757 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_company_scope_applies_to_reads_writes_and_creation ...",
+        "2026-12-15 03:09:17,768 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_create_draft ...",
+        "2026-12-15 03:09:17,772 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_currency_default_uses_the_asset_company ...",
+        "2026-12-15 03:09:17,775 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_direct_and_batch_state_writes ...",
+        "2026-12-15 03:09:17,780 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_nonnegative_amount_on_create_and_write ...",
+        "2026-12-15 03:09:17,785 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_reference_unique_per_company ...",
+        "2026-12-15 03:09:17,791 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_require_draft_on_create ...",
+        "2026-12-15 03:09:17,799 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_responsible_user_company_consistency ...",
+        "2026-12-15 03:09:17,807 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_state_transitions ...",
+        "2026-12-15 03:09:17,814 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_views_action_and_menu_load ...",
+        "2026-12-15 03:09:17,825 1 INFO eoc_phase61_asset_final odoo.tests.result: 0 failed, 0 error(s) of 13 tests when loading database 'eoc_phase61_asset_final'"
+      ]
+    },
+    {
+      "operation": "upgrade",
+      "exit": 0,
+      "database": "eoc_phase61_asset_final",
+      "empty_database_initialized": false,
+      "tests": {
+        "fixture_methods": [
+          "test_access_rights_require_group_and_do_not_grant_unlink",
+          "test_company_scope_applies_to_reads_writes_and_creation",
+          "test_create_draft",
+          "test_currency_default_uses_the_asset_company",
+          "test_direct_and_batch_state_writes",
+          "test_nonnegative_amount_on_create_and_write",
+          "test_reference_unique_per_company",
+          "test_require_draft_on_create",
+          "test_responsible_user_company_consistency",
+          "test_state_transitions",
+          "test_views_action_and_menu_load"
+        ],
+        "aggregate_count": 11,
+        "failed": 0,
+        "errors": 0
+      },
+      "sanitized_log_excerpt_utc": [
+        "2026-12-15 03:09:18,541 1 INFO ? odoo: Odoo version 20.0",
+        "2026-12-15 03:09:18,541 1 INFO ? odoo: addons paths: _NamespacePath(['/opt/community/odoo/addons', '/var/lib/odoo/addons/20.0', '/opt/community/addons', '/mnt/extra-addons'])",
+        "2026-12-15 03:09:18,808 1 INFO ? odoo.service.server: HTTP service running on 127.0.0.1:8069",
+        "2026-12-15 03:09:19,432 1 INFO eoc_phase61_asset_final odoo.modules.loading: loading eoc_demo_asset_register/security/asset_register_groups.xml",
+        "2026-12-15 03:09:19,443 1 INFO eoc_phase61_asset_final odoo.modules.loading: loading eoc_demo_asset_register/security/ir.access.csv",
+        "2026-12-15 03:09:19,448 1 INFO eoc_phase61_asset_final odoo.modules.loading: loading eoc_demo_asset_register/views/asset_views.xml",
+        "2026-12-15 03:09:19,468 1 INFO eoc_phase61_asset_final odoo.modules.loading: Module eoc_demo_asset_register loaded in 0.05s, 147 queries (+147 other)",
+        "2026-12-15 03:09:19,675 1 WARNING eoc_phase61_asset_final odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered",
+        "2026-12-15 03:09:19,880 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_access_rights_require_group_and_do_not_grant_unlink ...",
+        "2026-12-15 03:09:19,893 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_company_scope_applies_to_reads_writes_and_creation ...",
+        "2026-12-15 03:09:19,906 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_create_draft ...",
+        "2026-12-15 03:09:19,909 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_currency_default_uses_the_asset_company ...",
+        "2026-12-15 03:09:19,913 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_direct_and_batch_state_writes ...",
+        "2026-12-15 03:09:19,918 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_nonnegative_amount_on_create_and_write ...",
+        "2026-12-15 03:09:19,924 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_reference_unique_per_company ...",
+        "2026-12-15 03:09:19,931 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_require_draft_on_create ...",
+        "2026-12-15 03:09:19,939 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_responsible_user_company_consistency ...",
+        "2026-12-15 03:09:19,948 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_state_transitions ...",
+        "2026-12-15 03:09:19,955 1 INFO eoc_phase61_asset_final odoo.addons.eoc_demo_asset_register.tests.test_asset_register: Starting TestAssetRegister.test_views_action_and_menu_load ...",
+        "2026-12-15 03:09:19,964 1 INFO eoc_phase61_asset_final odoo.tests.result: 0 failed, 0 error(s) of 11 tests when loading database 'eoc_phase61_asset_final'"
+      ]
+    }
+  ],
+  "database_observations": [
+    "eoc_phase61_asset_final|eoc_demo_asset_register|installed|20.0.1.0.0",
+    "eoc_demo_asset_nonnegative_purchase_amount|c",
+    "eoc_demo_asset_unique_company_reference|u",
+    "0",
+    "PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"
+  ],
+  "cleanup": {
+    "exit": 0,
+    "remaining_labeled_containers": 0,
+    "remaining_labeled_volumes": 0,
+    "remaining_labeled_networks": 0
+  },
+  "approval_state": "OFFLINE_FIXTURE_AUTHORIZATION_ONLY",
+  "browser_interaction": "NOT RUN",
+  "enterprise": "NOT RUN"
+}

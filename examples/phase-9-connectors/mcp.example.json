@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "mcp": {
+    "enabled": true,
+    "server": {
+      "profile": "administration",
+      "transport": "stdio",
+      "read_only": true,
+      "capabilities": ["knowledge_read", "connector_read"],
+      "limit": 10,
+      "timeout": 15
+    },
+    "connectors": {
+      "odoo": {
+        "enabled": false,
+        "type": "odoo",
+        "transport": "streamable-http",
+        "url": "https://odoo.example.invalid/mcp",
+        "token_env": "EOC_ODOO_TOKEN",
+        "tickets": ["EOC-MCP-DEMO-001"],
+        "models": ["purchase.order"],
+        "mappings": {},
+        "allowlist": [],
+        "limit": 5
+      },
+      "github": {
+        "enabled": false,
+        "type": "github",
+        "transport": "streamable-http",
+        "url": "https://api.githubcopilot.com/mcp/readonly",
+        "token_env": "EOC_GITHUB_TOKEN",
+        "repository": "odoo/odoo",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "branch": "20.0",
+        "paths": ["addons/purchase/__manifest__.py"],
+        "mappings": {"file": "get_file_contents"},
+        "parameters": {"file": {"owner": "owner", "repo": "repo", "path": "path", "sha": "revision"}},
+        "allowlist": ["get_file_contents"],
+        "timeout": 10,
+        "max_bytes": 65536,
+        "retries": 1
+      },
+      "gitlab": {
+        "enabled": false,
+        "type": "gitlab",
+        "transport": "streamable-http",
+        "url": "https://gitlab.example.invalid/api/v4/mcp",
+        "token_env": "EOC_GITLAB_TOKEN",
+        "repository": "demo/approval",
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "branch": "20.0",
+        "paths": ["addons/purchase/__manifest__.py"],
+        "mappings": {"file": "get_repository_file"},
+        "parameters": {"file": {"project_id": "repository", "file_path": "path", "ref": "revision"}},
+        "allowlist": ["get_repository_file"]
+      },
+      "activepieces": {
+        "enabled": false,
+        "type": "generic_mcp",
+        "transport": "streamable-http",
+        "mappings": {},
+        "allowlist": []
+      }
+    }
+  }
+}

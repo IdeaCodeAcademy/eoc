@@ -1,0 +1,39 @@
+--- a/eoc_demo_asset_register/README.md
++++ b/eoc_demo_asset_register/README.md
+@@ -29,6 +29,8 @@
+ 
+ The suite covers direct reads and writes under both single-company selections for a dual-company user, create defaults, direct and button lifecycle changes, valid and mixed-state batches, reference uniqueness, amount validation, company-compatible relations and view configuration.
+ 
++The view test reads the action, menu and view definitions through the administrator fixture and loads the list, form and search views as an Asset Register User. The browser steps below check menu visibility for users with and without the group.
++
+ For concurrency verification, attempt to activate the same saved draft from two independent PostgreSQL transactions. Hold the first transaction open while the second attempts activation, then commit the first. Verify that exactly one activation succeeds. If the second transaction fails to serialize or acquire the lock, retry in a fresh transaction and verify that it rejects activation of the now-active asset.
+ 
+ For upgrade verification, capture a pre-upgrade snapshot and record the installed records and XML IDs before running a same-version addon upgrade on a populated disposable database. Compare the records, XML IDs, SQL constraints and effective access after the upgrade.
+--- a/eoc_demo_asset_register/tests/test_asset_register.py
++++ b/eoc_demo_asset_register/tests/test_asset_register.py
+@@ -251,18 +251,19 @@
+         self.assertEqual(asset_a.company_id.id, self.company_a.id)
+ 
+     def test_action_and_views(self):
+-        env = self.assets_a.env
+-        action = env.ref("eoc_demo_asset_register.action_asset_register")
+-        menu = env.ref("eoc_demo_asset_register.menu_asset_register")
+-        form = env.ref("eoc_demo_asset_register.view_asset_form")
+-        list_view = env.ref("eoc_demo_asset_register.view_asset_list")
+-        search = env.ref("eoc_demo_asset_register.view_asset_search")
++        # Window action configuration is administrator-only technical metadata.
++        action = self.env.ref("eoc_demo_asset_register.action_asset_register")
++        menu = self.env.ref("eoc_demo_asset_register.menu_asset_register")
++        form = self.env.ref("eoc_demo_asset_register.view_asset_form")
++        list_view = self.env.ref("eoc_demo_asset_register.view_asset_list")
++        search = self.env.ref("eoc_demo_asset_register.view_asset_search")
+         self.assertEqual(menu.action, action)
+         self.assertEqual(action.res_model, self.assets_a._name)
+         self.assertEqual(action.view_mode, "list,form")
+         self.assertEqual(action.view_id, list_view)
+         self.assertEqual(action.search_view_id, search)
+ 
++        self.env.invalidate_all()
+         list_arch = etree.fromstring(self.assets_a.get_view(list_view.id, view_type="list")["arch"])
+         self.assertEqual(list_arch.tag, "list")
+         self.assertFalse(list_arch.get("editable"))

@@ -1,0 +1,36 @@
+{
+  "id": "existing-feature",
+  "name": "Existing feature discovery",
+  "description": "Look for existing declarations and configuration candidates in authorized source.",
+  "events": [
+    "before_discovery",
+    "after_discovery"
+  ],
+  "priority": 10,
+  "conditions": {},
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [
+    "source_read"
+  ],
+  "timeout": 20,
+  "failure_policy": "advisory",
+  "operation": "quality:QG-02",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-AI-002"
+  ],
+  "related_gates": [
+    "QG-02"
+  ],
+  "profiles": [
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

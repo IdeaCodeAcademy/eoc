@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    pull_policy: never
+    environment:
+      POSTGRES_USER: eoc_qa
+      POSTGRES_PASSWORD: ${EOC_QA_DB_PASSWORD:?}
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U eoc_qa -d postgres']
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks: [native_test]
+  odoo:
+    image: odoo@sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b
+    pull_policy: never
+    entrypoint: [/opt/community/odoo-bin]
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+    volumes:
+      - ./pinned:/opt/community:ro
+      - ./no-packaged-odoo:/usr/lib/python3/dist-packages/odoo:ro
+      - ./addons:/mnt/native-addons:ro
+      - ./qa:/opt/qa:ro
+      - filestore:/var/lib/odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [native_test]
+networks:
+  native_test:
+    internal: true
+volumes:
+  database:
+  filestore:

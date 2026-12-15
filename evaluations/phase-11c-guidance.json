@@ -1,0 +1,1400 @@
+{
+  "context_budget": 12000,
+  "module": "eoc_matrix_asset",
+  "projects": 10,
+  "requirement": "Create a company-specific asset register with access control and lifecycle validation.",
+  "runtime_verification": "NOT RUN",
+  "schema_version": 1,
+  "scope": "Synthetic release metadata, generated addon trees and pinned Community reference facts.",
+  "series": {
+    "16.0": {
+      "detected_version": "16.0",
+      "detection": "RESOLVED",
+      "edition": "community",
+      "evidence_revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "guidance": {
+        "security.access.16": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.16": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.user_groups.16": "The explicit group membership field in this revision is groups_id. Review implied groups separately.",
+        "testing.transaction.16": "TransactionCase is declared in odoo.tests.common. Verify tagged execution on the target runtime.",
+        "views.action.16": "The window action defaults to tree,form. Review explicit view bindings and their order.",
+        "views.list.16": "Use <tree> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.16": "The modifier parser consumes attrs and states. Check the original conditions and their combination."
+      },
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-FE-003",
+        "EOC-KB-ORM-002",
+        "EOC-KB-FIELD-002",
+        "EOC-KB-BE-003",
+        "EOC-KB-ARC-001",
+        "EOC-KB-FE-002",
+        "EOC-KB-ORM-001",
+        "EOC-KB-PUR-002"
+      ],
+      "observed_revision": null,
+      "revisions": {
+        "1": {
+          "context": {
+            "estimated_units": 7214,
+            "facts": [
+              "security.access.16",
+              "security.company.16",
+              "views.list.16"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "16.0.1.0.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 7,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 9,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "eoc_matrix_asset.action_assets",
+              "MatrixAsset",
+              "valid_amount",
+              "state",
+              "responsible_id",
+              "category_id",
+              "write"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "aea160fe3ecb3187b59264313244698c34dde74fd51cffacc525161de2fd8f0e",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access_rule",
+              "orm.flush_recordset",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 21
+          }
+        },
+        "2": {
+          "context": {
+            "estimated_units": 7214,
+            "facts": [
+              "security.access.16",
+              "security.company.16",
+              "views.list.16"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "16.0.1.1.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 7,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 10,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "write",
+              "eoc_matrix_asset.action_assets",
+              "create",
+              "MatrixAsset",
+              "state",
+              "action_retire",
+              "responsible_id"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "e0c4cedd4e9754ea910d086189075ca0fe9e1a4dccb7d598e46712c8a693e142",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access_rule",
+              "orm.flush_recordset",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 21
+          }
+        }
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        },
+        "architecture": {
+          "primary": "odoo-module-architecture",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "design": {
+          "primary": "odoo-architect",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-003",
+        "EOC-AI-004",
+        "EOC-AI-005",
+        "EOC-AI-007",
+        "EOC-FE-004",
+        "EOC-FUNC-001",
+        "EOC-MIG-001",
+        "EOC-ODO-009",
+        "EOC-ODO-013",
+        "EOC-ODO-016",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-SEC-006",
+        "EOC-TEST-004",
+        "EOC-FE-001",
+        "EOC-FE-002",
+        "EOC-FE-005",
+        "EOC-FUNC-002",
+        "EOC-FUNC-003",
+        "EOC-FUNC-004",
+        "EOC-MIG-002",
+        "EOC-ODO-001",
+        "EOC-ODO-002",
+        "EOC-ODO-003",
+        "EOC-ODO-004",
+        "EOC-ODO-005",
+        "EOC-ODO-006",
+        "EOC-ODO-007",
+        "EOC-ODO-008",
+        "EOC-ODO-010",
+        "EOC-ODO-011",
+        "EOC-ODO-012",
+        "EOC-ODO-014",
+        "EOC-ODO-015",
+        "EOC-SEC-001",
+        "EOC-SEC-002",
+        "EOC-SEC-003",
+        "EOC-TEST-001",
+        "EOC-TEST-002",
+        "EOC-TEST-003",
+        "EOC-AI-002",
+        "EOC-AI-006",
+        "EOC-COM-001",
+        "EOC-COM-002",
+        "EOC-COM-003",
+        "EOC-COM-004",
+        "EOC-COM-005",
+        "EOC-COM-006",
+        "EOC-FE-007"
+      ]
+    },
+    "17.0": {
+      "detected_version": "17.0",
+      "detection": "RESOLVED",
+      "edition": "community",
+      "evidence_revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "guidance": {
+        "security.access.17": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.17": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.user_groups.17": "The explicit group membership field in this revision is groups_id. Review implied groups separately.",
+        "testing.transaction.17": "TransactionCase is declared in odoo.tests.common. Verify tagged execution on the target runtime.",
+        "views.action.17": "The window action defaults to tree,form. Review explicit view bindings and their order.",
+        "views.list.17": "Use <tree> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.17": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-FE-003",
+        "EOC-KB-ORM-002",
+        "EOC-KB-FIELD-002",
+        "EOC-KB-BE-003",
+        "EOC-KB-ARC-001",
+        "EOC-KB-CACHE-001",
+        "EOC-KB-FE-001",
+        "EOC-KB-FE-002"
+      ],
+      "observed_revision": null,
+      "revisions": {
+        "1": {
+          "context": {
+            "estimated_units": 7226,
+            "facts": [
+              "security.access.17",
+              "security.company.17",
+              "views.list.17"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "17.0.1.0.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 9,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "eoc_matrix_asset.action_assets",
+              "MatrixAsset",
+              "valid_amount",
+              "state",
+              "responsible_id",
+              "category_id",
+              "write"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "c4646de8975d802c30f4a434345be4ff550699bfea570b1cb35afb22c972848b",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access_rule",
+              "orm.flush_recordset",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 19
+          }
+        },
+        "2": {
+          "context": {
+            "estimated_units": 7226,
+            "facts": [
+              "security.access.17",
+              "security.company.17",
+              "views.list.17"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "17.0.1.1.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 10,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "write",
+              "eoc_matrix_asset.action_assets",
+              "create",
+              "MatrixAsset",
+              "state",
+              "action_retire",
+              "responsible_id"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "e8a952bdffbc8bf75881a750a545310b1966d12af32941ae5608b8a2fde310d1",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access_rule",
+              "orm.flush_recordset",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 19
+          }
+        }
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        },
+        "architecture": {
+          "primary": "odoo-module-architecture",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "design": {
+          "primary": "odoo-architect",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-003",
+        "EOC-AI-004",
+        "EOC-AI-005",
+        "EOC-AI-007",
+        "EOC-FE-004",
+        "EOC-FUNC-001",
+        "EOC-MIG-001",
+        "EOC-ODO-009",
+        "EOC-ODO-013",
+        "EOC-ODO-016",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-SEC-006",
+        "EOC-TEST-004",
+        "EOC-FE-001",
+        "EOC-FE-002",
+        "EOC-FE-005",
+        "EOC-FUNC-002",
+        "EOC-FUNC-003",
+        "EOC-FUNC-004",
+        "EOC-MIG-002",
+        "EOC-ODO-001",
+        "EOC-ODO-002",
+        "EOC-ODO-003",
+        "EOC-ODO-004",
+        "EOC-ODO-005",
+        "EOC-ODO-006",
+        "EOC-ODO-007",
+        "EOC-ODO-008",
+        "EOC-ODO-010",
+        "EOC-ODO-011",
+        "EOC-ODO-012",
+        "EOC-ODO-014",
+        "EOC-ODO-015",
+        "EOC-SEC-001",
+        "EOC-SEC-002",
+        "EOC-SEC-003",
+        "EOC-TEST-001",
+        "EOC-TEST-002",
+        "EOC-TEST-003",
+        "EOC-AI-002",
+        "EOC-AI-006",
+        "EOC-COM-001",
+        "EOC-COM-002",
+        "EOC-COM-003",
+        "EOC-COM-004",
+        "EOC-COM-005",
+        "EOC-COM-006",
+        "EOC-FE-007"
+      ]
+    },
+    "18.0": {
+      "detected_version": "18.0",
+      "detection": "RESOLVED",
+      "edition": "community",
+      "evidence_revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "guidance": {
+        "security.access.18": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.18": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.user_groups.18": "The explicit group membership field in this revision is groups_id. Review implied groups separately.",
+        "testing.transaction.18": "TransactionCase is declared in odoo.tests.common. Verify tagged execution on the target runtime.",
+        "views.action.18": "The window action defaults to list,form. Review explicit view bindings and their order.",
+        "views.list.18": "Use <list> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.18": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-FE-003",
+        "EOC-KB-ORM-002",
+        "EOC-KB-FIELD-002",
+        "EOC-KB-BE-003",
+        "EOC-KB-ARC-001",
+        "EOC-KB-CACHE-001",
+        "EOC-KB-FE-001",
+        "EOC-KB-FE-002"
+      ],
+      "observed_revision": null,
+      "revisions": {
+        "1": {
+          "context": {
+            "estimated_units": 7226,
+            "facts": [
+              "security.access.18",
+              "security.company.18",
+              "views.list.18"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "18.0.1.0.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 9,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "eoc_matrix_asset.action_assets",
+              "action_retire",
+              "MatrixAsset",
+              "valid_amount",
+              "state",
+              "responsible_id",
+              "action_activate"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "76678b75a03b031b54c713ea7a12c40c97829985a3bc85f7857212ddd1cc0cd1",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access",
+              "orm.flush_recordset",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 18
+          }
+        },
+        "2": {
+          "context": {
+            "estimated_units": 7226,
+            "facts": [
+              "security.access.18",
+              "security.company.18",
+              "views.list.18"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "18.0.1.1.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 10,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "write",
+              "eoc_matrix_asset.action_assets",
+              "create",
+              "MatrixAsset",
+              "state",
+              "responsible_id",
+              "action_retire"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "7d1ae5a8e86beef7e0eb08cbe8eb82901393fdc59d73f1b0a260ca9f239f0b60",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access",
+              "orm.flush_recordset",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 18
+          }
+        }
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        },
+        "architecture": {
+          "primary": "odoo-module-architecture",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "design": {
+          "primary": "odoo-architect",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-003",
+        "EOC-AI-004",
+        "EOC-AI-005",
+        "EOC-AI-007",
+        "EOC-FE-004",
+        "EOC-FUNC-001",
+        "EOC-MIG-001",
+        "EOC-ODO-009",
+        "EOC-ODO-013",
+        "EOC-ODO-016",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-SEC-006",
+        "EOC-TEST-004",
+        "EOC-FE-001",
+        "EOC-FE-002",
+        "EOC-FE-005",
+        "EOC-FUNC-002",
+        "EOC-FUNC-003",
+        "EOC-FUNC-004",
+        "EOC-MIG-002",
+        "EOC-ODO-001",
+        "EOC-ODO-002",
+        "EOC-ODO-003",
+        "EOC-ODO-004",
+        "EOC-ODO-005",
+        "EOC-ODO-006",
+        "EOC-ODO-007",
+        "EOC-ODO-008",
+        "EOC-ODO-010",
+        "EOC-ODO-011",
+        "EOC-ODO-012",
+        "EOC-ODO-014",
+        "EOC-ODO-015",
+        "EOC-SEC-001",
+        "EOC-SEC-002",
+        "EOC-SEC-003",
+        "EOC-TEST-001",
+        "EOC-TEST-002",
+        "EOC-TEST-003",
+        "EOC-AI-002",
+        "EOC-AI-006",
+        "EOC-COM-001",
+        "EOC-COM-002",
+        "EOC-COM-003",
+        "EOC-COM-004",
+        "EOC-COM-005",
+        "EOC-COM-006",
+        "EOC-FE-007"
+      ]
+    },
+    "19.0": {
+      "detected_version": "19.0",
+      "detection": "RESOLVED",
+      "edition": "community",
+      "evidence_revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "guidance": {
+        "security.access.19": "Use ir.model.access.csv with model and group external IDs and four permission flags. Define row domains separately with ir.rule.",
+        "security.company.19": "Purchase limits company_id to active company_ids with a separate ir.rule record in XML.",
+        "security.user_groups.19": "The explicit group membership field in this revision is group_ids. Review implied groups separately.",
+        "testing.transaction.19": "TransactionCase is declared in odoo.tests.common. Verify tagged execution on the target runtime.",
+        "views.action.19": "The window action defaults to list,form. Review explicit view bindings and their order.",
+        "views.list.19": "Use <list> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.19": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "knowledge": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-FE-003",
+        "EOC-KB-ORM-002",
+        "EOC-KB-FIELD-002",
+        "EOC-KB-BE-003",
+        "EOC-KB-ARC-001",
+        "EOC-KB-CACHE-001",
+        "EOC-KB-FE-001",
+        "EOC-KB-FE-002"
+      ],
+      "observed_revision": null,
+      "revisions": {
+        "1": {
+          "context": {
+            "estimated_units": 7226,
+            "facts": [
+              "security.access.19",
+              "security.company.19",
+              "views.list.19"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "19.0.1.0.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 9,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "eoc_matrix_asset.action_assets",
+              "MatrixAsset",
+              "state",
+              "action_retire",
+              "responsible_id",
+              "category_id",
+              "write"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "589453f2ff567d8216cf8d941159c34b3a8558b45dc145e13f3fd8d1c8af797a",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access",
+              "orm.sorted",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 18
+          }
+        },
+        "2": {
+          "context": {
+            "estimated_units": 7226,
+            "facts": [
+              "security.access.19",
+              "security.company.19",
+              "views.list.19"
+            ],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-SEC-001",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "19.0.1.1.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 1,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 10,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "rule": 1,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "write",
+              "eoc_matrix_asset.action_assets",
+              "create",
+              "MatrixAsset",
+              "state",
+              "responsible_id",
+              "_reference_company"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "5c110b67234afd57b5a6bdfaa4ecb75d97e69bf5cd2ee6ddfab1f1b146386d6c",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access",
+              "orm.sorted",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 18
+          }
+        }
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        },
+        "architecture": {
+          "primary": "odoo-module-architecture",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "design": {
+          "primary": "odoo-architect",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-003",
+        "EOC-AI-004",
+        "EOC-AI-005",
+        "EOC-AI-007",
+        "EOC-FE-004",
+        "EOC-FUNC-001",
+        "EOC-MIG-001",
+        "EOC-ODO-009",
+        "EOC-ODO-013",
+        "EOC-ODO-016",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-SEC-006",
+        "EOC-TEST-004",
+        "EOC-FE-001",
+        "EOC-FE-002",
+        "EOC-FE-005",
+        "EOC-FUNC-002",
+        "EOC-FUNC-003",
+        "EOC-FUNC-004",
+        "EOC-MIG-002",
+        "EOC-ODO-001",
+        "EOC-ODO-002",
+        "EOC-ODO-003",
+        "EOC-ODO-004",
+        "EOC-ODO-005",
+        "EOC-ODO-006",
+        "EOC-ODO-007",
+        "EOC-ODO-008",
+        "EOC-ODO-010",
+        "EOC-ODO-011",
+        "EOC-ODO-012",
+        "EOC-ODO-014",
+        "EOC-ODO-015",
+        "EOC-SEC-001",
+        "EOC-SEC-002",
+        "EOC-SEC-003",
+        "EOC-TEST-001",
+        "EOC-TEST-002",
+        "EOC-TEST-003",
+        "EOC-AI-002",
+        "EOC-AI-006",
+        "EOC-COM-001",
+        "EOC-COM-002",
+        "EOC-COM-003",
+        "EOC-COM-004",
+        "EOC-COM-005",
+        "EOC-COM-006",
+        "EOC-FE-007"
+      ]
+    },
+    "20.0": {
+      "detected_version": "20.0",
+      "detection": "RESOLVED",
+      "edition": "community",
+      "evidence_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "guidance": {
+        "security.access.20": "Use ir.access.csv with a technical model name, qualified group XML ID, ordered CRUD subset and optional domain.",
+        "security.company.20": "Purchase limits company_id to active company_ids through an ungrouped CRUD restriction in ir.access.csv.",
+        "security.user_groups.20": "The explicit group membership field in this revision is group_ids. Review implied groups separately.",
+        "testing.transaction.20": "TransactionCase is declared in odoo.tests.common. Verify tagged execution on the target runtime.",
+        "views.action.20": "The window action defaults to list,form. Review explicit view bindings and their order.",
+        "views.list.20": "Use <list> for the list view root. Match the action view mode and any inherited locators.",
+        "views.modifiers.20": "Combined view validation rejects attrs and states. Verify each direct modifier expression and field scope."
+      },
+      "knowledge": [
+        "EOC-KB-PUR-002",
+        "EOC-KB-PUR-001",
+        "EOC-KB-SEC-001",
+        "EOC-KB-FE-003",
+        "EOC-KB-ACC-001",
+        "EOC-KB-FIELD-002",
+        "EOC-KB-HR-001",
+        "EOC-KB-INV-001",
+        "EOC-KB-SEC-002",
+        "EOC-KB-ORM-002"
+      ],
+      "observed_revision": null,
+      "revisions": {
+        "1": {
+          "context": {
+            "estimated_units": 8982,
+            "facts": [],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "20.0.1.0.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 2,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 9,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "eoc_matrix_asset.asset_user",
+              "eoc_matrix_asset.action_assets",
+              "MatrixAsset",
+              "state",
+              "action_retire",
+              "responsible_id",
+              "category_id"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "83b9fba13d45f4cd704544e334da405d44e9bf97bc77cca6d9a9361c78983c95",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access",
+              "orm.sorted",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 18
+          }
+        },
+        "2": {
+          "context": {
+            "estimated_units": 8982,
+            "facts": [],
+            "knowledge": [
+              "EOC-KB-ARC-001",
+              "EOC-KB-INH-001"
+            ],
+            "mandatory_rules": [
+              "EOC-AI-001",
+              "EOC-AI-003",
+              "EOC-AI-004",
+              "EOC-AI-005",
+              "EOC-AI-007",
+              "EOC-SEC-006",
+              "EOC-ODO-002",
+              "EOC-COM-004",
+              "EOC-COM-005"
+            ],
+            "sources": [
+              "method:eoc.matrix.asset.create",
+              "field:eoc.matrix.asset.company_id",
+              "view:eoc_matrix_asset.view_asset_form",
+              "view:eoc_matrix_asset.view_asset_list",
+              "test:eoc_matrix_asset.test_authorized_lifecycle",
+              "source-impact",
+              "source-inheritance"
+            ],
+            "status": "OK"
+          },
+          "module_version": "20.0.1.1.0",
+          "quality": {
+            "checks_by_gate": {
+              "QG-03": 5,
+              "QG-05": 5,
+              "QG-06": 1,
+              "QG-07": 1
+            },
+            "profile": "FAST",
+            "status": "PASS"
+          },
+          "scan": {
+            "counts": {
+              "access": 2,
+              "action": 1,
+              "class": 2,
+              "constraint": 2,
+              "decorator": 2,
+              "field": 10,
+              "group": 1,
+              "menu": 1,
+              "method": 5,
+              "model": 1,
+              "module": 2,
+              "test": 12,
+              "view": 3
+            },
+            "functional_fit": "UNVERIFIED",
+            "matches": [
+              "currency_id",
+              "write",
+              "eoc_matrix_asset.asset_user",
+              "eoc_matrix_asset.action_assets",
+              "create",
+              "MatrixAsset",
+              "state",
+              "responsible_id"
+            ],
+            "state": "CURRENT"
+          },
+          "sha256": "87a9d66fbd36bc022463f909df8831612bd63dbd3e12895162f2ff44febb25d2",
+          "static": {
+            "missing_evidence": [
+              "orm.default_get",
+              "orm.check_access",
+              "orm.sorted",
+              "orm.invalidate_recordset"
+            ],
+            "status": "MISSING_EVIDENCE",
+            "verified": 18
+          }
+        }
+      },
+      "routing": {
+        "access": {
+          "primary": "odoo-access-rights",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        },
+        "architecture": {
+          "primary": "odoo-module-architecture",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "design": {
+          "primary": "odoo-architect",
+          "requested": false,
+          "status": "GUIDE_ONLY"
+        },
+        "review": {
+          "primary": "odoo-security-reviewer",
+          "requested": true,
+          "status": "GUIDE_ONLY"
+        }
+      },
+      "rules": [
+        "EOC-AI-001",
+        "EOC-AI-003",
+        "EOC-AI-004",
+        "EOC-AI-005",
+        "EOC-AI-007",
+        "EOC-FE-004",
+        "EOC-FUNC-001",
+        "EOC-MIG-001",
+        "EOC-ODO-009",
+        "EOC-ODO-013",
+        "EOC-ODO-016",
+        "EOC-SEC-004",
+        "EOC-SEC-005",
+        "EOC-SEC-006",
+        "EOC-TEST-004",
+        "EOC-V20-001",
+        "EOC-FE-001",
+        "EOC-FE-002",
+        "EOC-FE-005",
+        "EOC-FUNC-002",
+        "EOC-FUNC-003",
+        "EOC-FUNC-004",
+        "EOC-MIG-002",
+        "EOC-ODO-001",
+        "EOC-ODO-002",
+        "EOC-ODO-003",
+        "EOC-ODO-004",
+        "EOC-ODO-005",
+        "EOC-ODO-006",
+        "EOC-ODO-007",
+        "EOC-ODO-008",
+        "EOC-ODO-010",
+        "EOC-ODO-011",
+        "EOC-ODO-012",
+        "EOC-ODO-014",
+        "EOC-ODO-015",
+        "EOC-SEC-001",
+        "EOC-SEC-002",
+        "EOC-SEC-003",
+        "EOC-TEST-001",
+        "EOC-TEST-002",
+        "EOC-TEST-003",
+        "EOC-AI-002",
+        "EOC-AI-006",
+        "EOC-COM-001",
+        "EOC-COM-002",
+        "EOC-COM-003",
+        "EOC-COM-004",
+        "EOC-COM-005",
+        "EOC-COM-006",
+        "EOC-FE-007"
+      ]
+    }
+  }
+}

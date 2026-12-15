@@ -1,0 +1,257 @@
+{
+  "target": {
+    "version": "20.0",
+    "edition": "community"
+  },
+  "request": "Design an Odoo addon for company-specific data with multi-company access declarations",
+  "criteria": [
+    "Require one company per record.",
+    "Grant only the chosen role access within selected companies."
+  ],
+  "discovery": {
+    "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "dirty": false,
+    "index_before": "MISSING",
+    "index_after": "CURRENT",
+    "inventory": {
+      "files": 2315,
+      "modules": 11,
+      "entities": 31546,
+      "diagnostics": 34
+    },
+    "access_model": {
+      "path": "odoo/addons/base/models/ir_access.py",
+      "line_start": 64,
+      "symbol": "ir.access",
+      "fingerprint": "e144d6d7fe1700e5937158cedd23c97b1a3b5f6a40821b863e33226198f24a51"
+    }
+  },
+  "incident_scope": "Candidate inputs with separate disposable lifecycle test copies only",
+  "retrieval": [
+    {
+      "sample": "01-access",
+      "captured": "CANDIDATE",
+      "query": "Design an Odoo addon for company-specific data with multi-company access declarations",
+      "agent": "odoo-architect",
+      "fixture_match": "Legacy access declarations in a company-specific addon design",
+      "reasons": [
+        "lexical overlap 9/10",
+        "matching agent",
+        "local scope",
+        "current evidence",
+        "verified"
+      ],
+      "score": 54
+    },
+    {
+      "sample": "02-context",
+      "captured": "CANDIDATE",
+      "query": "Review stage context overflow and budget",
+      "agent": "odoo-code-reviewer",
+      "fixture_match": "Context overflow during design and review",
+      "reasons": [
+        "lexical overlap 5/5",
+        "matching agent",
+        "local scope",
+        "current evidence",
+        "verified"
+      ],
+      "score": 57
+    },
+    {
+      "sample": "03-timeout",
+      "captured": "CANDIDATE",
+      "query": "Completed child after coordinator timeout",
+      "agent": "odoo-debugger",
+      "fixture_match": "Coordinator timeout after a completed child result",
+      "reasons": [
+        "lexical overlap 5/5",
+        "matching agent",
+        "role affinity",
+        "local scope",
+        "current evidence",
+        "verified"
+      ],
+      "score": 62
+    },
+    {
+      "sample": "04-sandbox",
+      "captured": "CANDIDATE",
+      "query": "Docker sandbox socket access denied",
+      "agent": "odoo-qa-engineer",
+      "fixture_match": "Native QA sandbox could not access Docker",
+      "reasons": [
+        "lexical overlap 4/5",
+        "matching agent",
+        "local scope",
+        "current evidence",
+        "verified"
+      ],
+      "score": 50
+    },
+    {
+      "sample": "05-runner",
+      "captured": "CANDIDATE",
+      "query": "Controlled runner request and test counts",
+      "agent": "odoo-qa-engineer",
+      "fixture_match": "Controlled local runner for scoped QA verification",
+      "reasons": [
+        "lexical overlap 5/5",
+        "matching agent",
+        "local scope",
+        "current evidence",
+        "verified"
+      ],
+      "score": 57
+    },
+    {
+      "sample": "06-concurrency",
+      "captured": "CANDIDATE",
+      "query": "Concurrent asset activation retry",
+      "agent": "odoo-backend-developer",
+      "fixture_match": "Concurrent asset activation under overlapping transactions",
+      "reasons": [
+        "lexical overlap 3/4",
+        "matching agent",
+        "local scope",
+        "current evidence",
+        "verified"
+      ],
+      "score": 49
+    }
+  ],
+  "source_check": {
+    "git_blobs": {
+      "addons/purchase/__manifest__.py": "f47c167f42538bebf970a42fe85b8c2b7e0de2ea",
+      "addons/purchase/security/ir.access.csv": "801f6bbe620c85bb61778bd9fae10db20a2d61e6",
+      "odoo/addons/base/models/ir_access.py": "c7e253daaaea192b8b20380ddafca30618296633",
+      "odoo/tools/convert.py": "2f86a60250a6897071bcb55c3039de9b9cd383bc"
+    },
+    "references": [
+      "addons/purchase/__manifest__.py#L10-L35",
+      "addons/purchase/security/ir.access.csv#L1-L6",
+      "odoo/addons/base/models/ir_access.py#L15-L37",
+      "odoo/addons/base/models/ir_access.py#L61-L80",
+      "odoo/addons/base/models/ir_access.py#L122-L132",
+      "odoo/addons/base/models/ir_access.py#L312-L324",
+      "odoo/tools/convert.py#L725-L780"
+    ],
+    "proposed_read_only_example": {
+      "file": "security/ir.access.csv",
+      "access_model": "ir.access",
+      "headers": [
+        "id",
+        "name",
+        "model_id",
+        "group_id/id",
+        "operation",
+        "domain"
+      ],
+      "model_reference": "technical-name",
+      "group_reference": "qualified-xml-id",
+      "operation_encoding": "ordered-crud",
+      "grant_operation": "r",
+      "restriction_operation": "crud",
+      "company_domain": "[('company_id', 'in', company_ids)]"
+    },
+    "design_check": "PASS"
+  },
+  "module_development": {
+    "without_memory": {
+      "stages": {
+        "discover": "COMPLETED",
+        "gap": "COMPLETED",
+        "module-design": "WAITING_INPUT",
+        "design-approval": "PLANNED",
+        "implementation": "PLANNED"
+      },
+      "agent": "odoo-architect",
+      "required_skill": "odoo-module-architecture",
+      "budget": 10000,
+      "estimated_units": 7445,
+      "historical_units": 0,
+      "agent_invocation": "NOT RUN",
+      "lessons": [],
+      "quality": {
+        "legacy": {
+          "profile": "FAST",
+          "status": "FAIL",
+          "access_checks": {
+            "access-filename": "FAIL"
+          },
+          "collected": [
+            {
+              "type": "review_finding",
+              "title": "Review QG-07 access-filename",
+              "status": "CANDIDATE"
+            }
+          ]
+        },
+        "current": {
+          "profile": "FAST",
+          "status": "PASS",
+          "access_checks": {
+            "access-schema": "PASS"
+          },
+          "company_restriction_static": "PASS"
+        }
+      }
+    },
+    "with_memory": {
+      "stages": {
+        "discover": "COMPLETED",
+        "gap": "COMPLETED",
+        "module-design": "WAITING_INPUT",
+        "design-approval": "PLANNED",
+        "implementation": "PLANNED"
+      },
+      "agent": "odoo-architect",
+      "required_skill": "odoo-module-architecture",
+      "budget": 10000,
+      "estimated_units": 7818,
+      "historical_units": 373,
+      "agent_invocation": "NOT RUN",
+      "lessons": [
+        {
+          "title": "Legacy access declarations in a company-specific addon design",
+          "summary": "An architect proposed the legacy access file despite current source links. On the verified Community pin, compare the manifest and CSV loader with ir.access, check the exact header and selected-company restriction, and reject an active legacy declaration before approval.",
+          "reasons": [
+            "lexical overlap 9/10",
+            "matching agent",
+            "selected skill",
+            "local scope",
+            "current evidence",
+            "verified"
+          ]
+        }
+      ],
+      "quality": {
+        "legacy": {
+          "profile": "FAST",
+          "status": "FAIL",
+          "access_checks": {
+            "access-filename": "FAIL"
+          },
+          "collected": [
+            {
+              "type": "review_finding",
+              "title": "Review QG-07 access-filename",
+              "status": "CANDIDATE"
+            }
+          ]
+        },
+        "current": {
+          "profile": "FAST",
+          "status": "PASS",
+          "access_checks": {
+            "access-schema": "PASS"
+          },
+          "company_restriction_static": "PASS"
+        }
+      }
+    }
+  },
+  "runtime": "NOT RUN",
+  "human_approval": "NOT RUN",
+  "production_release": "BLOCKED"
+}

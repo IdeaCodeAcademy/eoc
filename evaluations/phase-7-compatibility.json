@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Clean extracted Phase 7 checkout and separately extracted Phase 6.1 baseline",
+  "branch": "20.0",
+  "interpreters": {
+    "3.11.15": {
+      "status": "PASS",
+      "baseline_tests": 234,
+      "phase_7_tests": 293,
+      "unit_test_exit_code": 0,
+      "unit_test_wall_seconds": 32.691,
+      "phase_6_a_to_x_byte_identical": true,
+      "previous_evaluations": 59,
+      "phase_7_a_to_z": [
+        26,
+        26
+      ],
+      "validator_exit_codes": {
+        "repository": 0,
+        "rules": 0,
+        "knowledge": 0,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "workflows": 0,
+        "hooks": 0
+      }
+    },
+    "3.12.13": {
+      "status": "PASS",
+      "baseline_tests": 234,
+      "phase_7_tests": 293,
+      "unit_test_exit_code": 0,
+      "unit_test_wall_seconds": 35.888,
+      "phase_6_a_to_x_byte_identical": true,
+      "previous_evaluations": 59,
+      "phase_7_a_to_z": [
+        26,
+        26
+      ],
+      "validator_exit_codes": {
+        "repository": 0,
+        "rules": 0,
+        "knowledge": 0,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "workflows": 0,
+        "hooks": 0
+      }
+    },
+    "3.13.16": {
+      "status": "PASS",
+      "baseline_tests": 234,
+      "phase_7_tests": 293,
+      "unit_test_exit_code": 0,
+      "unit_test_wall_seconds": 36.571,
+      "phase_6_a_to_x_byte_identical": true,
+      "previous_evaluations": 59,
+      "phase_7_a_to_z": [
+        26,
+        26
+      ],
+      "validator_exit_codes": {
+        "repository": 0,
+        "rules": 0,
+        "knowledge": 0,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "workflows": 0,
+        "hooks": 0
+      }
+    },
+    "3.14.6": {
+      "status": "PASS",
+      "baseline_tests": 234,
+      "phase_7_tests": 293,
+      "unit_test_exit_code": 0,
+      "unit_test_wall_seconds": 35.15,
+      "phase_6_a_to_x_byte_identical": true,
+      "previous_evaluations": 59,
+      "phase_7_a_to_z": [
+        26,
+        26
+      ],
+      "validator_exit_codes": {
+        "repository": 0,
+        "rules": 0,
+        "knowledge": 0,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "workflows": 0,
+        "hooks": 0
+      }
+    },
+    "3.14.8": {
+      "status": "PASS",
+      "baseline_tests": 234,
+      "phase_7_tests": 293,
+      "unit_test_exit_code": 0,
+      "unit_test_wall_seconds": 37.266,
+      "phase_6_a_to_x_byte_identical": true,
+      "previous_evaluations": 59,
+      "phase_7_a_to_z": [
+        26,
+        26
+      ],
+      "validator_exit_codes": {
+        "repository": 0,
+        "rules": 0,
+        "knowledge": 0,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "workflows": 0,
+        "hooks": 0
+      }
+    },
+    "3.14.10": {
+      "status": "PASS",
+      "baseline_tests": 234,
+      "phase_7_tests": 293,
+      "unit_test_exit_code": 0,
+      "unit_test_wall_seconds": 35.46,
+      "phase_6_a_to_x_byte_identical": true,
+      "previous_evaluations": 59,
+      "phase_7_a_to_z": [
+        26,
+        26
+      ],
+      "validator_exit_codes": {
+        "repository": 0,
+        "rules": 0,
+        "knowledge": 0,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "workflows": 0,
+        "hooks": 0
+      }
+    }
+  },
+  "supplementary": {
+    "native_role_discovery": 0,
+    "native_skill_discovery": 0,
+    "synthetic_workflow_recovery": 0,
+    "offline_rework": 0
+  }
+}

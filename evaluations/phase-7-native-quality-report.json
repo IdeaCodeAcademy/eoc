@@ -1,0 +1,1088 @@
+{
+  "schema_version": 1,
+  "profile": "STRICT",
+  "status": "WARNING",
+  "blocking": false,
+  "summary": {
+    "FAIL": 6,
+    "BLOCKED": 0,
+    "WARNING": 0,
+    "NOT_RUN": 2,
+    "PASS": 27,
+    "NOT_APPLICABLE": 2
+  },
+  "fingerprint": "22587cfb5e91a60453d89011c7c66eee92be17af7973e748c72c4d049bd51da5",
+  "scope": {
+    "project_id": "d8d2a509b5d4cdc78801346f8723381e6db127a14a287b01e9395d3ec2472ad7",
+    "paths": [
+      "addons/eoc_demo_asset_register/README.md",
+      "addons/eoc_demo_asset_register/__init__.py",
+      "addons/eoc_demo_asset_register/__manifest__.py",
+      "addons/eoc_demo_asset_register/models/__init__.py",
+      "addons/eoc_demo_asset_register/models/asset.py",
+      "addons/eoc_demo_asset_register/models/asset_category.py",
+      "addons/eoc_demo_asset_register/security/asset_register_groups.xml",
+      "addons/eoc_demo_asset_register/security/ir.access.csv",
+      "addons/eoc_demo_asset_register/tests/__init__.py",
+      "addons/eoc_demo_asset_register/tests/test_asset_register.py",
+      "addons/eoc_demo_asset_register/views/asset_views.xml"
+    ],
+    "modules": {
+      "eoc_demo_asset_register": "addons/eoc_demo_asset_register"
+    },
+    "module_digests": {
+      "eoc_demo_asset_register": "bca1d628f7fc4199849daceb1e15aae8d676479011862876dd24a73676536d1c"
+    },
+    "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+    "version": "20.0",
+    "edition": "community",
+    "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+    "staged": false,
+    "mode": "module",
+    "purpose": "verification",
+    "workflow_run_id": "run-74c0f88d7c234d039420c32a1e21515e",
+    "stage_id": "qa",
+    "impact": null
+  },
+  "results": [
+    {
+      "check_id": "source-freshness",
+      "status": "PASS",
+      "explanation": "Exact Community source evidence and the Phase 3 index are current.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [
+        {
+          "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "edition": "community",
+          "version": "20.0"
+        }
+      ],
+      "gate_id": "QG-01",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-AI-004",
+      "related_rules": [
+        "EOC-AI-004",
+        "EOC-V20-001"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.113996Z",
+      "duration_ms": 9.48
+    },
+    {
+      "check_id": "discovery",
+      "status": "PASS",
+      "explanation": "No reusable candidate was identified by this query in current indexed declarations.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-02",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-AI-002",
+      "related_rules": [
+        "EOC-AI-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.118038Z",
+      "duration_ms": 4.024
+    },
+    {
+      "check_id": "tool",
+      "status": "NOT_RUN",
+      "explanation": "Optional validator is unavailable.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "pylint",
+      "evidence": [
+        {
+          "available": false
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.146929Z",
+      "duration_ms": 0.284
+    },
+    {
+      "check_id": "tool",
+      "status": "NOT_RUN",
+      "explanation": "Optional validator is unavailable.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "pylint-odoo",
+      "evidence": [
+        {
+          "available": false
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.147097Z",
+      "duration_ms": 0.162
+    },
+    {
+      "check_id": "tool",
+      "status": "PASS",
+      "explanation": "Git diff --check executed for selected paths.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "git",
+      "evidence": [
+        {
+          "version": "2.55.0",
+          "exit_code": 0,
+          "diagnostic_lines": 0
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.146629Z",
+      "duration_ms": 22.544
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/__init__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124063Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "FAIL",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/__init__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 1,
+          "diagnostic_lines": 2
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.197993Z",
+      "duration_ms": 50.883
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/__manifest__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124069Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "FAIL",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/__manifest__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 1,
+          "diagnostic_lines": 2
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198008Z",
+      "duration_ms": 50.907
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/models/__init__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124071Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "FAIL",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/models/__init__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 1,
+          "diagnostic_lines": 5
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198012Z",
+      "duration_ms": 50.911
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/models/asset.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124073Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "FAIL",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/models/asset.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 1,
+          "diagnostic_lines": 2
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198015Z",
+      "duration_ms": 50.914
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/models/asset_category.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124074Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "PASS",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/models/asset_category.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 0,
+          "diagnostic_lines": 1
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198017Z",
+      "duration_ms": 50.917
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/tests/__init__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124075Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "FAIL",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/tests/__init__.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 1,
+          "diagnostic_lines": 2
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198019Z",
+      "duration_ms": 50.919
+    },
+    {
+      "check_id": "python-syntax",
+      "status": "PASS",
+      "explanation": "Python AST and compilation succeeded.",
+      "path": "addons/eoc_demo_asset_register/tests/test_asset_register.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.124077Z",
+      "duration_ms": 6.013
+    },
+    {
+      "check_id": "tool",
+      "status": "FAIL",
+      "explanation": "Installed validator invoked with isolated fixed arguments.",
+      "path": "addons/eoc_demo_asset_register/tests/test_asset_register.py",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "ruff",
+      "evidence": [
+        {
+          "available": true,
+          "version": "0.16.1",
+          "exit_code": 1,
+          "diagnostic_lines": 3
+        }
+      ],
+      "gate_id": "QG-03",
+      "hook_id": null,
+      "required": false,
+      "severity": "warning",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198022Z",
+      "duration_ms": 50.921
+    },
+    {
+      "check_id": "orm",
+      "status": "PASS",
+      "explanation": "Static Odoo model, inheritance and field declarations examined.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-04",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-005",
+      "related_rules": [
+        "EOC-ODO-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.198969Z",
+      "duration_ms": 0.933
+    },
+    {
+      "check_id": "tool",
+      "status": "NOT_APPLICABLE",
+      "explanation": "No files of the adapter's supported types were selected.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "eslint",
+      "evidence": [
+        {}
+      ],
+      "gate_id": "QG-05",
+      "hook_id": null,
+      "required": false,
+      "severity": "note",
+      "related_rule": "EOC-FE-005",
+      "related_rules": [
+        "EOC-FE-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.199101Z",
+      "duration_ms": 0.014
+    },
+    {
+      "check_id": "xml",
+      "status": "PASS",
+      "explanation": "XML parser accepted the selected declaration.",
+      "path": "addons/eoc_demo_asset_register/security/asset_register_groups.xml",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-05",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-FE-005",
+      "related_rules": [
+        "EOC-FE-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.199081Z",
+      "duration_ms": 0.104
+    },
+    {
+      "check_id": "csv",
+      "status": "PASS",
+      "explanation": "CSV records match their header.",
+      "path": "addons/eoc_demo_asset_register/security/ir.access.csv",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-05",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-FE-005",
+      "related_rules": [
+        "EOC-FE-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.199083Z",
+      "duration_ms": 0.104
+    },
+    {
+      "check_id": "xml",
+      "status": "PASS",
+      "explanation": "XML parser accepted the selected declaration.",
+      "path": "addons/eoc_demo_asset_register/views/asset_views.xml",
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-05",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-FE-005",
+      "related_rules": [
+        "EOC-FE-005"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.199085Z",
+      "duration_ms": 0.104
+    },
+    {
+      "check_id": "manifest",
+      "status": "PASS",
+      "explanation": "Manifest dictionary and recognized metadata fields parsed.",
+      "path": "addons/eoc_demo_asset_register/__manifest__.py",
+      "symbol": "eoc_demo_asset_register",
+      "line": 1,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-06",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-002",
+      "related_rules": [
+        "EOC-ODO-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.199816Z",
+      "duration_ms": 0.71
+    },
+    {
+      "check_id": "access-schema",
+      "status": "PASS",
+      "explanation": "CSV headers implement the verified access dialect.",
+      "path": "addons/eoc_demo_asset_register/security/ir.access.csv",
+      "symbol": null,
+      "line": 1,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [
+        {
+          "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+          "references": [
+            "addons/purchase/__manifest__.py#L10-L35",
+            "addons/purchase/security/ir.access.csv#L1-L6",
+            "odoo/addons/base/models/ir_access.py#L15-L37",
+            "odoo/addons/base/models/ir_access.py#L61-L80",
+            "odoo/addons/base/models/ir_access.py#L122-L132",
+            "odoo/addons/base/models/ir_access.py#L312-L324",
+            "odoo/tools/convert.py#L725-L780"
+          ]
+        }
+      ],
+      "gate_id": "QG-07",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-SEC-001",
+      "related_rules": [
+        "EOC-SEC-001",
+        "EOC-V20-001"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.200505Z",
+      "duration_ms": 0.682
+    },
+    {
+      "check_id": "company-restriction",
+      "status": "PASS",
+      "explanation": "Recognized static company restriction.",
+      "path": null,
+      "symbol": "eoc.demo.asset",
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-08",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-SEC-002",
+      "related_rules": [
+        "EOC-SEC-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.200666Z",
+      "duration_ms": 0.153
+    },
+    {
+      "check_id": "company-restriction",
+      "status": "PASS",
+      "explanation": "Recognized static company restriction.",
+      "path": null,
+      "symbol": "eoc.demo.asset.category",
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-08",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-SEC-002",
+      "related_rules": [
+        "EOC-SEC-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.200670Z",
+      "duration_ms": 0.153
+    },
+    {
+      "check_id": "multi-company-runtime",
+      "status": "PASS",
+      "explanation": "Trusted runner recorded this exact operation and its required assertions.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "odoo-native",
+      "evidence": [
+        {
+          "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+          "operation": "multi_company",
+          "result_fingerprint": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6"
+        }
+      ],
+      "gate_id": "QG-08",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-SEC-002",
+      "related_rules": [
+        "EOC-SEC-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.200672Z",
+      "duration_ms": 0.153
+    },
+    {
+      "check_id": "performance",
+      "status": "PASS",
+      "explanation": "Inspected selected AST for common repeated ORM operations.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [],
+      "gate_id": "QG-09",
+      "hook_id": null,
+      "required": false,
+      "severity": "note",
+      "related_rule": "EOC-ODO-006",
+      "related_rules": [
+        "EOC-ODO-006"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201403Z",
+      "duration_ms": 0.726
+    },
+    {
+      "check_id": "concurrency",
+      "status": "PASS",
+      "explanation": "Trusted runner recorded this exact operation and its required assertions.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "odoo-native",
+      "evidence": [
+        {
+          "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+          "operation": "concurrency",
+          "result_fingerprint": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6"
+        }
+      ],
+      "gate_id": "QG-10",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-TEST-004",
+      "related_rules": [
+        "EOC-TEST-004"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201447Z",
+      "duration_ms": 0.035
+    },
+    {
+      "check_id": "module-tests",
+      "status": "PASS",
+      "explanation": "Trusted runner recorded this exact operation and its required assertions.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "odoo-native",
+      "evidence": [
+        {
+          "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+          "operation": "run_module_tests",
+          "result_fingerprint": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6",
+          "test_counts": {
+            "install": {
+              "errors": 0,
+              "failed_methods": [],
+              "failures": 0,
+              "named_methods": [
+                "TestAssetRegister.test_action_and_views",
+                "TestAssetRegister.test_company_creation_and_immutability",
+                "TestAssetRegister.test_company_relations",
+                "TestAssetRegister.test_currency_precision_and_negative_amount",
+                "TestAssetRegister.test_fields_and_draft_defaults",
+                "TestAssetRegister.test_lifecycle_direct_and_buttons",
+                "TestAssetRegister.test_mixed_lifecycle_batch_is_rejected",
+                "TestAssetRegister.test_ordinary_users_and_selected_companies",
+                "TestAssetRegister.test_reference_unique_per_company"
+              ],
+              "native_methods": 9,
+              "summary_observed": true,
+              "total": 11
+            },
+            "upgrade": {
+              "errors": 0,
+              "failed_methods": [],
+              "failures": 0,
+              "named_methods": [
+                "TestAssetRegister.test_action_and_views",
+                "TestAssetRegister.test_company_creation_and_immutability",
+                "TestAssetRegister.test_company_relations",
+                "TestAssetRegister.test_currency_precision_and_negative_amount",
+                "TestAssetRegister.test_fields_and_draft_defaults",
+                "TestAssetRegister.test_lifecycle_direct_and_buttons",
+                "TestAssetRegister.test_mixed_lifecycle_batch_is_rejected",
+                "TestAssetRegister.test_ordinary_users_and_selected_companies",
+                "TestAssetRegister.test_reference_unique_per_company"
+              ],
+              "native_methods": 9,
+              "summary_observed": true,
+              "total": 9
+            }
+          }
+        }
+      ],
+      "gate_id": "QG-10",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-TEST-004",
+      "related_rules": [
+        "EOC-TEST-004"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201445Z",
+      "duration_ms": 0.035
+    },
+    {
+      "check_id": "test-selection",
+      "status": "PASS",
+      "explanation": "Selected existing addon test declarations.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "static",
+      "evidence": [
+        {
+          "path": "addons/eoc_demo_asset_register/tests/test_asset_register.py"
+        }
+      ],
+      "gate_id": "QG-10",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-TEST-004",
+      "related_rules": [
+        "EOC-TEST-004"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201443Z",
+      "duration_ms": 0.035
+    },
+    {
+      "check_id": "clean-install",
+      "status": "PASS",
+      "explanation": "Trusted runner recorded this exact operation and its required assertions.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "odoo-native",
+      "evidence": [
+        {
+          "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+          "operation": "clean_install",
+          "result_fingerprint": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6"
+        }
+      ],
+      "gate_id": "QG-11",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-002",
+      "related_rules": [
+        "EOC-ODO-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201454Z",
+      "duration_ms": 0.004
+    },
+    {
+      "check_id": "data-persistence",
+      "status": "PASS",
+      "explanation": "Trusted runner recorded this exact operation and its required assertions.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "odoo-native",
+      "evidence": [
+        {
+          "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+          "operation": "data_persistence",
+          "result_fingerprint": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6"
+        }
+      ],
+      "gate_id": "QG-11",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-002",
+      "related_rules": [
+        "EOC-ODO-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201458Z",
+      "duration_ms": 0.004
+    },
+    {
+      "check_id": "module-upgrade",
+      "status": "PASS",
+      "explanation": "Trusted runner recorded this exact operation and its required assertions.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "odoo-native",
+      "evidence": [
+        {
+          "request_id": "runner-1b5af20873bb4405a30666b2d29d8c2c",
+          "operation": "module_upgrade",
+          "result_fingerprint": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6"
+        }
+      ],
+      "gate_id": "QG-11",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-ODO-002",
+      "related_rules": [
+        "EOC-ODO-002"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201456Z",
+      "duration_ms": 0.004
+    },
+    {
+      "check_id": "readiness",
+      "status": "NOT_APPLICABLE",
+      "explanation": "Technical verification and release readiness have separate workflow criteria.",
+      "path": null,
+      "symbol": null,
+      "line": null,
+      "recommended_correction": null,
+      "validation_method": "workflow-ledger",
+      "evidence": [],
+      "gate_id": "QG-12",
+      "hook_id": null,
+      "required": true,
+      "severity": "note",
+      "related_rule": "EOC-AI-004",
+      "related_rules": [
+        "EOC-AI-004"
+      ],
+      "source_revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "content_fingerprint": "6395c2b862cbceae094c7667697d8b6b67fd630595504463345386657ae20258",
+      "timestamp": "2026-12-15T04:32:25.201463Z",
+      "duration_ms": 0.002
+    }
+  ],
+  "timestamp": "2026-12-15T04:32:25.201490Z",
+  "metrics": {
+    "selected_files": 11,
+    "read_files": 11,
+    "cache_hits": 0,
+    "executed_gates": 12,
+    "gate_duration_ms": {
+      "QG-01": 9.499,
+      "QG-02": 4.036,
+      "QG-03": 79.981,
+      "QG-04": 0.942,
+      "QG-05": 0.129,
+      "QG-06": 0.715,
+      "QG-07": 0.69,
+      "QG-08": 0.162,
+      "QG-09": 0.731,
+      "QG-10": 0.042,
+      "QG-11": 0.01,
+      "QG-12": 0.004
+    },
+    "duration_ms": 1172.987
+  }
+}

@@ -1,0 +1,8 @@
+# Replace these three absolute paths in a private, trusted configuration.
+[mcp_servers.eoc]
+command = "/example/venv/bin/python"
+cwd = "/example/everything-odoo-code"
+args = ["-B", "-m", "eoc", "mcp", "serve", "--transport", "stdio", "--project", "/example/project"]
+enabled_tools = ["eoc_project_status", "eoc_knowledge_search", "eoc_discover", "eoc_context_build"]
+startup_timeout_sec = 25
+tool_timeout_sec = 30

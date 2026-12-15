@@ -1,0 +1,796 @@
+{
+  "production": "BLOCKED",
+  "reconciliation": {
+    "decision": "Reject duplicate A, missing archived B and company imbalance. Finance review required.",
+    "deliberate_mismatch": {
+      "archived": 0,
+      "duplicates": [
+        "A"
+      ],
+      "rows": 3,
+      "totals": {
+        "East/MMK": 10000000,
+        "West/USD": 200
+      }
+    },
+    "fictional_control": {
+      "archived": 1,
+      "duplicates": [],
+      "rows": 3,
+      "totals": {
+        "East/MMK": 5000000,
+        "West/MMK": 200000,
+        "West/USD": 200
+      }
+    }
+  },
+  "runtime": "NOT RUN",
+  "scenarios": [
+    {
+      "decisions": [
+        {
+          "module": "demo_access",
+          "name": "Custom access control",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "module": "demo_buy",
+          "name": "Purchase approval threshold",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "CONFIGURE_INSTEAD"
+        },
+        {
+          "module": "demo_buy",
+          "name": "Second purchase review",
+          "oca": {
+            "module": "purchase_tier_validation",
+            "status": "UNVERIFIED"
+          },
+          "retirement_allowed": false,
+          "status": "STANDARD_REPLACEMENT"
+        },
+        {
+          "module": "demo_leave",
+          "name": "Leave approval",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "STANDARD_REPLACEMENT"
+        },
+        {
+          "module": "demo_ledger",
+          "name": "Company accounting reports",
+          "oca": {
+            "module": "account_financial_report",
+            "status": "UNVERIFIED"
+          },
+          "retirement_allowed": false,
+          "status": "PARTIAL_REPLACEMENT"
+        },
+        {
+          "module": "demo_site",
+          "name": "Website customization",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "MAJOR_REFACTOR"
+        },
+        {
+          "module": "demo_stock",
+          "name": "Legacy inventory printout",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "RETIRE_CANDIDATE"
+        },
+        {
+          "module": "demo_sync",
+          "name": "External integration",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "module": "example_asset",
+          "name": "Asset register",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "MINOR_ADAPTATION"
+        }
+      ],
+      "effort": {
+        "basis": "Includes illustrative rates",
+        "expected": 41.0,
+        "optimistic": 15.0,
+        "pessimistic": 102.0,
+        "unit": "person_days"
+      },
+      "name": "fictional-16.0e-to-20.0c",
+      "paths": [
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "Plan separate freeze and validation windows per hop.",
+          "decision": "Assess the version upgrade before changing editions.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "UNVERIFIED",
+          "name": "A",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Preserve and prove a restore point per intermediate stage.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Review changed field semantics and identifier reconciliation.",
+              "edition_risk": "MEDIUM",
+              "from": "16.0 enterprise",
+              "to": "20.0 enterprise"
+            },
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "20.0 enterprise",
+              "to": "20.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        },
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "Plan separate freeze and validation windows per hop.",
+          "decision": "Prove replacements before changing versions.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "UNVERIFIED",
+          "name": "B",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Preserve and prove a restore point per intermediate stage.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "16.0 enterprise",
+              "to": "16.0 community"
+            },
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Review changed field semantics and identifier reconciliation.",
+              "edition_risk": "MEDIUM",
+              "from": "16.0 community",
+              "to": "20.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        },
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "One coordinated window concentrates change and recovery risk.",
+          "decision": "Validate the direct route only after proving every conversion on an isolated copy.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "NOT APPLICABLE",
+          "name": "C",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Rehearse complete source restoration before crossing the combined boundary.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "16.0 enterprise",
+              "to": "20.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        }
+      ],
+      "risk_distribution": {
+        "CRITICAL": 8
+      },
+      "source": {
+        "coverage": {
+          "complete": false,
+          "diagnostics": 810,
+          "enterprise": false,
+          "indexed_files": 72,
+          "missing": [
+            "Enterprise implementation source",
+            "clean static diagnostics"
+          ],
+          "mode": "local",
+          "runtime": "NOT RUN"
+        },
+        "edition": "enterprise",
+        "file_count": 73,
+        "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+        "version": "16.0"
+      },
+      "status": "PARTIAL",
+      "target": {
+        "coverage": {
+          "complete": false,
+          "diagnostics": 704,
+          "enterprise": false,
+          "indexed_files": 41,
+          "missing": [
+            "clean static diagnostics"
+          ],
+          "mode": "local",
+          "runtime": "NOT RUN"
+        },
+        "edition": "community",
+        "file_count": 42,
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "version": "20.0"
+      },
+      "vendor": {
+        "community_tooling": "https://github.com/OCA/OpenUpgrade",
+        "documentation": "https://github.com/odoo/documentation/blob/3e36c432c5f4ffe86e1d6be3219f6ad0ede7dd57/content/administration/upgrade.rst#L57-L63",
+        "edition_change": "OUTSIDE_UPGRADE_SCOPE",
+        "eligibility": "UNVERIFIED",
+        "note": "Confirm entitlement, hosting, exact versions and module coverage.",
+        "review_date": "2026-12-15",
+        "service": "https://upgrade.odoo.com/"
+      }
+    },
+    {
+      "decisions": [
+        {
+          "module": "demo_access",
+          "name": "Custom access control",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "module": "demo_buy",
+          "name": "Purchase approval threshold",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "CONFIGURE_INSTEAD"
+        },
+        {
+          "module": "demo_buy",
+          "name": "Second purchase review",
+          "oca": {
+            "module": "purchase_tier_validation",
+            "status": "UNVERIFIED"
+          },
+          "retirement_allowed": false,
+          "status": "STANDARD_REPLACEMENT"
+        },
+        {
+          "module": "demo_leave",
+          "name": "Leave approval",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "STANDARD_REPLACEMENT"
+        },
+        {
+          "module": "demo_ledger",
+          "name": "Company accounting reports",
+          "oca": {
+            "module": "account_financial_report",
+            "status": "UNVERIFIED"
+          },
+          "retirement_allowed": false,
+          "status": "PARTIAL_REPLACEMENT"
+        },
+        {
+          "module": "demo_site",
+          "name": "Website customization",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "MAJOR_REFACTOR"
+        },
+        {
+          "module": "demo_stock",
+          "name": "Legacy inventory printout",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "RETIRE_CANDIDATE"
+        },
+        {
+          "module": "demo_sync",
+          "name": "External integration",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "module": "example_asset",
+          "name": "Asset register",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "MINOR_ADAPTATION"
+        }
+      ],
+      "effort": {
+        "basis": "Includes illustrative rates",
+        "expected": 41.0,
+        "optimistic": 15.0,
+        "pessimistic": 102.0,
+        "unit": "person_days"
+      },
+      "name": "fictional-16.0e-to-19.0c",
+      "paths": [
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "Plan separate freeze and validation windows per hop.",
+          "decision": "Assess the version upgrade before changing editions.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "UNVERIFIED",
+          "name": "A",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Preserve and prove a restore point per intermediate stage.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Review changed field semantics and identifier reconciliation.",
+              "edition_risk": "MEDIUM",
+              "from": "16.0 enterprise",
+              "to": "19.0 enterprise"
+            },
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "19.0 enterprise",
+              "to": "19.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        },
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "Plan separate freeze and validation windows per hop.",
+          "decision": "Prove replacements before changing versions.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "UNVERIFIED",
+          "name": "B",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Preserve and prove a restore point per intermediate stage.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "16.0 enterprise",
+              "to": "16.0 community"
+            },
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Review changed field semantics and identifier reconciliation.",
+              "edition_risk": "MEDIUM",
+              "from": "16.0 community",
+              "to": "19.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        },
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "One coordinated window concentrates change and recovery risk.",
+          "decision": "Validate the direct route only after proving every conversion on an isolated copy.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "NOT APPLICABLE",
+          "name": "C",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Rehearse complete source restoration before crossing the combined boundary.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "16.0 enterprise",
+              "to": "19.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        }
+      ],
+      "risk_distribution": {
+        "CRITICAL": 8
+      },
+      "source": {
+        "coverage": {
+          "complete": false,
+          "diagnostics": 810,
+          "enterprise": false,
+          "indexed_files": 72,
+          "missing": [
+            "Enterprise implementation source",
+            "clean static diagnostics"
+          ],
+          "mode": "local",
+          "runtime": "NOT RUN"
+        },
+        "edition": "enterprise",
+        "file_count": 73,
+        "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+        "version": "16.0"
+      },
+      "status": "PARTIAL",
+      "target": {
+        "coverage": {
+          "complete": false,
+          "diagnostics": 661,
+          "enterprise": false,
+          "indexed_files": 41,
+          "missing": [
+            "clean static diagnostics"
+          ],
+          "mode": "local",
+          "runtime": "NOT RUN"
+        },
+        "edition": "community",
+        "file_count": 42,
+        "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+        "version": "19.0"
+      },
+      "vendor": {
+        "community_tooling": "https://github.com/OCA/OpenUpgrade",
+        "documentation": "https://github.com/odoo/documentation/blob/3e36c432c5f4ffe86e1d6be3219f6ad0ede7dd57/content/administration/upgrade.rst#L57-L63",
+        "edition_change": "OUTSIDE_UPGRADE_SCOPE",
+        "eligibility": "UNVERIFIED",
+        "note": "Confirm entitlement, hosting, exact versions and module coverage.",
+        "review_date": "2026-12-15",
+        "service": "https://upgrade.odoo.com/"
+      }
+    },
+    {
+      "decisions": [
+        {
+          "module": "demo_access",
+          "name": "Custom access control",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "module": "demo_buy",
+          "name": "Purchase approval threshold",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "CONFIGURE_INSTEAD"
+        },
+        {
+          "module": "demo_buy",
+          "name": "Second purchase review",
+          "oca": {
+            "module": "purchase_tier_validation",
+            "status": "UNVERIFIED"
+          },
+          "retirement_allowed": false,
+          "status": "STANDARD_REPLACEMENT"
+        },
+        {
+          "module": "demo_leave",
+          "name": "Leave approval",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "STANDARD_REPLACEMENT"
+        },
+        {
+          "module": "demo_ledger",
+          "name": "Company accounting reports",
+          "oca": {
+            "module": "account_financial_report",
+            "status": "UNVERIFIED"
+          },
+          "retirement_allowed": false,
+          "status": "PARTIAL_REPLACEMENT"
+        },
+        {
+          "module": "demo_site",
+          "name": "Website customization",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "MAJOR_REFACTOR"
+        },
+        {
+          "module": "demo_stock",
+          "name": "Legacy inventory printout",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "RETIRE_CANDIDATE"
+        },
+        {
+          "module": "demo_sync",
+          "name": "External integration",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "module": "example_asset",
+          "name": "Asset register",
+          "oca": null,
+          "retirement_allowed": false,
+          "status": "MINOR_ADAPTATION"
+        }
+      ],
+      "effort": {
+        "basis": "Includes illustrative rates",
+        "expected": 41.0,
+        "optimistic": 15.0,
+        "pessimistic": 102.0,
+        "unit": "person_days"
+      },
+      "name": "fictional-19.0e-to-20.0c",
+      "paths": [
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "Plan separate freeze and validation windows per hop.",
+          "decision": "Assess the version upgrade before changing editions.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "UNVERIFIED",
+          "name": "A",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Preserve and prove a restore point per intermediate stage.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Review changed field semantics and identifier reconciliation.",
+              "edition_risk": "MEDIUM",
+              "from": "19.0 enterprise",
+              "to": "20.0 enterprise"
+            },
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "20.0 enterprise",
+              "to": "20.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        },
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "Plan separate freeze and validation windows per hop.",
+          "decision": "Prove replacements before changing versions.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "UNVERIFIED",
+          "name": "B",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Preserve and prove a restore point per intermediate stage.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "19.0 enterprise",
+              "to": "19.0 community"
+            },
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Review changed field semantics and identifier reconciliation.",
+              "edition_risk": "MEDIUM",
+              "from": "19.0 community",
+              "to": "20.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        },
+        {
+          "community_tooling": "Verify availability for each exact hop.",
+          "continuity": "One coordinated window concentrates change and recovery risk.",
+          "decision": "Validate the direct route only after proving every conversion on an isolated copy.",
+          "edition_risk": "HIGH",
+          "engineering": "Review custom mappings and replacement modules before an isolated rehearsal.",
+          "intermediate_evidence": "NOT APPLICABLE",
+          "name": "C",
+          "official_upgrade_support": "UNVERIFIED",
+          "operational_dependencies": [
+            "Authorized access",
+            "Restore rehearsal",
+            "Business outage approval"
+          ],
+          "rollback": "Rehearse complete source restoration before crossing the combined boundary.",
+          "source_coverage": {
+            "source": false,
+            "target": false
+          },
+          "status": "UNVERIFIED",
+          "steps": [
+            {
+              "acceptance": "Isolated restore, data reconciliation, regression and owner sign-off.",
+              "custom_work": "Revalidate addon compatibility, security and integration contracts.",
+              "data": "Map edition-specific records and preserve private references.",
+              "edition_risk": "HIGH",
+              "from": "19.0 enterprise",
+              "to": "20.0 community"
+            }
+          ],
+          "tools_required": [
+            "Authorized snapshots",
+            "Compatible runtime for every hop",
+            "Reconciliation tools"
+          ]
+        }
+      ],
+      "risk_distribution": {
+        "CRITICAL": 8
+      },
+      "source": {
+        "coverage": {
+          "complete": false,
+          "diagnostics": 668,
+          "enterprise": false,
+          "indexed_files": 72,
+          "missing": [
+            "Enterprise implementation source",
+            "clean static diagnostics"
+          ],
+          "mode": "local",
+          "runtime": "NOT RUN"
+        },
+        "edition": "enterprise",
+        "file_count": 73,
+        "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+        "version": "19.0"
+      },
+      "status": "PARTIAL",
+      "target": {
+        "coverage": {
+          "complete": false,
+          "diagnostics": 704,
+          "enterprise": false,
+          "indexed_files": 41,
+          "missing": [
+            "clean static diagnostics"
+          ],
+          "mode": "local",
+          "runtime": "NOT RUN"
+        },
+        "edition": "community",
+        "file_count": 42,
+        "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "version": "20.0"
+      },
+      "vendor": {
+        "community_tooling": "https://github.com/OCA/OpenUpgrade",
+        "documentation": "https://github.com/odoo/documentation/blob/3e36c432c5f4ffe86e1d6be3219f6ad0ede7dd57/content/administration/upgrade.rst#L57-L63",
+        "edition_change": "OUTSIDE_UPGRADE_SCOPE",
+        "eligibility": "UNVERIFIED",
+        "note": "Confirm entitlement, hosting, exact versions and module coverage.",
+        "review_date": "2026-12-15",
+        "service": "https://upgrade.odoo.com/"
+      }
+    }
+  ],
+  "scope": "Synthetic requirements, fictional private modules, unverified OCA names and reviewed public files."
+}

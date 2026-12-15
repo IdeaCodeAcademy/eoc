@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "Isolated synthetic project, clean Phase 10 candidate wheel and an explicitly authorized ephemeral native read. No customer source or production access.",
+  "installation": "wheel",
+  "codex": "codex-cli 0.166.0",
+  "skills": 48,
+  "agents": 18,
+  "mcp_registration": "PASS",
+  "hooks_automatic_execution": "NOT RUN",
+  "agent_invocation": "NOT RUN",
+  "sdk": {
+    "protocol": "2025-11-25",
+    "tools": [
+      "eoc_context_build",
+      "eoc_discover",
+      "eoc_knowledge_search",
+      "eoc_project_status"
+    ],
+    "sdk_call": "PASS"
+  },
+  "native": {
+    "status": "PASS",
+    "tool": "eoc_knowledge_search",
+    "returncode": 0,
+    "completed": true,
+    "shell_calls": 0,
+    "total_mcp_calls": 1,
+    "successful_calls": 1,
+    "audit_matches": true
+  },
+  "preservation": "PASS",
+  "repeat": "PASS",
+  "removal": "PASS",
+  "python": "3.14.8",
+  "product_version": "0.1.0",
+  "sdk_version": "1.30.0",
+  "adapter_sha256": "438efc054e5c234469df33046b11c407820f2ee09f47121d2cfb641bf6933428",
+  "command": "\"$EOC_PYTHON\" -I -B scripts/check_phase_10_codex.py --native",
+  "after_scope_checks": {
+    "status": "PASS",
+    "scope": "Fresh offline wheel after adding installation component checks and host target matching. No second model turn.",
+    "installation": "wheel",
+    "codex": "codex-cli 0.166.0",
+    "skills": 48,
+    "agents": 18,
+    "mcp_registration": "PASS",
+    "hooks_automatic_execution": "NOT RUN",
+    "agent_invocation": "NOT RUN",
+    "sdk": {
+      "protocol": "2025-11-25",
+      "tools": [
+        "eoc_context_build",
+        "eoc_discover",
+        "eoc_knowledge_search",
+        "eoc_project_status"
+      ],
+      "sdk_call": "PASS"
+    },
+    "native": {
+      "status": "NOT RUN"
+    },
+    "preservation": "PASS",
+    "repeat": "PASS",
+    "removal": "PASS",
+    "adapter_sha256": "375e8c9efe14aaa0a24e8684cbd6df0cdb512c8599c079d4438c160fda2e3cde",
+    "managed_launcher": {
+      "temporary_project": "Unicode directory with spaces",
+      "profile": "full",
+      "mcp_profile": "developer",
+      "tools": 33,
+      "stdio": "PASS",
+      "repeat_unchanged_files": 69,
+      "chatgpt_starter": "PASS",
+      "project_detach": "PASS",
+      "original_preserved": true,
+      "isolated_uninstall": "PASS"
+    }
+  }
+}

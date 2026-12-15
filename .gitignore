@@ -24,7 +24,7 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-MANIFEST
+/MANIFEST
 
 # PyInstaller
 #   Usually these files are written by a python script from a template
@@ -153,6 +153,8 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-mcp/
+.venv-eoc/
 env/
 venv/
 ENV/
@@ -221,3 +223,47 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# EOC local project state and private configuration
+/.eoc/
+/eoc.local.yaml
+
+# Project-local Phase 6 workflow ledgers and SQLite sidecars
+**/.eoc/workflows.sqlite3
+**/.eoc/workflows.sqlite3-*
+
+# Project-local approvals, recall preferences, memory, checkpoints and backups
+**/.eoc/
+
+# Local planning notes and the private benchmark operator bundle
+/EOC-Instructions.txt
+/EOC-Prompts.md
+/benchmarks/*
+!/benchmarks/__init__.py
+!/benchmarks/nativepilot/
+!/benchmarks/preflight/
+/benchmarks/nativepilot/*
+!/benchmarks/nativepilot/*.py
+!/benchmarks/nativepilot/README.md
+/benchmarks/preflight/*
+!/benchmarks/preflight/__init__.py
+!/benchmarks/preflight/__main__.py
+!/benchmarks/preflight/controller.py
+!/benchmarks/preflight/host.py
+!/benchmarks/preflight/stdio_probe.py
+!/benchmarks/preflight/telemetry.py
+!/benchmarks/preflight/treatment.py
+/docs/phase-12b*.md
+/tests/test_pilot_*.py
+/tests/test_preflight_*.py
+!/tests/test_preflight_telemetry.py
+/tests/test_benchmark_*.py
+!/tests/test_benchmark_metrics.py
+/tests/test_nativepilot_analysis.py
+/tests/test_nativepilot_review.py
+/tests/test_nativepilot_study.py
+!/tests/test_preflight_treatment.py
+
+# Private workflow ledgers from the historical native demonstration
+/evaluations/phase-6-1-final-workflow.json
+/evaluations/phase-6-1-remediation-design.json

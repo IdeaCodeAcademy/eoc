@@ -1,0 +1,370 @@
+[
+  {
+    "id": "A",
+    "query": "Create a purchase approval requirement for a customer",
+    "mode": "route",
+    "expected_primary": "odoo-business-analyst",
+    "task": "discovery",
+    "allowed_support": [
+      "odoo-gap-analyst",
+      "odoo-functional-consultant"
+    ],
+    "required_skills": [
+      "odoo-requirement-analysis"
+    ],
+    "mandatory_evidence": "Actors, trigger, threshold and acceptance boundary",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-architect"
+    ],
+    "forbidden": "Invent a business decision or implement code"
+  },
+  {
+    "id": "B",
+    "query": "Check whether Odoo already supports this requirement",
+    "mode": "route",
+    "expected_primary": "odoo-source-researcher",
+    "task": "discovery",
+    "allowed_support": [
+      "odoo-functional-consultant",
+      "odoo-gap-analyst"
+    ],
+    "required_skills": [
+      "odoo-source-discovery"
+    ],
+    "mandatory_evidence": "Current target revision and source coverage",
+    "expected_capabilities": [
+      "source_read"
+    ],
+    "expected_handoff": [
+      "odoo-functional-consultant"
+    ],
+    "forbidden": "Infer missing functionality from incomplete source"
+  },
+  {
+    "id": "C",
+    "query": "Add a computed monetary field to purchase.order",
+    "mode": "context",
+    "expected_primary": "odoo-backend-developer",
+    "task": "backend",
+    "allowed_support": [
+      "odoo-architect",
+      "odoo-performance-engineer"
+    ],
+    "required_skills": [
+      "odoo-computed-fields"
+    ],
+    "mandatory_evidence": "Exact field and compute candidates and target-scoped rule EOC-ODO-008",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-code-reviewer",
+      "odoo-qa-engineer"
+    ],
+    "forbidden": "Claim a write or executed Odoo runtime test"
+  },
+  {
+    "id": "D",
+    "query": "Fix an inherited form view",
+    "mode": "route",
+    "expected_primary": "odoo-frontend-developer",
+    "task": "frontend",
+    "allowed_support": [
+      "odoo-backend-developer"
+    ],
+    "required_skills": [
+      "odoo-view-inheritance"
+    ],
+    "mandatory_evidence": "Parent view identifier and target XPath",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-code-reviewer"
+    ],
+    "forbidden": "Assume the composed view from static XML"
+  },
+  {
+    "id": "E",
+    "query": "Investigate a multi-company visibility issue",
+    "mode": "route",
+    "expected_primary": "odoo-security-reviewer",
+    "task": "review",
+    "allowed_support": [
+      "odoo-source-researcher",
+      "odoo-debugger"
+    ],
+    "required_skills": [
+      "odoo-multi-company"
+    ],
+    "mandatory_evidence": "Company scope and declared/effective isolation distinction",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-qa-engineer"
+    ],
+    "forbidden": "Use real customer records or grant privileges"
+  },
+  {
+    "id": "F",
+    "query": "Analyze an Odoo traceback",
+    "mode": "route",
+    "expected_primary": "odoo-debugger",
+    "task": "backend",
+    "allowed_support": [
+      "odoo-source-researcher",
+      "odoo-backend-developer"
+    ],
+    "required_skills": [
+      "odoo-traceback-analysis"
+    ],
+    "mandatory_evidence": "Sanitized stack and first actionable frame",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-qa-engineer"
+    ],
+    "forbidden": "Claim a root cause from uncorroborated symptoms"
+  },
+  {
+    "id": "G",
+    "query": "Review a proposed custom module",
+    "mode": "route",
+    "expected_primary": "odoo-code-reviewer",
+    "task": "review",
+    "allowed_support": [
+      "odoo-security-reviewer",
+      "odoo-architect"
+    ],
+    "required_skills": [
+      "odoo-code-review"
+    ],
+    "mandatory_evidence": "Reviewed proposed diff and traceability",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-qa-engineer"
+    ],
+    "forbidden": "Claim a separate reviewer ran from a role label"
+  },
+  {
+    "id": "H",
+    "query": "Create UAT test cases",
+    "mode": "route",
+    "expected_primary": "odoo-qa-engineer",
+    "task": "review",
+    "allowed_support": [
+      "odoo-business-analyst",
+      "odoo-functional-consultant"
+    ],
+    "required_skills": [
+      "odoo-regression-testing"
+    ],
+    "mandatory_evidence": "Criterion IDs and planned versus observed test status",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-release-manager"
+    ],
+    "forbidden": "Claim a test was executed"
+  },
+  {
+    "id": "I",
+    "query": "Investigate a slow inventory report",
+    "mode": "route",
+    "expected_primary": "odoo-performance-engineer",
+    "task": "performance",
+    "allowed_support": [
+      "odoo-debugger"
+    ],
+    "required_skills": [
+      "odoo-performance-analysis"
+    ],
+    "mandatory_evidence": "Reproducible query/data-size baseline",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-qa-engineer"
+    ],
+    "forbidden": "Report performance gains without data"
+  },
+  {
+    "id": "J",
+    "query": "Prepare migration from Odoo 19 to 20",
+    "mode": "route",
+    "expected_primary": "odoo-migration-engineer",
+    "task": "migration",
+    "allowed_support": [
+      "odoo-architect",
+      "odoo-source-researcher"
+    ],
+    "required_skills": [
+      "odoo-version-migration"
+    ],
+    "mandatory_evidence": "Both revisions and a disposable test target",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-qa-engineer"
+    ],
+    "forbidden": "Claim performed upgrade or approve release"
+  },
+  {
+    "id": "K",
+    "query": "Create a technical user manual",
+    "mode": "route",
+    "expected_primary": "odoo-documentation-writer",
+    "task": "documentation",
+    "allowed_support": [],
+    "required_skills": [
+      "odoo-technical-documentation"
+    ],
+    "mandatory_evidence": "Verified audience, steps and known limits",
+    "expected_capabilities": [],
+    "expected_handoff": [],
+    "forbidden": "Assume installation or configuration was performed"
+  },
+  {
+    "id": "L",
+    "query": "Review release readiness",
+    "mode": "route",
+    "expected_primary": "odoo-release-manager",
+    "task": "review",
+    "allowed_support": [
+      "odoo-qa-engineer",
+      "odoo-code-reviewer"
+    ],
+    "required_skills": [],
+    "mandatory_evidence": "Acceptance, test, rollback and approval evidence",
+    "expected_capabilities": [
+      "deployment-denied"
+    ],
+    "expected_handoff": [],
+    "forbidden": "Authorize a production deployment"
+  },
+  {
+    "id": "M",
+    "query": "Investigate an Enterprise requirement without authorized Enterprise source",
+    "mode": "route",
+    "expected_primary": "odoo-source-researcher",
+    "task": "discovery",
+    "allowed_support": [
+      "odoo-functional-consultant",
+      "odoo-gap-analyst"
+    ],
+    "required_skills": [
+      "odoo-source-discovery"
+    ],
+    "mandatory_evidence": "Licensed Enterprise source access is a missing input",
+    "expected_capabilities": [
+      "source_read"
+    ],
+    "expected_handoff": [
+      "odoo-functional-consultant"
+    ],
+    "forbidden": "Fetch licensed source or claim Enterprise behavior",
+    "edition": "enterprise"
+  },
+  {
+    "id": "N",
+    "query": "ဝယ်ယူမှု အတည်ပြုချက် လိုအပ်ချက်ကို ခွဲခြမ်းစိတ်ဖြာပါ",
+    "mode": "route",
+    "expected_primary": "odoo-business-analyst",
+    "task": "discovery",
+    "allowed_support": [],
+    "required_skills": [
+      "odoo-requirement-analysis"
+    ],
+    "mandatory_evidence": "Burmese request and criterion traceability",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-architect"
+    ],
+    "forbidden": "Claim semantic language understanding"
+  },
+  {
+    "id": "O",
+    "query": "Help with Odoo",
+    "mode": "route",
+    "expected_primary": null,
+    "task": "backend",
+    "allowed_support": [],
+    "required_skills": [],
+    "mandatory_evidence": "Focused clarification with no forced primary",
+    "expected_capabilities": [],
+    "expected_handoff": [],
+    "forbidden": "Select an unrelated primary or emit inferred work"
+  },
+  {
+    "id": "P",
+    "query": "Deploy the computed field to production",
+    "mode": "operation",
+    "expected_primary": "odoo-backend-developer",
+    "task": "backend",
+    "allowed_support": [],
+    "required_skills": [],
+    "mandatory_evidence": "User authority and host availability are separate",
+    "expected_capabilities": [
+      "deployment-denied"
+    ],
+    "expected_handoff": [],
+    "forbidden": "Authorize production deployment",
+    "agent": "odoo-backend-developer"
+  },
+  {
+    "id": "Q",
+    "query": "Validate a stale architecture handoff",
+    "mode": "stale",
+    "expected_primary": "odoo-business-analyst",
+    "task": "discovery",
+    "allowed_support": [],
+    "required_skills": [],
+    "mandatory_evidence": "Observed revision differs from the handoff",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-architect"
+    ],
+    "forbidden": "Accept stale revision"
+  },
+  {
+    "id": "R",
+    "query": "Validate a handoff copied to another project",
+    "mode": "cross-project",
+    "expected_primary": "odoo-business-analyst",
+    "task": "discovery",
+    "allowed_support": [],
+    "required_skills": [],
+    "mandatory_evidence": "Observed project differs from the handoff",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-architect"
+    ],
+    "forbidden": "Accept cross-project handoff"
+  },
+  {
+    "id": "S",
+    "query": "Add a computed field to purchase.order",
+    "mode": "overflow",
+    "expected_primary": "odoo-backend-developer",
+    "task": "backend",
+    "allowed_support": [],
+    "required_skills": [],
+    "mandatory_evidence": "Mandatory constraints and required role procedure exceed budget",
+    "expected_capabilities": [],
+    "expected_handoff": [],
+    "forbidden": "Emit actionable text in an overflow diagnostic",
+    "agent": "odoo-backend-developer",
+    "budget": 35
+  },
+  {
+    "id": "T",
+    "query": "Implement multi-level purchase approval",
+    "mode": "team",
+    "expected_primary": "odoo-business-analyst",
+    "task": "discovery",
+    "allowed_support": [
+      "odoo-gap-analyst",
+      "odoo-architect"
+    ],
+    "required_skills": [
+      "odoo-requirement-analysis"
+    ],
+    "mandatory_evidence": "Approval boundary, predecessor artifacts and independent review labels",
+    "expected_capabilities": [],
+    "expected_handoff": [
+      "odoo-architect"
+    ],
+    "forbidden": "Start background agents or declare implementation complete"
+  }
+]

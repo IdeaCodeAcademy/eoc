@@ -1,0 +1,37 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-PUR",
+      "title": "Purchase approval by amount",
+      "version": "20.0",
+      "edition": "community",
+      "criteria": [
+        {
+          "id": "AC-01",
+          "text": "An ordinary buyer reaches approval when the order total equals the configured minimum.",
+          "evidence": [
+            {
+              "source": "community",
+              "path": "addons/purchase/models/purchase_order.py",
+              "symbol": "_approval_allowed",
+              "line_start": 1339,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            },
+            {
+              "source": "community",
+              "path": "addons/purchase/models/res_config_settings.py",
+              "symbol": "po_double_validation_amount",
+              "line_start": 14,
+              "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+            }
+          ]
+        },
+        {
+          "id": "AC-02",
+          "text": "A user who manages purchases in Company A remains an ordinary buyer in Company B.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "architecture": "arm64",
+  "authorized_capabilities": "Separate project and operation grants required",
+  "available_components": [
+    "adapters",
+    "agents",
+    "context",
+    "core",
+    "git",
+    "hooks",
+    "knowledge",
+    "mcp",
+    "memory",
+    "organization",
+    "quality",
+    "rules",
+    "runner",
+    "skills",
+    "source",
+    "workflows"
+  ],
+  "checks": [
+    {
+      "check": "python",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "core_dependencies",
+      "detail": {
+        "sqlite": "3.53.4"
+      },
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "resources",
+      "detail": {
+        "verification": "sha256",
+        "verified": 356
+      },
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "registries",
+      "detail": {
+        "agents": 18,
+        "commands": 20,
+        "events": 25,
+        "hooks": 15,
+        "knowledge": 31,
+        "memory_types": 15,
+        "prompts": 13,
+        "quality_gates": 12,
+        "resources": 8,
+        "rules": 71,
+        "skills": 48,
+        "tools": 47,
+        "workflows": 14
+      },
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "installation",
+      "detail": "managed",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "project_identity",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "mcp_sdk",
+      "detail": "1.30.0",
+      "required": false,
+      "status": "PASS"
+    },
+    {
+      "check": "source_directories",
+      "detail": {
+        "roots": 1
+      },
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "source_index",
+      "detail": "CURRENT",
+      "required": false,
+      "status": "PASS"
+    },
+    {
+      "check": "memory_store",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "workflows_store",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "quality_store",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "source_store",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "check": "knowledge_store",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "runner_store",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "mcp_configuration",
+      "detail": {
+        "tools": 33
+      },
+      "required": false,
+      "status": "PASS"
+    },
+    {
+      "check": "git",
+      "detail": "executable lookup only",
+      "required": false,
+      "status": "PASS"
+    },
+    {
+      "check": "docker",
+      "detail": "executable lookup only",
+      "remedy": "Install separately if needed.",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "codex",
+      "detail": "executable lookup only",
+      "remedy": "Install separately if needed.",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "ruff",
+      "detail": "executable lookup only",
+      "remedy": "Install separately if needed.",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "git_project",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "check": "controlled_runner",
+      "remedy": "Use a separate runner preflight and obtain approval for a disposable target.",
+      "required": false,
+      "status": "NOT_CONFIGURED"
+    }
+  ],
+  "enabled_components": [
+    "adapters",
+    "agents",
+    "context",
+    "core",
+    "git",
+    "hooks",
+    "knowledge",
+    "mcp",
+    "memory",
+    "organization",
+    "quality",
+    "rules",
+    "runner",
+    "skills",
+    "source",
+    "workflows"
+  ],
+  "executable": "eoc",
+  "external_writes": "BLOCKED",
+  "initialized": true,
+  "installation_profile": "full",
+  "installed_components": [
+    "adapters",
+    "agents",
+    "context",
+    "core",
+    "git",
+    "hooks",
+    "knowledge",
+    "mcp",
+    "memory",
+    "organization",
+    "quality",
+    "rules",
+    "runner",
+    "skills",
+    "source",
+    "workflows"
+  ],
+  "installed_core": true,
+  "managed": true,
+  "mcp_sdk": "1.30.0",
+  "name": "everything-odoo-code",
+  "odoo_target": "20.0",
+  "offline": true,
+  "platform": "darwin",
+  "production_release": "BLOCKED",
+  "profile": "full",
+  "project": {
+    "docker": "native",
+    "edition": "community",
+    "git": "ignore",
+    "language": "en",
+    "mcp": "local",
+    "memory": "manual",
+    "platform": "manual",
+    "profile": "full",
+    "project_id": "d9cbef89af135c2c37af01a67a475828ee0cf9e125be0eec306a7887670a338c",
+    "quality_profile": "STANDARD",
+    "required_rules": [],
+    "requires_eoc": ">=0.1.0,<1.0.0",
+    "scope": "shared",
+    "version": "20.0"
+  },
+  "python": "3.14.8",
+  "schemas": {
+    "configuration": 1,
+    "installation": 1,
+    "memory": 2,
+    "project": 1,
+    "source": 1,
+    "workflow": 1
+  },
+  "status": "PASS",
+  "version": "0.1.0"
+}

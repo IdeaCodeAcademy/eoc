@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "version": "20.0",
+      "edition": "community",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "file": "security/ir.access.csv",
+      "access_model": "ir.access",
+      "headers": ["id", "name", "model_id", "group_id/id", "operation", "domain"],
+      "model_reference": "technical-name",
+      "group_reference": "qualified-xml-id",
+      "operation_encoding": "ordered-crud",
+      "company_context": "company_ids",
+      "references": [
+        "addons/purchase/__manifest__.py#L10-L35",
+        "addons/purchase/security/ir.access.csv#L1-L6",
+        "odoo/addons/base/models/ir_access.py#L15-L37",
+        "odoo/addons/base/models/ir_access.py#L61-L80",
+        "odoo/addons/base/models/ir_access.py#L122-L132",
+        "odoo/addons/base/models/ir_access.py#L312-L324",
+        "odoo/tools/convert.py#L725-L780"
+      ]
+    },
+    {
+      "version": "19.0",
+      "edition": "community",
+      "revision": "dceed838e08cffe12ff944f9188afe8ac15a83d5",
+      "file": "security/ir.model.access.csv",
+      "access_model": "ir.model.access",
+      "headers": ["id", "name", "model_id:id", "group_id:id", "perm_read", "perm_write", "perm_create", "perm_unlink"],
+      "model_reference": "xml-id",
+      "group_reference": "xml-id",
+      "operation_encoding": "four-booleans",
+      "references": [
+        "addons/purchase/__manifest__.py#L14",
+        "addons/purchase/security/ir.model.access.csv#L1-L3",
+        "odoo/addons/base/models/ir_model.py#L2095-L2110",
+        "odoo/addons/base/models/ir_rule.py#L15-L30"
+      ]
+    },
+    {
+      "version": "18.0",
+      "edition": "community",
+      "revision": "f89a2778cd3c94da29fcee732ab82eaf2f09a91e",
+      "file": "security/ir.model.access.csv",
+      "access_model": "ir.model.access",
+      "headers": ["id", "name", "model_id:id", "group_id:id", "perm_read", "perm_write", "perm_create", "perm_unlink"],
+      "model_reference": "xml-id",
+      "group_reference": "xml-id",
+      "operation_encoding": "four-booleans",
+      "references": [
+        "addons/purchase/__manifest__.py#L13-L14",
+        "addons/purchase/security/ir.model.access.csv#L1-L3",
+        "odoo/addons/base/models/ir_model.py#L2076-L2089",
+        "odoo/addons/base/models/ir_rule.py#L12-L48",
+        "addons/purchase/security/purchase_security.xml#L43-L46"
+      ]
+    },
+    {
+      "version": "17.0",
+      "edition": "community",
+      "revision": "f7ff0230cc4a126350bc4dbd57cf41a5405ed529",
+      "file": "security/ir.model.access.csv",
+      "access_model": "ir.model.access",
+      "headers": ["id", "name", "model_id:id", "group_id:id", "perm_read", "perm_write", "perm_create", "perm_unlink"],
+      "model_reference": "xml-id",
+      "group_reference": "xml-id",
+      "operation_encoding": "four-booleans",
+      "references": [
+        "addons/purchase/__manifest__.py#L13-L14",
+        "addons/purchase/security/ir.model.access.csv#L1-L3",
+        "odoo/addons/base/models/ir_model.py#L1981-L1994",
+        "odoo/addons/base/models/ir_rule.py#L12-L48",
+        "addons/purchase/security/purchase_security.xml#L43-L46"
+      ]
+    },
+    {
+      "version": "16.0",
+      "edition": "community",
+      "revision": "02572729553986a67a54c6e2f2da1afaf45347c7",
+      "file": "security/ir.model.access.csv",
+      "access_model": "ir.model.access",
+      "headers": ["id", "name", "model_id:id", "group_id:id", "perm_read", "perm_write", "perm_create", "perm_unlink"],
+      "model_reference": "xml-id",
+      "group_reference": "xml-id",
+      "operation_encoding": "four-booleans",
+      "references": [
+        "addons/purchase/__manifest__.py#L13-L14",
+        "addons/purchase/security/ir.model.access.csv#L1-L3",
+        "odoo/addons/base/models/ir_model.py#L1776-L1789",
+        "odoo/addons/base/models/ir_rule.py#L13-L49",
+        "addons/purchase/security/purchase_security.xml#L43-L46"
+      ]
+    }
+  ]
+}

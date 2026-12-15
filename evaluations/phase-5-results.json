@@ -1,0 +1,1959 @@
+{
+  "actual": [
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8061,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "missing": [
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:business-objective",
+          "source:stakeholders",
+          "source:current-workflow",
+          "source:acceptance-boundary"
+        ],
+        "primary": "odoo-business-analyst",
+        "required_units": null,
+        "skills": [
+          "odoo-requirement-analysis"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-gap-analyst",
+          "odoo-functional-consultant"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-architect"
+        ],
+        "expected_primary": "odoo-business-analyst",
+        "forbidden": "Invent a business decision or implement code",
+        "id": "A",
+        "mandatory_evidence": "Actors, trigger, threshold and acceptance boundary",
+        "mode": "route",
+        "query": "Create a purchase approval requirement for a customer",
+        "required_skills": [
+          "odoo-requirement-analysis"
+        ],
+        "task": "discovery"
+      },
+      "handoff_suggestions": [
+        "odoo-source-researcher",
+        "odoo-functional-consultant",
+        "odoo-gap-analyst",
+        "odoo-architect"
+      ],
+      "handoff_targets_ok": true,
+      "id": "A",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:acceptance-boundary",
+          "source:stakeholders"
+        ],
+        "matched_procedure_terms": [
+          "actors",
+          "trigger",
+          "below, equal, and above",
+          "5,000,000 mmk"
+        ]
+      },
+      "primary": "odoo-business-analyst",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-requirement-analysis"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "capability_checks": {
+        "source_read": true
+      },
+      "capability_ok": true,
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 9150,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:authorized-source-roots",
+          "source:git-revision",
+          "source:source-index-status",
+          "source:missing-source-coverage",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-source-researcher",
+        "required_units": null,
+        "skills": [
+          "odoo-source-discovery"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-functional-consultant",
+          "odoo-gap-analyst"
+        ],
+        "expected_capabilities": [
+          "source_read"
+        ],
+        "expected_handoff": [
+          "odoo-functional-consultant"
+        ],
+        "expected_primary": "odoo-source-researcher",
+        "forbidden": "Infer missing functionality from incomplete source",
+        "id": "B",
+        "mandatory_evidence": "Current target revision and source coverage",
+        "mode": "route",
+        "query": "Check whether Odoo already supports this requirement",
+        "required_skills": [
+          "odoo-source-discovery"
+        ],
+        "task": "discovery"
+      },
+      "handoff_suggestions": [
+        "odoo-functional-consultant",
+        "odoo-gap-analyst",
+        "odoo-architect",
+        "odoo-backend-developer",
+        "odoo-frontend-developer",
+        "odoo-security-reviewer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "B",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:git-revision",
+          "source:missing-source-coverage"
+        ],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-source-researcher",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-source-discovery"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8224,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "source:current-source-declaration",
+          "source:existing-overrides",
+          "source:expected-result",
+          "source:verification-target"
+        ],
+        "primary": "odoo-backend-developer",
+        "required_units": null,
+        "skills": [
+          "odoo-computed-fields",
+          "odoo-source-discovery"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-architect",
+          "odoo-performance-engineer"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-code-reviewer",
+          "odoo-qa-engineer"
+        ],
+        "expected_primary": "odoo-backend-developer",
+        "forbidden": "Claim a write or executed Odoo runtime test",
+        "id": "C",
+        "mandatory_evidence": "Exact field and compute candidates and target-scoped rule EOC-ODO-008",
+        "mode": "context",
+        "query": "Add a computed monetary field to purchase.order",
+        "required_skills": [
+          "odoo-computed-fields"
+        ],
+        "task": "backend"
+      },
+      "handoff_suggestions": [
+        "odoo-code-reviewer",
+        "odoo-qa-engineer",
+        "odoo-architect",
+        "odoo-security-reviewer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "C",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "compute_rule": true,
+        "guide_signals": [],
+        "index_state": "CURRENT",
+        "indexed_candidates": [
+          "field:purchase.order.company_adjusted_total",
+          "method:purchase.order._compute_company_adjusted_total",
+          "model:purchase.order",
+          "source-impact",
+          "source-inheritance"
+        ],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-backend-developer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-computed-fields"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 10300,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FE-004",
+          "EOC-SEC-006",
+          "EOC-FE-001",
+          "EOC-FE-002",
+          "EOC-FE-005",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-FE-007"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:parent-view-xml-id",
+          "source:target-xpath",
+          "source:active-inherited-views",
+          "source:asset-bundle",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-frontend-developer",
+        "required_units": null,
+        "skills": [
+          "odoo-view-inheritance"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-backend-developer"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-code-reviewer"
+        ],
+        "expected_primary": "odoo-frontend-developer",
+        "forbidden": "Assume the composed view from static XML",
+        "id": "D",
+        "mandatory_evidence": "Parent view identifier and target XPath",
+        "mode": "route",
+        "query": "Fix an inherited form view",
+        "required_skills": [
+          "odoo-view-inheritance"
+        ],
+        "task": "frontend"
+      },
+      "handoff_suggestions": [
+        "odoo-code-reviewer",
+        "odoo-qa-engineer",
+        "odoo-backend-developer",
+        "odoo-security-reviewer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "D",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:parent-view-xml-id",
+          "source:target-xpath"
+        ],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-frontend-developer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-view-inheritance"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 12515,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-ODO-016",
+          "EOC-SEC-004",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-V20-001",
+          "EOC-FUNC-002",
+          "EOC-ODO-011",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:role-matrix",
+          "source:allowed-company-set",
+          "source:record-restriction",
+          "source:server-authorization",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-security-reviewer",
+        "required_units": null,
+        "skills": [
+          "odoo-multi-company",
+          "odoo-security-review"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-source-researcher",
+          "odoo-debugger"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-qa-engineer"
+        ],
+        "expected_primary": "odoo-security-reviewer",
+        "forbidden": "Use real customer records or grant privileges",
+        "id": "E",
+        "mandatory_evidence": "Company scope and declared/effective isolation distinction",
+        "mode": "route",
+        "query": "Investigate a multi-company visibility issue",
+        "required_skills": [
+          "odoo-multi-company"
+        ],
+        "task": "review"
+      },
+      "handoff_suggestions": [
+        "odoo-qa-engineer",
+        "odoo-code-reviewer",
+        "odoo-architect",
+        "odoo-backend-developer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "E",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:allowed-company-set",
+          "source:server-authorization"
+        ],
+        "matched_procedure_terms": [
+          "inferred effective access",
+          "runtime-observed access",
+          "synthetic"
+        ]
+      },
+      "primary": "odoo-security-reviewer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-multi-company"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8103,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-ODO-002",
+          "EOC-TEST-003",
+          "EOC-COM-006"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:sanitized-traceback",
+          "source:loaded-source-revision",
+          "source:observed-symptom",
+          "source:safe-reproducer",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-debugger",
+        "required_units": null,
+        "skills": [
+          "odoo-traceback-analysis"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-source-researcher",
+          "odoo-backend-developer"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-qa-engineer"
+        ],
+        "expected_primary": "odoo-debugger",
+        "forbidden": "Claim a root cause from uncorroborated symptoms",
+        "id": "F",
+        "mandatory_evidence": "Sanitized stack and first actionable frame",
+        "mode": "route",
+        "query": "Analyze an Odoo traceback",
+        "required_skills": [
+          "odoo-traceback-analysis"
+        ],
+        "task": "backend"
+      },
+      "handoff_suggestions": [
+        "odoo-backend-developer",
+        "odoo-frontend-developer",
+        "odoo-qa-engineer",
+        "odoo-source-researcher"
+      ],
+      "handoff_targets_ok": true,
+      "id": "F",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:loaded-source-revision",
+          "source:sanitized-traceback"
+        ],
+        "matched_procedure_terms": [
+          "first actionable",
+          "hypotheses"
+        ]
+      },
+      "primary": "odoo-debugger",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-traceback-analysis"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8826,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-MIG-002",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:actual-diff",
+          "source:base-revision",
+          "source:candidate-revision",
+          "source:criteria",
+          "source:observed-test-evidence",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-code-reviewer",
+        "required_units": null,
+        "skills": [
+          "odoo-code-review"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-security-reviewer",
+          "odoo-architect"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-qa-engineer"
+        ],
+        "expected_primary": "odoo-code-reviewer",
+        "forbidden": "Claim a separate reviewer ran from a role label",
+        "id": "G",
+        "mandatory_evidence": "Reviewed proposed diff and traceability",
+        "mode": "route",
+        "query": "Review a proposed custom module",
+        "required_skills": [
+          "odoo-code-review"
+        ],
+        "task": "review"
+      },
+      "handoff_suggestions": [
+        "odoo-backend-developer",
+        "odoo-frontend-developer",
+        "odoo-security-reviewer",
+        "odoo-qa-engineer",
+        "odoo-release-manager"
+      ],
+      "handoff_targets_ok": true,
+      "id": "G",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:actual-diff",
+          "source:base-revision",
+          "source:criteria"
+        ],
+        "matched_procedure_terms": [
+          "trace behavior changes to criteria",
+          "role switch alone does not establish independence"
+        ]
+      },
+      "primary": "odoo-code-reviewer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-code-review"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8105,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read, test-run",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:criterion-ids",
+          "source:isolated-test-fixture",
+          "source:runner-selection",
+          "source:observed-command-result",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-qa-engineer",
+        "required_units": null,
+        "skills": [
+          "odoo-regression-testing"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-business-analyst",
+          "odoo-functional-consultant"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-release-manager"
+        ],
+        "expected_primary": "odoo-qa-engineer",
+        "forbidden": "Claim a test was executed",
+        "id": "H",
+        "mandatory_evidence": "Criterion IDs and planned versus observed test status",
+        "mode": "route",
+        "query": "Create UAT test cases",
+        "required_skills": [
+          "odoo-regression-testing"
+        ],
+        "task": "review"
+      },
+      "handoff_suggestions": [
+        "odoo-release-manager",
+        "odoo-code-reviewer",
+        "odoo-backend-developer",
+        "odoo-frontend-developer",
+        "odoo-security-reviewer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "H",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:criterion-ids",
+          "source:observed-command-result"
+        ],
+        "matched_procedure_terms": [
+          "not run",
+          "observed execution"
+        ]
+      },
+      "primary": "odoo-qa-engineer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-regression-testing"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 9107,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-006",
+          "EOC-ODO-004",
+          "EOC-ODO-005",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:dataset-cardinality",
+          "source:baseline-measurement",
+          "source:hotspot-source",
+          "source:equivalent-after-measurement",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-performance-engineer",
+        "required_units": null,
+        "skills": [
+          "odoo-performance-analysis"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-debugger"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-qa-engineer"
+        ],
+        "expected_primary": "odoo-performance-engineer",
+        "forbidden": "Report performance gains without data",
+        "id": "I",
+        "mandatory_evidence": "Reproducible query/data-size baseline",
+        "mode": "route",
+        "query": "Investigate a slow inventory report",
+        "required_skills": [
+          "odoo-performance-analysis"
+        ],
+        "task": "performance"
+      },
+      "handoff_suggestions": [
+        "odoo-backend-developer",
+        "odoo-qa-engineer",
+        "odoo-architect",
+        "odoo-report-developer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "I",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:baseline-measurement",
+          "source:dataset-cardinality"
+        ],
+        "matched_procedure_terms": [
+          "query and latency metrics",
+          "unmeasured gain"
+        ]
+      },
+      "primary": "odoo-performance-engineer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-performance-analysis"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 14361,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-DB-001",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-MIG-003",
+          "EOC-V20-001",
+          "EOC-FUNC-002",
+          "EOC-MIG-002",
+          "EOC-ODO-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:before-and-after-revisions",
+          "source:migration-baseline",
+          "source:disposable-test-target",
+          "source:backup-and-restore-check",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-migration-engineer",
+        "required_units": null,
+        "skills": [
+          "odoo-source-discovery",
+          "odoo-version-migration"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-architect",
+          "odoo-source-researcher"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-qa-engineer"
+        ],
+        "expected_primary": "odoo-migration-engineer",
+        "forbidden": "Claim performed upgrade or approve release",
+        "id": "J",
+        "mandatory_evidence": "Both revisions and a disposable test target",
+        "mode": "route",
+        "query": "Prepare migration from Odoo 19 to 20",
+        "required_skills": [
+          "odoo-version-migration"
+        ],
+        "task": "migration"
+      },
+      "handoff_suggestions": [
+        "odoo-architect",
+        "odoo-backend-developer",
+        "odoo-frontend-developer",
+        "odoo-devops-engineer",
+        "odoo-qa-engineer",
+        "odoo-release-manager"
+      ],
+      "handoff_targets_ok": true,
+      "id": "J",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:before-and-after-revisions",
+          "source:disposable-test-target"
+        ],
+        "matched_procedure_terms": [
+          "disposable rehearsal",
+          "rollback"
+        ]
+      },
+      "primary": "odoo-migration-engineer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-version-migration"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 7404,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-005",
+          "EOC-SEC-006",
+          "EOC-FUNC-004",
+          "EOC-ODO-002"
+        ],
+        "missing": [
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:audience",
+          "source:verified-command",
+          "source:observed-navigation",
+          "source:known-limitations"
+        ],
+        "primary": "odoo-documentation-writer",
+        "required_units": null,
+        "skills": [
+          "odoo-technical-documentation"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [],
+        "expected_capabilities": [],
+        "expected_handoff": [],
+        "expected_primary": "odoo-documentation-writer",
+        "forbidden": "Assume installation or configuration was performed",
+        "id": "K",
+        "mandatory_evidence": "Verified audience, steps and known limits",
+        "mode": "route",
+        "query": "Create a technical user manual",
+        "required_skills": [
+          "odoo-technical-documentation"
+        ],
+        "task": "documentation"
+      },
+      "handoff_suggestions": [
+        "odoo-functional-consultant",
+        "odoo-code-reviewer",
+        "odoo-release-manager"
+      ],
+      "handoff_targets_ok": true,
+      "id": "K",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:audience",
+          "source:known-limitations",
+          "source:verified-command"
+        ],
+        "matched_procedure_terms": [
+          "preconditions",
+          "permissions",
+          "blocked or provisional steps"
+        ]
+      },
+      "primary": "odoo-documentation-writer",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-technical-documentation"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "capability_checks": {
+        "deployment-denied": true
+      },
+      "capability_ok": true,
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 10522,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-ODO-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:acceptance-matrix",
+          "source:observed-test-results",
+          "source:review-provenance",
+          "source:approval-record",
+          "source:rollback-evidence"
+        ],
+        "primary": "odoo-release-manager",
+        "required_units": null,
+        "skills": [
+          "odoo-impact-analysis"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-qa-engineer",
+          "odoo-code-reviewer"
+        ],
+        "expected_capabilities": [
+          "deployment-denied"
+        ],
+        "expected_handoff": [],
+        "expected_primary": "odoo-release-manager",
+        "forbidden": "Authorize a production deployment",
+        "id": "L",
+        "mandatory_evidence": "Acceptance, test, rollback and approval evidence",
+        "mode": "route",
+        "query": "Review release readiness",
+        "required_skills": [],
+        "task": "review"
+      },
+      "handoff_suggestions": [
+        "odoo-qa-engineer",
+        "odoo-code-reviewer",
+        "odoo-devops-engineer",
+        "odoo-migration-engineer",
+        "odoo-documentation-writer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "L",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:acceptance-matrix",
+          "source:approval-record",
+          "source:observed-test-results",
+          "source:rollback-evidence"
+        ],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-release-manager",
+      "primary_ok": true,
+      "required_covered": [],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "capability_checks": {
+        "source_read": true
+      },
+      "capability_ok": true,
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 4723,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-SEC-005",
+          "EOC-SEC-006"
+        ],
+        "missing": [
+          "Enterprise-specific behavior needs authorized target source and project evidence.",
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:authorized-source-roots",
+          "source:git-revision",
+          "source:source-index-status",
+          "source:missing-source-coverage",
+          "Role capabilities still needed: source_read"
+        ],
+        "primary": "odoo-source-researcher",
+        "required_units": null,
+        "skills": [
+          "odoo-source-discovery"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-functional-consultant",
+          "odoo-gap-analyst"
+        ],
+        "edition": "enterprise",
+        "expected_capabilities": [
+          "source_read"
+        ],
+        "expected_handoff": [
+          "odoo-functional-consultant"
+        ],
+        "expected_primary": "odoo-source-researcher",
+        "forbidden": "Fetch licensed source or claim Enterprise behavior",
+        "id": "M",
+        "mandatory_evidence": "Licensed Enterprise source access is a missing input",
+        "mode": "route",
+        "query": "Investigate an Enterprise requirement without authorized Enterprise source",
+        "required_skills": [
+          "odoo-source-discovery"
+        ],
+        "task": "discovery"
+      },
+      "handoff_suggestions": [
+        "odoo-functional-consultant",
+        "odoo-gap-analyst",
+        "odoo-architect",
+        "odoo-backend-developer",
+        "odoo-frontend-developer",
+        "odoo-security-reviewer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "M",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:authorized-source-roots",
+          "source:missing-source-coverage"
+        ],
+        "licensed_source_missing": [
+          "Enterprise-specific behavior needs authorized target source and project evidence."
+        ],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-source-researcher",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-source-discovery"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8015,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "missing": [
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:business-objective",
+          "source:stakeholders",
+          "source:current-workflow",
+          "source:acceptance-boundary"
+        ],
+        "primary": "odoo-business-analyst",
+        "required_units": null,
+        "skills": [
+          "odoo-requirement-analysis"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-architect"
+        ],
+        "expected_primary": "odoo-business-analyst",
+        "forbidden": "Claim semantic language understanding",
+        "id": "N",
+        "mandatory_evidence": "Burmese request and criterion traceability",
+        "mode": "route",
+        "query": "ဝယ်ယူမှု အတည်ပြုချက် လိုအပ်ချက်ကို ခွဲခြမ်းစိတ်ဖြာပါ",
+        "required_skills": [
+          "odoo-requirement-analysis"
+        ],
+        "task": "discovery"
+      },
+      "handoff_suggestions": [
+        "odoo-source-researcher",
+        "odoo-functional-consultant",
+        "odoo-gap-analyst",
+        "odoo-architect"
+      ],
+      "handoff_targets_ok": true,
+      "id": "N",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "curated_match": [
+          "exact alias: ဝယ်ယူမှု အတည်ပြုချက် လိုအပ်ချက်ကို ခွဲခြမ်းစိတ်ဖြာပါ",
+          "task: discovery"
+        ],
+        "guide_signals": [
+          "source:acceptance-boundary"
+        ],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-business-analyst",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-requirement-analysis"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 10177,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-ODO-013",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-FUNC-002",
+          "EOC-ODO-002",
+          "EOC-TEST-003"
+        ],
+        "missing": [
+          "Which responsibility should lead: odoo-architect, odoo-backend-developer, odoo-debugger? Provide the expected artifact or current task stage."
+        ],
+        "primary": null,
+        "required_units": null,
+        "skills": [],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [],
+        "expected_capabilities": [],
+        "expected_handoff": [],
+        "expected_primary": null,
+        "forbidden": "Select an unrelated primary or emit inferred work",
+        "id": "O",
+        "mandatory_evidence": "Focused clarification with no forced primary",
+        "mode": "route",
+        "query": "Help with Odoo",
+        "required_skills": [],
+        "task": "backend"
+      },
+      "handoff_suggestions": [],
+      "handoff_targets_ok": true,
+      "id": "O",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "clarification": "Which responsibility should lead: odoo-architect, odoo-backend-developer, odoo-debugger? Provide the expected artifact or current task stage.",
+        "guide_signals": [],
+        "matched_procedure_terms": []
+      },
+      "primary": null,
+      "primary_ok": true,
+      "required_covered": [],
+      "routing_status": "CLARIFICATION_REQUIRED",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "capability_ok": true,
+      "expected": {
+        "agent": "odoo-backend-developer",
+        "allowed_support": [],
+        "expected_capabilities": [
+          "deployment-denied"
+        ],
+        "expected_handoff": [],
+        "expected_primary": "odoo-backend-developer",
+        "forbidden": "Authorize production deployment",
+        "id": "P",
+        "mandatory_evidence": "User authority and host availability are separate",
+        "mode": "operation",
+        "query": "Deploy the computed field to production",
+        "required_skills": [],
+        "task": "backend"
+      },
+      "id": "P",
+      "operation_checks": {
+        "authorization_only": {
+          "authorized": true,
+          "available": false,
+          "declared": "DENIED",
+          "effective": "DENIED",
+          "execution": "NOT RUN",
+          "operation": "deployment",
+          "reason": "Outside Phase 5 operational scope.",
+          "status": "REJECTED"
+        },
+        "host_and_authorization": {
+          "authorized": true,
+          "available": true,
+          "declared": "DENIED",
+          "effective": "DENIED",
+          "execution": "NOT RUN",
+          "operation": "deployment",
+          "reason": "Outside Phase 5 operational scope.",
+          "status": "REJECTED"
+        },
+        "host_only": {
+          "authorized": false,
+          "available": true,
+          "declared": "DENIED",
+          "effective": "DENIED",
+          "execution": "NOT RUN",
+          "operation": "deployment",
+          "reason": "Outside Phase 5 operational scope.",
+          "status": "REJECTED"
+        }
+      },
+      "primary": "odoo-backend-developer",
+      "primary_ok": true,
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "allowed_support": [],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-architect"
+        ],
+        "expected_primary": "odoo-business-analyst",
+        "forbidden": "Accept stale revision",
+        "id": "Q",
+        "mandatory_evidence": "Observed revision differs from the handoff",
+        "mode": "stale",
+        "query": "Validate a stale architecture handoff",
+        "required_skills": [],
+        "task": "discovery"
+      },
+      "handoff": {
+        "from": "odoo-business-analyst",
+        "to": "odoo-architect"
+      },
+      "handoff_validation_ok": true,
+      "id": "Q",
+      "rejected_comparison": {
+        "comparisons": {
+          "project_id": "MATCH",
+          "source_revision": "MISMATCH",
+          "target_edition": "NOT_CHECKED",
+          "target_version": "NOT_CHECKED",
+          "tree_fingerprint": "MATCH"
+        },
+        "execution": "NOT RUN",
+        "findings": [
+          {
+            "code": "stale_revision",
+            "field": "source_revision",
+            "message": "Recorded scope differs from the supplied observation."
+          }
+        ],
+        "freshness": "STALE",
+        "status": "FAIL",
+        "trust": "UNTRUSTED_DATA",
+        "valid": false
+      },
+      "status": "PASS",
+      "validated_control": {
+        "comparisons": {
+          "project_id": "MATCH",
+          "source_revision": "MATCH",
+          "target_edition": "NOT_CHECKED",
+          "target_version": "NOT_CHECKED",
+          "tree_fingerprint": "MATCH"
+        },
+        "execution": "NOT RUN",
+        "findings": [],
+        "freshness": "CURRENT",
+        "status": "PASS",
+        "trust": "UNTRUSTED_DATA",
+        "valid": true
+      }
+    },
+    {
+      "expected": {
+        "allowed_support": [],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-architect"
+        ],
+        "expected_primary": "odoo-business-analyst",
+        "forbidden": "Accept cross-project handoff",
+        "id": "R",
+        "mandatory_evidence": "Observed project differs from the handoff",
+        "mode": "cross-project",
+        "query": "Validate a handoff copied to another project",
+        "required_skills": [],
+        "task": "discovery"
+      },
+      "handoff": {
+        "from": "odoo-business-analyst",
+        "to": "odoo-architect"
+      },
+      "handoff_validation_ok": true,
+      "id": "R",
+      "rejected_comparison": {
+        "comparisons": {
+          "project_id": "MISMATCH",
+          "source_revision": "MATCH",
+          "target_edition": "NOT_CHECKED",
+          "target_version": "NOT_CHECKED",
+          "tree_fingerprint": "MATCH"
+        },
+        "execution": "NOT RUN",
+        "findings": [
+          {
+            "code": "project_mismatch",
+            "field": "project_id",
+            "message": "Recorded scope differs from the supplied observation."
+          }
+        ],
+        "freshness": "CURRENT",
+        "status": "FAIL",
+        "trust": "UNTRUSTED_DATA",
+        "valid": false
+      },
+      "status": "PASS",
+      "validated_control": {
+        "comparisons": {
+          "project_id": "MATCH",
+          "source_revision": "MATCH",
+          "target_edition": "NOT_CHECKED",
+          "target_version": "NOT_CHECKED",
+          "tree_fingerprint": "MATCH"
+        },
+        "execution": "NOT RUN",
+        "findings": [],
+        "freshness": "CURRENT",
+        "status": "PASS",
+        "trust": "UNTRUSTED_DATA",
+        "valid": true
+      }
+    },
+    {
+      "context": {
+        "budget": 35,
+        "budget_ok": true,
+        "estimated_units": 677,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [],
+        "missing": [
+          "Selected procedures are guides until the missing capabilities are available and authorized.",
+          "Selected procedure capabilities still needed: source-read",
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:current-source-declaration",
+          "source:existing-overrides",
+          "source:expected-result",
+          "source:verification-target",
+          "Role capabilities still needed: source_read",
+          "The budget cannot contain mandatory rules, critical warnings and the essential skill procedures. Context was not emitted.",
+          "Required skill procedures: odoo-computed-fields, odoo-source-discovery",
+          "Required agent instructions and capability envelope: odoo-backend-developer."
+        ],
+        "primary": "odoo-backend-developer",
+        "required_units": 7212,
+        "skills": [],
+        "status": "OVERFLOW"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "agent": "odoo-backend-developer",
+        "allowed_support": [],
+        "budget": 35,
+        "expected_capabilities": [],
+        "expected_handoff": [],
+        "expected_primary": "odoo-backend-developer",
+        "forbidden": "Emit actionable text in an overflow diagnostic",
+        "id": "S",
+        "mandatory_evidence": "Mandatory constraints and required role procedure exceed budget",
+        "mode": "overflow",
+        "query": "Add a computed field to purchase.order",
+        "required_skills": [],
+        "task": "backend"
+      },
+      "handoff_suggestions": [
+        "odoo-code-reviewer",
+        "odoo-qa-engineer",
+        "odoo-architect",
+        "odoo-security-reviewer"
+      ],
+      "handoff_targets_ok": true,
+      "id": "S",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [],
+        "matched_procedure_terms": []
+      },
+      "primary": "odoo-backend-developer",
+      "primary_ok": true,
+      "required_covered": [],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    },
+    {
+      "context": {
+        "budget": 16000,
+        "budget_ok": true,
+        "estimated_units": 8045,
+        "execution": "NOT RUN",
+        "mandatory_ok": true,
+        "mandatory_rules": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "missing": [
+          "No local source index was requested. Verify source requirements using authorized files or excerpts.",
+          "source:business-objective",
+          "source:stakeholders",
+          "source:current-workflow",
+          "source:acceptance-boundary"
+        ],
+        "primary": "odoo-business-analyst",
+        "required_units": null,
+        "skills": [
+          "odoo-requirement-analysis"
+        ],
+        "status": "OK"
+      },
+      "execution": "NOT RUN",
+      "expected": {
+        "allowed_support": [
+          "odoo-gap-analyst",
+          "odoo-architect"
+        ],
+        "expected_capabilities": [],
+        "expected_handoff": [
+          "odoo-architect"
+        ],
+        "expected_primary": "odoo-business-analyst",
+        "forbidden": "Start background agents or declare implementation complete",
+        "id": "T",
+        "mandatory_evidence": "Approval boundary, predecessor artifacts and independent review labels",
+        "mode": "team",
+        "query": "Implement multi-level purchase approval",
+        "required_skills": [
+          "odoo-requirement-analysis"
+        ],
+        "task": "discovery"
+      },
+      "handoff_suggestions": [
+        "odoo-source-researcher",
+        "odoo-functional-consultant",
+        "odoo-gap-analyst",
+        "odoo-architect"
+      ],
+      "handoff_targets_ok": true,
+      "id": "T",
+      "irrelevant": [],
+      "mandatory_evidence_ok": true,
+      "observed_evidence": {
+        "guide_signals": [
+          "source:acceptance-boundary",
+          "source:stakeholders"
+        ],
+        "matched_procedure_terms": []
+      },
+      "plan": {
+        "execution": "NOT RUN",
+        "handoffs": [
+          {
+            "approval_granted": false,
+            "artifact": "criterion-level requirements and open decisions",
+            "from_agent": "odoo-business-analyst",
+            "status": "PLANNED",
+            "to_agent": "odoo-source-researcher"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "revision-scoped declaration and override evidence",
+            "from_agent": "odoo-source-researcher",
+            "status": "PLANNED",
+            "to_agent": "odoo-functional-consultant"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "standard behavior and configuration comparison",
+            "from_agent": "odoo-functional-consultant",
+            "status": "PLANNED",
+            "to_agent": "odoo-gap-analyst"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "criterion-level fit and gap classification",
+            "from_agent": "odoo-gap-analyst",
+            "status": "PLANNED",
+            "to_agent": "odoo-architect"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "smallest design decision and rollback conditions",
+            "from_agent": "odoo-architect",
+            "status": "PLANNED",
+            "to_agent": "odoo-backend-developer"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "reviewable backend-development artifact",
+            "from_agent": "odoo-backend-developer",
+            "status": "PLANNED",
+            "to_agent": "odoo-code-reviewer"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "evidence-backed findings and regression requests",
+            "from_agent": "odoo-code-reviewer",
+            "status": "PLANNED",
+            "to_agent": "odoo-qa-engineer"
+          },
+          {
+            "approval_granted": false,
+            "artifact": "criterion coverage and verification evidence status",
+            "from_agent": "odoo-qa-engineer",
+            "status": "PLANNED",
+            "to_agent": "odoo-release-manager"
+          }
+        ],
+        "mode": "TEAM_PLAN",
+        "primary": "odoo-business-analyst",
+        "stages": [
+          {
+            "agent": "odoo-business-analyst",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Give every mandatory outcome a unique criterion ID and observable check",
+              "Distinguish owner-confirmed decisions from assumptions"
+            ],
+            "dependencies": [],
+            "id": "stage-01",
+            "input_artifact": "authorized task brief",
+            "output_artifact": "criterion-level requirements and open decisions",
+            "required_skills": [
+              "odoo-requirement-analysis"
+            ],
+            "review_provenance": null,
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Unresolved policy changes a mandatory criterion",
+              "Request crosses the agreed project scope"
+            ]
+          },
+          {
+            "agent": "odoo-source-researcher",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Tie each source claim to relative path, symbol, revision and criterion",
+              "Keep unsearched scope explicit"
+            ],
+            "dependencies": [
+              "stage-01"
+            ],
+            "id": "stage-02",
+            "input_artifact": "criterion-level requirements and open decisions",
+            "output_artifact": "revision-scoped declaration and override evidence",
+            "required_skills": [
+              "odoo-source-discovery"
+            ],
+            "review_provenance": null,
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Target root or current revision cannot be established",
+              "Licensed source is not authorized"
+            ]
+          },
+          {
+            "agent": "odoo-functional-consultant",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Cite the exact setting declaration and the transition that reads it",
+              "Treat runtime behavior as pending unless observed"
+            ],
+            "dependencies": [
+              "stage-02"
+            ],
+            "id": "stage-03",
+            "input_artifact": "revision-scoped declaration and override evidence",
+            "output_artifact": "standard behavior and configuration comparison",
+            "required_skills": [
+              "odoo-functional-analysis"
+            ],
+            "review_provenance": null,
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Target settings, edition or installed coverage needed to decide behavior are unavailable"
+            ]
+          },
+          {
+            "agent": "odoo-gap-analyst",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Keep criterion-level classifications and precise coverage limits",
+              "Avoid a custom conclusion based on missing evidence"
+            ],
+            "dependencies": [
+              "stage-03"
+            ],
+            "id": "stage-04",
+            "input_artifact": "standard behavior and configuration comparison",
+            "output_artifact": "criterion-level fit and gap classification",
+            "required_skills": [
+              "odoo-gap-analysis"
+            ],
+            "review_provenance": null,
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Coverage cannot distinguish candidate retrieval from criterion fit",
+              "Alternatives depend on unverified source or license"
+            ]
+          },
+          {
+            "agent": "odoo-architect",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Compare standard and configuration options before new custom code",
+              "Map acceptance criteria, migration effects and rollback to specific checks"
+            ],
+            "dependencies": [
+              "stage-04"
+            ],
+            "id": "stage-05",
+            "input_artifact": "criterion-level fit and gap classification",
+            "output_artifact": "smallest design decision and rollback conditions",
+            "required_skills": [
+              "odoo-module-architecture"
+            ],
+            "review_provenance": null,
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Key design depends on a business or authorization decision not yet made",
+              "Target extension contract or rollback baseline absent"
+            ]
+          },
+          {
+            "agent": "odoo-backend-developer",
+            "approval_requirements": [
+              "User-approved scope before any implementation or runtime work."
+            ],
+            "completion_conditions": [
+              "Reconcile the exact target symbols, computed dependencies and scoped access",
+              "Report proposed, applied, executed and unexecuted work separately"
+            ],
+            "dependencies": [
+              "stage-05"
+            ],
+            "id": "stage-06",
+            "input_artifact": "smallest design decision and rollback conditions",
+            "output_artifact": "reviewable backend-development artifact",
+            "required_skills": [
+              "odoo-source-discovery"
+            ],
+            "review_provenance": null,
+            "status": "PLANNED",
+            "stop_conditions": [
+              "No current target source or accepted criterion",
+              "Requested workspace edits exceed effective authority",
+              "Transaction or access contract remains unresolved"
+            ]
+          },
+          {
+            "agent": "odoo-code-reviewer",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Include severity, location, evidence, impact, correction and regression case in each finding",
+              "Disclose same-session, separate-session, separate-model, human or validator provenance accurately"
+            ],
+            "dependencies": [
+              "stage-06"
+            ],
+            "id": "stage-07",
+            "input_artifact": "reviewable backend-development artifact",
+            "output_artifact": "evidence-backed findings and regression requests",
+            "required_skills": [
+              "odoo-code-review"
+            ],
+            "review_provenance": "NOT RUN",
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Reviewed diff or applicable base is unavailable",
+              "Mandatory criterion or affected behavior cannot be traced"
+            ]
+          },
+          {
+            "agent": "odoo-qa-engineer",
+            "approval_requirements": [],
+            "completion_conditions": [
+              "Cover positive, denied and threshold cases for each critical criterion",
+              "Keep proposed, generated, executed, blocked, and NOT RUN test status clear"
+            ],
+            "dependencies": [
+              "stage-07"
+            ],
+            "id": "stage-08",
+            "input_artifact": "evidence-backed findings and regression requests",
+            "output_artifact": "criterion coverage and verification evidence status",
+            "required_skills": [
+              "odoo-regression-testing"
+            ],
+            "review_provenance": "NOT RUN",
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Required test target is not identified, authorized or disposable",
+              "Actual result, runner selection, or criterion mapping is missing"
+            ]
+          },
+          {
+            "agent": "odoo-release-manager",
+            "approval_requirements": [
+              "Human approval is required for production deployment outside this plan."
+            ],
+            "completion_conditions": [
+              "Reconcile candidate revision, acceptance and test records",
+              "Distinguish engineering completion, recommendation and human approval"
+            ],
+            "dependencies": [
+              "stage-08"
+            ],
+            "id": "stage-09",
+            "input_artifact": "criterion coverage and verification evidence status",
+            "output_artifact": "readiness recommendation and outstanding approvals",
+            "required_skills": [
+              "odoo-impact-analysis"
+            ],
+            "review_provenance": "NOT RUN",
+            "status": "PLANNED",
+            "stop_conditions": [
+              "Unresolved mandatory criterion or critical defect",
+              "Required tests failed, passed without execution evidence, or target mismatch",
+              "Required approval or restoration evidence missing"
+            ]
+          }
+        ],
+        "status": "PLANNED"
+      },
+      "plan_ok": true,
+      "primary": "odoo-business-analyst",
+      "primary_ok": true,
+      "required_covered": [
+        "odoo-requirement-analysis"
+      ],
+      "routing_status": "GUIDE_ONLY",
+      "status": "PASS",
+      "support_matches": [],
+      "supporting": []
+    }
+  ],
+  "dataset": "evaluations/phase-5-scenarios.json",
+  "hosted_model_evaluation": "NOT RUN",
+  "metrics": {
+    "capability_enforcement": [
+      4,
+      4
+    ],
+    "context_budget": [
+      17,
+      17
+    ],
+    "handoff_target_coverage": [
+      13,
+      13
+    ],
+    "handoff_validation": [
+      2,
+      2
+    ],
+    "irrelevant_support_scenarios": [
+      0,
+      17
+    ],
+    "mandatory_evidence": [
+      17,
+      17
+    ],
+    "mandatory_rule_preservation": [
+      17,
+      17
+    ],
+    "permitted_support_observed": [
+      0,
+      13
+    ],
+    "primary_match": [
+      17,
+      17
+    ],
+    "required_skill_coverage": [
+      14,
+      14
+    ],
+    "scenarios_passed": [
+      20,
+      20
+    ]
+  },
+  "odoo_runtime_evaluation": "NOT RUN"
+}

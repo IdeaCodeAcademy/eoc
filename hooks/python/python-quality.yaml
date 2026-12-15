@@ -1,0 +1,41 @@
+{
+  "id": "python-quality",
+  "name": "Python source quality",
+  "description": "Parse changed Python files and report source-local quality checks.",
+  "events": [
+    "after_file_edit",
+    "after_python_edit",
+    "before_commit"
+  ],
+  "priority": 10,
+  "conditions": {
+    "suffixes": [
+      ".py"
+    ]
+  },
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-03",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-COM-002",
+    "EOC-COM-003"
+  ],
+  "related_gates": [
+    "QG-03"
+  ],
+  "profiles": [
+    "FAST",
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": true
+}

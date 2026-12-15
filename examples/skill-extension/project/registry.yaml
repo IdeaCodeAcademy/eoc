@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "DEMO-SKILL-001",
+      "name": "demo-approval-notes",
+      "description": "Prepare redacted approval decision notes for a fictional Odoo project using the shared checklist.",
+      "category": "documentation",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "draft demo approval notes"
+      ],
+      "negative_triggers": [],
+      "aliases": {
+        "en": [],
+        "my": []
+      },
+      "tasks": [
+        "review",
+        "documentation"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-DOC-001"
+      ],
+      "knowledge": [],
+      "evidence": [],
+      "depends_on": [
+        "sample-review-checklist"
+      ],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [],
+      "inputs": [
+        "Authorized criteria and sanitized references"
+      ],
+      "outputs": [
+        "Documented approval criteria and evidence limitations"
+      ],
+      "capabilities": [],
+      "side_effect": "read_only",
+      "verification": [
+        "Review the output for approved scope and evidence status."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "f9f14fbf411318c198e2c1611f6fa0f02c91ceecab3d29c7a40863e9634f64af"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "xml-and-csv",
+  "name": "XML and CSV checks",
+  "description": "Check XML syntax and indexed references and validate generic CSV structure.",
+  "events": [
+    "after_xml_edit",
+    "after_csv_edit",
+    "after_file_edit",
+    "before_commit"
+  ],
+  "priority": 30,
+  "conditions": {
+    "suffixes": [
+      ".xml",
+      ".csv"
+    ]
+  },
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "block",
+  "operation": "quality:QG-05",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-FE-001",
+    "EOC-TEST-001"
+  ],
+  "related_gates": [
+    "QG-05"
+  ],
+  "profiles": [
+    "FAST",
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

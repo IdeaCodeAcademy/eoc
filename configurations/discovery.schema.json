@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC Phase 3 project-local discovery configuration",
+  "type": "object",
+  "required": ["discovery"],
+  "additionalProperties": false,
+  "properties": {
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "version": {"type": "string", "pattern": "^[1-9][0-9]*\\.(0|[1-9][0-9]*)$"},
+        "edition": {"enum": ["community", "enterprise"]},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "path"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"},
+              "type": {"enum": ["community", "enterprise", "custom", "oca"]},
+              "path": {"type": "string", "minLength": 1},
+              "optional": {"type": "boolean"},
+              "addons": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+            }
+          }
+        },
+        "index": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"backend": {"const": "sqlite"}, "incremental": {"const": true}}
+        },
+        "behavior": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"read_only": {"const": true}, "follow_symlinks": {"const": false}, "include_tests": {"type": "boolean"}}
+        }
+      }
+    }
+  }
+}

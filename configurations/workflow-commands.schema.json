@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOC command registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "commands"
+  ],
+  "$defs": {
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^eoc-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "enum": [
+            "plan",
+            "run",
+            "status",
+            "approve",
+            "reject",
+            "resume",
+            "cancel",
+            "report"
+          ]
+        },
+        "input_schema": {
+          "$ref": "#/$defs/shape"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/shape"
+        },
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "knowledge_read",
+              "source_read",
+              "source_discovery",
+              "code_proposal",
+              "workspace_edit",
+              "test_generation",
+              "test_execution",
+              "database_read",
+              "git_read"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 100
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "planning_conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "configuration_only": {"type": "boolean"},
+            "implementation_required": {"type": "boolean"},
+            "frontend": {"type": "boolean"},
+            "accounting": {"type": "boolean"},
+            "source_evidence_complete": {"type": "boolean"},
+            "scan_requested": {"type": "boolean"}
+          }
+        },
+        "required_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "approval_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "side_effect": {
+          "enum": [
+            "read_only",
+            "local_state",
+            "proposal",
+            "approval"
+          ]
+        },
+        "error_behavior": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "action",
+        "input_schema",
+        "output_schema",
+        "required_capabilities",
+        "workflow",
+        "agents",
+        "required_evidence",
+        "approval_requirements",
+        "side_effect",
+        "error_behavior",
+        "examples"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "run"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "workflow": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "maxLength": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "object"
+        },
+        "properties": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 100
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "string",
+                  "object",
+                  "array",
+                  "integer",
+                  "boolean"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 100
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "additionalProperties": {
+          "const": false
+        }
+      },
+      "required": [
+        "type",
+        "properties",
+        "required",
+        "additionalProperties"
+      ]
+    }
+  }
+}

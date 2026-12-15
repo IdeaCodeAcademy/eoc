@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "SAMPLE-SKILL-001",
+      "name": "sample-review-checklist",
+      "description": "Review a fictional organization's approval checklist against scoped Odoo requirements and reviewed evidence.",
+      "category": "documentation",
+      "versions": [
+        "20.0"
+      ],
+      "editions": [
+        "community",
+        "enterprise"
+      ],
+      "triggers": [
+        "review sample approval checklist"
+      ],
+      "negative_triggers": [],
+      "aliases": {
+        "en": [],
+        "my": []
+      },
+      "tasks": [
+        "review",
+        "documentation"
+      ],
+      "extensions": [],
+      "models": [],
+      "modules": [],
+      "rules": [
+        "EOC-AI-001",
+        "EOC-DOC-001"
+      ],
+      "knowledge": [],
+      "evidence": [],
+      "depends_on": [],
+      "optional_dependencies": [],
+      "conditional_dependencies": [],
+      "incompatible": [],
+      "related": [],
+      "inputs": [
+        "Authorized criteria and sanitized references"
+      ],
+      "outputs": [
+        "Documented approval criteria and evidence limitations"
+      ],
+      "capabilities": [],
+      "side_effect": "read_only",
+      "verification": [
+        "Review the output for approved scope and evidence status."
+      ],
+      "revision": 1,
+      "resources": [],
+      "fingerprint": "4465379ef267a4b38cdb04375092c00438ad62a65969cb7d03cb89f2e53e5d8f"
+    }
+  ]
+}

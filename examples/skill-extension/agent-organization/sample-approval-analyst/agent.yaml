@@ -1,0 +1,142 @@
+{
+  "id": "sample-approval-analyst",
+  "name": "Sample Approval Analyst",
+  "version": "1.0.0",
+  "team": "sample-analysis",
+  "role": "approval-review",
+  "description": "Sample Approval Analyst reviews fictional approval evidence.",
+  "supported_versions": [
+    "20.0"
+  ],
+  "supported_editions": [
+    "community",
+    "enterprise"
+  ],
+  "responsibilities": [
+    "Review scoped synthetic records and report missing evidence."
+  ],
+  "triggers": [
+    "analyze the sample approval checklist"
+  ],
+  "negative_triggers": [
+    "deploy approval workflow"
+  ],
+  "aliases": {
+    "en": [],
+    "my": []
+  },
+  "tasks": [
+    "discovery",
+    "review"
+  ],
+  "stages": [
+    "review"
+  ],
+  "extensions": [],
+  "models": [],
+  "modules": [],
+  "required_skills": [
+    "sample-review-checklist"
+  ],
+  "optional_skills": [],
+  "rules": [
+    "EOC-AI-001",
+    "EOC-DOC-001"
+  ],
+  "knowledge": [],
+  "evidence": [],
+  "required_capabilities": [
+    "knowledge_read"
+  ],
+  "capabilities": {
+    "knowledge_read": "ALLOWED"
+  },
+  "allowed_operations": [
+    "knowledge_read"
+  ],
+  "restricted_operations": [
+    "workspace_edit",
+    "database_write",
+    "git_write",
+    "deployment",
+    "external_communication"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string"
+      },
+      "audience": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "target_contract": {
+        "type": "object"
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "objective",
+      "audience",
+      "language",
+      "target_contract",
+      "evidence"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "documentation": {
+        "type": "object"
+      },
+      "verified_claims": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "open_questions": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status",
+      "limitations",
+      "documentation",
+      "verified_claims",
+      "open_questions"
+    ]
+  },
+  "handoff_targets": [
+    "demo-approval-reviewer"
+  ],
+  "stop_conditions": [
+    "Stop for missing approved evidence."
+  ],
+  "verification": [
+    "Match the checklist row with its evidence and test status."
+  ],
+  "context_profile": "minimal",
+  "model_preference": "economical",
+  "fingerprint": "b0fcdf9f3ac09963e37ea7144bf7ee2751592930fc366d2aab11bf3de5dd7577"
+}

@@ -1,0 +1,42 @@
+{
+  "github": {
+    "host_connector": "PASS",
+    "eoc_direct_session": "NOT RUN",
+    "observed_date": "2026-12-15",
+    "normalized_at": "2026-12-15T05:15:43.925344Z",
+    "scope": "Public file at requested SHA via existing host connector. Branch is the configured EOC target. No branch head lookup.",
+    "blob": "f47c167f42538bebf970a42fe85b8c2b7e0de2ea",
+    "bytes": 2165,
+    "evidence": {
+      "repository": "odoo/odoo",
+      "branch": "20.0",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "revision_evidence": "REQUESTED_ONLY",
+      "path": "addons/purchase/__manifest__.py",
+      "content_sha256": "c47bd359caa677b42c8b2ee0f702aa533bad488bed43438cb32bac2a55e76588"
+    },
+    "phase_3_comparison": {
+      "index": "CURRENT",
+      "source": "community",
+      "fixture": false,
+      "path": "addons/purchase/__manifest__.py",
+      "observed_pin": "REQUESTED_ONLY",
+      "same_revision": true,
+      "same_content": true
+    }
+  },
+  "odoo": {
+    "live": "BLOCKED",
+    "attempt": "Authorized host field metadata only for purchase.order and project.task",
+    "reason": "Reauthentication required. No records read."
+  },
+  "gitlab": {
+    "live": "BLOCKED",
+    "reason": "No approved self-hosted endpoint and credentials configured."
+  },
+  "chatgpt": {
+    "hosted": "NOT RUN",
+    "public_endpoint": false,
+    "tunnel": false
+  }
+}

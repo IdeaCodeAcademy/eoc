@@ -1,0 +1,95 @@
+name: EOC local compatibility checks
+"on":
+  workflow_dispatch:
+    inputs:
+      runtime:
+        description: Authorize one full disposable Community matrix on the protected runner
+        type: boolean
+        required: true
+        default: false
+      browser_stability:
+        description: Authorize the separate repeated lifecycle benchmark on the protected runner
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate catalogs and run offline regressions
+        shell: bash
+        run: |
+          set -eu
+          python -B scripts/validate_repository.py
+          for catalog in versions rules knowledge skills agents commands workflows hooks; do
+            python -B -m eoc "$catalog" validate
+          done
+          python -B -m unittest discover -s tests -q
+          python -B scripts/evaluate_phase_11c.py
+  package:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13"
+      - name: Validate package, isolated wheel installation and CLI smoke tests
+        run: python -B scripts/evaluate_phase_11c.py --ci-package
+  runtime:
+    needs: [offline, package]
+    if: inputs.runtime && github.ref_protected
+    runs-on: [self-hosted, Linux, ARM64, eoc-disposable]
+    environment: eoc-disposable
+    timeout-minutes: 120
+    concurrency: eoc-disposable
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Evaluate the reviewed matrix on a pre-provisioned worker
+        shell: bash
+        run: |
+          set -eu
+          : "${EOC_SOURCES:?Set the local approved Community source root}"
+          project="$(mktemp -d "$RUNNER_TEMP/eoc.XXXXXXXX")"
+          python3 -B -m eoc runtime doctor --sources "$EOC_SOURCES" > "$project/doctor.json"
+          python3 -B -m eoc runtime validate --versions 16.0,17.0,18.0,19.0,20.0 --concurrency 1 --project "$project" --sources "$EOC_SOURCES" --browser --authorize-disposable > "$project/matrix.json"
+  browser_stability:
+    needs: [offline, package]
+    if: inputs.browser_stability && github.ref_protected
+    runs-on: [self-hosted, Linux, ARM64, eoc-disposable]
+    environment: eoc-disposable
+    timeout-minutes: 180
+    concurrency: eoc-disposable
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run repeated browser and ORM checks on the isolated worker
+        shell: bash
+        run: |
+          set -eu
+          : "${EOC_SOURCES:?Set the local approved Community source root}"
+          project="$(mktemp -d "$RUNNER_TEMP/eoc.XXXXXXXX")"
+          python3 -B -m eoc runtime doctor --sources "$EOC_SOURCES" > "$project/doctor.json"
+          python3 -B -m eoc runtime validate --versions 16.0,17.0,18.0,19.0,20.0 --concurrency 1 --project "$project" --sources "$EOC_SOURCES" --browser --stability --authorize-disposable > "$project/stability.json"

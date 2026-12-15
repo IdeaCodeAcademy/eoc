@@ -1,0 +1,148 @@
+{
+  "manifest_sha256": "2e8bce31e96eb7cfa1df48ce26e9523bd334433d28fc18b697636c60758a3ec5",
+  "tests": "macOS network denied, temporary HOME, clean release ZIP with manifest pin (editable uses checkout and extracted bootstrap), status, doctor and uninstall",
+  "installations": {
+    "minimal": {
+      "scope": "project",
+      "enabled": [
+        "core",
+        "knowledge",
+        "rules",
+        "source"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "qa": {
+      "scope": "venv",
+      "enabled": [
+        "adapters",
+        "agents",
+        "context",
+        "core",
+        "git",
+        "hooks",
+        "knowledge",
+        "memory",
+        "quality",
+        "rules",
+        "runner",
+        "skills",
+        "source",
+        "workflows"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "organization": {
+      "scope": "user",
+      "enabled": [
+        "adapters",
+        "agents",
+        "context",
+        "core",
+        "git",
+        "hooks",
+        "knowledge",
+        "memory",
+        "organization",
+        "quality",
+        "rules",
+        "skills",
+        "source",
+        "workflows"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "business_analyst": {
+      "scope": "user",
+      "enabled": [
+        "adapters",
+        "agents",
+        "context",
+        "core",
+        "knowledge",
+        "rules",
+        "skills",
+        "source",
+        "workflows"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "custom": {
+      "scope": "user",
+      "enabled": [
+        "core",
+        "skills",
+        "source"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "full": {
+      "scope": "user",
+      "enabled": [
+        "adapters",
+        "agents",
+        "context",
+        "core",
+        "git",
+        "hooks",
+        "knowledge",
+        "mcp",
+        "memory",
+        "organization",
+        "quality",
+        "rules",
+        "runner",
+        "skills",
+        "source",
+        "workflows"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "developer-user": {
+      "scope": "user",
+      "enabled": [
+        "adapters",
+        "agents",
+        "context",
+        "core",
+        "git",
+        "hooks",
+        "knowledge",
+        "memory",
+        "quality",
+        "rules",
+        "skills",
+        "source",
+        "workflows"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    },
+    "developer-editable": {
+      "scope": "editable",
+      "enabled": [
+        "adapters",
+        "agents",
+        "context",
+        "core",
+        "git",
+        "hooks",
+        "knowledge",
+        "memory",
+        "quality",
+        "rules",
+        "skills",
+        "source",
+        "workflows"
+      ],
+      "status": "PASS",
+      "external_writes": "BLOCKED"
+    }
+  }
+}

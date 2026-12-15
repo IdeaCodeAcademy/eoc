@@ -1,0 +1,36 @@
+{
+  "id": "observe-completion",
+  "name": "Completion observation",
+  "description": "Record the available completion proof or unresolved work without changing authorization.",
+  "events": [
+    "session_end",
+    "after_task",
+    "workflow_failure"
+  ],
+  "priority": 90,
+  "conditions": {},
+  "versions": [
+    "*"
+  ],
+  "editions": [
+    "community",
+    "enterprise"
+  ],
+  "capabilities": [],
+  "timeout": 20,
+  "failure_policy": "advisory",
+  "operation": "quality:QG-12",
+  "output_contract": "quality-result/v1",
+  "related_rules": [
+    "EOC-DOC-001"
+  ],
+  "related_gates": [
+    "QG-12"
+  ],
+  "profiles": [
+    "FAST",
+    "STANDARD",
+    "STRICT"
+  ],
+  "cache": false
+}

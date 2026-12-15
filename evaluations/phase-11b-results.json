@@ -1,0 +1,93 @@
+{
+  "binary_fixture": [
+    {
+      "expected": true,
+      "label": "fee",
+      "observed": true,
+      "task": "rename"
+    },
+    {
+      "expected": false,
+      "label": "code",
+      "observed": false,
+      "task": "rename"
+    },
+    {
+      "expected": true,
+      "label": "type",
+      "observed": true,
+      "task": "field_change"
+    },
+    {
+      "expected": false,
+      "label": "format",
+      "observed": false,
+      "task": "field_change"
+    },
+    {
+      "expected": true,
+      "label": "required",
+      "observed": true,
+      "task": "field_change"
+    },
+    {
+      "expected": false,
+      "label": "same",
+      "observed": false,
+      "task": "field_change"
+    },
+    {
+      "expected": true,
+      "label": "domain",
+      "observed": true,
+      "task": "field_change"
+    },
+    {
+      "expected": false,
+      "label": "same_default",
+      "observed": false,
+      "task": "field_change"
+    },
+    {
+      "expected": true,
+      "label": "default",
+      "observed": true,
+      "task": "field_change"
+    },
+    {
+      "expected": false,
+      "label": "same_related",
+      "observed": false,
+      "task": "field_change"
+    }
+  ],
+  "metrics": {
+    "false_negatives": 0,
+    "false_positives": 0,
+    "negatives": 5,
+    "positives": 5,
+    "scenarios_passed": [
+      12,
+      12
+    ]
+  },
+  "public_revisions": {
+    "16.0": "02572729553986a67a54c6e2f2da1afaf45347c7",
+    "20.0": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+  },
+  "scenarios": {
+    "dependency_conflict": true,
+    "enterprise_unavailable": true,
+    "false_rename": true,
+    "identical_snapshots": true,
+    "incomplete_coverage": true,
+    "potential_data_loss": true,
+    "public_purchase_method": true,
+    "public_security_model": true,
+    "public_unchanged_field": true,
+    "rename_evidence": true,
+    "unknown_target": true,
+    "unsupported_path": true
+  },
+  "scope": "Reviewed Community sample and synthetic declarations only. Runtime and service eligibility untested."
+}

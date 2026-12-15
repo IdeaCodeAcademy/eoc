@@ -1,0 +1,2712 @@
+{
+  "catalog_baseline": {
+    "agents": 18,
+    "automated_tests": 184,
+    "commands": 20,
+    "knowledge": 31,
+    "phase_6_evaluation_scenarios": 24,
+    "rules": 71,
+    "skills": 48,
+    "workflows": 14
+  },
+  "context_after": {
+    "budget": 8000,
+    "compute_workflow": {
+      "accounting-impact": {
+        "agent": "odoo-functional-consultant",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "analyze": {
+        "accepted_source_items": [],
+        "agent": "odoo-business-analyst",
+        "context_length": 27798,
+        "criteria_units": 0,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 212,
+          "duplicate_url_occurrences": 2,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-COM-001": "b83cfa2fc34708a855d7abd4f6c07078907e8656e2a525a6b1101950486c8a54",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+            "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 563,
+            "capability_information": 61,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 307,
+            "mandatory_rules": 4384,
+            "open_evidence": 90,
+            "optional_rules": 0,
+            "skill_instructions": 1029,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-ODO-004",
+            "EOC-ODO-008",
+            "EOC-TEST-003",
+            "EOC-COM-001"
+          ],
+          "skill_names": [
+            "odoo-computed-fields",
+            "odoo-requirement-analysis"
+          ]
+        },
+        "essential_context_units": 6650,
+        "estimated_units": 6950,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 54.28,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-001": "b83cfa2fc34708a855d7abd4f6c07078907e8656e2a525a6b1101950486c8a54",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 62,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4384,
+          "open_evidence": 91,
+          "optional_rules": 0,
+          "skill_instructions": 1029,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 4,
+        "peak_python_bytes_median": 2579613,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-requirement-analysis"
+        ],
+        "stage_envelope_units": 3,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "design": {
+        "accepted_source_items": [],
+        "agent": "odoo-architect",
+        "context_length": 31782,
+        "criteria_units": 0,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 212,
+          "duplicate_url_occurrences": 2,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-COM-004": "13535bd50e69d1c6ae952b48ad9aebd01568aa72354157b4c47cc99d9ea61460",
+            "EOC-COM-005": "ccc20280faffbce095a213ac3f0b978eb44c3b11baca9c3dbb19bd2eb00c26d9",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+            "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+            "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 622,
+            "capability_information": 65,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 307,
+            "mandatory_rules": 5170,
+            "open_evidence": 102,
+            "optional_rules": 0,
+            "skill_instructions": 1093,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-MIG-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-ODO-004",
+            "EOC-ODO-008",
+            "EOC-TEST-003",
+            "EOC-COM-004",
+            "EOC-COM-005"
+          ],
+          "skill_names": [
+            "odoo-computed-fields",
+            "odoo-module-architecture"
+          ]
+        },
+        "essential_context_units": 7646,
+        "estimated_units": 7946,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 56.729,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-004": "13535bd50e69d1c6ae952b48ad9aebd01568aa72354157b4c47cc99d9ea61460",
+          "EOC-COM-005": "ccc20280faffbce095a213ac3f0b978eb44c3b11baca9c3dbb19bd2eb00c26d9",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 622,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5170,
+          "open_evidence": 103,
+          "optional_rules": 0,
+          "skill_instructions": 1094,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 6,
+        "peak_python_bytes_median": 2579219,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-module-architecture"
+        ],
+        "stage_envelope_units": 60,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "design-approval": {
+        "agent": null,
+        "included": true,
+        "operation": "approve-design",
+        "stage_type": "approval",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "discover": {
+        "agent": null,
+        "included": true,
+        "operation": "source_discovery",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "final-report": {
+        "agent": null,
+        "included": true,
+        "operation": "report_generation",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "frontend-implementation": {
+        "agent": "odoo-frontend-developer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "gap": {
+        "agent": null,
+        "included": true,
+        "operation": "gap_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "impact": {
+        "agent": null,
+        "included": true,
+        "operation": "impact_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "implementation": {
+        "accepted_source_items": [],
+        "agent": "odoo-backend-developer",
+        "context_length": 28734,
+        "criteria_units": 0,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 212,
+          "duplicate_url_occurrences": 2,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+            "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 500,
+            "capability_information": 65,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 307,
+            "mandatory_rules": 4032,
+            "open_evidence": 105,
+            "optional_rules": 505,
+            "skill_instructions": 1155,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-ODO-004",
+            "EOC-ODO-008",
+            "EOC-TEST-003"
+          ],
+          "skill_names": [
+            "odoo-computed-fields",
+            "odoo-source-discovery"
+          ]
+        },
+        "essential_context_units": 6385,
+        "estimated_units": 7184,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 56.727,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 500,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4033,
+          "open_evidence": 105,
+          "optional_rules": 0,
+          "skill_instructions": 1156,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 5,
+        "peak_python_bytes_median": 2577965,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-source-discovery"
+        ],
+        "stage_envelope_units": 5,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "qa-plan": {
+        "accepted_source_items": [],
+        "agent": "odoo-qa-engineer",
+        "context_length": 30870,
+        "criteria_units": 0,
+        "duplicate_url_bytes_before_compaction": 292,
+        "duplicate_url_occurrences": 3,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 479,
+          "duplicate_url_occurrences": 5,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+            "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594",
+            "EOC-TEST-004": "1f7700aa733f115cc5fa59152598d022b89ef9929359a592eef506e64472733f"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 594,
+            "capability_information": 65,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 307,
+            "mandatory_rules": 4480,
+            "open_evidence": 106,
+            "optional_rules": 468,
+            "skill_instructions": 1153,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-SEC-006",
+            "EOC-TEST-004",
+            "EOC-FUNC-002",
+            "EOC-ODO-004",
+            "EOC-ODO-008",
+            "EOC-TEST-003"
+          ],
+          "skill_names": [
+            "odoo-computed-fields",
+            "odoo-regression-testing"
+          ]
+        },
+        "essential_context_units": 6956,
+        "estimated_units": 7718,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 54.693,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594",
+          "EOC-TEST-004": "1f7700aa733f115cc5fa59152598d022b89ef9929359a592eef506e64472733f"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 594,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4480,
+          "open_evidence": 106,
+          "optional_rules": 0,
+          "skill_instructions": 1153,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 3,
+        "peak_python_bytes_median": 2578102,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-regression-testing"
+        ],
+        "stage_envelope_units": 30,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "release-readiness": {
+        "accepted_source_items": [],
+        "agent": "odoo-release-manager",
+        "context_length": 31794,
+        "criteria_units": 0,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 212,
+          "duplicate_url_occurrences": 2,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+            "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+            "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 563,
+            "capability_information": 65,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 307,
+            "mandatory_rules": 4495,
+            "open_evidence": 98,
+            "optional_rules": 780,
+            "skill_instructions": 1097,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-MIG-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-ODO-004",
+            "EOC-ODO-008",
+            "EOC-TEST-003"
+          ],
+          "skill_names": [
+            "odoo-computed-fields",
+            "odoo-impact-analysis"
+          ]
+        },
+        "essential_context_units": 6880,
+        "estimated_units": 7949,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 57.022,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4495,
+          "open_evidence": 98,
+          "optional_rules": 0,
+          "skill_instructions": 1097,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 6,
+        "peak_python_bytes_median": 2579858,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-impact-analysis"
+        ],
+        "stage_envelope_units": 36,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "review": {
+        "accepted_source_items": [],
+        "agent": "odoo-code-reviewer",
+        "context_length": 30946,
+        "criteria_units": 0,
+        "duplicate_url_bytes_before_compaction": 281,
+        "duplicate_url_occurrences": 3,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 281,
+          "duplicate_url_occurrences": 3,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-MIG-002": "10910ade5b9eece6ad3bae4577170a2cd5d8cea1bcbc16aa5f4004e5ddb191fc",
+            "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+            "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+            "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 570,
+            "capability_information": 65,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 307,
+            "mandatory_rules": 4923,
+            "open_evidence": 106,
+            "optional_rules": 0,
+            "skill_instructions": 1214,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-MIG-002",
+            "EOC-ODO-004",
+            "EOC-ODO-008",
+            "EOC-SEC-002",
+            "EOC-TEST-003"
+          ],
+          "skill_names": [
+            "odoo-computed-fields",
+            "odoo-code-review"
+          ]
+        },
+        "essential_context_units": 7437,
+        "estimated_units": 7737,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 55.537,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-002": "10910ade5b9eece6ad3bae4577170a2cd5d8cea1bcbc16aa5f4004e5ddb191fc",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 570,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4923,
+          "open_evidence": 106,
+          "optional_rules": 0,
+          "skill_instructions": 1215,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 5,
+        "peak_python_bytes_median": 2577504,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-MIG-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-code-review"
+        ],
+        "stage_envelope_units": 36,
+        "stage_type": "agent",
+        "status": "OK"
+      }
+    },
+    "purchase_indexed_source_used": true,
+    "purchase_workflow": {
+      "accounting-impact": {
+        "agent": "odoo-functional-consultant",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "analyze": {
+        "accepted_source_items": [],
+        "agent": "odoo-business-analyst",
+        "context_length": 31991,
+        "criteria_units": 105,
+        "duplicate_url_bytes_before_compaction": 120,
+        "duplicate_url_occurrences": 1,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 120,
+          "duplicate_url_occurrences": 1,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-COM-001": "b83cfa2fc34708a855d7abd4f6c07078907e8656e2a525a6b1101950486c8a54",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+            "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 563,
+            "capability_information": 61,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 846,
+            "mandatory_rules": 4333,
+            "open_evidence": 111,
+            "optional_rules": 0,
+            "skill_instructions": 1418,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 0,
+            "source_inheritance": 0,
+            "source_references": 0
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-SEC-001",
+            "EOC-SEC-002",
+            "EOC-TEST-003",
+            "EOC-COM-001"
+          ],
+          "skill_names": [
+            "odoo-source-discovery",
+            "odoo-functional-analysis",
+            "odoo-requirement-analysis"
+          ]
+        },
+        "essential_context_units": 7158,
+        "estimated_units": 7998,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 56.513,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-001": "b83cfa2fc34708a855d7abd4f6c07078907e8656e2a525a6b1101950486c8a54",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 61,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4333,
+          "open_evidence": 111,
+          "optional_rules": 0,
+          "skill_instructions": 1418,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 4,
+        "peak_python_bytes_median": 2577565,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-requirement-analysis"
+        ],
+        "stage_envelope_units": 110,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "design": {
+        "agent": "odoo-architect",
+        "budget": 8000,
+        "criteria_units": 105,
+        "duplicate_url_bytes_before_compaction": 120,
+        "duplicate_url_occurrences": 1,
+        "essential_context_units": 8338,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 3337.883,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-004": "13535bd50e69d1c6ae952b48ad9aebd01568aa72354157b4c47cc99d9ea61460",
+          "EOC-COM-005": "ccc20280faffbce095a213ac3f0b978eb44c3b11baca9c3dbb19bd2eb00c26d9",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 622,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5127,
+          "open_evidence": 27,
+          "optional_rules": 0,
+          "skill_instructions": 1483,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 6,
+        "peak_python_bytes_median": 226184070,
+        "required_units": 8338,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-module-architecture"
+        ],
+        "stage_envelope_units": 169,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      },
+      "design-approval": {
+        "agent": null,
+        "included": true,
+        "operation": "approve-design",
+        "stage_type": "approval",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "discover": {
+        "agent": null,
+        "included": true,
+        "operation": "source_discovery",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "final-report": {
+        "agent": null,
+        "included": true,
+        "operation": "report_generation",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "frontend-implementation": {
+        "agent": "odoo-frontend-developer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "gap": {
+        "agent": null,
+        "included": true,
+        "operation": "gap_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "impact": {
+        "agent": null,
+        "included": true,
+        "operation": "impact_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "implementation": {
+        "agent": "odoo-backend-developer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "qa-plan": {
+        "accepted_source_items": [
+          {
+            "id": "SRC-ec82a5696762916f006d17c3f575665024d6dd60a1b2cf5d9c487653f8c7c552",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-d9fc890117fe4c94d1fd7e622c3fe7cd5448f4a2a4ea17fdc30bd785a898bbca",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-6ce21490a9f87c9c580910cc59a52430ea189b6d37a49efbbd011c613856730b",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-824d508a1ec07dca542aa251f0ff27a34fb92b1106619465365943edc0e4909a",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-7149b93dc875d738b6c418e9562813a05a4c864d5380bfe12ada4905585311e0",
+            "kind": "method"
+          },
+          {
+            "id": "source-impact"
+          },
+          {
+            "id": "source-inheritance"
+          }
+        ],
+        "agent": "odoo-qa-engineer",
+        "context_length": 31116,
+        "criteria_units": 105,
+        "duplicate_url_bytes_before_compaction": 200,
+        "duplicate_url_occurrences": 2,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 200,
+          "duplicate_url_occurrences": 2,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+            "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594",
+            "EOC-TEST-004": "1f7700aa733f115cc5fa59152598d022b89ef9929359a592eef506e64472733f"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 594,
+            "capability_information": 64,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 0,
+            "mandatory_rules": 4436,
+            "open_evidence": 66,
+            "optional_rules": 0,
+            "skill_instructions": 1542,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 42,
+            "source_inheritance": 37,
+            "source_references": 156
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-SEC-006",
+            "EOC-TEST-004",
+            "EOC-FUNC-002",
+            "EOC-SEC-001",
+            "EOC-SEC-002",
+            "EOC-TEST-003"
+          ],
+          "skill_names": [
+            "odoo-source-discovery",
+            "odoo-functional-analysis",
+            "odoo-regression-testing"
+          ]
+        },
+        "essential_context_units": 7656,
+        "estimated_units": 7780,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 3518.346,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594",
+          "EOC-TEST-004": "1f7700aa733f115cc5fa59152598d022b89ef9929359a592eef506e64472733f"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 594,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4437,
+          "open_evidence": 66,
+          "optional_rules": 0,
+          "skill_instructions": 1542,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 3,
+        "peak_python_bytes_median": 226163402,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-regression-testing"
+        ],
+        "stage_envelope_units": 110,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "release-readiness": {
+        "accepted_source_items": [
+          {
+            "id": "SRC-ec82a5696762916f006d17c3f575665024d6dd60a1b2cf5d9c487653f8c7c552",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-d9fc890117fe4c94d1fd7e622c3fe7cd5448f4a2a4ea17fdc30bd785a898bbca",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-6ce21490a9f87c9c580910cc59a52430ea189b6d37a49efbbd011c613856730b",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-824d508a1ec07dca542aa251f0ff27a34fb92b1106619465365943edc0e4909a",
+            "kind": "method"
+          },
+          {
+            "id": "SRC-7149b93dc875d738b6c418e9562813a05a4c864d5380bfe12ada4905585311e0",
+            "kind": "method"
+          },
+          {
+            "id": "source-impact"
+          },
+          {
+            "id": "source-inheritance"
+          }
+        ],
+        "agent": "odoo-release-manager",
+        "context_length": 31794,
+        "criteria_units": 105,
+        "duplicate_url_bytes_before_compaction": 120,
+        "duplicate_url_occurrences": 1,
+        "emitted": {
+          "duplicate_url_bytes_before_compaction": 120,
+          "duplicate_url_occurrences": 1,
+          "mandatory_rule_sha256": {
+            "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+            "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+            "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+            "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+            "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+            "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+            "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+            "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+            "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+            "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+            "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+            "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+          },
+          "marginal_rendered_units": {
+            "agent_instructions": 563,
+            "capability_information": 65,
+            "critical_warnings": 171,
+            "handoff_content": 0,
+            "knowledge": 0,
+            "mandatory_rules": 4452,
+            "open_evidence": 34,
+            "optional_rules": 275,
+            "skill_instructions": 1486,
+            "skill_resources": 0,
+            "source_gap": 0,
+            "source_impact": 42,
+            "source_inheritance": 37,
+            "source_references": 156
+          },
+          "rule_ids": [
+            "EOC-AI-001",
+            "EOC-AI-003",
+            "EOC-AI-004",
+            "EOC-AI-005",
+            "EOC-AI-007",
+            "EOC-FUNC-001",
+            "EOC-MIG-001",
+            "EOC-SEC-006",
+            "EOC-FUNC-002",
+            "EOC-SEC-001",
+            "EOC-SEC-002",
+            "EOC-TEST-003"
+          ],
+          "skill_names": [
+            "odoo-source-discovery",
+            "odoo-functional-analysis",
+            "odoo-impact-analysis"
+          ]
+        },
+        "essential_context_units": 7556,
+        "estimated_units": 7949,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 0,
+        "included": true,
+        "latency_median_ms": 3418.302,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 64,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4452,
+          "open_evidence": 34,
+          "optional_rules": 0,
+          "skill_instructions": 1485,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 6,
+        "peak_python_bytes_median": 226183597,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-impact-analysis"
+        ],
+        "stage_envelope_units": 114,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "review": {
+        "agent": "odoo-code-reviewer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      }
+    },
+    "samples": 3,
+    "source": {
+      "dirty": false,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+    },
+    "trace_samples": 1
+  },
+  "context_before": {
+    "budget": 8000,
+    "compute_workflow": {
+      "accounting-impact": {
+        "agent": "odoo-functional-consultant",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "analyze": {
+        "agent": "odoo-business-analyst",
+        "context_length": 31511,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "essential_context_units": 7578,
+        "estimated_units": 7909,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 1,
+        "included": true,
+        "latency_median_ms": 50.947,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-001": "b83cfa2fc34708a855d7abd4f6c07078907e8656e2a525a6b1101950486c8a54",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 61,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5314,
+          "open_evidence": 90,
+          "optional_rules": 0,
+          "skill_instructions": 1028,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 4,
+        "peak_python_bytes_median": 2578820,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-requirement-analysis"
+        ],
+        "stage_envelope_units": 31,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "design": {
+        "agent": "odoo-architect",
+        "budget": 8000,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "essential_context_units": 8712,
+        "gap_reference_count": 0,
+        "included": true,
+        "latency_median_ms": 50.575,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-004": "13535bd50e69d1c6ae952b48ad9aebd01568aa72354157b4c47cc99d9ea61460",
+          "EOC-COM-005": "ccc20280faffbce095a213ac3f0b978eb44c3b11baca9c3dbb19bd2eb00c26d9",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 622,
+          "capability_information": 64,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 6295,
+          "open_evidence": 102,
+          "optional_rules": 0,
+          "skill_instructions": 1093,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "peak_python_bytes_median": 2578798,
+        "required_units": 8803,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-module-architecture"
+        ],
+        "stage_envelope_units": 91,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      },
+      "design-approval": {
+        "agent": null,
+        "included": true,
+        "operation": "approve-design",
+        "stage_type": "approval",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "discover": {
+        "agent": null,
+        "included": true,
+        "operation": "source_discovery",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "final-report": {
+        "agent": null,
+        "included": true,
+        "operation": "report_generation",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "frontend-implementation": {
+        "agent": "odoo-frontend-developer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "gap": {
+        "agent": null,
+        "included": true,
+        "operation": "gap_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "impact": {
+        "agent": null,
+        "included": true,
+        "operation": "impact_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "implementation": {
+        "agent": "odoo-backend-developer",
+        "context_length": 30058,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "essential_context_units": 7214,
+        "estimated_units": 7547,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 1,
+        "included": true,
+        "latency_median_ms": 49.807,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 499,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 4867,
+          "open_evidence": 105,
+          "optional_rules": 0,
+          "skill_instructions": 1155,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 5,
+        "peak_python_bytes_median": 2576878,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-source-discovery"
+        ],
+        "stage_envelope_units": 32,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "qa-plan": {
+        "agent": "odoo-qa-engineer",
+        "context_length": 31389,
+        "duplicate_url_bytes_before_compaction": 292,
+        "duplicate_url_occurrences": 3,
+        "essential_context_units": 7848,
+        "estimated_units": 7908,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 1,
+        "included": true,
+        "latency_median_ms": 50.322,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594",
+          "EOC-TEST-004": "1f7700aa733f115cc5fa59152598d022b89ef9929359a592eef506e64472733f"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 594,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5402,
+          "open_evidence": 107,
+          "optional_rules": 0,
+          "skill_instructions": 1153,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 3,
+        "peak_python_bytes_median": 2577008,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-regression-testing"
+        ],
+        "stage_envelope_units": 60,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "release-readiness": {
+        "agent": "odoo-release-manager",
+        "context_length": 31130,
+        "duplicate_url_bytes_before_compaction": 212,
+        "duplicate_url_occurrences": 2,
+        "essential_context_units": 7783,
+        "estimated_units": 7846,
+        "gap_reference_count": 0,
+        "handoff_envelope_units": 1,
+        "included": true,
+        "latency_median_ms": 50.769,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5434,
+          "open_evidence": 98,
+          "optional_rules": 0,
+          "skill_instructions": 1097,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "output_contract_units": 6,
+        "peak_python_bytes_median": 2576009,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-impact-analysis"
+        ],
+        "stage_envelope_units": 63,
+        "stage_type": "agent",
+        "status": "OK"
+      },
+      "review": {
+        "agent": "odoo-code-reviewer",
+        "budget": 8000,
+        "duplicate_url_bytes_before_compaction": 281,
+        "duplicate_url_occurrences": 3,
+        "essential_context_units": 8424,
+        "gap_reference_count": 0,
+        "included": true,
+        "latency_median_ms": 52.834,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-002": "10910ade5b9eece6ad3bae4577170a2cd5d8cea1bcbc16aa5f4004e5ddb191fc",
+          "EOC-ODO-004": "bcb9cdd1f1bc98c5cfb564e3d82e45f0ad134afbb5cc4b6ea54ef11d056e09f0",
+          "EOC-ODO-008": "176a77107ca6e6a752a0a2ce64efa1bd9df7215b542a185c61ef9af6b3327db3",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 570,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5946,
+          "open_evidence": 106,
+          "optional_rules": 0,
+          "skill_instructions": 1214,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "peak_python_bytes_median": 2577359,
+        "required_units": 8490,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-MIG-002",
+          "EOC-ODO-004",
+          "EOC-ODO-008",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-computed-fields",
+          "odoo-code-review"
+        ],
+        "stage_envelope_units": 66,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      }
+    },
+    "purchase_indexed_source_used": true,
+    "purchase_workflow": {
+      "accounting-impact": {
+        "agent": "odoo-functional-consultant",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "analyze": {
+        "agent": "odoo-business-analyst",
+        "budget": 8000,
+        "duplicate_url_bytes_before_compaction": 120,
+        "duplicate_url_occurrences": 1,
+        "essential_context_units": 8054,
+        "gap_reference_count": 0,
+        "included": true,
+        "latency_median_ms": 51.379,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-001": "b83cfa2fc34708a855d7abd4f6c07078907e8656e2a525a6b1101950486c8a54",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 61,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5340,
+          "open_evidence": 111,
+          "optional_rules": 0,
+          "skill_instructions": 1418,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "peak_python_bytes_median": 2577475,
+        "required_units": 8085,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-001"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-requirement-analysis"
+        ],
+        "stage_envelope_units": 31,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      },
+      "design": {
+        "agent": "odoo-architect",
+        "budget": 8000,
+        "duplicate_url_bytes_before_compaction": 120,
+        "duplicate_url_occurrences": 1,
+        "essential_context_units": 9371,
+        "gap_reference_count": 0,
+        "included": true,
+        "latency_median_ms": 3515.285,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-COM-004": "13535bd50e69d1c6ae952b48ad9aebd01568aa72354157b4c47cc99d9ea61460",
+          "EOC-COM-005": "ccc20280faffbce095a213ac3f0b978eb44c3b11baca9c3dbb19bd2eb00c26d9",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 622,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 6328,
+          "open_evidence": 27,
+          "optional_rules": 0,
+          "skill_instructions": 1483,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "peak_python_bytes_median": 226185246,
+        "required_units": 9463,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003",
+          "EOC-COM-004",
+          "EOC-COM-005"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-module-architecture"
+        ],
+        "stage_envelope_units": 92,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      },
+      "design-approval": {
+        "agent": null,
+        "included": true,
+        "operation": "approve-design",
+        "stage_type": "approval",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "discover": {
+        "agent": null,
+        "included": true,
+        "operation": "source_discovery",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "final-report": {
+        "agent": null,
+        "included": true,
+        "operation": "report_generation",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "frontend-implementation": {
+        "agent": "odoo-frontend-developer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "gap": {
+        "agent": null,
+        "included": true,
+        "operation": "gap_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "impact": {
+        "agent": null,
+        "included": true,
+        "operation": "impact_analysis",
+        "stage_type": "local",
+        "status": "NO_AGENT_CONTEXT"
+      },
+      "implementation": {
+        "agent": "odoo-backend-developer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      },
+      "qa-plan": {
+        "agent": "odoo-qa-engineer",
+        "budget": 8000,
+        "duplicate_url_bytes_before_compaction": 200,
+        "duplicate_url_occurrences": 2,
+        "essential_context_units": 8544,
+        "gap_reference_count": 0,
+        "included": true,
+        "latency_median_ms": 3367.734,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594",
+          "EOC-TEST-004": "1f7700aa733f115cc5fa59152598d022b89ef9929359a592eef506e64472733f"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 594,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5434,
+          "open_evidence": 66,
+          "optional_rules": 0,
+          "skill_instructions": 1542,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "peak_python_bytes_median": 226161583,
+        "required_units": 8574,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-SEC-006",
+          "EOC-TEST-004",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-regression-testing"
+        ],
+        "stage_envelope_units": 30,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      },
+      "release-readiness": {
+        "agent": "odoo-release-manager",
+        "budget": 8000,
+        "duplicate_url_bytes_before_compaction": 120,
+        "duplicate_url_occurrences": 1,
+        "essential_context_units": 8456,
+        "gap_reference_count": 0,
+        "included": true,
+        "latency_median_ms": 3349.17,
+        "mandatory_rule_sha256": {
+          "EOC-AI-001": "101d90ba5de69d82c1318267242f84bebd8a84366c999c1ee1a0317c874fc530",
+          "EOC-AI-003": "d5e93c1a3b50cb7aa988e0d9ff5d3175d63034bd617735749f696b490439772f",
+          "EOC-AI-004": "a4f3c75ae59260875ecdbbede7e22d34b738f97978a06ac6db855846d370fe3b",
+          "EOC-AI-005": "ebfb17db98390862d8030ceb781e1f550f6cb874ee99f73814e89b9f0bbaadf2",
+          "EOC-AI-007": "1ed3d187a3be21247a6c2e15f69d731e908b4833bd2965b9c2ec55e73d9d0ae1",
+          "EOC-FUNC-001": "9d3e1e5ffe435cbb441ab0d05bd38352a297cff1e664c4d2a1aabc1aadd97fb0",
+          "EOC-FUNC-002": "4a0445cd3e629d498d703ba89458d4ea70b67b1cd34ae5077217edd39fbebc39",
+          "EOC-MIG-001": "8302b4afacfa88ecb2d7595d3a74e02e1da2080dbcfc617e052d5c7a547c92c1",
+          "EOC-SEC-001": "e0e51d6a78dd0d3c669b7b24a685acdbe7e12994b34091e66b0de07ed50457b9",
+          "EOC-SEC-002": "fc9699d3b16d090970309cb2e3a1bf4bef7ea54b0b158033d9d9e60f6ca4e3a7",
+          "EOC-SEC-006": "4d19f0fef40cc0ec544efcfd47af8e64c6f61a80c3ebbf426ba52cde81b57d5f",
+          "EOC-TEST-003": "080dff330d9913cbf4ef4855f525e683fdd373b02b8a260c77db0a6b72ff5594"
+        },
+        "marginal_rendered_units": {
+          "agent_instructions": 563,
+          "capability_information": 65,
+          "critical_warnings": 171,
+          "handoff_content": 0,
+          "knowledge": 0,
+          "mandatory_rules": 5467,
+          "open_evidence": 35,
+          "optional_rules": 0,
+          "skill_instructions": 1486,
+          "skill_resources": 0,
+          "source_gap": 0,
+          "source_impact": 0,
+          "source_inheritance": 0,
+          "source_references": 0
+        },
+        "peak_python_bytes_median": 226184945,
+        "required_units": 8488,
+        "rule_ids": [
+          "EOC-AI-001",
+          "EOC-AI-003",
+          "EOC-AI-004",
+          "EOC-AI-005",
+          "EOC-AI-007",
+          "EOC-FUNC-001",
+          "EOC-MIG-001",
+          "EOC-SEC-006",
+          "EOC-FUNC-002",
+          "EOC-SEC-001",
+          "EOC-SEC-002",
+          "EOC-TEST-003"
+        ],
+        "skill_names": [
+          "odoo-source-discovery",
+          "odoo-functional-analysis",
+          "odoo-impact-analysis"
+        ],
+        "stage_envelope_units": 32,
+        "stage_type": "agent",
+        "status": "CONTEXT_OVERFLOW"
+      },
+      "review": {
+        "agent": "odoo-code-reviewer",
+        "included": false,
+        "stage_type": "agent",
+        "status": "SKIPPED_BY_PLAN"
+      }
+    },
+    "samples": 3,
+    "source": {
+      "dirty": false,
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0"
+    },
+    "trace_samples": 1
+  },
+  "default_budget": 8000,
+  "deterministic_workflow_after": {
+    "artifact_storage": {
+      "artifact_content_json_bytes": 5321,
+      "artifact_rows": 13,
+      "audit_event_rows": 112,
+      "audit_json_bytes": 37943,
+      "final_state": "COMPLETED",
+      "hosted_invocation": "NOT RUN",
+      "odoo_runtime": "NOT RUN",
+      "workflow_db_bytes_after_resume": 163840,
+      "workflow_db_bytes_before_resume": 114688
+    },
+    "context_reference": {
+      "historical_comparison": "The Phase 5 published figure uses pinned indexed source. This benchmark does not use source. The historical number is a reference, not a paired saving.",
+      "historical_phase5_pinned_source_units": 7777,
+      "phase5_format_same_local_task": {
+        "estimated_units": 7515,
+        "median_ms": 53.163,
+        "p95_ms": 57.892,
+        "python_peak_median_bytes": 2664472,
+        "python_peak_range_bytes": [
+          2664472,
+          2664472
+        ],
+        "status": "OK"
+      }
+    },
+    "environment": {
+      "chip": "Apple M5",
+      "machine": "arm64",
+      "memory_bytes": 17179869184,
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.8"
+    },
+    "methodology": {
+      "context": "Manual package generation with an isolated local fixture and no source index. References represent synthetic predecessor artifacts, whose bodies are never loaded into the context. No model is invoked.",
+      "latency": "In-process wall clock, nearest-rank p95. Fixture creation for measured operations is excluded unless the operation is expressly an initialization.",
+      "memory": "Separate tracemalloc runs after garbage collection and fixture setup. Reports Python allocation peaks, not process RSS, SQLite native allocations, or filesystem cache."
+    },
+    "operations": {
+      "approval_binding_read_and_validation": {
+        "median_ms": 0.336,
+        "p95_ms": 0.356,
+        "python_peak_median_bytes": 103107,
+        "python_peak_range_bytes": [
+          103107,
+          103107
+        ]
+      },
+      "audit_read_and_export": {
+        "median_ms": 0.478,
+        "p95_ms": 0.501,
+        "python_peak_median_bytes": 253641,
+        "python_peak_range_bytes": [
+          253641,
+          253641
+        ]
+      },
+      "catalog_initialization": {
+        "median_ms": 10.056,
+        "p95_ms": 13.164,
+        "python_peak_median_bytes": 1515796,
+        "python_peak_range_bytes": [
+          1515796,
+          1515796
+        ]
+      },
+      "handoff_generation": {
+        "median_ms": 0.053,
+        "p95_ms": 0.087,
+        "python_peak_median_bytes": 13896,
+        "python_peak_range_bytes": [
+          13896,
+          13896
+        ]
+      },
+      "handoff_validation": {
+        "median_ms": 0.041,
+        "p95_ms": 0.046,
+        "python_peak_median_bytes": 11152,
+        "python_peak_range_bytes": [
+          11152,
+          11152
+        ]
+      },
+      "human_approval_commit": {
+        "median_ms": 2.478,
+        "p95_ms": 2.584,
+        "python_peak_median_bytes": 107989,
+        "python_peak_range_bytes": [
+          107989,
+          107989
+        ]
+      },
+      "resume_after_approval": {
+        "median_ms": 43.979,
+        "p95_ms": 44.942,
+        "python_peak_median_bytes": 707166,
+        "python_peak_range_bytes": [
+          707166,
+          707166
+        ]
+      },
+      "sqlite_initialize_and_persist": {
+        "median_ms": 0.693,
+        "p95_ms": 0.76,
+        "python_peak_median_bytes": 15176,
+        "python_peak_range_bytes": [
+          15176,
+          15176
+        ]
+      },
+      "sqlite_snapshot_read": {
+        "median_ms": 0.104,
+        "p95_ms": 0.142,
+        "python_peak_median_bytes": 9551,
+        "python_peak_range_bytes": [
+          9551,
+          9551
+        ]
+      },
+      "stage_transition_and_audit_commit": {
+        "median_ms": 0.588,
+        "p95_ms": 0.59,
+        "python_peak_median_bytes": 14852,
+        "python_peak_range_bytes": [
+          14852,
+          14852
+        ]
+      },
+      "workflow_initialization_with_plan_and_sqlite": {
+        "median_ms": 2.265,
+        "p95_ms": 6.459,
+        "python_peak_median_bytes": 69865,
+        "python_peak_range_bytes": [
+          69865,
+          69865
+        ]
+      },
+      "workflow_planning": {
+        "median_ms": 0.572,
+        "p95_ms": 3.816,
+        "python_peak_median_bytes": 23504,
+        "python_peak_range_bytes": [
+          23504,
+          23504
+        ]
+      },
+      "workflow_report": {
+        "median_ms": 0.356,
+        "p95_ms": 0.39,
+        "python_peak_median_bytes": 132941,
+        "python_peak_range_bytes": [
+          132941,
+          132941
+        ]
+      }
+    },
+    "sample_counts": {
+      "latency_per_operation": 3,
+      "traced_runs_per_operation": 1
+    },
+    "stage_context": {
+      "analyze": {
+        "agent": "odoo-business-analyst",
+        "envelope_units": 31,
+        "error": null,
+        "estimated_units": 6950,
+        "execution": "NOT RUN",
+        "median_ms": 57.626,
+        "metadata_with_inline_predecessor_units": 38,
+        "p95_ms": 65.402,
+        "predecessor_refs": 0,
+        "python_peak_median_bytes": 2666499,
+        "python_peak_range_bytes": [
+          2666499,
+          2666499
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "design": {
+        "agent": "odoo-architect",
+        "envelope_units": 91,
+        "error": null,
+        "estimated_units": 7946,
+        "execution": "NOT RUN",
+        "median_ms": 60.065,
+        "metadata_with_inline_predecessor_units": 4624,
+        "p95_ms": 61.761,
+        "predecessor_refs": 2,
+        "python_peak_median_bytes": 2667927,
+        "python_peak_range_bytes": [
+          2667927,
+          2667927
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "implementation": {
+        "agent": "odoo-backend-developer",
+        "envelope_units": 32,
+        "error": null,
+        "estimated_units": 7184,
+        "execution": "NOT RUN",
+        "median_ms": 56.984,
+        "metadata_with_inline_predecessor_units": 39,
+        "p95_ms": 58.113,
+        "predecessor_refs": 0,
+        "python_peak_median_bytes": 2668614,
+        "python_peak_range_bytes": [
+          2668614,
+          2668614
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "qa-plan": {
+        "agent": "odoo-qa-engineer",
+        "envelope_units": 60,
+        "error": null,
+        "estimated_units": 7718,
+        "execution": "NOT RUN",
+        "median_ms": 59.227,
+        "metadata_with_inline_predecessor_units": 2377,
+        "p95_ms": 62.862,
+        "predecessor_refs": 1,
+        "python_peak_median_bytes": 2667520,
+        "python_peak_range_bytes": [
+          2667520,
+          2667520
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "release-readiness": {
+        "agent": "odoo-release-manager",
+        "envelope_units": 63,
+        "error": null,
+        "estimated_units": 7949,
+        "execution": "NOT RUN",
+        "median_ms": 56.701,
+        "metadata_with_inline_predecessor_units": 2413,
+        "p95_ms": 59.315,
+        "predecessor_refs": 1,
+        "python_peak_median_bytes": 2669076,
+        "python_peak_range_bytes": [
+          2669076,
+          2669076
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "review": {
+        "agent": "odoo-code-reviewer",
+        "envelope_units": 66,
+        "error": null,
+        "estimated_units": 7737,
+        "execution": "NOT RUN",
+        "median_ms": 59.777,
+        "metadata_with_inline_predecessor_units": 2641,
+        "p95_ms": 60.876,
+        "predecessor_refs": 1,
+        "python_peak_median_bytes": 2666020,
+        "python_peak_range_bytes": [
+          2666020,
+          2666020
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      }
+    },
+    "workload": {
+      "context_budget": 8000,
+      "edition": "community",
+      "engine_resume_mode": "DRY_RUN",
+      "objective": "Add a computed monetary field to purchase.order",
+      "profile": "minimal",
+      "version": "20.0",
+      "workflow": "feature-development"
+    }
+  },
+  "deterministic_workflow_before": {
+    "artifact_storage": {
+      "artifact_content_json_bytes": 5321,
+      "artifact_rows": 13,
+      "audit_event_rows": 112,
+      "audit_json_bytes": 37943,
+      "final_state": "COMPLETED",
+      "hosted_invocation": "NOT RUN",
+      "odoo_runtime": "NOT RUN",
+      "workflow_db_bytes_after_resume": 163840,
+      "workflow_db_bytes_before_resume": 114688
+    },
+    "context_reference": {
+      "historical_comparison": "The Phase 5 published figure uses pinned indexed source. This benchmark does not use source. The historical number is a reference, not a paired saving.",
+      "historical_phase5_pinned_source_units": 7777,
+      "phase5_format_same_local_task": {
+        "estimated_units": 7515,
+        "median_ms": 54.625,
+        "p95_ms": 55.102,
+        "python_peak_median_bytes": 2664059,
+        "python_peak_range_bytes": [
+          2664059,
+          2664059
+        ],
+        "status": "OK"
+      }
+    },
+    "environment": {
+      "chip": "Apple M5",
+      "machine": "arm64",
+      "memory_bytes": 17179869184,
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.8"
+    },
+    "methodology": {
+      "context": "Manual package generation with an isolated local fixture and no source index. References represent synthetic predecessor artifacts, whose bodies are never loaded into the context. No model is invoked.",
+      "latency": "In-process wall clock, nearest-rank p95. Fixture creation for measured operations is excluded unless the operation is expressly an initialization.",
+      "memory": "Separate tracemalloc runs after garbage collection and fixture setup. Reports Python allocation peaks, not process RSS, SQLite native allocations, or filesystem cache."
+    },
+    "operations": {
+      "approval_binding_read_and_validation": {
+        "median_ms": 0.354,
+        "p95_ms": 0.366,
+        "python_peak_median_bytes": 103107,
+        "python_peak_range_bytes": [
+          103107,
+          103107
+        ]
+      },
+      "audit_read_and_export": {
+        "median_ms": 0.486,
+        "p95_ms": 0.486,
+        "python_peak_median_bytes": 253641,
+        "python_peak_range_bytes": [
+          253641,
+          253641
+        ]
+      },
+      "catalog_initialization": {
+        "median_ms": 9.664,
+        "p95_ms": 13.495,
+        "python_peak_median_bytes": 1514766,
+        "python_peak_range_bytes": [
+          1514766,
+          1514766
+        ]
+      },
+      "handoff_generation": {
+        "median_ms": 0.055,
+        "p95_ms": 0.075,
+        "python_peak_median_bytes": 13896,
+        "python_peak_range_bytes": [
+          13896,
+          13896
+        ]
+      },
+      "handoff_validation": {
+        "median_ms": 0.041,
+        "p95_ms": 0.049,
+        "python_peak_median_bytes": 11152,
+        "python_peak_range_bytes": [
+          11152,
+          11152
+        ]
+      },
+      "human_approval_commit": {
+        "median_ms": 2.23,
+        "p95_ms": 2.338,
+        "python_peak_median_bytes": 107989,
+        "python_peak_range_bytes": [
+          107989,
+          107989
+        ]
+      },
+      "resume_after_approval": {
+        "median_ms": 43.89,
+        "p95_ms": 44.886,
+        "python_peak_median_bytes": 706846,
+        "python_peak_range_bytes": [
+          706846,
+          706846
+        ]
+      },
+      "sqlite_initialize_and_persist": {
+        "median_ms": 0.715,
+        "p95_ms": 0.79,
+        "python_peak_median_bytes": 15176,
+        "python_peak_range_bytes": [
+          15176,
+          15176
+        ]
+      },
+      "sqlite_snapshot_read": {
+        "median_ms": 0.097,
+        "p95_ms": 0.12,
+        "python_peak_median_bytes": 9551,
+        "python_peak_range_bytes": [
+          9551,
+          9551
+        ]
+      },
+      "stage_transition_and_audit_commit": {
+        "median_ms": 0.47,
+        "p95_ms": 0.561,
+        "python_peak_median_bytes": 14852,
+        "python_peak_range_bytes": [
+          14852,
+          14852
+        ]
+      },
+      "workflow_initialization_with_plan_and_sqlite": {
+        "median_ms": 2.147,
+        "p95_ms": 11.44,
+        "python_peak_median_bytes": 69865,
+        "python_peak_range_bytes": [
+          69865,
+          69865
+        ]
+      },
+      "workflow_planning": {
+        "median_ms": 0.565,
+        "p95_ms": 4.213,
+        "python_peak_median_bytes": 23504,
+        "python_peak_range_bytes": [
+          23504,
+          23504
+        ]
+      },
+      "workflow_report": {
+        "median_ms": 0.384,
+        "p95_ms": 0.414,
+        "python_peak_median_bytes": 132941,
+        "python_peak_range_bytes": [
+          132941,
+          132941
+        ]
+      }
+    },
+    "sample_counts": {
+      "latency_per_operation": 3,
+      "traced_runs_per_operation": 1
+    },
+    "stage_context": {
+      "analyze": {
+        "agent": "odoo-business-analyst",
+        "envelope_units": 31,
+        "error": null,
+        "estimated_units": 7909,
+        "execution": "NOT RUN",
+        "median_ms": 52.853,
+        "metadata_with_inline_predecessor_units": 38,
+        "p95_ms": 60.226,
+        "predecessor_refs": 0,
+        "python_peak_median_bytes": 2668874,
+        "python_peak_range_bytes": [
+          2668874,
+          2668874
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "design": {
+        "agent": "odoo-architect",
+        "error": "CONTEXT_OVERFLOW",
+        "estimated_units": null,
+        "execution": "NOT RUN",
+        "median_ms": 53.434,
+        "p95_ms": 54.189,
+        "predecessor_refs": 2,
+        "python_peak_median_bytes": 2668110,
+        "python_peak_range_bytes": [
+          2668110,
+          2668110
+        ],
+        "required_units": 8803,
+        "result": "BLOCKED"
+      },
+      "implementation": {
+        "agent": "odoo-backend-developer",
+        "envelope_units": 32,
+        "error": null,
+        "estimated_units": 7547,
+        "execution": "NOT RUN",
+        "median_ms": 52.864,
+        "metadata_with_inline_predecessor_units": 39,
+        "p95_ms": 52.99,
+        "predecessor_refs": 0,
+        "python_peak_median_bytes": 2667823,
+        "python_peak_range_bytes": [
+          2667823,
+          2667823
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "qa-plan": {
+        "agent": "odoo-qa-engineer",
+        "envelope_units": 60,
+        "error": null,
+        "estimated_units": 7908,
+        "execution": "NOT RUN",
+        "median_ms": 54.986,
+        "metadata_with_inline_predecessor_units": 2377,
+        "p95_ms": 55.508,
+        "predecessor_refs": 1,
+        "python_peak_median_bytes": 2667557,
+        "python_peak_range_bytes": [
+          2667557,
+          2667557
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "release-readiness": {
+        "agent": "odoo-release-manager",
+        "envelope_units": 63,
+        "error": null,
+        "estimated_units": 7846,
+        "execution": "NOT RUN",
+        "median_ms": 54.273,
+        "metadata_with_inline_predecessor_units": 2413,
+        "p95_ms": 55.208,
+        "predecessor_refs": 1,
+        "python_peak_median_bytes": 2667642,
+        "python_peak_range_bytes": [
+          2667642,
+          2667642
+        ],
+        "required_units": null,
+        "result": "WAITING_INPUT"
+      },
+      "review": {
+        "agent": "odoo-code-reviewer",
+        "error": "CONTEXT_OVERFLOW",
+        "estimated_units": null,
+        "execution": "NOT RUN",
+        "median_ms": 54.462,
+        "p95_ms": 54.601,
+        "predecessor_refs": 1,
+        "python_peak_median_bytes": 2667803,
+        "python_peak_range_bytes": [
+          2667803,
+          2667803
+        ],
+        "required_units": 8490,
+        "result": "BLOCKED"
+      }
+    },
+    "workload": {
+      "context_budget": 8000,
+      "edition": "community",
+      "engine_resume_mode": "DRY_RUN",
+      "objective": "Add a computed monetary field to purchase.order",
+      "profile": "minimal",
+      "version": "20.0",
+      "workflow": "feature-development"
+    }
+  },
+  "environment": {
+    "chip": "Apple M5",
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.8"
+  },
+  "measurement_method": "Measure the model-facing stage Markdown as ceilings of UTF-8 bytes divided by four. Phase 6 separately added an estimated JSON envelope. The Phase 6.1 measured Markdown includes that contract and one final newline. Marginal layer removal estimates overlap and are not additive. Elapsed time excludes decomposition, but includes capture instrumentation. Peak Python allocations are tracemalloc bytes. They are not full-process memory.",
+  "purchase_design_boundary_replay": {
+    "8337": {
+      "budget": 8337,
+      "required_units": 8338,
+      "status": "CONTEXT_OVERFLOW"
+    },
+    "8338": {
+      "actual_utf8_bytes": 33350,
+      "budget": 8338,
+      "estimated_units": 8338,
+      "status": "OK"
+    }
+  },
+  "schema_version": 1,
+  "status_scope": "The measurements test READ-ONLY context preparation and a separate deterministic workflow in temporary SQLite storage. No live invocation, human approval, external side effect or runtime behavior follows from a context-fit result.",
+  "summary": {
+    "compute_workflow": {
+      "after_required_units_maximum": 7646,
+      "after_within_budget": 6,
+      "agent_stages": 6,
+      "before_within_budget": 4,
+      "identical_mandatory_rule_digests": 6
+    },
+    "purchase_workflow": {
+      "after_required_units_maximum": 8338,
+      "after_within_budget": 3,
+      "agent_stages": 4,
+      "before_within_budget": 0,
+      "identical_mandatory_rule_digests": 4
+    }
+  }
+}

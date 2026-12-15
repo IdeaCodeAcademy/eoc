@@ -1,0 +1,60 @@
+{
+  "id": "code-review",
+  "version": "1.0",
+  "title": "Code review",
+  "purpose": "Review a supplied diff against criteria, target APIs, security boundaries and regression risk.",
+  "selection": {
+    "triggers": [
+      "review a proposed custom module",
+      "review this merge request",
+      "review the diff",
+      "code review"
+    ],
+    "tasks": [
+      "review"
+    ],
+    "agents": [
+      "odoo-code-reviewer"
+    ]
+  },
+  "stages": [
+    {
+      "id": "review",
+      "title": "Review the actual proposed diff",
+      "type": "agent",
+      "agent": "odoo-code-reviewer",
+      "depends_on": [],
+      "required_outputs": [
+        "review_findings"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0,
+      "task": "review"
+    },
+    {
+      "id": "final-report",
+      "title": "Generate local workflow report",
+      "type": "local",
+      "operation": "report_generation",
+      "depends_on": [
+        "review"
+      ],
+      "required_outputs": [
+        "workflow_report"
+      ],
+      "required_capabilities": [],
+      "max_attempts": 1,
+      "retryable_errors": [],
+      "backoff_seconds": 0
+    }
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REJECTED"
+  ],
+  "max_rework_attempts": 0
+}

@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "odoo-community": {
+      "repository": "https://github.com/odoo/odoo",
+      "revision": "3cd2912ec1fd23193316157c1fa0001226b5cda0",
+      "version": "20.0",
+      "edition": "community"
+    }
+  },
+  "documents": [
+    "knowledge/backend/controllers/request-boundary.md",
+    "knowledge/backend/models/model-workflow.md",
+    "knowledge/backend/reports/qweb-reporting.md",
+    "knowledge/backend/scheduled-actions/cron.md",
+    "knowledge/backend/wizards/transient-records.md",
+    "knowledge/core/architecture/module-loading.md",
+    "knowledge/core/cache/prefetch-batch.md",
+    "knowledge/core/decorators/constraints-onchange.md",
+    "knowledge/core/fields/computed-fields.md",
+    "knowledge/core/fields/relational.md",
+    "knowledge/core/inheritance/extension.md",
+    "knowledge/core/orm/environment.md",
+    "knowledge/core/orm/recordsets-crud.md",
+    "knowledge/core/registry/model-registration.md",
+    "knowledge/core/transactions/boundaries.md",
+    "knowledge/editions/enterprise/source-access.md",
+    "knowledge/frontend/javascript/translation.md",
+    "knowledge/frontend/owl/components.md",
+    "knowledge/frontend/services/services-registries-assets.md",
+    "knowledge/frontend/xml/views-actions-menus.md",
+    "knowledge/functional/accounting/payment-reconciliation.md",
+    "knowledge/functional/human-resources/leave-approval.md",
+    "knowledge/functional/inventory/internal-transfer.md",
+    "knowledge/functional/manufacturing/finished-goods.md",
+    "knowledge/functional/purchase/amount-approval.md",
+    "knowledge/functional/purchase/order-receipt-bill.md",
+    "knowledge/functional/sales/order-delivery-invoice.md",
+    "knowledge/functional/timesheet/task-to-timesheet.md",
+    "knowledge/security/access-rights/access-domains.md",
+    "knowledge/security/multi-company/company-visibility.md",
+    "knowledge/testing/odoo-architecture.md"
+  ],
+  "coverage": {
+    "anti-patterns": {
+      "status": "partial",
+      "documents": [
+        "EOC-KB-CACHE-001"
+      ],
+      "reason": "Per-row query work and excess ORM round trips are discussed; broader catalog planned."
+    },
+    "backend/business-logic": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-001"
+      ],
+      "reason": "Concrete Purchase transition example."
+    },
+    "backend/controllers": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-003"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "backend/models": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "backend/reports": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-005"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "backend/scheduled-actions": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-004"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "backend/wizards": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-002"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/architecture": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ARC-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/cache": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-CACHE-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/decorators": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-DEC-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/decorators/constraints-onchange": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-DEC-001"
+      ],
+      "reason": "Python and database constraints, field dependencies, and UI onchange."
+    },
+    "core/environment": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ORM-001"
+      ],
+      "reason": "Environment, user, transaction and context are documented together."
+    },
+    "core/fields": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FIELD-001",
+        "EOC-KB-FIELD-002"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/fields/computed": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FIELD-001"
+      ],
+      "reason": "Compute dependencies, stored fields, inverses and related fields."
+    },
+    "core/fields/relational": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FIELD-002"
+      ],
+      "reason": "Relational field shapes and company-aware links."
+    },
+    "core/inheritance": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-INH-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/orm": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ORM-001",
+        "EOC-KB-ORM-002"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/orm/recordsets-crud": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ORM-002"
+      ],
+      "reason": "Recordset CRUD and batch method contracts."
+    },
+    "core/registry": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-REG-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "core/transactions": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-TX-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "deployment": {
+      "status": "planned",
+      "documents": [],
+      "reason": "Real service, image, and database topology need environment-specific evidence."
+    },
+    "editions/community": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-ORM-001"
+      ],
+      "reason": "Community public-source examples and recorded revision; deployment compatibility is separate."
+    },
+    "editions/enterprise": {
+      "status": "blocked",
+      "documents": [
+        "EOC-KB-ENT-001"
+      ],
+      "reason": "No authorized Enterprise source or deployment evidence was available. Access guidance only."
+    },
+    "frontend/assets": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FE-003"
+      ],
+      "reason": "Bundle resolution and asset manifest linkage."
+    },
+    "frontend/javascript": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-I18N-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "frontend/owl": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FE-002"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "frontend/qweb": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-BE-005",
+        "EOC-KB-FE-002"
+      ],
+      "reason": "Server render flow and component templates."
+    },
+    "frontend/registries": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FE-003"
+      ],
+      "reason": "Pinned frontend categories and service activation."
+    },
+    "frontend/services": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FE-003"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "frontend/xml": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-FE-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "functional/accounting": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ACC-001"
+      ],
+      "reason": "Selected workflow coverage for the documented target; runtime and project choices remain unverified."
+    },
+    "functional/crm": {
+      "status": "planned",
+      "documents": [],
+      "reason": "Lead and pipeline workflows were not part of the prioritized verified slices."
+    },
+    "functional/ecommerce": {
+      "status": "planned",
+      "documents": [],
+      "reason": "Website carts and fulfillment variants were not verified for this catalog."
+    },
+    "functional/helpdesk": {
+      "status": "blocked",
+      "documents": [],
+      "reason": "Authorized target edition and implementation source were not available."
+    },
+    "functional/human-resources": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-HR-001"
+      ],
+      "reason": "Verified standard workflow source; actual installed addons, setup and results depend on the identified deployment."
+    },
+    "functional/inventory": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-INV-001"
+      ],
+      "reason": "Verified standard workflow source; actual installed addons, setup and results depend on the identified deployment."
+    },
+    "functional/manufacturing": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-MRP-001"
+      ],
+      "reason": "Verified standard workflow source; actual installed addons, setup and results depend on the identified deployment."
+    },
+    "functional/payroll": {
+      "status": "blocked",
+      "documents": [],
+      "reason": "Country-specific payroll and Enterprise scope need authorized target evidence."
+    },
+    "functional/pos": {
+      "status": "planned",
+      "documents": [],
+      "reason": "POS sessions and settlement are outside the current functional slices."
+    },
+    "functional/project": {
+      "status": "partial",
+      "documents": [
+        "EOC-KB-PROJ-001"
+      ],
+      "reason": "Task-to-timesheet workflow; other project processes remain outside current coverage."
+    },
+    "functional/purchase": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-PUR-001",
+        "EOC-KB-PUR-002"
+      ],
+      "reason": "Verified standard workflow source; actual installed addons, setup and results depend on the identified deployment."
+    },
+    "functional/purchase/amount-approval": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-PUR-002"
+      ],
+      "reason": "Amount-based approval boundary and company configuration."
+    },
+    "functional/sales": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-SALES-001"
+      ],
+      "reason": "Verified standard workflow source; actual installed addons, setup and results depend on the identified deployment."
+    },
+    "functional/timesheet": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-PROJ-001"
+      ],
+      "reason": "Selected workflow coverage for the documented target; runtime and project choices remain unverified."
+    },
+    "integration": {
+      "status": "partial",
+      "documents": [
+        "EOC-KB-BE-003"
+      ],
+      "reason": "Web dataset request boundary only; external API and provider contracts require separate evidence."
+    },
+    "migration": {
+      "status": "planned",
+      "documents": [],
+      "reason": "Project migration scripts, data transforms, and upgrade behavior were not verified."
+    },
+    "patterns": {
+      "status": "partial",
+      "documents": [
+        "EOC-KB-CACHE-001",
+        "EOC-KB-INH-001"
+      ],
+      "reason": "Inheritance and batch-read patterns are included; broader patterns remain planned."
+    },
+    "performance": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-CACHE-001"
+      ],
+      "reason": "Batch and prefetch included; no workload certification."
+    },
+    "performance/batching": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-CACHE-001"
+      ],
+      "reason": "Batch reads, caching, and grouped query techniques."
+    },
+    "references": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-REG-001"
+      ],
+      "reason": "Pinned public code links and fingerprints are recorded within claim provenance."
+    },
+    "security/access-rights": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-SEC-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "security/groups": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-SEC-001"
+      ],
+      "reason": "Group-based grants and record restrictions."
+    },
+    "security/multi-company": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-SEC-002"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "security/record-rules": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-SEC-001",
+        "EOC-KB-SEC-002"
+      ],
+      "reason": "Eventual model/operation domains and company restrictions."
+    },
+    "testing": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-TEST-001"
+      ],
+      "reason": "Odoo model and HTTP case structure."
+    },
+    "testing/architecture": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-TEST-001"
+      ],
+      "reason": "Verified source-backed knowledge for the documented Community scope and revision."
+    },
+    "troubleshooting": {
+      "status": "partial",
+      "documents": [
+        "EOC-KB-REG-001"
+      ],
+      "reason": "Offers a missing-model investigation; broader diagnostics planned."
+    },
+    "versions/20.0": {
+      "status": "covered",
+      "documents": [
+        "EOC-KB-ARC-001",
+        "EOC-KB-ORM-001"
+      ],
+      "reason": "Verified public Odoo 20.0 baseline; other versions need their own references."
+    },
+    "versions/other-series": {
+      "status": "planned",
+      "documents": [],
+      "reason": "Exact-version evidence is currently limited to the authorized 20.0 baseline."
+    }
+  }
+}

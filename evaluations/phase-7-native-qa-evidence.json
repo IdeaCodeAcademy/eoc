@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "native_execution_scope": "Actual read-only Codex custom child; hosted role has no shell tool or Docker access",
+  "docker_execution_scope": "Independently authorized trusted local runner",
+  "proposal": {
+    "host": {
+      "input_sha256": "f2cd824b39362728353b691c06733c6de7ab8393977d937b6244d59243a8daa9",
+      "exit_code": 0,
+      "coordinator_started_at_utc": "2026-12-15T04:21:49.031205+00:00",
+      "duration_seconds": 99.808,
+      "workspace_git_unchanged": true,
+      "coordinator": {
+        "thread_id": "01a277ef-6c7a-7900-a75c-cfd87e2b95a1",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 146642,
+          "cached_input_tokens": 107868,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6145,
+          "reasoning_output_tokens": 15
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-qa-engineer",
+      "child_thread_id": "01a277f0-b596-70f0-8895-76c44b08e668",
+      "parent_thread_id": "01a277ef-6c7a-7900-a75c-cfd87e2b95a1",
+      "agent_path": "/root/asset_phase7_proposal",
+      "turn_id": "01a277f0-b5bc-7501-afdb-65371e2ca7a4",
+      "duration_ms": 8247,
+      "platform_token_usage": {
+        "input_tokens": 34016,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 271,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 34287
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "timestamp_utc": "2026-12-15T04:23:13.621Z",
+      "raw_output_sha256": "d2df85c17c7bb7172ee405dc82e79ea5a26eb7f0f0577128a34a0d263bb4b0bd",
+      "artifact_status": "VALID",
+      "cli": "codex-cli 0.166.0",
+      "authentication": "CHATGPT",
+      "stage_identity": {
+        "input_hash": "bc70534692b2b94ead7244663ae06d171040e319537d1f01a6bdf7d5c2772f3a",
+        "project_id": "d8d2a509b5d4cdc78801346f8723381e6db127a14a287b01e9395d3ec2472ad7",
+        "run_id": "run-74c0f88d7c234d039420c32a1e21515e",
+        "stage_id": "qa"
+      },
+      "shell_available": false,
+      "sandbox": "read-only"
+    },
+    "outputs": {
+      "verification": [
+        "QA_REQUEST",
+        "OPERATION verify_data_persistence",
+        "MODULE_SHA256 bca1d628f7fc4199849daceb1e15aae8d676479011862876dd24a73676536d1c",
+        "SOURCE_REVISION 3cd2912ec1fd23193316157c1fa0001226b5cda0",
+        "Recommend strict mode through the trusted EOC runner on the approved disposable Odoo Community 20.0 service and temporary PostgreSQL database.",
+        "asset-install \u2014 Clean-install eoc_demo_asset_register with its declared dependencies. Record the discovered native test names, executed count, and outcomes.",
+        "asset-company \u2014 Use ordinary synthetic users in two companies. Verify direct ORM access to own-company assets, denial of cross-company reads and writes, and unchanged protected records.",
+        "asset-upgrade \u2014 Race lifecycle transitions and duplicate operations in independent transactions. Verify committed state preserves lifecycle invariants and prevents duplicates. Upgrade a populated synthetic database and compare pre- and post-upgrade records, values, relationships, and lifecycle states.",
+        "All checks are proposed and NOT RUN by this reviewer. Retain the runner\u2019s exact command, target identity, and observed output as execution evidence."
+      ]
+    },
+    "proposal_artifact": {
+      "id": "art-7f98423af25b4f678a66fa46f6fd5b1c",
+      "hash": "fd114c02be3e455288191d320e361684e8ead914efdd6bc8a3f7fcef52f8de6e"
+    }
+  },
+  "review": {
+    "host": {
+      "input_sha256": "64df50160bdc508e342ce8aac46c6033b00a7e6cf24b4e60d4caaa645c022ce3",
+      "exit_code": 0,
+      "coordinator_started_at_utc": "2026-12-15T04:29:28.239069+00:00",
+      "duration_seconds": 175.77,
+      "workspace_git_unchanged": true,
+      "coordinator": {
+        "thread_id": "01a277f6-6dfe-79d0-b711-5c2f14e6d710",
+        "hosted_turn_completed": true,
+        "usage": {
+          "input_tokens": 111443,
+          "cached_input_tokens": 70411,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10694,
+          "reasoning_output_tokens": 8
+        }
+      },
+      "status": "EXECUTED",
+      "role": "odoo-qa-engineer",
+      "child_thread_id": "01a277f8-a319-73b3-be84-e29724f9861b",
+      "parent_thread_id": "01a277f6-6dfe-79d0-b711-5c2f14e6d710",
+      "agent_path": "/root/asset_phase7_review_retry",
+      "turn_id": "01a277f8-a366-7921-bc87-508376f43881",
+      "duration_ms": 15738,
+      "platform_token_usage": {
+        "input_tokens": 30390,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 820,
+        "reasoning_output_tokens": 61,
+        "total_tokens": 31210
+      },
+      "token_usage_scope": "Codex-reported cumulative child usage at turn completion",
+      "timestamp_utc": "2026-12-15T04:31:53.225Z",
+      "raw_output_sha256": "6468e9bb2a8a22ac39dfae2e294ef1b1d1603e62e98a6bd8783ef6fd9c61951b",
+      "artifact_status": "VALID",
+      "cli": "codex-cli 0.166.0",
+      "authentication": "CHATGPT",
+      "stage_identity": {
+        "input_hash": "bc70534692b2b94ead7244663ae06d171040e319537d1f01a6bdf7d5c2772f3a",
+        "project_id": "d8d2a509b5d4cdc78801346f8723381e6db127a14a287b01e9395d3ec2472ad7",
+        "run_id": "run-74c0f88d7c234d039420c32a1e21515e",
+        "stage_id": "qa"
+      },
+      "shell_available": false,
+      "sandbox": "read-only"
+    },
+    "outputs": {
+      "verification": [
+        "QA_PASS",
+        "RESULT_DIGEST 90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6",
+        "The trusted local runner local-docker-v1 executed the operator-authorized request after an independent native QA recommendation. The native QA child independently reviewed the supplied evidence read-only.",
+        "Target was Odoo 20.0 Community on PostgreSQL 16.16 in disposable database eoc7_db8dddcff2a349c6bcd6716fc8ee1258_db with isolated internal networking and no host ports.",
+        "Source verification matched 51,140 Git blobs and modes under addons, odoo and odoo-bin at revision 3cd2912ec1fd23193316157c1fa0001226b5cda0.",
+        "Installed eoc_demo_asset_register 20.0.1.0.0 matched content fingerprint and module SHA-256 bca1d628f7fc4199849daceb1e15aae8d676479011862876dd24a73676536d1c.",
+        "asset-install PASS. Empty database assertion and clean installation exited 0. Strict install and upgrade summaries recorded 11 and 9 total tests respectively, each with 9 named native methods, zero failures, zero errors and no failed methods.",
+        "Both runs meet the nonzero named-test and zero-failure requirements. Deliberately empty or failing runner controls were not supplied.",
+        "Both runs executed TestAssetRegister.test_action_and_views, test_company_creation_and_immutability, test_company_relations, test_currency_precision_and_negative_amount and test_fields_and_draft_defaults.",
+        "Both runs also executed TestAssetRegister.test_lifecycle_direct_and_buttons, test_mixed_lifecycle_batch_is_rejected, test_ordinary_users_and_selected_companies and test_reference_unique_per_company.",
+        "asset-company PASS. Ordinary-user direct ORM allowed same-company creation, reading, updates, activation, retirement, isolated search and reference reuse across companies.",
+        "Foreign reads, writes, creation, unassigned reads and operator deletion raised AccessError. Foreign stored defaults for assets and categories resolved to company 5 while company 4 was selected and created zero forbidden rows.",
+        "Duplicate references, negative amounts, reassignment and invalid lifecycle transitions were rejected. Authorized operators saw menu 67 and ungrouped operators saw none.",
+        "asset-upgrade PASS. Four repeatable-read concurrency scenarios used distinct connections and a non-superuser authorized for companies 6 and 7.",
+        "Simultaneous activation rejected the contender with LockError and rejected duplicate replay with ValidationError. Concurrent reference creation raised 23505 and preserved one record per company.",
+        "Activation followed by competing retirement produced LockError, then explicit retry retired the asset and reactivation was rejected. A disjoint update raised 40001 and explicit retry preserved the changed name and amount 876.5.",
+        "The populated upgrade preserved all six synthetic assets with unchanged snapshot SHA-256 b1292fa921c4db8e09c9c64009274d93c2e2183500c8ecc107ccb85c13c26189.",
+        "All nine recorded execution steps exited 0. Cleanup removed one container, one network and two volumes, leaving zero resources.",
+        "The supplied record identifies operation verify_data_persistence and request runner-1b5af20873bb4405a30666b2d29d8c2c. Exact shell commands and raw logs were unavailable for independent inspection.",
+        "UI evidence covered server-side compiled views, action references and menu visibility. Browser, Enterprise runtime and baseline defect comparison were NOT RUN. No release approval or deployment is implied."
+      ]
+    },
+    "reviewed_runner_digest": "90004d9b7908f6b23eb56b3b16acbd5a4c1244dcb1cf13d04ddc0c634b95fdf6",
+    "technical_quality": {
+      "status": "WARNING",
+      "fingerprint": "22587cfb5e91a60453d89011c7c66eee92be17af7973e748c72c4d049bd51da5",
+      "runtime_check_status": {
+        "clean-install": "PASS",
+        "concurrency": "PASS",
+        "data-persistence": "PASS",
+        "module-tests": "PASS",
+        "module-upgrade": "PASS",
+        "multi-company-runtime": "PASS"
+      }
+    },
+    "workflow_state": "COMPLETED",
+    "review_artifact_sha256": "4436062a8b70627d1cdf25007ed9790f7ae83c845bc7d5fab8e93002e65d87c5"
+  },
+  "first_review": {
+    "raw_output_sha256": "cc914861785abbf126503f1c4161311939e55cbc26adbc34d6295c44f153dd22",
+    "native_artifact_status": "VALID",
+    "admission": "BLOCKED",
+    "reason": "An operator-side source discovery report appeared in the project during the workspace snapshot interval."
+  },
+  "verified_source_scope": {
+    "state": "CURRENT",
+    "indexed_files": 202,
+    "indexed_modules": 1,
+    "coverage": "Pinned Community core base addon"
+  },
+  "separate_evidence": {
+    "browser_verification": "NOT RUN",
+    "enterprise_runtime": "NOT RUN",
+    "trusted_native_hook_firing": "NOT RUN"
+  }
+}
