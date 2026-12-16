@@ -110,7 +110,13 @@ python3 -B -m benchmarks.nativepilot.audit "$PRIVATE/study" "$PRIVATE/verified"
 
 The auditor checks the design, ordering, host inventory, paired inputs,
 unique session digests, observations, answer hashes and the recomputed
-analysis. It writes a summary, CSV and separate `packets` and `keys` directories.
+analysis. The B skill and role counts must agree with both the setup plan
+and the catalog entries applicable to the assigned series and edition.
+The audit flags gaps larger than ten seconds between wall time and recorded
+setup plus execution. Teardown, clock changes and sleep can contribute.
+Keep the original measurements and investigate flagged sessions before
+drawing any timing conclusions. It writes a summary, CSV and separate
+`packets` and `keys` directories.
 Never circulate the complete output. Screen every packet before release.
 Exit 3 preserves partial observations. A digest verifies agreement with
 retained bytes. It cannot identify their author or prove an omitted event.

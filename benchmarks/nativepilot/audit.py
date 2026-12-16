@@ -10,7 +10,10 @@ from datetime import datetime
 from pathlib import Path
 
 from eoc.benchmark_experiment import digest
+from eoc.distribution import resource_root
 from eoc.runtime_environment import require, save
+from eoc.target_selection import agents_for
+from eoc.workflow_catalog import load_workflow_catalog
 
 from ..preflight import host
 from . import analysis, profile, review, run
@@ -28,15 +31,33 @@ def read_json(file):
     return json.loads(file.read_bytes())
 
 
+def verify_inventory(info, arm, version, edition):
+    require(arm in ("A", "B"), "Unknown condition.")
+    expected = (0, 0, 0)
+    if arm == "B":
+        catalog = agents_for(load_workflow_catalog(resource_root()).agents, version, edition)
+        skills = sum(s.applies(version, edition) for s in catalog.skills.skills.values())
+        roles = sum(a.applies(version, edition) for a in catalog.agents.values())
+        expected = (skills, roles, 33)
+    require((info["project_skills"], info["roles"], info["mcp_tools"]) ==
+            (info["expected_skills"], info["expected_roles"], info["expected_tools"]) == expected,
+            "Host inventory mismatch.")
+
+
+def timing_gap(row):
+    """Expose suspended clocks or slow teardown without inferring the cause."""
+    seconds = (datetime.fromisoformat(row["ended"]) - datetime.fromisoformat(row["started"])).total_seconds()
+    return round(seconds - row["setup_s"] - row["elapsed_s"], 3)
+
+
 def verify_result(row, entry, task, answer):
     arm = entry["condition"]
     require(all(row[k] == value for k, value in entry.items()) and row["prompt_sha256"] == digest(run.prompt(task))
             and row["model"] == profile.MODEL and row["effort"] == profile.EFFORT, "Assignment mismatch.")
     info = row["host"]
-    expected = (0, 0, 0) if arm == "A" else (48, 18, 33)
+    verify_inventory(info, arm, task["version"], task["edition"])
     require(info["status"] == "PASS" and info["version"] == "codex-cli 0.166.0" and info["checks"]
             and all(v is True for v in info["checks"].values())
-            and (info["project_skills"], info["roles"], info["mcp_tools"]) == expected
             and info["denied_reads"] >= 8 and info["immutable_files"] > 1, "Host profile mismatch.")
     require(IDENTIFIER.fullmatch(row["session_sha256"]) and row["protection_ok"] is True and row["removed"] is True
             and row["invocations"] == 1 and 0 <= row["account_window_before"] < 99, "Session boundary mismatch.")
@@ -111,6 +132,9 @@ def reconcile(study):
     info = {"design_sha256": recorded, "receipts": files, "completed_receipts": len(rows),
             "pending": pending, "status": report["status"], "review": "NOT_RUN", "runtime": "NOT_RUN",
             "distinct_sessions": len({r["session_sha256"] for r in rows}),
+            "timing_flags": [{"task_id": r["task_id"], "condition": r["condition"],
+                              "unaccounted_wall_seconds": gap}
+                             for r in rows if abs(gap := timing_gap(r)) > 10],
             "pairs_with_artifacts": sum(len(items) == 2 for items in pairs.values())}
     info["arms"] = {}
     for arm in "AB":
