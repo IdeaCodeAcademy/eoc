@@ -87,7 +87,7 @@ def build(directory, *, test_version=None):
                                           b"Windows activation is implemented and awaits native validation. See PLATFORM.md.")
             if name in ("VERSIONS.md", "VERSIONS-my.md"):
                 # Keep previous evidence untouched. Reuse its CLI recipes under the current release identity.
-                heading, _, examples = content.partition(b"\n\n")
+                heading, _, examples = content.replace(b"\r\n", b"\n").partition(b"\n\n")
                 _, marker, commands = examples.partition(b"\n\n")
                 if not marker or not commands.startswith(b"```sh"):
                     raise ValueError("Review the version-specific quick start.")

@@ -55,6 +55,8 @@ jobs:
           python-version: "3.13"
       - name: Validate package, isolated wheel installation and CLI smoke tests
         run: python -B scripts/evaluate_phase_11c.py --ci-package
+      - name: Exercise offline install, update, rollback, repair and uninstall with test versions
+        run: python -B -m unittest discover -s tests -p test_phase_10_installer.py -k test_offline_lifecycle -v
   runtime:
     needs: [offline, package]
     if: inputs.runtime && github.ref_protected

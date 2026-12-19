@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.build_release import build
+from scripts.build_release import build, eoc_build
 from scripts.check_release_candidate import compare
 
 
@@ -20,6 +20,22 @@ class CandidateTests(unittest.TestCase):
         with patch("scripts.build_release._git", side_effect=["", self.commit, "20.0"] * 2):
             build(self.a)
             self.manifest = build(self.b)
+
+    def test_windows_quick_starts(self):
+        read = eoc_build._read
+
+        def windows_read(path):
+            data = read(path)
+            if str(path).startswith("docs/phase-11a-"):
+                return data.replace(b"\n", b"\r\n")
+            return data
+
+        target = self.a.parent / "windows"
+        with patch("scripts.build_release._git", side_effect=["", self.commit, "20.0"]), \
+                patch.object(eoc_build, "_read", side_effect=windows_read):
+            build(target)
+        for name in ("VERSIONS.md", "VERSIONS-my.md"):
+            self.assertEqual((target / name).read_bytes(), (self.a / name).read_bytes())
 
     def test_unsigned_is_never_approval(self):
         result = compare(self.a, self.b, self.commit)
