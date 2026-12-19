@@ -1,6 +1,6 @@
 # Phase 11C.1 offline platform validation
 
-Each kit contains the reviewed 0.2.0a2 and candidate 0.2.0a3 portable
+Each kit contains the reviewed 0.2.0a3 and candidate 0.2.0a4 portable
 distributions, an offline lifecycle probe, this guide and a launcher for
 one target. The installer uses only the bundled core wheel. No account, key,
 Docker daemon, Odoo source, external package index or customer project is
@@ -16,7 +16,7 @@ probe has a Unicode name and spaces. Use an ordinary account without elevated
 privileges. Close other installers before running the probe.
 
 Obtain the archive digest separately from a trusted reviewer. On Windows use
-`Get-FileHash .\eoc-0.2.0a3-windows-amd64-validation.zip -Algorithm SHA256`.
+`Get-FileHash .\eoc-0.2.0a4-windows-amd64-validation.zip -Algorithm SHA256`.
 On Linux use `sha256sum` and on macOS `shasum -a 256`. Review the digest and
 kit contents before running any included script. These builds are unsigned.
 Extract into an empty folder and run from there. The inner `SHA256SUMS.txt`

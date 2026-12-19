@@ -55,6 +55,18 @@ jobs:
           python-version: "3.13"
       - name: Validate package, isolated wheel installation and CLI smoke tests
         run: python -B scripts/evaluate_phase_11c.py --ci-package
+      - name: Prepare a short private Windows temporary directory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString('N').Substring(0, 8))
+          New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
+          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          icacls $dir /inheritance:r /grant:r "*${sid}:(OI)(CI)F"
+          if ($LASTEXITCODE) { throw 'Cannot isolate test directory' }
+          "TMP=$dir" >> $env:GITHUB_ENV
+          "TEMP=$dir" >> $env:GITHUB_ENV
+          "PYTHONUTF8=1" >> $env:GITHUB_ENV
       - name: Exercise offline install, update, rollback, repair and uninstall with test versions
         run: python -B -m unittest discover -s tests -p test_phase_10_installer.py -k test_offline_lifecycle -v
   runtime:

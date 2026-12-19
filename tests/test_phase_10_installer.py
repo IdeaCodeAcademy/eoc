@@ -144,7 +144,6 @@ class InstallerTests(unittest.TestCase):
             self.call(*args)
         self.assertEqual(state.read_bytes(), before)
 
-    @unittest.skipUnless(os.name == "posix", "POSIX activation lock")
     def test_offline_lifecycle(self):
         unrelated = self.root / "preferences"
         self.assertTrue(self.call("--offline")["changed"])
