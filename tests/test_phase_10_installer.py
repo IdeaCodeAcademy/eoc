@@ -146,6 +146,19 @@ class InstallerTests(unittest.TestCase):
 
     def test_offline_lifecycle(self):
         unrelated = self.root / "preferences"
+        preserved = [unrelated]
+        if os.name == "nt":
+            # Hosted Windows administrators may create directories owned by the group.
+            # Provision user-owned directories before exercising the real installer checks.
+            system = Path(os.environ["SystemRoot"]) / "System32"
+            identity = subprocess.check_output(
+                [system / "whoami.exe", "/user", "/fo", "csv", "/nh"], text=True
+            ).strip().split(",")[-1].strip('"')
+            for folder in (self.root, self.root / "bin", self.root / "generations"):
+                folder.mkdir()
+                subprocess.run([system / "icacls.exe", folder, "/setowner", "*" + identity], check=True)
+                if folder != self.root:
+                    preserved.append(folder)
         self.assertTrue(self.call("--offline")["changed"])
         self.assertTrue(os.access(self.launcher, os.X_OK))
         unrelated.write_text("developer-owned")
@@ -186,7 +199,9 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue(self.launcher.exists())
         self.call("uninstall", "--yes")
         self.assertFalse(self.launcher.exists())
-        self.assertEqual(list(self.root.iterdir()), [unrelated])
+        self.assertCountEqual(self.root.iterdir(), preserved)
+        for folder in preserved[1:]:
+            self.assertFalse(list(folder.iterdir()))
         self.assertEqual(unrelated.read_text(), "developer-owned")
 
     @unittest.skipUnless(os.name == "posix", "POSIX activation lock")
