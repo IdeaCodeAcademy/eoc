@@ -57,3 +57,31 @@ and rollback evidence, integration results, critical finding clearance and
 recorded human approvals. Record the target, owner, artifact digest,
 rollback trigger and recovery verification before any production operation.
 A candidate check cannot authorize a tag, upload or deployment.
+
+## Detached publisher verification
+
+Use a trusted checkout of the verifier before executing any code from a
+candidate. Keep the bundle, detached signature and trusted allowed-signers
+file separate. The release owner must independently provision and review
+the allowed-signers file, restrict it to the approved publisher, check
+revocations and rotate keys outside this procedure. Never derive trust
+from a public key included in a download. No personal Git key is selected
+by the verifier.
+
+The signature covers the exact bytes of `release.json`, using OpenSSH
+namespace `eoc-release-v1` and principal `eoc-release`. Independently built
+manifests may differ in timestamp and need separate signatures. A detached
+signature does not change the unsigned manifest label.
+
+```sh
+python3 scripts/verify_release_signature.py "$WORK/first" \
+  --signature "$SIGNATURE" --allowed-signers "$TRUSTED_SIGNERS"
+```
+
+Fail closed on a missing or invalid signature, untrusted principal, dirty
+build, test version, unlisted file or payload mismatch. Compare the returned
+commit and digest with the approved release record and pin the same digest
+at install time. Keep verified files immutable between verification and use.
+A successful check against an operator-selected key proves only that local
+relationship. It cannot establish organizational authority, release approval
+or rollback readiness. Test keys are never publisher credentials.
