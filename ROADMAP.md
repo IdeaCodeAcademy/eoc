@@ -73,3 +73,12 @@ Later phases require a separate scope and decision. Autonomous migration executi
 Community and licensed Enterprise targets share the same contracts. Runtime compatibility claims require evidence from the corresponding edition and version. Provider-specific integrations remain optional.
 
 Production release remains blocked pending separate admission of release approval and production rollback evidence. Later work needs a separate request.
+
+## Phase 12B.4 · Tool-enabled evaluation
+
+Use the [compact skill brief](docs/skill-selection.md) for scoped guidance.
+Compare cold sessions with equal inputs, source access, tool ceilings
+and isolated Docker validation. Separate successful dispatch, visible smoke
+checks, independent functional outcomes and supplemental diagnostics.
+Keep all participant material and grading records private. Pilot observations
+alone cannot establish a general improvement or authorize release.
