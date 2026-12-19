@@ -129,10 +129,18 @@ def _tree(data):
         return ast.Module(body=[], type_ignores=[])
 
 
+def _blank_source(data):
+    return not data.removeprefix(b"\xef\xbb\xbf").strip()
+
+
 def python_quality(scope, context):
     findings = []
     selected = _selected(scope, {".py"})
     for path, data in selected:
+        if PurePosixPath(path).name != "__init__.py" and _blank_source(data):
+            findings.append(observation("python-content", "FAIL", "Selected Python file is empty.",
+                                        path=path, correction="Restore the implementation or remove the unused file."))
+            continue
         try:
             compile(data, path, "exec", flags=ast.PyCF_ONLY_AST, dont_inherit=True)
             compile(data, path, "exec", dont_inherit=True)
@@ -205,6 +213,8 @@ def xml_frontend(scope, context):
     result = []
     declarations = list(_declarations(scope))
     identifiers = {row.get("xml_id") for _, row in declarations if row.get("xml_id")}
+    templates = {row["name"] for _, row in declarations if row["kind"] == "template"
+                 and not row.get("xml_id") and row.get("parent") != row["name"]}
     fields, methods, models = {}, {}, set()
     for _, row in declarations:
         target = row.get("model")
@@ -232,7 +242,18 @@ def xml_frontend(scope, context):
                                       path=path, line=failing_line if malformed else None))
             continue
         if not path.endswith(".xml"):
-            _, diagnostics = scope.parse(path)
+            if _blank_source(data):
+                result.append(observation("frontend-content", "FAIL", "Selected frontend script is empty.",
+                                          path=path, correction="Restore the script or remove the unused asset."))
+                continue
+            components, diagnostics = scope.parse(path)
+            for component in components:
+                template = component.get("template")
+                if (module and component["kind"] == "component" and isinstance(template, str)
+                        and template.startswith(module + ".") and template not in templates):
+                    result.append(_at("owl-template", "WARNING", "No local template declaration for this component.",
+                                      path, component, evidence=[{"template": template}],
+                                      correction="Verify the t-name and XML asset bundle in the target browser."))
             result.append(observation("view-reference", "WARNING" if diagnostics else "NOT_RUN",
                                       "Frontend declarations were observed with unresolved syntax." if diagnostics else
                                       "Frontend compatibility requires a compatible configured tool or runtime.", path=path))
@@ -618,10 +639,17 @@ def _runtime_check(check, runner_key, context, *, counts=False):
                                   "result_fingerprint": runtime["result_digest"]}])
 
 
+def _has_test_declaration(data):
+    body = _tree(data).body
+    groups = [body] + [node.body for node in body if isinstance(node, ast.ClassDef)]
+    return any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test")
+               for group in groups for node in group)
+
+
 def automated_tests(scope, context):
     tests = [path for path in sorted(scope.data) if scope.module_for(path)
              and PurePosixPath(path).suffix == ".py" and "tests" in PurePosixPath(path).parts
-             and PurePosixPath(path).name.startswith("test_")]
+             and PurePosixPath(path).name.startswith("test_") and _has_test_declaration(scope.data[path])]
     result = [observation("test-selection", "PASS" if tests else "WARNING" if scope.modules else "NOT_APPLICABLE",
                           "Selected existing addon test declarations." if tests else "No scoped addon test declarations were found.",
                           evidence=[{"path": path} for path in tests[:50]])]

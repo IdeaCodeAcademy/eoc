@@ -20,12 +20,16 @@ def register(groups):
             cmd.add_argument("--authorize-disposable", action="store_true")
         if key in ("cleanup", "evidence"):
             cmd.add_argument("--run-id", required=key == "cleanup")
+        if key == "evidence":
+            cmd.add_argument("--compact", action="store_true", help="Stage outcomes without raw observations")
         if key == "report":
             cmd.add_argument("--format", choices=["json", "csv", "markdown", "html"], default="json")
         if key == "validate":
             from .runtime_environment import Limits
 
             selection = cmd.add_mutually_exclusive_group(required=True)
+            selection.add_argument("--recover-transfer", metavar="RUN_ID",
+                                   help="Rebuild 19/18/16 Community receipts and retest 20 on fresh databases")
             selection.add_argument("--version")
             selection.add_argument("--versions", help="comma-separated exact series")
             cmd.add_argument("--browser", action="store_true")
@@ -98,8 +102,11 @@ def run(args):
         limits = Limits(**{key: getattr(args, key) for key in vars(Limits())})
         versions = args.versions.split(",") if args.versions is not None else [args.version]
         try:
-            result = validate(args.project, args.sources, versions, limits, browser=args.browser,
-                              authorized=args.authorize_disposable, stability=args.stability)
+            if args.recover_transfer is not None:
+                result = _recover_transfer(args, limits, validate)
+            else:
+                result = validate(args.project, args.sources, versions, limits, browser=args.browser,
+                                  authorized=args.authorize_disposable, stability=args.stability)
         except KeyboardInterrupt:
             result = {"status": "CANCELLED", "reason": "Inspect runtime status for cleanup receipts."}
     else:
@@ -112,6 +119,10 @@ def run(args):
                 names(args.run_id)
                 runs = [row for row in runs if row["id"] == args.run_id]
                 require(runs, "No local evidence for this ID.")
+            if args.compact:
+                from .runtime_report import compact_receipt
+
+                runs = [compact_receipt(row) for row in runs]
             result = {"runs": runs}
         else:
             result = report(runs)
@@ -123,3 +134,44 @@ def run(args):
     else:
         print(output)
     return {"BLOCKED": 3, "FAIL": 1, "PARTIAL": 4, "CANCELLED": 130}.get(result.get("status"), 0)
+
+
+def _recover_transfer(args, limits, validate):
+    """One bounded recovery. Never use a receipt to authorize execution."""
+    from .runtime_environment import history, names, registry, require
+    from .runtime_matrix import MAPPING, STAGES
+
+    require(args.authorize_disposable and args.browser and limits.concurrency == 1,
+            "Recovery requires --authorize-disposable, --browser and serial execution.")
+    names(args.recover_transfer)
+    prior = next((r for r in history(args.project) if r["id"] == args.recover_transfer), None)
+    pins = registry()
+    require(prior and prior["version"] == "20.0" and prior["edition"] == "community"
+            and prior["revision"] == pins["20.0"]["revision"] and prior["status"] == "PARTIAL"
+            and prior["cleanup"]["status"] == "PASS" and prior["browser_iterations"] == (3 if args.stability else 1),
+            "Select a cleaned partial pinned 20.0 run and match its browser cohort.")
+    stages = prior["stages"]
+    require(all(stages.get(k, {}).get("status") == ("BLOCKED" if k == "transfer" else "PASS") for k in STAGES)
+            and all(stages["transfer"].get("directions", {}).get(v, {}).get("reason")
+                    == "No cleaned, upgraded source receipt." for v in MAPPING),
+            "Only a missing transfer source set can be recovered automatically.")
+    directions = stages["transfer"]["directions"]
+    attempts = stages["browser"].get("attempts", [])
+    require(all(directions[v].get("status") == "BLOCKED" for v in MAPPING)
+            and len(attempts) == prior["browser_iterations"]
+            and all(item.get("status") == "PASS" for item in attempts),
+            "Inspect incomplete browser or mixed transfer results separately.")
+    require(doctor({v: pins[v] for v in (*MAPPING, "20.0")}, args.sources)["status"] == "PASS",
+            "Verify all four pinned archives, wheels and images before recovery.")
+    result = {"recovery_of": prior["id"], "runs": [], "status": "BLOCKED"}
+    for version in (*MAPPING, "20.0"):
+        batch = validate(args.project, args.sources, [version], limits, browser=True,
+                         authorized=True, stability=args.stability and version == "20.0")
+        result["runs"].extend(batch["runs"])
+        result["status"] = batch["status"]
+        if batch["status"] != "PASS":
+            return result
+    from .runtime_reconcile import audit_transfer_recovery
+
+    result.update(audit_transfer_recovery(prior, result["runs"]))
+    return result

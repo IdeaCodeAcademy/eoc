@@ -58,6 +58,16 @@ resource use in ten isolated validation pairs. Preserve every attempt and
 keep reviewer packets private. A separate graded comparison needs a registered
 design, independent review and runtime evidence for the submitted solutions.
 
+## Phase 12B.2 · Engineering feedback
+
+[Submission checks](docs/phase-7-quality.md) cover empty files, local OWL
+template links and test evidence. [Runtime recovery](docs/phase-11c-runtime.md)
+adds compact triage and bounded recovery of missing Community transfer
+receipts. Verify both fixture revisions, ORM and XML conventions, access,
+companies and browser journeys on disposable databases. Retain prior
+attempts and compare context size on the same receipts. General autonomous
+addon rewriting and a fresh participant study remain outside this scope.
+
 Later phases require a separate scope and decision. Autonomous migration execution is outside this phase.
 
 Community and licensed Enterprise targets share the same contracts. Runtime compatibility claims require evidence from the corresponding edition and version. Provider-specific integrations remain optional.

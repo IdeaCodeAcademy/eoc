@@ -269,3 +269,27 @@ def render(report, fmt="json"):
     if fmt not in ("markdown", "csv", "html"):
         raise ValueError("Select html, json, csv or markdown.")
     return {"markdown": _markdown, "csv": _csv, "html": _html}[fmt](data, _matrix(data))
+
+
+def compact_receipt(run):
+    """Small context for triage. Preserve stage failures and every browser outcome."""
+    from .runtime_matrix import MAPPING, STAGES
+
+    stages = run["stages"]
+    browser = stages.get("browser", {})
+    directions = stages.get("transfer", {}).get("directions", {})
+    return {
+        **{key: run.get(key) for key in ("id", "version", "edition", "revision", "status")},
+        "cleanup": run["cleanup"]["status"],
+        "outcomes": {key: stages.get(key, {}).get("status", "NOT_RUN") for key in STAGES},
+        "native_methods": {
+            "install": stages.get("install", {}).get("native_methods"),
+            "upgrade": stages.get("upgrade", {}).get("suite", {}).get("native_methods"),
+        },
+        "browser_attempts": [
+            {key: item.get(key) for key in ("iteration", "status", "addon_errors", "console_errors")}
+            for item in browser.get("attempts", [])
+        ],
+        "transfer_sources": {v: {key: directions[v].get(key) for key in ("status", "source_run")}
+                             for v in MAPPING if v in directions},
+    }

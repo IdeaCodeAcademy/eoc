@@ -68,3 +68,25 @@ Changed-file and staged checks select changed file content and load related addo
 A persisted FAST run may reuse static results for identical input bytes and supporting declarations, rule and validator fingerprints, host Python version, target and source revision, and profile configuration. A current external source index, optional external tools, or runner evidence require re-evaluation. Git hook reuse follows its own dispatcher scope and invalidation rules. Local report history and hashes live in `.eoc/quality.sqlite3` inside the selected project. A cached report records zero newly executed gates.
 
 Quality runs do not grant a runner authorization, load an Odoo addon into a database, publish artifacts, or grant a deployment decision. Runtime gates consume reviewed evidence through the [local runner](phase-7-runner.md).
+
+## Submission and test evidence checks
+
+FAST and its descendants reject selected empty Python implementations and
+JS, MJS, TS, JSX and TSX files, including an optional UTF-8 BOM followed only
+by ASCII whitespace. Empty Python package initializers remain valid. Review
+intentional placeholders before submission. A nonempty file can still be
+incomplete or contain only comments.
+
+QG-10 looks for a top-level function or direct class method starting with
+`test` in a scoped `tests/test_*.py` file. Dynamic discovery can escape this
+heuristic. Even a stub can declare a test. Check assertions separately.
+The native runner counts starts only under the exact addon tests logger
+or its dotted children. Preserve failed evidence, correct a separate working
+copy, rerun the same scope and verify test counts and business assertions
+before reporting recovery. Keep install and upgrade evidence separate.
+
+The FAST frontend check warns when a component references a literal
+addon-local template without a matching XML template declaration in scope.
+An inheritance-only reference does not supply that declaration. Dynamic and
+external bindings need separate review. A static match cannot prove asset
+loading, render stability, or business behavior.

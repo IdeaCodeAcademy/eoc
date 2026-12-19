@@ -276,3 +276,27 @@ def stable_id(source, target, row, ordinal):
     identity = [source, target, side, row["module"], row["declaration"], row["model"], row["name"],
                 ref["path"], ref["line_start"], ref["fingerprint"], ordinal]
     return hashlib.sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest()
+
+
+def audit_transfer_recovery(prior, runs):
+    """Check the fresh chain independently of any other receipts in project history."""
+    from .runtime_matrix import MAPPING
+
+    versions = (*MAPPING, "20.0")
+    if tuple(row["version"] for row in runs) != versions:
+        return {"status": "BLOCKED", "reason": "Incomplete recovery cohort."}
+    target = runs[-1]
+    directions = target["stages"]["transfer"]["directions"]
+    if (any(len({row[key] for row in [prior, *runs]}) != len(runs) + 1 for key in ("id", "database"))
+            or any(row["status"] != "PASS" or row["cleanup"]["status"] != "PASS" for row in runs)
+            or any(directions.get(row["version"], {}).get("source_run") != row["id"] for row in runs[:-1])
+            or target["revision"] != prior["revision"]
+            or target["browser_iterations"] != prior["browser_iterations"]
+            or any(target["fixtures"][n]["sha256"] != prior["fixtures"][n]["sha256"] for n in ("1", "2"))):
+        return {"status": "BLOCKED", "reason": "Changed fixture, reused database or unrelated receipt."}
+    review = reconcile(runs)
+    findings = review["findings"]
+    status = "FAIL" if review["counts"]["CONTRADICTED"] else "PASS"
+    if status == "PASS" and (not findings or any(row["status"] != "CONFIRMED" for row in findings)):
+        status = "PARTIAL"
+    return {"status": status, "compatibility_counts": review["counts"]}

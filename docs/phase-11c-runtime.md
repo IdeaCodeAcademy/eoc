@@ -216,3 +216,41 @@ For exact public archives the runtime also invokes the existing EOC source
 detector on the staged tree, then verifies 27 Phase 11A and 42 Phase 11B file
 hashes per series. The sets overlap. The separate archived fixture context
 exercise uses synthetic version markers to reproduce deterministic results.
+
+## Phase 12B.2 · Recover missing transfer evidence
+
+For triage, use the compact evidence view. It retains the revision, stage
+outcomes, native test counts, cleanup, transfer links and individual browser
+outcomes. Open full evidence for warnings, discrepancies and failed checks.
+Keep full private receipts available for reconciliation.
+
+```sh
+python3 -m eoc runtime evidence --project "$PROJECT" --compact
+python3 -m eoc runtime evidence --project "$PROJECT" --run-id "$RUN_ID"
+```
+
+Recovery accepts a cleaned partial 20.0 Community browser run whose sole
+incomplete stage was transfer because all three source receipts were missing.
+Inspect the original first. Supply the exact archives and wheels described in
+the [quick start](phase-11c-quick-start.md). With explicit authorization for
+four fresh disposable databases and their cleanup, run the following for a
+three-journey target. Omit `--stability` for a single-journey original.
+
+```sh
+python3 -m eoc runtime validate --project "$PROJECT" --sources "$SOURCES" \
+  --recover-transfer "$RUN_ID" --browser --stability --authorize-disposable
+```
+
+The command checks prerequisites and runs 19.0, 18.0 and 16.0 serially
+with one browser journey each. It then repeats 20.0 with the original cohort
+size. Each database runs the standard fixture, install and upgrade tests,
+access, company and purchase probes. Recovery stops on any unsuccessful
+batch. The final audit checks fresh identities, source run links, target
+fixture hashes and reconciliation against pinned compatibility facts.
+A confirmed result covers only the selected synthetic scenarios. Review
+browser diagnostics, including worker errors, independently.
+
+No failed mutation is replayed against an existing database. The original
+receipt remains in project history. For any other failure, retain the
+evidence and investigate the affected stage before authorizing a new run.
+This command never edits business addons or executes database migrations.

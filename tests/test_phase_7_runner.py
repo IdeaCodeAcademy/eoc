@@ -238,6 +238,15 @@ class LocalRunnerTests(unittest.TestCase):
 
 
 class RunnerDriverTests(unittest.TestCase):
+    def test_native_logger_boundary(self):
+        logger = f"odoo.addons.{MODULE}.tests"
+        message = ": Starting TestAsset.test_example ...\n0 failed, 0 error(s) of 1 tests"
+        for other in (logger + "_helpers", "other." + logger, logger + " unrelated"):
+            with self.subTest(logger=other), self.assertRaisesRegex(RuntimeFailure, "named native"):
+                _summary(other + message, MODULE)
+        valid = "INFO db " + logger + ".nested.test_asset" + message
+        self.assertEqual(_summary(valid, MODULE)["named_methods"], ["TestAsset.test_example"])
+
     def test_zero_and_failed_tests_cannot_form_a_successful_summary(self):
         with self.assertRaisesRegex(RuntimeFailure, "named native"):
             _summary("0 failed, 0 error(s) of 0 tests", MODULE)

@@ -276,7 +276,7 @@ def cleanup(directory, request, authorization):
 def _test_observation(log, module):
     counts = re.findall(r"(\d+) failed, (\d+) error\(s\) of (\d+) tests", log)
     methods = sorted(set(re.findall(
-        rf"odoo\.addons\.{re.escape(module)}\.tests[^:\n]*: Starting ([^\.\s]+\.[a-zA-Z0-9_]+)", log
+        rf"(?<!\S)odoo\.addons\.{re.escape(module)}\.tests(?:\.\w+)*: Starting ([^\.\s]+\.[a-zA-Z0-9_]+)", log
     )))
     failures, errors, total = (max([int(row[index]) for row in counts], default=0) for index in range(3))
     failed_methods = sorted(set(re.findall(r"(?:^|: )(?:FAIL|ERROR): ([a-zA-Z0-9_.]+)", log, flags=re.MULTILINE)))

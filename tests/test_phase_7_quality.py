@@ -59,6 +59,33 @@ class QualityGateTests(unittest.TestCase):
         self.assertTrue(any(row["check_id"] == check and row["status"] == status for row in report["results"]),
                         [(row["check_id"], row["status"]) for row in report["results"]])
 
+    def test_empty_submission(self):
+        self.write("register.py", "")
+        self.write("static/src/cart.js", "\ufeff \n")
+        result = self.run_gate()
+        failures = {(row["check_id"], row["path"]) for row in result["results"] if row["status"] == "FAIL"}
+        self.assertIn(("python-content", f"{MODULE}/register.py"), failures)
+        self.assertIn(("frontend-content", f"{MODULE}/static/src/cart.js"), failures)
+        self.assertEqual(result["status"], "FAIL")
+
+    def test_empty_initializer_and_real_script(self):
+        self.write("tests/__init__.py", "")
+        self.write("static/src/cart.js", "export const total = 0;")
+        result = self.run_gate()
+        self.assertFalse(any(row["status"] == "FAIL" for row in result["results"]))
+        self.observe(result, "view-reference", "NOT_RUN")
+
+    def test_component_template_link(self):
+        self.write("static/src/app.js", 'class App extends Component { static template = "sample_register.App"; }')
+        self.write("static/src/app.xml", '<templates><t t-inherit="sample_register.App"/></templates>')
+        self.observe(self.run_gate(), "owl-template", "WARNING")
+        self.write("static/src/app.xml", '<templates><t t-name="sample_register.App"/></templates>')
+        result = self.run_gate()
+        self.assertFalse(any(r["check_id"] == "owl-template" for r in result["results"]))
+        self.observe(result, "view-reference", "NOT_RUN")
+        self.write("static/src/app.js", 'class App extends Component { static template = "external.App"; }')
+        self.assertFalse(any(r["check_id"] == "owl-template" for r in self.run_gate()["results"]))
+
     def test_valid_module(self):
         result = self.run_gate()
         self.assertEqual(result["status"], "PASS")
@@ -170,6 +197,12 @@ class QualityGateTests(unittest.TestCase):
             report = self.run_gate(profile="STRICT", runtime_request_id="runner-fixture")
         self.observe(report, "module-tests", "FAIL")
         self.assertEqual(report["status"], "FAIL")
+
+    def test_test_selection_requires_declarations(self):
+        self.write("tests/test_register.py", "# pending implementation")
+        self.observe(self.run_gate(profile="STANDARD"), "test-selection", "WARNING")
+        self.write("tests/test_register.py", "class RegisterCase:\n    def test_register(self): pass")
+        self.observe(self.run_gate(profile="STANDARD"), "test-selection", "PASS")
 
     def test_zero_runtime(self):
         with patch("eoc.local_runner.runner_results_for_quality", return_value=self._runtime(state="PASS", count=0)):
