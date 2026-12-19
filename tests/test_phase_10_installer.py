@@ -156,7 +156,12 @@ class InstallerTests(unittest.TestCase):
             ).strip().split(",")[-1].strip('"')
             for folder in (self.root, self.root / "bin", self.root / "generations"):
                 folder.mkdir()
+                subprocess.run([system / "icacls.exe", folder, "/inheritance:r", "/grant:r",
+                                "*" + identity + ":(OI)(CI)F"], check=True)
                 subprocess.run([system / "icacls.exe", folder, "/setowner", "*" + identity], check=True)
+                if not app._platform().private(folder, folder.lstat()):
+                    subprocess.run([system / "icacls.exe", folder], check=True)
+                    self.fail("Windows test directory failed the private ACL precondition")
                 if folder != self.root:
                     preserved.append(folder)
         self.assertTrue(self.call("--offline")["changed"])
