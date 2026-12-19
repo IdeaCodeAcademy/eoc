@@ -89,3 +89,9 @@ alone cannot establish a general improvement or authorize release.
 20.0 Community with disposable orders. Keep Phase 12C human acceptance
 pending. Results are specific to the selected purchase workflow and do
 not confer deployment authority.
+
+## Phase 14 · Production readiness and release engineering
+
+Follow the [candidate verification and recovery runbook](docs/phase-14-release.md).
+Local bundle checks do not change Phase 12C human acceptance or the production
+readiness profile. Publication and deployment remain separate decisions.
