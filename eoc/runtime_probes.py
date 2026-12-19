@@ -486,6 +486,7 @@ def purchase(label, company, actor, price, expected, currency):
         valid = valid and order.state == "purchase"
     checks[label] = bool(valid)
     out["cases"].append(case)
+    return order
 
 primary.write({"po_double_validation": "one_step", "po_double_validation_amount": threshold})
 purchase("single_step", primary, buyer, threshold + 1, "purchase", mmk)
@@ -502,4 +503,18 @@ converted = mmk._convert(threshold, foreign, primary, fields.Date.today())
 purchase("currency_conversion", primary, buyer, converted, "to approve", foreign)
 purchase("currency_below", primary, buyer, converted - 1, "purchase", foreign)
 checks["non_identity_rate"] = converted == 2500000 and out["cases"][-1]["converted_threshold"] == converted
+
+if EXPECTED == "20.0":
+    purchase("secondary_equal", secondary, buyer, threshold * 2, "to approve", mmk)
+    purchase("secondary_manager", secondary, manager, threshold * 2, "purchase", mmk)
+    primary.write({"po_double_validation_amount": threshold + 1})
+    purchase("raised_limit", primary, buyer, threshold, "purchase", mmk)
+    purchase("raised_equal", primary, buyer, threshold + 1, "to approve", mmk)
+    purchase("secondary_unchanged", secondary, buyer, threshold + 1, "purchase", mmk)
+    primary.write({"po_double_validation_amount": threshold})
+    order = purchase("restored_limit", primary, buyer, threshold, "to approve", mmk)
+    restricted = user("matrix.restricted", secondary, ["purchase.group_purchase_user"])
+    isolated = order.with_user(restricted).with_context(allowed_company_ids=secondary.ids)
+    checks["foreign_company_hidden"] = not isolated.search([("id", "=", order.id)])
+    checks["foreign_company_denied"] = denied(AccessError, lambda: isolated.read(["amount_total"]))
 '''

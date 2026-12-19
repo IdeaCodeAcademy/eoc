@@ -168,6 +168,21 @@ class DispatchTests(unittest.TestCase):
             with self.subTest(stage=stage), self.assertRaises(RuntimeFailure):
                 matrix.observation(self.env, stage, payload)
 
+    def test_purchase_requires_20_company_controls(self):
+        receipt = asset_receipt("upgrade")
+        receipt["stage"] = "purchase"
+        receipt["checks"] = dict.fromkeys(matrix.COMMON | matrix.EXPECTED["purchase"], True)
+        self.env.odoo.return_value = marker(receipt)
+        with self.assertRaises(RuntimeFailure):
+            matrix.observation(self.env, "purchase")
+        for version in ("19.0", "20.0"):
+            target = environment(self.root, version)
+            receipt.update(version=version, addon_version=module_version(version, 2))
+            if version == "20.0":
+                receipt["checks"].update(dict.fromkeys(matrix.PURCHASE_20, True))
+            target.odoo.return_value = marker(receipt)
+            self.assertEqual(matrix.observation(target, "purchase")["status"], "PASS")
+
     def test_browser_requires_ready_accounts_and_returns_only_the_adapter_receipt(self):
         info = {"status": "PASS", "checks": {"browser_ready": True, "browser_company_fixture": True}}
         result = {"status": "PASS", "checks": {"login": True}}

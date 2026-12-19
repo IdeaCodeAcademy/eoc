@@ -35,6 +35,8 @@ COMMON = {"module_installed", "module_version", "model_registered", "fields_regi
           "views_registered", "menu_registered", "ordinary_user"}
 ASSET = {*SECURITY, *COMPANIES, "population", "relationships", "draft_active_retired", "deny_reactivation",
          "negative_amount", "duplicate_reference"}
+PURCHASE_20 = {"secondary_equal", "secondary_manager", "raised_limit", "raised_equal",
+               "secondary_unchanged", "restored_limit", "foreign_company_hidden", "foreign_company_denied"}
 EXPECTED = {
     "seed": ASSET,
     "upgrade": ASSET | {"data_preserved", "functionality"},
@@ -98,7 +100,10 @@ def observation(env, stage, payload=None, label=None):
     insist(result["database"] == env.data["database"] and result["version"] == env.version and result["stage"] == stage
            and result["addon_version"] == module_version(env.version, 1 if stage == "seed" else 2),
            "Database, probe or installed version mismatch.")
-    insist(isinstance(checks, dict) and COMMON | EXPECTED[stage] <= checks.keys()
+    required = COMMON | EXPECTED[stage]
+    if stage == "purchase" and env.version == "20.0":
+        required.update(PURCHASE_20)
+    insist(isinstance(checks, dict) and required <= checks.keys()
            and all(type(ok) is bool for ok in checks.values())
            and result["status"] == ("PASS" if all(checks.values()) else "FAIL"), "Invalid probe assertions.")
     if stage in ("seed", "upgrade"):

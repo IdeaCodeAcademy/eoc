@@ -82,3 +82,10 @@ and isolated Docker validation. Separate successful dispatch, visible smoke
 checks, independent functional outcomes and supplemental diagnostics.
 Keep all participant material and grading records private. Pilot observations
 alone cannot establish a general improvement or authorize release.
+
+## Phase 13 · Community Purchase pilot
+
+[Exercise standard purchase approval](docs/phase-13-purchase.md) on pinned
+20.0 Community with disposable orders. Keep Phase 12C human acceptance
+pending. Results are specific to the selected purchase workflow and do
+not confer deployment authority.
