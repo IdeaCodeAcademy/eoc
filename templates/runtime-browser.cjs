@@ -189,6 +189,10 @@ async function reopen(p) {
     phase = "navigate_list";
     await openList(p);
     const row = p.locator('.o_data_row').filter({has:p.getByText(ref,{exact:true})});
+    // The seed row may paint before the saved record. Wait only for the
+    // exact reference, without repeating navigation or a state transition.
+    phase = "reopen_reference";
+    await row.waitFor({state:"visible", timeout:5500});
     requireCheck(await row.count() === 1, "reopen_reference");
     await row.locator('td[name="reference"]').click();
 }
