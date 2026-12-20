@@ -84,6 +84,22 @@ uncaught page errors and addon errors. Raw messages, cookies, passwords and requ
 bodies are excluded. Only the selected synthetic badge is captured on the first
 iteration when available. Its private PNG and digest accompany the local receipt.
 
+## Worker and console checks
+
+Each journey uses three disposable browser contexts. For the pinned Community
+17.0–20.0 clients each login must observe an activated registration for the
+same-origin `/web/service-worker.js`. The pinned 16.0 web client does not
+register that worker. Its expected activation count is zero. Browser contexts
+are discarded with Chromium. Page requests bypass worker fetch handling so
+the harness can still guard mutations and delay a single response. The
+context route restricts background requests to local GET and HEAD requests.
+This checks registration and activation only. Offline caching, push delivery
+and background sync remain untested.
+
+Passing receipts require zero console errors and an empty category map.
+Older receipts without activation evidence cannot pass the current replay
+gate. Preserve those historical results separately and run a fresh cohort.
+
 ## Interpreting the investigations
 
 - **19.0** originally showed active before reload and draft on first attachment.

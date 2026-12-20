@@ -8,7 +8,7 @@ const ref = "UI-" + identity.id + "-" + iteration;
 const east = info.company_ids[0], west = info.company_ids[1];
 const checks = {};
 const result = {status:"BLOCKED", checks, console_errors:0, addon_errors:0, page_errors:0,
-    error_categories:{}, iteration, reference:ref, states:[], saves:[], actions:[], retries:0};
+    error_categories:{}, worker_activations:0, iteration, reference:ref, states:[], saves:[], actions:[], retries:0};
 const start = performance.now();
 const ms = () => Math.round(performance.now() - start);
 let step = "engine", phase = "start", armed = null;
@@ -31,7 +31,19 @@ function target(req) {
     return data.model === model ? data : {};
 }
 async function signIn(browser, login, actor=false) {
-    const p = await browser.newPage({viewport:{width:1380, height:820}, serviceWorkers:"block"});
+    const p = await browser.newPage({viewport:{width:1380, height:820}, serviceWorkers:"allow"});
+    // Activate the real Odoo worker but keep page requests observable by
+    // Playwright's one-shot mutation guard, including after navigation.
+    const context = p.context();
+    const session = await context.newCDPSession(p);
+    await session.send("Network.setBypassServiceWorker", {bypass:true});
+    await context.route("**/*", route => {
+        const req = route.request();
+        if (!req.url().startsWith(base + "/") || !["GET","HEAD"].includes(req.method())) {
+            return route.abort();
+        }
+        return route.continue();
+    });
     p.setDefaultTimeout(16000);
     await p.route("**/*", async route => {
         const req = route.request();
@@ -83,7 +95,7 @@ async function signIn(browser, login, actor=false) {
         return route.continue();
     });
     p.on("pageerror", () => result.page_errors++);
-    p.on("console", event => {
+    context.on("console", event => {
         if (event.type() !== "error") return;
         result.console_errors++;
         const msg = event.text();
@@ -107,6 +119,15 @@ async function signIn(browser, login, actor=false) {
     await p.fill("input[name=password]", password);
     await p.locator("form.oe_login_form button[type=submit]").first().click();
     await p.locator(".o_main_navbar").waitFor();
+    if (identity.version !== "16.0") {
+        phase = "worker_activation";
+        await p.waitForFunction(async () => {
+            const registration = await navigator.serviceWorker.getRegistration();
+            return registration?.active?.state === "activated" &&
+                registration.active.scriptURL === location.origin + "/web/service-worker.js";
+        }, null, {timeout:10000});
+        result.worker_activations++;
+    }
     return p;
 }
 const apps = p => p.locator(".o_navbar_apps_menu button,.o_navbar_apps_menu .dropdown-toggle").first().click();
@@ -332,7 +353,7 @@ async function exercise(browser) {
     await apps(other);
     await other.locator(".dropdown-menu:visible,.o-dropdown--menu:visible").first().waitFor();
     ok(step, await menu(other).count() === 0);
-    ok("frontend", !result.blocked_duplicate_or_wrong_target && result.addon_errors === 0 && result.page_errors === 0);
+    ok("frontend", !result.blocked_duplicate_or_wrong_target && result.console_errors === 0 && result.addon_errors === 0 && result.page_errors === 0);
 }
 (async () => {
     let browser;

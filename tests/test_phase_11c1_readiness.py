@@ -47,6 +47,7 @@ def attempt(run, n):
             "saves": [{"orm": orm("draft", t + 2), "outcome": "PASS", "start_ms": t, "response_ms": t + 1,
                        "kind": kind, "method": "web_save"} for t, kind in ((0, "create"), (3, "edit"))],
             "draft": {"value": "draft", "first_ms": 5, "ms": 6}, "checks": dict.fromkeys(readiness.browser.CHECKS, True),
+            "console_errors": 0, "error_categories": {}, "worker_activations": 0 if run["version"] == "16.0" else 3,
             "negative": {"denied": True, "orm": orm("retired", 770)}, "addon_errors": 0, "page_errors": 0,
             "search": {"observed": count, "expected": count, "original": 1}}
 
@@ -290,6 +291,15 @@ class BrowserEvidenceTests(unittest.TestCase):
 
     def check(self):
         readiness.browser.confirm(self.result, self.settings)
+
+    def test_worker_and_console_receipts(self):
+        self.check()
+        for field, bad in (("console_errors", 1), ("console_errors", False),
+                           ("error_categories", {"worker": 7}), ("error_categories", {"other": 1}),
+                           ("worker_activations", 2), ("worker_activations", None)):
+            with (self.subTest(field=field, bad=bad), patch.dict(self.result, {field: bad}),
+                  self.assertRaises(ValueError)):
+                self.check()
 
     def test_transient_draft_must_settle_before_reopen(self):
         self.activation["reload"]["initial"] = "draft"

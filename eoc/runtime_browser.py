@@ -126,6 +126,13 @@ def summarize(attempts, count):
 
 def confirm(result, settings):
     identity, iteration = settings["identity"], settings["iteration"]
+    # Check both live results and replayed receipts. A clean console is
+    # insufficient when a registration-capable client never activated its worker.
+    expected = 0 if identity["version"] == "16.0" else 3
+    require(type(result.get("worker_activations")) is int and result["worker_activations"] == expected,
+            "Missing Odoo service worker activation evidence.")
+    require(type(result.get("console_errors")) is int and result["console_errors"] == 0
+            and result.get("error_categories") == {}, "Browser console errors or missing evidence.")
     ref = f"UI-{identity['id']}-{iteration}"
     company = settings["info"]["company_ids"][0]
     require(result.get("iteration") == iteration and result.get("reference") == ref and result.get("retries") == 0
