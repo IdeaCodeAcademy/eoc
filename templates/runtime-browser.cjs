@@ -259,6 +259,61 @@ async function transition(p, observer, id, action, previous, expected) {
     item.result = "PASS";
 }
 
+async function probeWorker(p) {
+    // Use only the disposable observer after every business action has finished.
+    const context = p.context();
+    const cdp = await context.newCDPSession(p);
+    const prefix = identity.version === "17.0" ? "/web" : "/odoo";
+    phase = "push_registration";
+    let registrationId;
+    cdp.on("ServiceWorker.workerRegistrationUpdated", ({registrations}) => {
+        for (const item of registrations) {
+            if (!item.isDeleted && item.scopeURL === base + prefix) registrationId = item.registrationId;
+        }
+    });
+    await cdp.send("ServiceWorker.enable");
+    await context.grantPermissions(["notifications"], {origin:base});
+    const tag = "eoc-" + require("node:crypto").randomUUID();
+    const title = "EOC local test";
+    const payload = {title, options:{tag, body:"Disposable browser check", silent:true, data:{probe:tag}}};
+    const deadline = performance.now() + 3000;
+    while (!registrationId && performance.now() < deadline) await p.waitForTimeout(50);
+    requireCheck(Boolean(registrationId), "push_registration");
+    phase = "push_delivery";
+    requireCheck(await p.evaluate(async tag => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        return (await reg.getNotifications({tag})).length === 0;
+    }, tag), "push_preexisting");
+    await cdp.send("ServiceWorker.deliverPushMessage", {origin:base, registrationId, data:JSON.stringify(payload)});
+    await p.waitForFunction(async ({title, tag}) => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const items = await reg.getNotifications({tag});
+        if (items.length !== 1 || items[0].title !== title || items[0].data?.probe !== tag) return false;
+        items[0].close();
+        return true;
+    }, {title,tag}, {timeout:6000});
+    result.push_delivery = "LOCAL_CDP";
+
+    phase = "offline_cache";
+    const cached = await p.evaluate(async path => {
+        const response = await caches.match(path);
+        return response?.ok ? response.text() : "";
+    }, prefix + "/offline");
+    requireCheck(cached.length > 0, "offline_cache");
+    await cdp.send("Network.setBypassServiceWorker", {bypass:false});
+    await context.setOffline(true);
+    try {
+        phase = "offline_navigation";
+        await p.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
+        const response = await p.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"commit", timeout:10000});
+        requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
+        requireCheck(await response.text() === cached, "offline_content");
+        result.offline_cache = "MATCH";
+    } finally {
+        await context.setOffline(false);
+    }
+}
+
 async function exercise(browser) {
     step = "login";
     const p = await signIn(browser, info.login, true);
@@ -353,6 +408,11 @@ async function exercise(browser) {
     await apps(other);
     await other.locator(".dropdown-menu:visible,.o-dropdown--menu:visible").first().waitFor();
     ok(step, await menu(other).count() === 0);
+    if (identity.version === "16.0") {
+        result.push_delivery = result.offline_cache = "NOT_APPLICABLE";
+    } else {
+        await probeWorker(observer);
+    }
     ok("frontend", !result.blocked_duplicate_or_wrong_target && result.console_errors === 0 && result.addon_errors === 0 && result.page_errors === 0);
 }
 (async () => {

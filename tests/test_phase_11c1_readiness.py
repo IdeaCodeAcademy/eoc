@@ -47,6 +47,8 @@ def attempt(run, n):
             "saves": [{"orm": orm("draft", t + 2), "outcome": "PASS", "start_ms": t, "response_ms": t + 1,
                        "kind": kind, "method": "web_save"} for t, kind in ((0, "create"), (3, "edit"))],
             "draft": {"value": "draft", "first_ms": 5, "ms": 6}, "checks": dict.fromkeys(readiness.browser.CHECKS, True),
+            "offline_cache": "NOT_APPLICABLE" if run["version"] == "16.0" else "MATCH",
+            "push_delivery": "NOT_APPLICABLE" if run["version"] == "16.0" else "LOCAL_CDP",
             "console_errors": 0, "error_categories": {}, "worker_activations": 0 if run["version"] == "16.0" else 3,
             "negative": {"denied": True, "orm": orm("retired", 770)}, "addon_errors": 0, "page_errors": 0,
             "search": {"observed": count, "expected": count, "original": 1}}
@@ -298,6 +300,18 @@ class BrowserEvidenceTests(unittest.TestCase):
         sample = data["runs"][0]["stages"]["browser"]["attempts"][0]
         sample.update(console_errors=1, error_categories={"worker": 1})
         self.assertEqual(readiness.evaluate([data], {})["stability"], "FAIL")
+
+    def test_stability_requires_offline_and_local_push_evidence(self):
+        for version, field, value in (("17.0", "offline_cache", "NOT_APPLICABLE"),
+                                      ("18.0", "push_delivery", "PASS"),
+                                      ("19.0", "push_delivery", None),
+                                      ("20.0", "offline_cache", None),
+                                      ("16.0", "push_delivery", "LOCAL_CDP")):
+            with self.subTest(version=version, field=field):
+                data = matrix()
+                row = next(r for r in data["runs"] if r["version"] == version)
+                row["stages"]["browser"]["attempts"][0][field] = value
+                self.assertEqual(readiness.evaluate([data], {})["stability"], "FAIL")
 
     def test_worker_and_console_receipts(self):
         self.check()

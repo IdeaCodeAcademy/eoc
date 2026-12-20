@@ -132,6 +132,7 @@ class Transport(unittest.TestCase):
     def browser_result():
         return {"status": "PASS", "checks": dict.fromkeys(runtime_browser.CHECKS, True),
                 "addon_errors": 0, "page_errors": 0,
+                "offline_cache": "MATCH", "push_delivery": "LOCAL_CDP",
                 "console_errors": 0, "error_categories": {}, "worker_activations": 3,
                 "search": {"expected": 1, "observed": 1, "original": 1},
                 "states": [{"expected": state, "persisted": state, "beforeReload": state}
@@ -179,6 +180,7 @@ class Transport(unittest.TestCase):
         with (patch("eoc.runtime_browser.confirm") as confirm,
               patch("subprocess.run") as adapter):
             for value in (valid, {**valid, "checks": {"login": True}}, {**valid, "detail": secret},
+                          {**valid, "offline_cache": None}, {**valid, "push_delivery": "NOT_APPLICABLE"},
                           {**valid, "console_errors": 1}, {**valid, "worker_activations": 2},
                           {**valid, "addon_errors": 1}, {**valid, "page_errors": 1}):
                 adapter.return_value = SimpleNamespace(returncode=0, stdout=("EOC_BROWSER " + json.dumps(value)).encode())

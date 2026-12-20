@@ -287,7 +287,8 @@ def compact_receipt(run):
             "upgrade": stages.get("upgrade", {}).get("suite", {}).get("native_methods"),
         },
         "browser_attempts": [
-            {key: item.get(key) for key in ("iteration", "status", "addon_errors", "console_errors")}
+            {key: item.get(key) for key in ("iteration", "status", "addon_errors", "console_errors",
+                                                "offline_cache", "push_delivery")}
             for item in browser.get("attempts", [])
         ],
         "transfer_sources": {v: {key: directions[v].get(key) for key in ("status", "source_run")}

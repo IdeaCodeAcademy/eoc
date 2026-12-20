@@ -93,8 +93,23 @@ register that worker. Its expected activation count is zero. Browser contexts
 are discarded with Chromium. Page requests bypass worker fetch handling so
 the harness can still guard mutations and delay a single response. The
 context route restricts background requests to local GET and HEAD requests.
-This checks registration and activation only. Offline caching, push delivery
-and background sync remain untested.
+
+After the business checks, the disposable observer grants notification
+permission only to its loopback origin. Chromium DevTools delivers one
+synthetic push payload to the active Odoo registration. A new notification
+with the matching title, random tag and data must appear in the browser
+notification store. The probe closes it. `LOCAL_CDP` tests the Odoo worker
+and browser delivery boundary. It does not test Odoo server dispatch,
+a subscription, an external push service or a physical device.
+
+The observer then enables worker fetch handling and goes offline. The probe
+requires an offline browser, a successful worker-served navigation and a
+body matching the nonempty cached fallback at `/web/offline` on 17.0 or
+`/odoo/offline` on 18.0–20.0. The unique navigation uses `debug=assets` to
+select the fallback instead of the cached session shell. `MATCH` does not
+prove offline editing or background sync. Both probes report
+`NOT_APPLICABLE` for the pinned 16.0 client. No cache body or push payload
+is retained in receipts. Older receipts lack these required observations.
 
 Passing receipts require zero console errors and an empty category map.
 Older receipts without activation evidence cannot pass the current replay

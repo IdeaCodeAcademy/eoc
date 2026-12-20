@@ -131,6 +131,9 @@ def confirm_console(result, version):
     expected = 0 if version == "16.0" else 3
     require(type(result.get("worker_activations")) is int and result["worker_activations"] == expected,
             "Missing Odoo service worker activation evidence.")
+    offline, push = ("MATCH", "LOCAL_CDP") if expected else ("NOT_APPLICABLE", "NOT_APPLICABLE")
+    require(result.get("offline_cache") == offline and result.get("push_delivery") == push,
+            "Missing offline fallback or local push evidence.")
     require(type(result.get("console_errors")) is int and result["console_errors"] == 0
             and result.get("error_categories") == {}, "Browser console errors or missing evidence.")
 
