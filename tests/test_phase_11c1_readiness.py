@@ -290,7 +290,14 @@ class BrowserEvidenceTests(unittest.TestCase):
         self.activation = self.result["states"][0]
 
     def check(self):
+        readiness.browser.confirm_console(self.result, self.run_id["version"])
         readiness.browser.confirm(self.result, self.settings)
+
+    def test_console_error_fails_stability_even_with_valid_transitions(self):
+        data = matrix()
+        sample = data["runs"][0]["stages"]["browser"]["attempts"][0]
+        sample.update(console_errors=1, error_categories={"worker": 1})
+        self.assertEqual(readiness.evaluate([data], {})["stability"], "FAIL")
 
     def test_worker_and_console_receipts(self):
         self.check()

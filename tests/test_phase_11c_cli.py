@@ -132,6 +132,7 @@ class Transport(unittest.TestCase):
     def browser_result():
         return {"status": "PASS", "checks": dict.fromkeys(runtime_browser.CHECKS, True),
                 "addon_errors": 0, "page_errors": 0,
+                "console_errors": 0, "error_categories": {}, "worker_activations": 3,
                 "search": {"expected": 1, "observed": 1, "original": 1},
                 "states": [{"expected": state, "persisted": state, "beforeReload": state}
                            for state in ("active", "retired")]}
@@ -170,7 +171,7 @@ class Transport(unittest.TestCase):
         secret = "temporary-test-canary"
         env = Mock(work=Path.cwd(), limits=runtime_environment.Limits(), data={"stages": {"transfer": {}}})
         valid = self.browser_result()
-        settings = {"password": secret, "info": {"mappedReferences": []}}
+        settings = {"password": secret, "info": {"mappedReferences": []}, "identity": {"version": "19.0"}}
 
         def invoke_adapter():
             return runtime_browser._attempt(env, settings, sys.executable, Path("fixture.cjs"))
@@ -178,6 +179,7 @@ class Transport(unittest.TestCase):
         with (patch("eoc.runtime_browser.confirm") as confirm,
               patch("subprocess.run") as adapter):
             for value in (valid, {**valid, "checks": {"login": True}}, {**valid, "detail": secret},
+                          {**valid, "console_errors": 1}, {**valid, "worker_activations": 2},
                           {**valid, "addon_errors": 1}, {**valid, "page_errors": 1}):
                 adapter.return_value = SimpleNamespace(returncode=0, stdout=("EOC_BROWSER " + json.dumps(value)).encode())
                 if value == valid:

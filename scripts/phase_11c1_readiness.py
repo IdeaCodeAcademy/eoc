@@ -129,6 +129,7 @@ def attempt(run, item, iteration, used):
     require(item["status"] == "PASS" and item["checks"].keys() == browser.CHECKS
             and all(value is True for value in item["checks"].values())
             and item["addon_errors"] == item["page_errors"] == 0 and type(item["retries"]) is int)
+    browser.confirm_console(item, run["version"])
     browser.confirm(item, {"identity": identity, "iteration": iteration, "info": {"company_ids": pair},
                            "delay": iteration == 2})
     require(browser.assess(item, len(browser.mapped_references(run)))["status"] == "PASS")

@@ -110,6 +110,7 @@ def _attempt(env, settings, node, template):
                 file.write(png)
             row["screenshot"] = {"name": path.name, "sha256": hashlib.sha256(png).hexdigest()}
     if result["status"] == "PASS":
+        confirm_console(result, settings["identity"]["version"])
         confirm(result, settings)
     return assess(result, len(settings["info"]["mappedReferences"]))
 
@@ -124,15 +125,18 @@ def summarize(attempts, count):
     return summary
 
 
-def confirm(result, settings):
-    identity, iteration = settings["identity"], settings["iteration"]
+def confirm_console(result, version):
     # Check both live results and replayed receipts. A clean console is
     # insufficient when a registration-capable client never activated its worker.
-    expected = 0 if identity["version"] == "16.0" else 3
+    expected = 0 if version == "16.0" else 3
     require(type(result.get("worker_activations")) is int and result["worker_activations"] == expected,
             "Missing Odoo service worker activation evidence.")
     require(type(result.get("console_errors")) is int and result["console_errors"] == 0
             and result.get("error_categories") == {}, "Browser console errors or missing evidence.")
+
+
+def confirm(result, settings):
+    identity, iteration = settings["identity"], settings["iteration"]
     ref = f"UI-{identity['id']}-{iteration}"
     company = settings["info"]["company_ids"][0]
     require(result.get("iteration") == iteration and result.get("reference") == ref and result.get("retries") == 0
