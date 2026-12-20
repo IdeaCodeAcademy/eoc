@@ -94,7 +94,7 @@ are discarded with Chromium. Page requests bypass worker fetch handling so
 the harness can still guard mutations and delay a single response. The
 context route restricts background requests to local GET and HEAD requests.
 
-After the business checks, the disposable observer grants notification
+After the offline fallback replaces the web client, the disposable observer grants notification
 permission only to its loopback origin. Chromium DevTools delivers one
 synthetic push payload to the active Odoo registration. A new notification
 with the matching title, random tag and data must appear in the browser
@@ -102,7 +102,7 @@ notification store. The probe closes it. `LOCAL_CDP` tests the Odoo worker
 and browser delivery boundary. It does not test Odoo server dispatch,
 a subscription, an external push service or a physical device.
 
-The observer then enables worker fetch handling and goes offline. The probe
+Before granting permission, the observer enables worker fetch handling and goes offline. The probe
 requires an offline browser, a successful worker-served navigation and a
 body matching the nonempty cached fallback at `/web/offline` on 17.0 or
 `/odoo/offline` on 18.0–20.0. The unique navigation uses `debug=assets` to

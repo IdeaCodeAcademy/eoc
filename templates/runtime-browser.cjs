@@ -264,6 +264,29 @@ async function probeWorker(p) {
     const context = p.context();
     const cdp = await context.newCDPSession(p);
     const prefix = identity.version === "17.0" ? "/web" : "/odoo";
+    const tag = "eoc-" + require("node:crypto").randomUUID();
+    phase = "offline_cache";
+    const cached = await p.evaluate(async path => {
+        const response = await caches.match(path);
+        return response?.ok ? response.text() : "";
+    }, prefix + "/offline");
+    requireCheck(cached.length > 0, "offline_cache");
+    await cdp.send("Network.setBypassServiceWorker", {bypass:false});
+    await context.setOffline(true);
+    try {
+        phase = "offline_navigation";
+        await p.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
+        const response = await p.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"domcontentloaded", timeout:10000});
+        requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
+        requireCheck(await response.text() === cached, "offline_content");
+        result.offline_cache = "MATCH";
+    } finally {
+        await context.setOffline(false);
+    }
+
+    // Grant only after the offline document replaces the web client. The
+    // live mail client can initiate provider subscription on permission changes.
+    requireCheck(await p.evaluate(() => !document.querySelector(".o_main_navbar")), "offline_document");
     phase = "push_registration";
     let registrationId;
     cdp.on("ServiceWorker.workerRegistrationUpdated", ({registrations}) => {
@@ -273,7 +296,6 @@ async function probeWorker(p) {
     });
     await cdp.send("ServiceWorker.enable");
     await context.grantPermissions(["notifications"], {origin:base});
-    const tag = "eoc-" + require("node:crypto").randomUUID();
     const title = "EOC local test";
     const payload = {title, options:{tag, body:"Disposable browser check", silent:true, data:{probe:tag}}};
     const deadline = performance.now() + 3000;
@@ -293,25 +315,6 @@ async function probeWorker(p) {
         return true;
     }, {title,tag}, {timeout:6000});
     result.push_delivery = "LOCAL_CDP";
-
-    phase = "offline_cache";
-    const cached = await p.evaluate(async path => {
-        const response = await caches.match(path);
-        return response?.ok ? response.text() : "";
-    }, prefix + "/offline");
-    requireCheck(cached.length > 0, "offline_cache");
-    await cdp.send("Network.setBypassServiceWorker", {bypass:false});
-    await context.setOffline(true);
-    try {
-        phase = "offline_navigation";
-        await p.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
-        const response = await p.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"commit", timeout:10000});
-        requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
-        requireCheck(await response.text() === cached, "offline_content");
-        result.offline_cache = "MATCH";
-    } finally {
-        await context.setOffline(false);
-    }
 }
 
 async function exercise(browser) {
