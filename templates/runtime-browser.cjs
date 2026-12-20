@@ -31,10 +31,10 @@ function target(req) {
     return data.model === model ? data : {};
 }
 async function signIn(browser, login, actor=false) {
-    const p = await browser.newPage({viewport:{width:1380, height:820}, serviceWorkers:"allow"});
+    const context = await browser.newContext({viewport:{width:1380, height:820}, serviceWorkers:"allow"});
+    const p = await context.newPage();
     // Activate the real Odoo worker but keep page requests observable by
     // Playwright's one-shot mutation guard, including after navigation.
-    const context = p.context();
     const session = await context.newCDPSession(p);
     await session.send("Network.setBypassServiceWorker", {bypass:true});
     await context.route("**/*", route => {
@@ -104,6 +104,13 @@ async function signIn(browser, login, actor=false) {
             /content security policy/i.test(msg) ? "CSP" :
             /push|service.worker/i.test(msg) ? "worker" :
             /indexeddb/i.test(msg) ? "storage" : /bus_service/i.test(msg) ? "bus" : "other";
+        if (category === "resource") {
+            const url = event.location().url || "";
+            const resource = ["favicon", "websocket", "assets", "image", "font", "bus", "manifest",
+                "offline", "web/dataset", "web/static", "web/bundle", "service-worker", "mail"].find(s => url.includes(s));
+            result.resource_error = {phase, resource:resource || "other",
+                code:msg.match(/net::ERR_[A-Z_]+|[45][0-9]{2}/)?.[0] || "unknown"};
+        }
         result.error_categories[category] = (result.error_categories[category] || 0) + 1;
         if (/matrix.asset|matrix assets/i.test(msg + event.location().url)) result.addon_errors++;
     });
@@ -262,7 +269,6 @@ async function transition(p, observer, id, action, previous, expected) {
 async function probeWorker(p) {
     // Use only the disposable observer after every business action has finished.
     const context = p.context();
-    const cdp = await context.newCDPSession(p);
     const prefix = identity.version === "17.0" ? "/web" : "/odoo";
     const tag = "eoc-" + require("node:crypto").randomUUID();
     phase = "offline_cache";
@@ -271,11 +277,23 @@ async function probeWorker(p) {
         return response?.ok ? response.text() : "";
     }, prefix + "/offline");
     requireCheck(cached.length > 0, "offline_cache");
-    // Leave the live web client while online. Its permission listener can
-    // start a provider subscription, and its RPCs require network access.
-    const landing = await p.goto(base + prefix + "/offline", {waitUntil:"load"});
-    requireCheck(landing?.ok() && landing.url() === base + prefix + "/offline", "offline_landing");
-    requireCheck(await p.evaluate(() => !document.querySelector(".o_main_navbar")), "offline_document");
+    // Keep the registration and cache, but disconnect only a fresh tab.
+    // Closing the observer also removes the live mail permission listener.
+    const tab = await context.newPage();
+    tab.on("pageerror", () => result.page_errors++);
+    await p.close();
+    const cdp = await context.newCDPSession(tab);
+    await context.setOffline(true);
+    phase = "offline_navigation";
+    await tab.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
+    const response = await tab.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"domcontentloaded", timeout:10000});
+    requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
+    requireCheck(await response.text() === cached, "offline_content");
+    result.offline_cache = "MATCH";
+
+    // Grant only after the offline document replaces the web client. The
+    // live mail client can initiate provider subscription on permission changes.
+    requireCheck(await tab.evaluate(() => !document.querySelector(".o_main_navbar")), "offline_document");
     phase = "push_registration";
     let registrationId;
     cdp.on("ServiceWorker.workerRegistrationUpdated", ({registrations}) => {
@@ -288,15 +306,15 @@ async function probeWorker(p) {
     const title = "EOC local test";
     const payload = {title, options:{tag, body:"Disposable browser check", silent:true, data:{probe:tag}}};
     const deadline = performance.now() + 3000;
-    while (!registrationId && performance.now() < deadline) await p.waitForTimeout(50);
+    while (!registrationId && performance.now() < deadline) await tab.waitForTimeout(50);
     requireCheck(Boolean(registrationId), "push_registration");
     phase = "push_delivery";
-    requireCheck(await p.evaluate(async tag => {
+    requireCheck(await tab.evaluate(async tag => {
         const reg = await navigator.serviceWorker.getRegistration();
         return (await reg.getNotifications({tag})).length === 0;
     }, tag), "push_preexisting");
     await cdp.send("ServiceWorker.deliverPushMessage", {origin:base, registrationId, data:JSON.stringify(payload)});
-    await p.waitForFunction(async ({title, tag}) => {
+    await tab.waitForFunction(async ({title, tag}) => {
         const reg = await navigator.serviceWorker.getRegistration();
         const items = await reg.getNotifications({tag});
         if (items.length !== 1 || items[0].title !== title || items[0].data?.probe !== tag) return false;
@@ -304,21 +322,8 @@ async function probeWorker(p) {
         return true;
     }, {title,tag}, {timeout:6000});
     result.push_delivery = "LOCAL_CDP";
-
-    await cdp.send("Network.setBypassServiceWorker", {bypass:false});
-    await context.setOffline(true);
-    try {
-        phase = "offline_navigation";
-        await p.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
-        const response = await p.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"domcontentloaded", timeout:10000});
-        requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
-        requireCheck(await response.text() === cached, "offline_content");
-        result.offline_cache = "MATCH";
-    } finally {
-        // The Odoo fallback reloads on the online event. Discard this
-        // isolated observer instead of reloading a live client with permission.
-        await context.close();
-    }
+    // Keep the observer offline until disposal. Odoo reloads on reconnect.
+    await context.close();
 }
 
 async function exercise(browser) {
