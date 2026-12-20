@@ -271,21 +271,10 @@ async function probeWorker(p) {
         return response?.ok ? response.text() : "";
     }, prefix + "/offline");
     requireCheck(cached.length > 0, "offline_cache");
-    await cdp.send("Network.setBypassServiceWorker", {bypass:false});
-    await context.setOffline(true);
-    try {
-        phase = "offline_navigation";
-        await p.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
-        const response = await p.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"domcontentloaded", timeout:10000});
-        requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
-        requireCheck(await response.text() === cached, "offline_content");
-        result.offline_cache = "MATCH";
-    } finally {
-        await context.setOffline(false);
-    }
-
-    // Grant only after the offline document replaces the web client. The
-    // live mail client can initiate provider subscription on permission changes.
+    // Leave the live web client while online. Its permission listener can
+    // start a provider subscription, and its RPCs require network access.
+    const landing = await p.goto(base + prefix + "/offline", {waitUntil:"load"});
+    requireCheck(landing?.ok() && landing.url() === base + prefix + "/offline", "offline_landing");
     requireCheck(await p.evaluate(() => !document.querySelector(".o_main_navbar")), "offline_document");
     phase = "push_registration";
     let registrationId;
@@ -315,6 +304,21 @@ async function probeWorker(p) {
         return true;
     }, {title,tag}, {timeout:6000});
     result.push_delivery = "LOCAL_CDP";
+
+    await cdp.send("Network.setBypassServiceWorker", {bypass:false});
+    await context.setOffline(true);
+    try {
+        phase = "offline_navigation";
+        await p.waitForFunction(() => !navigator.onLine, null, {timeout:3000});
+        const response = await p.goto(base + prefix + "?debug=assets&eoc=" + tag, {waitUntil:"domcontentloaded", timeout:10000});
+        requireCheck(response?.ok() && response.fromServiceWorker(), "offline_worker");
+        requireCheck(await response.text() === cached, "offline_content");
+        result.offline_cache = "MATCH";
+    } finally {
+        // The Odoo fallback reloads on the online event. Discard this
+        // isolated observer instead of reloading a live client with permission.
+        await context.close();
+    }
 }
 
 async function exercise(browser) {

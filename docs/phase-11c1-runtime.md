@@ -102,14 +102,14 @@ notification store. The probe closes it. `LOCAL_CDP` tests the Odoo worker
 and browser delivery boundary. It does not test Odoo server dispatch,
 a subscription, an external push service or a physical device.
 
-Before granting permission, the observer enables worker fetch handling and goes offline. The probe
+After notification verification, the observer enables worker fetch handling and goes offline. The probe
 requires an offline browser, a successful worker-served navigation and a
 body matching the nonempty cached fallback at `/web/offline` on 17.0 or
 `/odoo/offline` on 18.0–20.0. The unique navigation uses `debug=assets` to
 select the fallback instead of the cached session shell. `MATCH` does not
 prove offline editing or background sync. Both probes report
 `NOT_APPLICABLE` for the pinned 16.0 client. No cache body or push payload
-is retained in receipts. Older receipts lack these required observations.
+is retained in receipts. The observer closes while offline to avoid an automatic online reload. Older receipts lack these required observations.
 
 Passing receipts require zero console errors and an empty category map.
 Older receipts without activation evidence cannot pass the current replay
