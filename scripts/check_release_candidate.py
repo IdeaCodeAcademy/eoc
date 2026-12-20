@@ -12,13 +12,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eoc.installer import verify_release
 
 
-def inspect_bundle(folder, commit):
+def inspect_bundle(folder, commit, *, manifest_sha256=None):
+    if not re.fullmatch("[0-9a-f]{40}", commit):
+        raise ValueError("Expected full revision")
     if folder.is_symlink() or not folder.is_dir():
         raise ValueError("Expected a local directory")
     files = list(folder.iterdir())
     if any(f.is_symlink() or not f.is_file() or f.stat().st_nlink != 1 for f in files):
         raise ValueError("Expected regular unlinked files")
-    release = verify_release(folder)
+    release = verify_release(folder, expected=manifest_sha256)
     allowed = {
         "BENCHMARK.md", "LICENSE", "PLATFORM.md", "PRODUCT.md", "QUICKSTART-my.md",
         "QUICKSTART.md", "RUNTIME-my.md", "RUNTIME.md", "VERSIONS-my.md", "VERSIONS.md",

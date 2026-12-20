@@ -75,13 +75,15 @@ signature does not change the unsigned manifest label.
 
 ```sh
 python3 scripts/verify_release_signature.py "$WORK/first" \
-  --signature "$SIGNATURE" --allowed-signers "$TRUSTED_SIGNERS"
+  --signature "$SIGNATURE" --allowed-signers "$TRUSTED_SIGNERS" \
+  --commit "$APPROVED_REVISION" --manifest-sha256 "$APPROVED_MANIFEST_SHA256"
 ```
 
 Fail closed on a missing or invalid signature, untrusted principal, dirty
-build, test version, unlisted file or payload mismatch. Compare the returned
-commit and digest with the approved release record and pin the same digest
-at install time. Keep verified files immutable between verification and use.
+build, test version, unlisted file or payload mismatch. Supply both pins from an independent approved release
+record. Never derive them from the downloaded bundle. The verifier enforces
+the same payload allowlist and SBOM checks as the candidate comparison.
+Pin the same manifest digest at install time. Keep verified files immutable between verification and use.
 A successful check against an operator-selected key proves only that local
 relationship. It cannot establish organizational authority, release approval
 or rollback readiness. Test keys are never publisher credentials.
