@@ -230,6 +230,36 @@ class ReadinessTests(unittest.TestCase):
         del current["transfer"]["directions"]["16.0"]
         self.assertEqual(readiness.evaluate([receipts], self.review)["versions"]["20.0"]["status"], "FAIL")
 
+    def test_stability_exit_is_independent_of_release_approval(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        source, review = folder / "matrix", folder / "review"
+        review.write_text("{}", encoding="utf-8")
+        argv = ["readiness", "--matrix", str(source), "--evidence", str(review)]
+        source.write_text(json.dumps(self.data), encoding="utf-8")
+        with patch.object(sys, "argv", argv + ["--require-stability"]), redirect_stdout(StringIO()) as stream:
+            readiness.main()
+            report = json.loads(stream.getvalue())
+            self.assertEqual(report["stability"], "PASS")
+            self.assertEqual(report["profiles"]["PRODUCTION_READY"]["status"], "BLOCKED")
+        for label in ("missing", "duplicate", "failed", "cleanup"):
+            data = matrix()
+            if label == "missing":
+                data["runs"].pop()
+            elif label == "duplicate":
+                data["runs"].append(data["runs"][0])
+            elif label == "failed":
+                data["status"] = "FAIL"
+            else:
+                data["runs"][0]["cleanup"]["after"]["containers"] = 1
+            source.write_text(json.dumps(data), encoding="utf-8")
+            with self.subTest(label=label), patch.object(sys, "argv", argv + ["--require-stability"]), \
+                    redirect_stdout(StringIO()) as stream, self.assertRaises(SystemExit) as error:
+                readiness.main()
+            self.assertEqual(error.exception.code, 1)
+            self.assertNotEqual(json.loads(stream.getvalue())["stability"], "PASS")
+            with patch.object(sys, "argv", argv), redirect_stdout(StringIO()):
+                readiness.main()
+
     def test_cli_digests_and_exclusive_output(self):
         folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
         source, review, output = (folder / key for key in ("matrix", "review", "output"))

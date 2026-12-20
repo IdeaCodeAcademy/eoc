@@ -202,6 +202,8 @@ def evaluate(matrices, evidence):
     all_ids = [r["id"] for runs in groups.values() for r in runs]
     if len(all_ids) != len(set(all_ids)):
         local["unique_runs"] = "FAIL"
+    stability = outcome([local["matrix"], local.get("unique_runs", "PASS"),
+                         *(local[version] for version in TARGETS)])
     hosts = evidence.get("platforms", {})
     require(isinstance(hosts, dict) and hosts.keys() <= set(PLATFORMS))
     cross = {f"{name}.{k}": v for name in PLATFORMS for k, v in reviewed(hosts.get(name, {}), PLATFORM).items()}
@@ -217,7 +219,7 @@ def evaluate(matrices, evidence):
             checks[previous] = "PASS" if profiles[previous]["status"] == "PASS" else "BLOCKED"
         profiles[name] = {"status": outcome(checks.values()), "checks": checks}
         previous = name
-    return {"product": VERSION, "profiles": profiles, "versions": versions,
+    return {"product": VERSION, "stability": stability, "profiles": profiles, "versions": versions,
             "scope": "Reviewed local evidence only. No publication, deployment or phase transition authorization."}
 
 
@@ -226,6 +228,8 @@ def main():
     parser.add_argument("--matrix", required=True, action="append", type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--require-stability", action="store_true",
+                        help="Exit 1 after reporting unless the complete browser and runtime cohort passes")
     args = parser.parse_args()
     try:
         docs = [load(path) for path in args.matrix]
@@ -237,6 +241,8 @@ def main():
             with args.output.open("x", encoding="utf-8") as handle:
                 handle.write(text)
         print(text, end="")
+        if args.require_stability and result["stability"] != "PASS":
+            raise SystemExit(1)
     except (KeyError, AttributeError, ValueError, TypeError, OSError, RecursionError):
         parser.error("Invalid evidence, unreadable input or unavailable output. Use a new output path.")
 

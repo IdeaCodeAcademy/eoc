@@ -119,3 +119,6 @@ jobs:
           project="$(mktemp -d "$RUNNER_TEMP/eoc.XXXXXXXX")"
           python3 -B -m eoc runtime doctor --sources "$EOC_SOURCES" > "$project/doctor.json"
           python3 -B -m eoc runtime validate --versions 16.0,17.0,18.0,19.0,20.0 --concurrency 1 --project "$project" --sources "$EOC_SOURCES" --browser --stability --authorize-disposable > "$project/stability.json"
+          printf '{}\n' > "$project/no-review.json"
+          python3 -B scripts/phase_11c1_readiness.py --matrix "$project/stability.json" \
+            --evidence "$project/no-review.json" --require-stability --output "$project/readiness.json"

@@ -43,6 +43,17 @@ produced. Inspect `profiles` to determine readiness. Invalid input or an
 unavailable output path exits 2. The evaluator refuses duplicate JSON keys,
 existing output files and input files larger than 32 MiB.
 
+## Browser stability CI check
+
+Use `--require-stability` with the same arguments to check the complete
+serial Community cohort. Supply an empty JSON object as the review file
+when no independent human evidence is available. The top-level `stability`
+field combines the matrix status, unique run IDs and all five series checks,
+including cleanup and browser replay. A missing or nonpassing cohort exits
+1 after writing the report. Invalid inputs still exit 2. Without the flag,
+report generation retains its usual exit behavior. Stability alone cannot
+approve a release or satisfy the independent readiness profiles.
+
 ## Review file
 
 The JSON object uses the following keys. Omitted observations become
