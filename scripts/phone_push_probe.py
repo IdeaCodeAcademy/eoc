@@ -13,9 +13,11 @@ def target(env, database, origin, login):
     if not database or database != env.cr.dbname or not login:
         raise ValueError("Check the disposable database and test login")
     site = urlsplit(origin)
-    if (site.scheme != "https" or not site.hostname or site.username is not None
-            or origin != "https://" + site.netloc or env["mail.push"].get_base_url() != origin):
-        raise ValueError("Expected the exact approved HTTPS origin")
+    https = (site.scheme == "https" and site.hostname and site.username is None
+             and origin == "https://" + site.netloc)
+    local_qa = (database, login, origin) == ("eoc_phone", "phone_eoc", "http://localhost:18069")
+    if not (https or local_qa) or env["mail.push"].get_base_url() != origin:
+        raise ValueError("Expected the approved HTTPS origin or the dedicated ADB loopback target")
     users = env["res.users"].search([("login", "=", login)], limit=2)
     if len(users) != 1:
         raise ValueError("Expected one active test user")

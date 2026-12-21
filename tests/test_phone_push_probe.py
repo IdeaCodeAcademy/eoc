@@ -34,6 +34,18 @@ class PhonePushTests(unittest.TestCase):
         self.assertEqual(len(fingerprint), 64)
         self.env["mail.push.device"].search.assert_called_once_with([("partner_id", "=", 8)], limit=2)
 
+    def test_only_dedicated_android_loopback_is_allowed_without_https(self):
+        self.env.cr.dbname = "eoc_phone"
+        site = "http://localhost:18069"
+        self.env["mail.push"].get_base_url.return_value = site
+        target(self.env, "eoc_phone", site, "phone_eoc")
+        with self.assertRaises(ValueError):
+            target(self.env, "eoc_phone", site, "other")
+        for other in ("http://localhost:8069", "http://example.invalid:18069"):
+            self.env["mail.push"].get_base_url.return_value = other
+            with self.assertRaises(ValueError):
+                target(self.env, "eoc_phone", other, "phone_eoc")
+
     def test_wrong_scope(self):
         for db, site in (("other", self.origin), ("demo", "https://other.invalid")):
             with self.assertRaises(ValueError):

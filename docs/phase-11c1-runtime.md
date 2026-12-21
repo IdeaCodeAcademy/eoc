@@ -183,3 +183,15 @@ until the tester independently reports the title on the physical phone.
 Record a match and time separately. Never infer device delivery from HTTP
 status. An unknown outcome may already have delivered. Do not retry or
 replay the command. Database rollback cannot retract an external message.
+
+### Android QA loopback
+
+The only HTTP exception is the isolated `eoc_phone` database with login
+`phone_eoc` and frozen base URL `http://localhost:18069`. Publish the Docker
+port only on host loopback. Use an authorized ADB device and a free device
+port. Forward with `adb -s "$SERIAL" reverse tcp:18069 tcp:18069`. Open the
+loopback URL in Android Chrome, sign in and grant notification permission.
+Check actual subscription creation before previewing. If the provider
+rejects the local origin, use an approved HTTPS test deployment. Never
+disable TLS checks. Remove only this forwarding rule after the test with
+`adb -s "$SERIAL" reverse --remove tcp:18069` and revoke test permissions.
