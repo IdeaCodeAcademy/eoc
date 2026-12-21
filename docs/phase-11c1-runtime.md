@@ -141,3 +141,45 @@ The [readiness evaluator](phase-11c1-readiness.md), [native validation kits and 
 inventory](phase-11c1-platform.md) and [lint review](phase-11c1-lint.md) have separate
 evidence requirements. The kit and dashboard are unsigned. No result authorizes
 publication, deployment, an Enterprise test or the next phase.
+
+## Separate physical phone test
+
+The isolated runtime matrix has no external delivery role. Keep its network
+private. For an approved disposable online Community 20.0 instance only,
+use a dedicated test account with exactly one phone subscription. The
+operator must verify the phone and account pairing independently. A single
+database row or fingerprint cannot establish physical ownership.
+
+The operator helper in `scripts/phone_push_probe.py` targets the Community
+mail implementation reviewed at `3cd2912ec1fd23193316157c1fa0001226b5cda0`.
+Check the deployed revision, HTTPS origin, database, provider and recipient
+before use. Use an existing configured subscription and VAPID keys. Never
+copy keys or subscription URLs out of the server. Keep provider logging
+private and disable debug logging. Do not run the shared notification cron.
+
+In a private Odoo shell on the authorized test database, load the reviewed
+helper from a read-only mount and preview the selection. The variables
+below are operator inputs. A preview makes no network request.
+
+```python
+from runpy import run_path
+probe = run_path("/opt/qa/phone_push_probe.py")["probe"]
+preview = probe(env, database, origin, login)
+```
+
+Check the provider and compare the subscription fingerprint with the
+independently reviewed phone subscription. Keep the phone online with
+notification permission enabled and background the web app. Only for an
+authorized single send, invoke once with the reviewed fingerprint.
+
+```python
+receipt = probe(env, database, origin, login, send_to=approved_sha256)
+```
+
+Only the Google FCM send path and Apple Web Push host are supported.
+The helper invokes Odoo's sender directly. It does not test queue scheduling.
+HTTP 201 indicates provider acceptance. Keep the generated code private
+until the tester independently reports the title on the physical phone.
+Record a match and time separately. Never infer device delivery from HTTP
+status. An unknown outcome may already have delivered. Do not retry or
+replay the command. Database rollback cannot retract an external message.
